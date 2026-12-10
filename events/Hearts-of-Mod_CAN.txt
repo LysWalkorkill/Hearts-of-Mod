@@ -60,6 +60,21 @@ country_event = {
         name = Hearts-of-Mod_CAN_industrie.1.a
     }
 }
+## Phase 2
+country_event = {
+    id = Hearts-of-Mod_CAN_industrie.2
+    title = Hearts-of-Mod_CAN_industrie.2.title
+    desc = Hearts-of-Mod_CAN_industrie.2.desc
+    picture = GFX_Hearts-of-Mod_report_event_can4
+    is_triggered_only = yes
+    
+    immediate = {
+    }
+    
+    option = {
+        name = Hearts-of-Mod_CAN_industrie.2.a
+    }
+}
 
 # Reconnaître Héros Québecois WW1
 add_namespace = Hearts-of-Mod_CAN_reconnaitre_heros_quebecois_ww1
