@@ -62,10 +62,10 @@ on_actions = {
                 add_ideas = MIN_peacetime_training
                 add_ideas = MIN_minors_buildings_slots
                 add_ideas = MIN_minors_infra_boost
-                add_ideas = MIN_minors_experimental_facilities_boost
+                #add_ideas = MIN_minors_experimental_facilities_boost
                 
                 add_offsite_building = {
-                    type = arms_factory level = 5
+                    type = arms_factory level = 3
                 }
             }
             ## India
@@ -85,10 +85,10 @@ on_actions = {
                 add_ideas = MIN_peacetime_training
                 add_ideas = MIN_minors_buildings_slots
                 add_ideas = MIN_minors_infra_boost
-                add_ideas = MIN_minors_experimental_facilities_boost
+                #add_ideas = MIN_minors_experimental_facilities_boost
                 
                 add_offsite_building = {
-                    type = arms_factory level = 5
+                    type = arms_factory level = 3
                 }
             }
             ## Australia
@@ -104,10 +104,10 @@ on_actions = {
                 add_ideas = MIN_peacetime_training
                 add_ideas = MIN_minors_buildings_slots
                 add_ideas = MIN_minors_infra_boost
-                add_ideas = MIN_minors_experimental_facilities_boost
+                #add_ideas = MIN_minors_experimental_facilities_boost
                 
                 add_offsite_building = {
-                    type = arms_factory level = 5
+                    type = arms_factory level = 3
                 }
             }
             ## South Africa
@@ -116,10 +116,10 @@ on_actions = {
                 add_ideas = MIN_peacetime_training
                 add_ideas = MIN_minors_buildings_slots
                 add_ideas = MIN_minors_infra_boost
-                add_ideas = MIN_minors_experimental_facilities_boost
+                #add_ideas = MIN_minors_experimental_facilities_boost
                 
                 add_offsite_building = {
-                    type = arms_factory level = 5
+                    type = arms_factory level = 3
                 }
             }
             ## France
@@ -208,10 +208,10 @@ on_actions = {
                 add_ideas = MIN_peacetime_training
                 add_ideas = MIN_minors_buildings_slots
                 add_ideas = MIN_minors_infra_boost
-                add_ideas = MIN_minors_experimental_facilities_boost
+                #add_ideas = MIN_minors_experimental_facilities_boost
                 
                 add_offsite_building = {
-                    type = arms_factory level = 5
+                    type = arms_factory level = 3
                 }
                 
                 # Sarge
@@ -226,10 +226,10 @@ on_actions = {
                 # Ideas
                 add_ideas = MIN_peacetime_training
                 add_ideas = MIN_minors_infra_boost
-                add_ideas = MIN_minors_experimental_facilities_boost
+                #add_ideas = MIN_minors_experimental_facilities_boost
                 
                 add_offsite_building = {
-                    type = arms_factory level = 5
+                    type = arms_factory level = 3
                 }
             }
             ## Soviet
@@ -511,7 +511,7 @@ on_actions = {
                 add_ideas = MIN_minors_infra_boost
                 
                 add_offsite_building = {
-                    type = arms_factory level = 5
+                    type = arms_factory level = 3
                 }
             }
             ## Romania
@@ -522,14 +522,14 @@ on_actions = {
                 add_ideas = MIN_peacetime_training
                 add_ideas = MIN_minors_buildings_slots
                 add_ideas = MIN_minors_infra_boost
-                add_ideas = MIN_minors_experimental_facilities_boost
+                #add_ideas = MIN_minors_experimental_facilities_boost
                 
                 # Boost
                 add_offsite_building = {
                     type = industrial_complex level = 4
                 }
                 add_offsite_building = {
-                    type = arms_factory level = 5
+                    type = arms_factory level = 3
                 }
                 add_state_core = 834
                 add_state_core = 192
@@ -551,11 +551,11 @@ on_actions = {
                 add_ideas = MIN_peacetime_training
                 add_ideas = MIN_minors_buildings_slots
                 add_ideas = MIN_minors_infra_boost
-                add_ideas = MIN_minors_experimental_facilities_boost
+                #add_ideas = MIN_minors_experimental_facilities_boost
                 
                 # Boost
                 add_offsite_building = {
-                    type = arms_factory level = 5
+                    type = arms_factory level = 3
                 }
                 
                 
@@ -571,10 +571,10 @@ on_actions = {
                 add_ideas = MIN_peacetime_training
                 add_ideas = MIN_minors_buildings_slots
                 add_ideas = MIN_minors_infra_boost
-                add_ideas = MIN_minors_experimental_facilities_boost
+                #add_ideas = MIN_minors_experimental_facilities_boost
                 
                 add_offsite_building = {
-                    type = arms_factory level = 5
+                    type = arms_factory level = 3
                 }
                 
                 add_resource = {
@@ -594,10 +594,10 @@ on_actions = {
                 add_ideas = MIN_peacetime_training
                 add_ideas = MIN_minors_buildings_slots
                 add_ideas = MIN_minors_infra_boost
-                add_ideas = MIN_minors_experimental_facilities_boost
+                #add_ideas = MIN_minors_experimental_facilities_boost
                 
                 add_offsite_building = {
-                    type = arms_factory level = 5
+                    type = arms_factory level = 3
                 }
                 
                 add_resource = {
@@ -635,10 +635,10 @@ on_actions = {
                 add_ideas = MIN_peacetime_training
                 add_ideas = MIN_minors_buildings_slots
                 add_ideas = MIN_minors_infra_boost
-                add_ideas = MIN_minors_experimental_facilities_boost
+                #add_ideas = MIN_minors_experimental_facilities_boost
                 
                 add_offsite_building = {
-                    type = arms_factory level = 5
+                    type = arms_factory level = 3
                 }
             }
             ## Vichy
@@ -647,10 +647,10 @@ on_actions = {
                 add_ideas = MIN_peacetime_training
                 add_ideas = MIN_minors_buildings_slots
                 add_ideas = MIN_minors_infra_boost
-                add_ideas = MIN_minors_experimental_facilities_boost
+                #add_ideas = MIN_minors_experimental_facilities_boost
                 
                 add_offsite_building = {
-                    type = arms_factory level = 5
+                    type = arms_factory level = 3
                 }
             }
             ### ASIA
@@ -660,10 +660,10 @@ on_actions = {
                 add_ideas = MIN_peacetime_training
                 add_ideas = MIN_minors_buildings_slots
                 add_ideas = MIN_minors_infra_boost
-                add_ideas = MIN_minors_experimental_facilities_boost
+                #add_ideas = MIN_minors_experimental_facilities_boost
                 
                 add_offsite_building = {
-                    type = arms_factory level = 5
+                    type = arms_factory level = 3
                 }
                 
                 if = {
@@ -731,7 +731,7 @@ on_actions = {
                 add_ideas = MIN_peacetime_training
                 add_ideas = MIN_minors_buildings_slots
                 add_ideas = MIN_minors_infra_boost
-                add_ideas = MIN_minors_experimental_facilities_boost
+                #add_ideas = MIN_minors_experimental_facilities_boost
                 
                 transfer_state = 609
                 add_state_core = 609
@@ -1300,19 +1300,19 @@ on_actions = {
             }
         }
     }
-    on_daily = {
-		effect = {
-			if = {
-				limit = {
-					FRA = { has_capitulated = yes }
-					POL = { has_capitulated = yes }
-				}
-				every_country = {
-                    every_army_leader = {
-                        remove_unit_leader_trait = no_grind
-                    }
-                }
-			}
-		}
-	}
+    #on_daily = {
+	#	effect = {
+	#		if = {
+	#			limit = {
+	#				FRA = { has_capitulated = yes }
+	#				POL = { has_capitulated = yes }
+	#			}
+	#			every_country = {
+    #               every_army_leader = {
+    #                    remove_unit_leader_trait = no_grind
+    #                }
+    #            }
+	#		}
+	#	}
+	#}
 }

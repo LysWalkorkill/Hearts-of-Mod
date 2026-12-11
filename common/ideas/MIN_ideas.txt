@@ -93,7 +93,7 @@ ideas = {
 			picture = SOV_rebuild_the_savior_cathedral_ccp_sov_compatibility
 			removal_cost = -1
 			modifier = {
-				global_building_slots_factor = 0.5
+				global_building_slots_factor = 0.2 #nerfed from 0.5 to 0.2
 			}
 		}
 		MIN_add_spy = {
@@ -144,7 +144,7 @@ ideas = {
 			}
 			
 			modifier = {
-				production_speed_infrastructure_factor = 0.5
+				production_speed_infrastructure_factor = 0.2 #nerferd from 0.5 to 0.2
 			}
 		}
 		MIN_minors_experimental_facilities_boost = {

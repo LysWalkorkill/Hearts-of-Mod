@@ -52,7 +52,7 @@ IF = {
 }
 
 
-set_research_slots = 5 #4
+set_research_slots = 4 #4
 set_stability = 0.75
 set_war_support = 0.025 #0
 add_command_power = 20

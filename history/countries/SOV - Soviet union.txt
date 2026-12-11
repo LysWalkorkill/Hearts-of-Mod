@@ -757,7 +757,7 @@ if = {
 	}
 }
 
-set_research_slots = 5 #3
+set_research_slots = 4 #3
 set_stability = 0.5
 set_war_support = 0.325 #0.3
 
