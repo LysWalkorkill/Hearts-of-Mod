@@ -7,3 +7,4 @@
  is_killed_NOT: "N'est pas tué"
  is_stalked: "Est chassé"
  is_stalked_NOT: "N'est pas chassé"
+ is_state_spain_tt:0 "Est un état de l'Espagne"
