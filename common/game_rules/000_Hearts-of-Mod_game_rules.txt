@@ -83,6 +83,24 @@ hearts_of_mod_vichy_france_ai = {
 	}
 }
 
+RULE_ALLOW_AHISTORICAL = {
+	name = "RULE_ALLOW_AHISTORICAL"
+	group = "RULE_GROUP_HEARTS_OF_MOD"
+	icon = "GFX_take_over_faction_leadership"
+	default = {
+		name = "HISTORICAL_ONLY"
+		text = RULE_OPTION_HISTORICAL_ONLY
+		desc = "RULE_ALLOW_HISTORICAL_ONLY_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = "AHISTORICAL_ENABLED"
+		text = "RULE_OPTION_AHISTORICAL_ENABLED"
+		desc = "RULE_ALLOW_AHISTORICAL_ENABLED_DESC"
+		allow_achievements = yes
+	}
+}
+
 # CUSTOM DIFFICULTY
 # --- GERMANY ---
 hom_ger_bonus_ai = {
