@@ -68,4 +68,9 @@
     RULE_HOM_BUL_BONUS_AI:0 "@BUL Bulgaria - Bonuses & AI"
     RULE_HOM_RAJ_BONUS_AI:0 "@RAJ British Raj - Bonuses & AI"
 
-    
+    # Historical and ahistorical national focus visibility
+    RULE_ALLOW_AHISTORICAL:0 "National Focus Visibility"
+    RULE_OPTION_HISTORICAL_ONLY:0 "Historical focuses only"
+    RULE_ALLOW_HISTORICAL_ONLY_DESC:0 "Only historical national focuses are shown. Ahistorical focuses are hidden."
+    RULE_OPTION_AHISTORICAL_ENABLED:0 "Include ahistorical focuses"
+    RULE_ALLOW_AHISTORICAL_ENABLED_DESC:0 "Ahistorical national focuses are shown alongside historical focuses."
