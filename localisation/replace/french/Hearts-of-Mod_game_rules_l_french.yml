@@ -68,4 +68,9 @@
     RULE_HOM_BUL_BONUS_AI:0 "@BUL Bulgarie - Bonus & IA"
     RULE_HOM_RAJ_BONUS_AI:0 "@RAJ Raj britannique - Bonus & IA"
 
-    
+    # Affichage des objectifs nationaux historiques et non historiques
+    RULE_ALLOW_AHISTORICAL:0 "Affichage des objectifs nationaux"
+    RULE_OPTION_HISTORICAL_ONLY:0 "Objectifs historiques uniquement"
+    RULE_ALLOW_HISTORICAL_ONLY_DESC:0 "Seuls les objectifs nationaux historiques sont affichés. Les objectifs non historiques sont masqués."
+    RULE_OPTION_AHISTORICAL_ENABLED:0 "Inclure les objectifs non historiques"
+    RULE_ALLOW_AHISTORICAL_ENABLED_DESC:0 "Les objectifs nationaux non historiques sont également affichés, en complément des objectifs historiques."
