@@ -1,4 +1,4 @@
-version="0.6.1"
+version="1.0"
 picture="thumbnail.png"
 tags={
 	"Balance"
