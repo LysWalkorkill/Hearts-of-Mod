@@ -5,6 +5,10 @@ armor_modele_decision_category = {
 		icon = generic_tank
 		priority = 1
 
+		allowed = {
+			has_dlc = "No Step Back"
+		}
+
 		available = {
 			has_tech = infantry_weapons
 			has_tech = gw_artillery
@@ -20,9 +24,6 @@ armor_modele_decision_category = {
 		cost = 0
 
 		complete_effect = {
-			limit = {
-				has_dlc = "No Step Back"
-			}
 			create_equipment_variant = {
 				name = "Conversion de Char Lourd"
 				type = heavy_tank_chassis_0
@@ -55,6 +56,10 @@ armor_modele_decision_category = {
 		icon = generic_tank
 		priority = 1
 
+		allowed = {
+			has_dlc = "No Step Back"
+		}
+
 		available = {
 			#has_tech = gwtank_chassis
 			has_tech = basic_heavy_tank_chassis
@@ -77,9 +82,6 @@ armor_modele_decision_category = {
 		cost = 0
 
 		complete_effect = {
-			limit = {
-				has_dlc = "No Step Back"
-			}
 			create_equipment_variant = {
 				name = "Char Lourd 1939"
 				type = heavy_tank_destroyer_chassis_1
@@ -113,6 +115,10 @@ armor_modele_decision_category = {
 		icon = generic_tank
 		priority = 1
 
+		allowed = {
+			has_dlc = "No Step Back"
+		}
+
 		available = {
 			#has_tech = gwtank_chassis
 			has_tech = improved_heavy_tank_chassis
@@ -139,9 +145,6 @@ armor_modele_decision_category = {
 		cost = 0
 
 		complete_effect = {
-			limit = {
-				has_dlc = "No Step Back"
-			}
 			create_equipment_variant = {
 				name = "Char Lourd 1941"
 				type = heavy_tank_destroyer_chassis_2
@@ -175,6 +178,10 @@ armor_modele_decision_category = {
 		icon = generic_tank
 		priority = 1
 
+		allowed = {
+			has_dlc = "No Step Back"
+		}
+
 		available = {
 			#has_tech = gwtank_chassis
 			has_tech = improved_light_tank_chassis
@@ -197,9 +204,6 @@ armor_modele_decision_category = {
 		cost = 0
 
 		complete_effect = {
-			limit = {
-				has_dlc = "No Step Back"
-			}
 			create_equipment_variant = {
 				name = "Char Reco 1939"
 				type = light_tank_chassis_2
@@ -233,6 +237,10 @@ armor_modele_decision_category = {
 		icon = generic_tank
 		priority = 1
 
+		allowed = {
+			has_dlc = "No Step Back"
+		}
+
 		available = {
 			#has_tech = gwtank_chassis
 			has_tech = improved_light_tank_chassis
@@ -264,9 +272,6 @@ armor_modele_decision_category = {
 		cost = 0
 
 		complete_effect = {
-			limit = {
-				has_dlc = "No Step Back"
-			}
 			create_equipment_variant = {
 				name = "Char Reco Final"
 				type = light_tank_chassis_2
@@ -300,6 +305,10 @@ armor_modele_decision_category = {
 		icon = generic_tank
 		priority = 1
 
+		allowed = {
+			has_dlc = "No Step Back"
+		}
+
 		available = {
 			#has_tech = gwtank_chassis
 			has_tech = sp_armored_advanced_flamethrower_tech
@@ -319,9 +328,6 @@ armor_modele_decision_category = {
 		cost = 0
 
 		complete_effect = {
-			limit = {
-				has_dlc = "No Step Back"
-			}
 			create_equipment_variant = {
 				name = "Char Lance-Flamme 1939"
 				type = medium_tank_flame_chassis_1
@@ -354,6 +360,10 @@ armor_modele_decision_category = {
 
 		icon = generic_tank
 		priority = 1
+
+		allowed = {
+			has_dlc = "No Step Back"
+		}
 
 		available = {
 			#has_tech = gwtank_chassis
@@ -410,9 +420,6 @@ armor_modele_decision_category = {
 		cost = 0
 
 		complete_effect = {
-			limit = {
-				has_dlc = "No Step Back"
-			}
 			create_equipment_variant = {
 				name = "Char Lance-Flamme final"
 				type = medium_tank_flame_chassis_1
@@ -445,6 +452,10 @@ armor_modele_decision_category = {
 
 		icon = generic_tank
 		priority = 1
+
+		allowed = {
+			has_dlc = "No Step Back"
+		}
 
 		available = {
 			#has_tech = gwtank_chassis
@@ -490,9 +501,6 @@ armor_modele_decision_category = {
 		cost = 0
 
 		complete_effect = {
-			limit = {
-				has_dlc = "No Step Back"
-			}
 			create_equipment_variant = {
 				name = "Char Anti-Air"
 				type = heavy_tank_aa_chassis_1
@@ -526,6 +534,10 @@ armor_modele_decision_category = {
 		icon = generic_tank
 		priority = 1
 
+		allowed = {
+			has_dlc = "No Step Back"
+		}
+
 		available = {
 			#has_tech = gwtank_chassis
 			has_tech = basic_medium_tank_chassis
@@ -545,9 +557,6 @@ armor_modele_decision_category = {
 		cost = 0
 
 		complete_effect = {
-			limit = {
-				has_dlc = "No Step Back"
-			}
 			create_equipment_variant = {
 				name = "Char Moyen 1939 SPG"
 				type = medium_tank_artillery_chassis_1
@@ -581,6 +590,10 @@ armor_modele_decision_category = {
 		icon = generic_tank
 		priority = 1
 
+		allowed = {
+			has_dlc = "No Step Back"
+		}
+
 		available = {
 			#has_tech = gwtank_chassis
 			has_tech = improved_medium_tank_chassis
@@ -603,9 +616,6 @@ armor_modele_decision_category = {
 		cost = 0
 
 		complete_effect = {
-			limit = {
-				has_dlc = "No Step Back"
-			}
 			create_equipment_variant = {
 				name = "Char Moyen Final SPG"
 				type = medium_tank_chassis_2
@@ -638,6 +648,10 @@ armor_modele_decision_category = {
 
 		icon = generic_tank
 		priority = 1
+
+		allowed = {
+			has_dlc = "No Step Back"
+		}
 
 		available = {
 			#has_tech = gwtank_chassis
@@ -686,9 +700,6 @@ armor_modele_decision_category = {
 		cost = 0
 
 		complete_effect = {
-			limit = {
-				has_dlc = "No Step Back"
-			}
 			create_equipment_variant = {
 				name = "Char Moyen Final (Polyvalent)"
 				type = medium_tank_destroyer_chassis_2
