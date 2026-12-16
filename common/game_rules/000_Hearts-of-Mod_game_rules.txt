@@ -170,6 +170,40 @@ hearts_of_mod_new_focus_cub = {
 	}
 }
 
+hearts_of_mod_new_focus_uae = {
+	name = "RULE_HEARTS_OF_MOD_NEW_FOCUS_UAE"
+	group = "RULE_GROUP_HEARTS_OF_MOD"
+	option = {
+		name = ENABLED
+		text = "RULE_OPTION_ENABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_NEW_FOCUS_ENABLED_DESC"
+		allow_achievements = yes
+	}
+	default = {
+		name = DISABLED
+		text = "RULE_OPTION_DISABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_NEW_FOCUS_DISABLED_DESC"
+		allow_achievements = yes
+	}
+}
+
+hearts_of_mod_new_focus_tah = {
+	name = "RULE_HEARTS_OF_MOD_NEW_FOCUS_TAH"
+	group = "RULE_GROUP_HEARTS_OF_MOD"
+	option = {
+		name = ENABLED
+		text = "RULE_OPTION_ENABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_NEW_FOCUS_ENABLED_DESC"
+		allow_achievements = yes
+	}
+	default = {
+		name = DISABLED
+		text = "RULE_OPTION_DISABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_NEW_FOCUS_DISABLED_DESC"
+		allow_achievements = yes
+	}
+}
+
 # GAME MODES
 hearts_of_mod_game_mode_fuhrer_conquest = {
 	name = "RULE_HEARTS_OF_MOD_GAME_MODE_FUHRER_CONQUEST"
