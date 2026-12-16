@@ -90,14 +90,32 @@ ideas = {
 			}
 			on_add = {
 				set_cosmetic_tag = DISABLED_NATION_CT
+				if = {
+					limit = {
+						has_focus_tree = generic_focus
+					}
+					load_focus_tree = {
+						tree = ai_disabled_focus
+						keep_completed = yes
+					}
+				}
 			}
 			on_remove = {
 				if = {
 					limit = {
 						has_cosmetic_tag = DISABLED_NATION_CT
 					}
+					drop_cosmetic_tag = yes
 				}
-				drop_cosmetic_tag = yes
+				if = {
+					limit = {
+						has_focus_tree = ai_disabled_focus
+					}
+					load_focus_tree = {
+						tree = generic_focus
+						keep_completed = yes
+					}
+				}
 			}
 		}
 		MIN_minors_buildings_slots = {

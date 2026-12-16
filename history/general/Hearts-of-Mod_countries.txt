@@ -57,4 +57,15 @@ every_possible_country = {
 		}
 	}
 	add_ideas = MIN_AI_disabled
+	# Simuler on_add
+	set_cosmetic_tag = DISABLED_NATION_CT
+	if = {
+		limit = {
+			has_focus_tree = generic_focus
+		}
+		load_focus_tree = {
+			tree = ai_disabled_focus
+			keep_completed = yes
+		}
+	}
 }
