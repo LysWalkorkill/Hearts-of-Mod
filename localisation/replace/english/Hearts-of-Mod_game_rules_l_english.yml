@@ -77,18 +77,16 @@
 
     
     # Game modes
+    # Game modes
     RULE_HEARTS_OF_MOD_GAME_MODE_FUHRER_CONQUEST:0 "@GER Fuhrer's Conquest"
     RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_FUHRER_CONQUEST_ENABLED_DESC:0 "States controlled by Germany automatically become core states."
     RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_FUHRER_CONQUEST_DISABLED_DESC:0 "States controlled by Germany do not automatically become core states."
-
-        # Game modes
     RULE_HEARTS_OF_MOD_GAME_MODE_BATTLE_ROYALE:0 "Battle Royale"
     RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_BATTLE_ROYALE_ENABLED_DESC:0 "Changes the map and places countries at war with one another to conquer the world."
     RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_BATTLE_ROYALE_DISABLED_DESC:0 "Disables Battle Royale mode and keeps the normal course of the game."
     RULE_HEARTS_OF_MOD_GAME_MODE_DRAW:0 "Draw"
     RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_DRAW_ENABLED_DESC:0 "At regular intervals, two countries belonging to enemy factions can access draw decisions to obtain rewards."
     RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_DRAW_DISABLED_DESC:0 "Disables the draw system and its reward decisions."
-
 
 # New national focus trees
     RULE_HEARTS_OF_MOD_NEW_FOCUS_CUB:0 "@CUB Cuba - New Focus Tree"
