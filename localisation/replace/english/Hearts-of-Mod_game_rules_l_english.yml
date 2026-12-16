@@ -77,7 +77,7 @@
 
     
     # Game modes
-    RULE_HEARTS_OF_MOD_GAME_MODE_FUHRER_CONQUEST:0 "Fuhrer's Conquest"
+    RULE_HEARTS_OF_MOD_GAME_MODE_FUHRER_CONQUEST:0 "@GER Fuhrer's Conquest"
     RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_FUHRER_CONQUEST_ENABLED_DESC:0 "States controlled by Germany automatically become core states."
     RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_FUHRER_CONQUEST_DISABLED_DESC:0 "States controlled by Germany do not automatically become core states."
 
