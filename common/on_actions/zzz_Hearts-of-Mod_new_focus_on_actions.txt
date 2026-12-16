@@ -1,0 +1,55 @@
+on_actions = {
+	on_startup = {
+		# Chargement focus CUB
+		effect = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = hearts_of_mod_new_focus_cub
+						option = ENABLED
+					}
+				}
+				CUB = {
+					load_focus_tree = {
+						tree = generic_focus # à remplacer
+						keep_completed = yes
+					}
+				}
+			}
+		}
+		# Chargement focus UAE
+		effect = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = hearts_of_mod_new_focus_uae
+						option = ENABLED
+					}
+				}
+				UAE = {
+					load_focus_tree = {
+						tree = generic_focus # à remplacer
+						keep_completed = yes
+					}
+				}
+			}
+		}
+		# Chargement focus TAH
+		effect = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = hearts_of_mod_new_focus_tah
+						option = ENABLED
+					}
+				}
+				TAH = {
+					load_focus_tree = {
+						tree = generic_focus # à remplacer
+						keep_completed = yes
+					}
+				}
+			}
+		}
+	}
+}
