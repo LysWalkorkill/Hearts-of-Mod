@@ -3,4 +3,5 @@
 graphical_culture = asian_gfx
 graphical_culture_2d = asian_2d	 
 
-color = { 255 120 71 }
+color = rgb { 1 99 257 }
+color_ui = rgb { 1 99 257 }

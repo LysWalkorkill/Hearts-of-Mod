@@ -83,6 +83,91 @@ political_actions = {
 			}
 		}
 	}
+	
+	CAN_rename_to_QUE = {
+		icon = GFX_decision_generic_form_nation
+		allowed = {
+			original_tag = CAN
+		}
+		
+		available = {
+			has_capitulated = no
+			QUE = {
+				exists = no
+				any_core_state = {
+					is_owned_and_controlled_by = ROOT
+				}
+			}
+		}
+		
+		highlight_states = {
+			highlight_states_trigger = {
+				OR = {
+					is_core_of = QUE
+				}
+			}
+		}
+		
+		visible = {
+			468 = {
+				is_owned_and_controlled_by = ROOT
+			}
+			NOT = {
+				has_global_flag = CAN_rename_to_QUE
+			}
+		}
+		
+		fire_only_once = no
+		fixed_random_seed = no
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 1
+				is_subject_of = FRA
+			}
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+		
+		cost = 5
+		
+		cancel_trigger = {
+			QUE = {
+				OR = {
+					exists = yes
+					all_core_state = {
+						NOT = {
+							is_owned_and_controlled_by = ROOT
+						}
+					}
+				}
+			}
+		}
+		
+		days_remove = 15
+		
+		remove_effect = {
+			# EFFECT
+			add_stability = -0.05
+			set_global_flag = CAN_rename_to_QUE
+			set_cosmetic_tag = QUE
+			QUE = {
+				every_core_state = {
+					add_core_of = ROOT
+				}
+			}
+			468 = {
+				increase_state_category = yes
+			}
+			set_capital = {
+				state = 468
+				remember_old_capital = yes
+			}
+		}
+	}
 }
 
 economy_decisions = {
@@ -530,7 +615,7 @@ economy_decisions = {
 		# 		add_command_power = -200
 		# 	}
 		# }
-
+		
 		custom_cost_text = decision_cost_CP_175
 		
 		custom_cost_trigger = {

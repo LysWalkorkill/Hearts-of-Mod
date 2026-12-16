@@ -140,6 +140,10 @@ political_actions = {
 		
 		visible = {
 			tag = HUN
+			has_game_rule = {
+				rule = hearts_of_mod_auto_decisions_bonus
+				option = ENABLED
+			}
 		}
 		
 		allowed = {
@@ -186,6 +190,10 @@ political_actions = {
 		
 		visible = {
 			tag = BUL
+			has_game_rule = {
+				rule = hearts_of_mod_auto_decisions_bonus
+				option = ENABLED
+			}
 		}
 		
 		allowed = {
@@ -316,6 +324,10 @@ political_actions = {
 		
 		visible = {
 			tag = ITA
+			has_game_rule = {
+				rule = hearts_of_mod_auto_decisions_bonus
+				option = ENABLED
+			}
 		}
 		
 		allowed = {
@@ -394,6 +406,10 @@ political_actions = {
 			SPR = { is_ai = yes }
 			is_ai = no
 			country_exists = SPR
+			has_game_rule = {
+				rule = hearts_of_mod_auto_decisions_bonus
+				option = ENABLED
+			}
 		}
 		complete_effect = {
 			ROOT = {
@@ -498,6 +514,10 @@ political_actions = {
 		visible = {
 			tag = GER
 			is_ai = no
+			has_game_rule = {
+				rule = hearts_of_mod_auto_decisions_bonus
+				option = ENABLED
+			}
 		}
 		allowed = {
 			original_tag = GER
@@ -509,6 +529,86 @@ political_actions = {
 				add_manpower = 1000000
 				add_research_slot = 1
 				add_ideas = ROM_ideas_no_hungary_player
+			}
+		}
+	}
+	
+	JAP_annex_manchuria = {
+		name = " No Manchu ?  No problem "
+		icon = GFX_decision_eng_trade_unions_demand
+		cost = 0
+		priority = 11
+		available = {
+			JAP = {
+				exists = yes
+				NOT = {
+					has_war_with = ROOT
+				}
+			}
+			MAN = {
+				exists = yes
+				is_ai = yes
+				NOT = {
+					has_war_with = ROOT
+				}
+			}
+		}
+		ai_will_do = {
+			base = 2
+		}
+		visible = {
+			tag = JAP
+			is_ai = no
+		}
+		allowed = {
+			original_tag = JAP
+		}
+		fire_only_once = yes
+		complete_effect = {
+			JAP = {
+				annex_country = { target = MAN transfer_troops = yes }
+				if = {
+					limit = {
+						EHA = {
+							exists = yes
+							is_ai = yes
+							NOT = {
+								has_war_with = ROOT
+							}
+						}
+					}
+					annex_country = { target = MAN transfer_troops = yes }
+				}
+				add_manpower = 1000000
+				add_research_slot = 1
+			}
+			every_state = {
+				limit = {
+					OWNER = {
+						OR = {
+							tag = MAN
+							tag = EHA
+							tag = ROOT
+						}
+						NOT = {
+							has_war_with = ROOT
+						}
+					}
+					OR = {
+						state = 716
+						state = 610
+						state = 715
+						state = 328
+						state = 717
+						state = 714
+						state = 761
+						state = 612
+						state = 611
+						state = 609
+					}
+				}
+				add_compliance_70_conditionnel_owner = yes
+				add_claim_by = ROOT
 			}
 		}
 	}
@@ -539,6 +639,10 @@ political_actions = {
 		visible = {
 			tag = GER
 			is_ai = no
+			has_game_rule = {
+				rule = hearts_of_mod_auto_decisions_bonus
+				option = ENABLED
+			}
 		}
 		allowed = {
 			original_tag = GER

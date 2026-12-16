@@ -211,20 +211,22 @@ allow_guarantees = {
 		text = "RULE_OPTION_FREE"
 		desc = "RULE_ALLOW_GUARANTEES_FREE_DESC"
 	}
-	default = {
+	option = {
 		name = "LIMITED"
 		text = "RULE_OPTION_LIMITED"
 		desc = "RULE_ALLOW_GUARANTEES_LIMITED_DESC"
+		allow_achievements = yes
 	}
 	option = {
 		name = SAME_IDEOLOGY
 		text = "RULE_OPTION_SAME_IDEOLOGY"
 		desc = "RULE_ALLOW_GUARANTEES_SAME_IDEOLOGY_DESC"
 	}
-	option = {
+	default = {
 		name = BLOCKED
 		text = "RULE_OPTION_BLOCKED"
 		desc = "RULE_ALLOW_GUARANTEES_BLOCKED_DESC"
+		allow_achievements = yes
 	}
 }
 
@@ -1332,6 +1334,18 @@ ROM_ai_behavior = {
 		text = "RULE_OPTION_FASCIST_HISTORICAL"
 		desc = "RULE_FASCIST_ROM_AI_DESC"
 		allow_achievements = yes
+	}
+	option = {
+		required_dlc = "To The Bitter End"
+		name = FASCIST_CODREANU
+		text = "RULE_OPTION_FASCIST_CODREANU"
+		desc = "RULE_OPTION_FASCIST_CODREANU_DESC"
+	}
+	option = {
+		required_dlc = "To The Bitter End"
+		name = MONARCHIST_RELAX
+		text = "RULE_OPTION_MONARCHIST_RELAX"
+		desc = "RULE_OPTION_MONARCHIST_RELAX_DESC"
 	}
 	option = {
 		name = RANDOM
@@ -3549,20 +3563,3 @@ peace_score_reset_low_scores = {
 }
 
 #We could add stuff for political advisor visibility filters here too, in the future
-
-RULE_ALLOW_AHISTORICAL = {
-	name = "RULE_ALLOW_AHISTORICAL"
-	group = "RULE_GROUP_GENERAL_FOREIGN_POLICY"
-	icon = "GFX_take_over_faction_leadership"
-	default = {
-		name = "HISTORICAL_ONLY"
-		text = RULE_OPTION_HISTORICAL_ONLY
-		desc = "RULE_ALLOW_HISTORICAL_ONLY_DESC"
-	}
-	option = {
-		name = "AHISTORICAL_ENABLED"
-		text = "RULE_OPTION_AHISTORICAL_ENABLED"
-		desc = "RULE_ALLOW_AHISTORICAL_ENABLED_DESC"
-		allow_achievements = yes
-	}
-}

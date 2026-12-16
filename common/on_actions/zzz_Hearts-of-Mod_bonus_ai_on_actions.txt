@@ -267,6 +267,196 @@ on_actions = {
 					}
 				}
 			}
+
+			CAN = {
+				if = {
+					limit = { has_game_rule = { rule = hom_can_bonus_ai option = ARMORED } }
+					set_country_flag = hom_bonus_ia_armored
+				}
+				if = {
+					limit = { has_game_rule = { rule = hom_can_bonus_ai option = ECONOMIC } }
+					set_country_flag = hom_bonus_ia_economic
+				}
+				if = {
+					limit = { has_game_rule = { rule = hom_can_bonus_ai option = MASSMOB } }
+					set_country_flag = hom_bonus_ia_massmob
+				}
+				if = {
+					limit = { has_game_rule = { rule = hom_can_bonus_ai option = PROTOTYPE } }
+					set_country_flag = hom_bonus_ia_prototype
+				}
+				if = {
+					limit = { has_game_rule = { rule = hom_can_bonus_ai option = NAVAL } }
+					set_country_flag = hom_bonus_ia_naval
+				}
+				if = {
+					limit = { has_game_rule = { rule = hom_can_bonus_ai option = AIR } }
+					set_country_flag = hom_bonus_ia_air
+				}
+				if = {
+					limit = { has_game_rule = { rule = hom_can_bonus_ai option = RANDOM_ENABLED } }
+					random_list = {
+						1 = { set_country_flag = hom_bonus_ia_armored }
+						1 = { set_country_flag = hom_bonus_ia_economic }
+						1 = { set_country_flag = hom_bonus_ia_massmob }
+						1 = { set_country_flag = hom_bonus_ia_prototype }
+						1 = { set_country_flag = hom_bonus_ia_naval }
+						1 = { set_country_flag = hom_bonus_ia_air }
+					}
+				}
+			}
+			
+			AST = {
+				if = {
+					limit = { has_game_rule = { rule = hom_ast_bonus_ai option = ARMORED } }
+					set_country_flag = hom_bonus_ia_armored
+				}
+				if = {
+					limit = { has_game_rule = { rule = hom_ast_bonus_ai option = ECONOMIC } }
+					set_country_flag = hom_bonus_ia_economic
+				}
+				if = {
+					limit = { has_game_rule = { rule = hom_ast_bonus_ai option = MASSMOB } }
+					set_country_flag = hom_bonus_ia_massmob
+				}
+				if = {
+					limit = { has_game_rule = { rule = hom_ast_bonus_ai option = PROTOTYPE } }
+					set_country_flag = hom_bonus_ia_prototype
+				}
+				if = {
+					limit = { has_game_rule = { rule = hom_ast_bonus_ai option = NAVAL } }
+					set_country_flag = hom_bonus_ia_naval
+				}
+				if = {
+					limit = { has_game_rule = { rule = hom_ast_bonus_ai option = AIR } }
+					set_country_flag = hom_bonus_ia_air
+				}
+				if = {
+					limit = { has_game_rule = { rule = hom_ast_bonus_ai option = RANDOM_ENABLED } }
+					random_list = {
+						1 = { set_country_flag = hom_bonus_ia_armored }
+						1 = { set_country_flag = hom_bonus_ia_economic }
+						1 = { set_country_flag = hom_bonus_ia_massmob }
+						1 = { set_country_flag = hom_bonus_ia_prototype }
+						1 = { set_country_flag = hom_bonus_ia_naval }
+						1 = { set_country_flag = hom_bonus_ia_air }
+					}
+				}
+			}
+			
+			ROM = {
+				if = {
+					limit = { has_game_rule = { rule = hom_rom_bonus_ai option = ARMORED } }
+					set_country_flag = hom_bonus_ia_armored
+				}
+				if = {
+					limit = { has_game_rule = { rule = hom_rom_bonus_ai option = ECONOMIC } }
+					set_country_flag = hom_bonus_ia_economic
+				}
+				if = {
+					limit = { has_game_rule = { rule = hom_rom_bonus_ai option = MASSMOB } }
+					set_country_flag = hom_bonus_ia_massmob
+				}
+				if = {
+					limit = { has_game_rule = { rule = hom_rom_bonus_ai option = PROTOTYPE } }
+					set_country_flag = hom_bonus_ia_prototype
+				}
+				if = {
+					limit = { has_game_rule = { rule = hom_rom_bonus_ai option = NAVAL } }
+					set_country_flag = hom_bonus_ia_naval
+				}
+				if = {
+					limit = { has_game_rule = { rule = hom_rom_bonus_ai option = AIR } }
+					set_country_flag = hom_bonus_ia_air
+				}
+				if = {
+					limit = { has_game_rule = { rule = hom_rom_bonus_ai option = RANDOM_ENABLED } }
+					random_list = {
+						1 = { set_country_flag = hom_bonus_ia_armored }
+						1 = { set_country_flag = hom_bonus_ia_economic }
+						1 = { set_country_flag = hom_bonus_ia_massmob }
+						1 = { set_country_flag = hom_bonus_ia_prototype }
+						1 = { set_country_flag = hom_bonus_ia_naval }
+						1 = { set_country_flag = hom_bonus_ia_air }
+					}
+				}
+			}
+			
+			BUL = {
+				if = {
+					limit = { has_game_rule = { rule = hom_bul_bonus_ai option = ARMORED } }
+					set_country_flag = hom_bonus_ia_armored
+				}
+				if = {
+					limit = { has_game_rule = { rule = hom_bul_bonus_ai option = ECONOMIC } }
+					set_country_flag = hom_bonus_ia_economic
+				}
+				if = {
+					limit = { has_game_rule = { rule = hom_bul_bonus_ai option = MASSMOB } }
+					set_country_flag = hom_bonus_ia_massmob
+				}
+				if = {
+					limit = { has_game_rule = { rule = hom_bul_bonus_ai option = PROTOTYPE } }
+					set_country_flag = hom_bonus_ia_prototype
+				}
+				if = {
+					limit = { has_game_rule = { rule = hom_bul_bonus_ai option = NAVAL } }
+					set_country_flag = hom_bonus_ia_naval
+				}
+				if = {
+					limit = { has_game_rule = { rule = hom_bul_bonus_ai option = AIR } }
+					set_country_flag = hom_bonus_ia_air
+				}
+				if = {
+					limit = { has_game_rule = { rule = hom_bul_bonus_ai option = RANDOM_ENABLED } }
+					random_list = {
+						1 = { set_country_flag = hom_bonus_ia_armored }
+						1 = { set_country_flag = hom_bonus_ia_economic }
+						1 = { set_country_flag = hom_bonus_ia_massmob }
+						1 = { set_country_flag = hom_bonus_ia_prototype }
+						1 = { set_country_flag = hom_bonus_ia_naval }
+						1 = { set_country_flag = hom_bonus_ia_air }
+					}
+				}
+			}
+			
+			RAJ = {
+				if = {
+					limit = { has_game_rule = { rule = hom_raj_bonus_ai option = ARMORED } }
+					set_country_flag = hom_bonus_ia_armored
+				}
+				if = {
+					limit = { has_game_rule = { rule = hom_raj_bonus_ai option = ECONOMIC } }
+					set_country_flag = hom_bonus_ia_economic
+				}
+				if = {
+					limit = { has_game_rule = { rule = hom_raj_bonus_ai option = MASSMOB } }
+					set_country_flag = hom_bonus_ia_massmob
+				}
+				if = {
+					limit = { has_game_rule = { rule = hom_raj_bonus_ai option = PROTOTYPE } }
+					set_country_flag = hom_bonus_ia_prototype
+				}
+				if = {
+					limit = { has_game_rule = { rule = hom_raj_bonus_ai option = NAVAL } }
+					set_country_flag = hom_bonus_ia_naval
+				}
+				if = {
+					limit = { has_game_rule = { rule = hom_raj_bonus_ai option = AIR } }
+					set_country_flag = hom_bonus_ia_air
+				}
+				if = {
+					limit = { has_game_rule = { rule = hom_raj_bonus_ai option = RANDOM_ENABLED } }
+					random_list = {
+						1 = { set_country_flag = hom_bonus_ia_armored }
+						1 = { set_country_flag = hom_bonus_ia_economic }
+						1 = { set_country_flag = hom_bonus_ia_massmob }
+						1 = { set_country_flag = hom_bonus_ia_prototype }
+						1 = { set_country_flag = hom_bonus_ia_naval }
+						1 = { set_country_flag = hom_bonus_ia_air }
+					}
+				}
+			}
 			
 			# Apply ideas based on flags
 			every_possible_country = {

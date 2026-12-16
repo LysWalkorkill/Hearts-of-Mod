@@ -12,8 +12,9 @@
     CAN_james_cameron:0 "James Cameron"
     CAN_emily_vancamp:0 "Emily_VanCamp"
 
+    CAN_rename_to_QUE:0 "Se renommer en Québec"
+
     # Grizzly Géant Québec
-l_french:
     CAN_chasser_grizzly_geant_quebec:0 "Chasser le Grizzly Géant du Québec"
 
     Hearts-of-Mod_CAN_grizzly_geant_quebec.1.title:0 "Nous l'avons enfin eu !"
@@ -25,7 +26,6 @@ l_french:
     Hearts-of-Mod_CAN_grizzly_geant_quebec.2.a:0 "Ce n'est qu'une LÉGENDE !"
     
     # INDUSTRIE
-l_french:
     CAN_ouvrir_mine_or_quebec:0 "Ouvrir les mines d'or du Québec"
     CAN_ouvrir_mine_or_ontario:0 "Ouvrir les mines d'or d'Ontario"
     CAN_ouvrir_mine_or_alberta:0 "Ouvrir les mines d'or d'Alberta"

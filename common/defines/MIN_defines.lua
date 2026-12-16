@@ -7,8 +7,8 @@
 	NDefines.NGame.MESSAGE_TIMEOUT_DAYS = 14					     	    -- WAS 60 | less messages lying around at the top of your screen
 
 	-- CAREER PROFILE
-	NDefines_CareerProfile.NCareerProfile.MOD_STATISTICS_GROUP = "Hearts of Mod"
-	NDefines_CareerProfile.NCareerProfile.MOD_STATISTICS_GROUP_NAME = "Hearts of Mod"
+	NDefines_CareerProfile.NCareerProfile.MOD_STATISTICS_GROUP = "Hearts of Francophone"
+	NDefines_CareerProfile.NCareerProfile.MOD_STATISTICS_GROUP_NAME = "Hearts of Francophone"
 
 	-- POLITICAL POWER
 	NDefines.NPolitics.BASE_POLITICAL_POWER_INCREASE = 2.15	-- Weekly increase of PP. (default = 2)
@@ -40,8 +40,8 @@
 	NDefines.NCountry.BASE_MAX_COMMAND_POWER = 120.0
 
 	-- 72 divisions par général
-	NDefines.NMilitary.CORPS_COMMANDER_DIVISIONS_CAP = 35
-	NDefines.NMilitary.FIELD_MARSHAL_DIVISIONS_CAP = 35
+	NDefines.NMilitary.CORPS_COMMANDER_DIVISIONS_CAP = 72
+	NDefines.NMilitary.FIELD_MARSHAL_DIVISIONS_CAP = 72
 
     -- No XP for training
 	NDefines.NMilitary.UNIT_EXPERIENCE_PER_TRAINING_DAY = 0.0015 -- 0.0015
@@ -134,9 +134,6 @@
 
 	-- Save focus
 	NDefines.NFocus.MAX_SAVED_FOCUS_PROGRESS = 30
-
-	-- Cost of garentie
-	NDefines.NDiplomacy.GUARANTEE_COST = 9999   -- Coût d'une garentie d'indépendence
 
     -- QQL 
 	NDefines.NCountry.POPULATION_YEARLY_GROWTH_BASE = 0     -- Removed for game stability/reducing chance of desync

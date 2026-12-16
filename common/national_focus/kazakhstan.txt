@@ -91,10 +91,6 @@ focus_tree = {
 				idea = POL_four_year_plan_idea
 				days = 1460
 			}
-			add_timed_idea = {
-				idea = HUN_urbanization_efforts
-				days = 365
-			}
 			every_owned_state = {
 				limit = { 
 					is_core_of = ROOT 
@@ -1023,7 +1019,7 @@ focus = {
 			}
 			add_resource = {
 			type = coal
-			amount = 8
+			amount = 6
 			state = 881
 			}			
 			
@@ -1140,7 +1136,7 @@ focus = {
 
 			add_resource = {
 			type = coal
-			amount = 12
+			amount = 10
 			state = 881
 			}
 			881 = { 
@@ -1240,7 +1236,7 @@ focus = {
 		search_filters = {
 			FOCUS_FILTER_INDUSTRY 
 		}
-		cost = 10
+		cost = 5
 		mutually_exclusive = { focus = KAZ_Satisfaire_les_demandes_en_matiere_premiere }
 		ai_will_do = {
 			factor = 20
@@ -1444,10 +1440,10 @@ focus = {
 			}
 			}
 			prioritize = { 742 732}
-			add_extra_state_shared_building_slots = 2
+			add_extra_state_shared_building_slots = 1
 			add_building_construction = {
 			type = arms_factory
-			level = 2
+			level = 1
 			instant_build = yes
 			
 			}
@@ -1491,10 +1487,20 @@ focus = {
 		}
 
 		completion_reward = {
-			add_manpower = 30000
+			add_manpower = 25000
 			army_experience = 15
-			add_war_support = 0.05
-
+			add_war_support = 0.025
+			
+			custom_effect_tooltip = generic_skip_one_line_tt
+			IF = {
+				limit = {
+					has_dlc = "Arms Against Tyranny"
+				}
+				mio:KAZ_support_equipment_organization = {
+					add_mio_funds = 500
+					add_mio_research_bonus = 0.05
+				}
+			}
 	}
 }
 	
@@ -1509,7 +1515,7 @@ focus = {
 		search_filters = {
 			FOCUS_FILTER_ARMY_XP FOCUS_FILTER_MANPOWER 
 		}
-		cost = 10
+		cost = 5
 		
 		
 		ai_will_do = {
@@ -1525,7 +1531,7 @@ focus = {
 					threat > 0.15 
 					has_war = yes
 				}
-				has_war_support > 0.6
+				has_war_support > 0.51
 				
 		}
 		
@@ -2123,6 +2129,12 @@ focus = {
 						uses = 2
 						cost_reduction = 0.25
 					}
+					
+		custom_effect_tooltip = generic_skip_one_line_tt
+					
+		every_army_leader = {
+				add_planning = 1
+			}
 		}
 	}
 	
@@ -2177,7 +2189,7 @@ focus = {
 		mutually_exclusive = { focus =  KAZ_reorganiser_nos_etats_major }
 		x = -1
 		y = 5
-		cost = 5
+		cost = 10
 		
 		search_filters = {
 			FOCUS_FILTER_ARMY_XP
@@ -2206,6 +2218,12 @@ focus = {
 
 		completion_reward = {
 			add_ideas = KAZ_doctrine_sovietique
+			
+			custom_effect_tooltip = generic_skip_one_line_tt
+			
+			kaz_Medet_Jeanev = {
+			add_trait = { trait = infantry_officer }
+			}
 		}
 	}
 	
@@ -2218,7 +2236,7 @@ focus = {
 		x = 1
 		y = 5
 
-		cost = 5
+		cost = 10
 		
 		search_filters = {
 			 FOCUS_FILTER_ARMY_XP
@@ -2247,6 +2265,10 @@ focus = {
 
 		completion_reward = {
 			add_ideas = KAZ_nouvelle_etats_major
+			custom_effect_tooltip = generic_skip_one_line_tt
+			every_army_leader = {
+					gain_xp = 350
+				}
 		}
 	}
 	
@@ -2290,10 +2312,69 @@ focus = {
 							uses = 2
 							category = artillery
 						}
+				add_daily_mastery = {
+				amount = 0.25
+				days = 150
+				#folder = land
+				track = combat_support				
+			}
 		}
 	}
 	
 #branche aérienne
+
+	focus = {
+		id = KAZ_renforcer_nos_armement_dhelicoptere
+		icon = GFX_focus_generic_early_helicopter
+		prerequisite = { focus = KAZ_se_preparer_a_lavenir}
+		relative_position_id = KAZ_se_preparer_a_lavenir
+		x = 2
+		y = 1
+
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP
+		}
+		
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+
+		}
+		
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+					if = {
+                limit = {
+                    has_dlc = "Arms Against Tyranny"
+                }
+                mio:KAZ_project_secret_aeronautique = {
+                    add_mio_size = 1
+                    unlock_mio_trait_tooltip = {
+                        trait = SOV_mio_trait_merge_ural_heavy_machine_building_plant
+                    }
+                }
+            }
+			add_breakthrough_progress = {
+							specialization = specialization_air
+							value = 0.25
+						}
+		}
+	}
+	
 	focus = {
 		id = KAZ_concentrer_nos_effort_sur_lair
 		icon = GFX_focus_PHI_philippine_air_force
@@ -2384,7 +2465,7 @@ focus = {
 
 		cost = 5
 		search_filters = {
-			FOCUS_FILTER_INDUSTRY FOCUS_FILTER_AIR_XP
+			FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP
 		}
 		
 		ai_will_do = {
@@ -2410,13 +2491,21 @@ focus = {
 		}
 
 		completion_reward = {
-				242 = {
-								add_building_construction = {
+				585 = {
+						add_building_construction = {
 						                            type = air_facility
 						                            level = 1
 						                            instant_build = yes
 						                            province = 1554
 						                        }
+				}
+				
+				add_breakthrough_progress = {
+							specialization = specialization_air
+							value = 0.5
+						}
+						
+				242 = {
 												
 								add_building_construction = {
 									type = air_base
@@ -3294,7 +3383,7 @@ focus = {
 		search_filters = {
 			FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY FOCUS_FILTER_MANPOWER
 		}
-		cost = 5
+		cost = 10
 
 		ai_will_do = {
 			factor = 100
@@ -3406,8 +3495,34 @@ focus = {
 
 		completion_reward = {
 				add_ideas = KAZ_partager_notre_savoir_des_temps_difficile
+				custom_effect_tooltip = generic_skip_one_line_tt
+				custom_effect_tooltip = CZE_trait_mountaineer_random_generals_tt
+			hidden_effect = {
+				every_army_leader = {
+					limit = {
+						NOT = {
+							has_trait = winter_expert
+							has_trait = desert_fox
+							has_trait = swamp_fox
+							has_trait = trait_mountaineer
+							has_trait = hill_fighter
+							has_trait = jungle_rat
+							has_trait = ranger
+							has_trait = urban_assault_specialist
+							has_trait = adaptable
+						}
+					}
+					random_select_amount = 2
+					add_trait = {
+						trait = trait_mountaineer
+					}
+				}
+			}
+			
+			custom_effect_tooltip = generic_skip_one_line_tt
 				SOV = {
 				add_ideas = KAZ_partager_notre_savoir_des_temps_difficile
+				custom_effect_tooltip = generic_skip_one_line_tt
 				add_political_power = 25
 				}
 				
@@ -3513,6 +3628,11 @@ focus = {
 			level = 2
 			instant_build = yes
 			}
+			add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+			}
 			
 		}
 			random_core_state = {
@@ -3530,6 +3650,11 @@ focus = {
 			level = 1
 			instant_build = yes
 			}
+			add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
 			
 			}
 			add_political_power = -25
@@ -3549,8 +3674,13 @@ focus = {
 			level = 1
 			instant_build = yes
 			}
+			add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
 		}
-		add_political_power = 25
+		add_political_power = 10
 		
 	}
 }
@@ -3573,7 +3703,12 @@ focus = {
 		}
 
 		available = { 
-		
+			if = {
+				limit = {
+					has_dlc = "La Resistance"
+				}
+				has_intelligence_agency = yes
+			}
 
 		}
 		
@@ -3591,6 +3726,30 @@ focus = {
 
 		completion_reward = {
 				add_ideas = KAZ_centre_de_commandement
+				custom_effect_tooltip = generic_skip_one_line_tt
+				if = {
+					limit = {
+					has_dlc = "La Resistance"
+				}
+				if = {
+					limit = {
+						NOT = {
+							has_done_agency_upgrade = upgrade_passive_defense
+						}
+					}
+					upgrade_intelligence_agency = upgrade_passive_defense
+					custom_effect_tooltip = generic_skip_one_line_tt
+				}
+				if = {
+					limit = {
+						NOT = {
+							has_done_agency_upgrade = upgrade_interrogation_techniques
+						}
+					}
+					upgrade_intelligence_agency = upgrade_interrogation_techniques
+					custom_effect_tooltip = generic_skip_one_line_tt
+				}
+			}
 				
 		}
 	}
@@ -3778,7 +3937,7 @@ focus = {
 					}
 				add_victory_points = {
 					province = 1591
-					value = 2
+					value = 7
 					}
 		}
 	}
@@ -3898,7 +4057,7 @@ focus = {
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 				type = industrial_complex
-				level = 2
+				level = 1
 				instant_build = yes
 				}
 				}

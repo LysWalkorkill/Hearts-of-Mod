@@ -13,8 +13,8 @@ SOV = {
 	color_ui = rgb { 150 -20 -60 }
 }
 SWE = {
-color = rgb { 0 0 0 }
-	color_ui = rgb { 0 0 0 }
+	color = rgb { 36 132 247 }
+	color_ui = rgb { 47 172 255 }
 }
 FRA = {
 	color = rgb { 31 42 223 } 
@@ -24,14 +24,17 @@ LUX = {
 	color = rgb { 65 175 179 }
 	color_ui = rgb { 85 228 233 }
 }
-BEL = { color 	 = rgb { 193 171 8  }
-		color_ui = rgb { 251 222 10 }
-	  }
-HOL = {	color = rgb { 203 138 74 }
-		color_ui = rgb { 255 179 96 }
+BEL = { 
+	color 	 = rgb { 193 171 8  }
+	color_ui = rgb { 251 222 10 }
 }
-CZE = {	color = rgb { 54 167 156 }
-		color_ui = rgb { 70 217 203 }
+HOL = {
+	color = rgb { 203 138 74 }
+	color_ui = rgb { 255 179 96 }
+}
+CZE = {	
+	color = rgb { 54 167 156 }
+	color_ui = rgb { 70 217 203 }
 }
 POL = {
 	color = rgb { 214 102 139 }
@@ -74,8 +77,8 @@ SWI = {
 	color_ui = rgb { 0 0 0 }
 }
 TUR = {
-	color = rgb { 0 0 0 }
-	color_ui = rgb { 0 0 0 }
+	color = rgb { 171 190 152 }
+	color_ui = rgb { 222 247 198 }
 }
 GRE = {
 	color = rgb { 93 181 227 }
@@ -114,7 +117,7 @@ HUN = {
 	color_ui = rgb { 255 164 127 }
 }
 AFG = {
-color = rgb { 0 0 0 }
+	color = rgb { 0 0 0 }
 	color_ui = rgb { 0 0 0 }
 }
 ARG = {
@@ -186,7 +189,7 @@ JAP = {
 	color_ui = hsv { 0.05 0.25 1.2 }
 }
 LIB = {
-color = rgb { 0 0 0 }
+	color = rgb { 0 0 0 }
 	color_ui = rgb { 0 0 0 }
 }
 MEX = {
@@ -210,8 +213,8 @@ PAN = {
 	color_ui = rgb { 198 169 248 }
 }
 PER = {
-	color = rgb { 0 0 0 }
-	color_ui = rgb { 0 0 0 }
+	color = rgb { 71 113 97 }
+	color_ui = rgb { 92 147 126 }
 }
 PHI = {
 	color = rgb { 0 40 195 }
@@ -1208,12 +1211,6 @@ HBC = {
 	color_ui = rgb { 94 17 14 }
 }
 
-
-EHA = {
-	color = rgb { 1 99 257 }
-	color_ui = rgb { 1 99 257 }
-}
-
 RUT = {
 	color = rgb { 10 67 199 }
 	color_ui = rgb { 10 68 199 }	
@@ -1243,6 +1240,10 @@ VAN = {
 KAZ = {
 	color = rgb { 150 -20 0 }
 	color_ui = rgb { 150 -20 0 }
+}
+EHA = {
+	color = rgb { 1 99 257 }
+	color_ui = rgb { 1 99 257 }
 }
 FFL = {
 	color = rgb { 31 42 223 } 

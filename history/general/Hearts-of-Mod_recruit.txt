@@ -97,9 +97,6 @@ JAP = {
 	#recruit_character = JAP_uop_shisho
 }
 
-VIC = {
-	recruit_character = FRA_jeanne_dorleans
-}
 FRA = {
 	recruit_character = FRA_claude_francois
 	recruit_character = FRA_coeur_pirate
@@ -113,7 +110,10 @@ FRA = {
 	recruit_character = FRA_zita_hauteville
 	recruit_character = FRA_ousmane_dembele
 	recruit_character = FRA_lucien_dalsace
-	
+	#recruit_character = FRA_jeanne_dorleans
+}
+VIC = {
+	recruit_character = FRA_jeanne_dorleans
 }
 ENG = {
 	recruit_character = ENG_anna_popplewell

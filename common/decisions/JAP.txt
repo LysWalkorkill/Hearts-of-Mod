@@ -5659,6 +5659,10 @@ JAP_kwantung_army_decisions = {
 		
 		activation = {
 			country_exists = SIA
+			has_game_rule = {
+				rule = hearts_of_mod_auto_decisions_bonus
+				option = ENABLED
+			}
 		}
 		
 		available = {
@@ -5710,7 +5714,11 @@ JAP_kwantung_army_decisions = {
 		icon = GFX_decision_jap_conquer_china #GFX_decision_generic_ignite_civil_war
 		
 		activation = {
-			country_exists = MAN
+			country_exists = JAP
+			has_game_rule = {
+				rule = hearts_of_mod_auto_decisions_bonus
+				option = ENABLED
+			}
 		}
 		
 		available = {
@@ -5745,45 +5753,32 @@ JAP_kwantung_army_decisions = {
 					tot_economic_mobilisation
 				}
 			}
-			MAN = {
-				create_wargoal = {
-					target = CHI
-					type = annex_everything
-				}
-				create_wargoal = {
-					target = PRC
-					type = annex_everything
-				}
-				add_offsite_building = {
-					type = industrial_complex level = 16
-				}
-				add_offsite_building = {
-					type = arms_factory level = 11
-				}
-				add_ideas = {
-					tot_economic_mobilisation
-				}
-			}
-			every_state = {
+			if = {
 				limit = {
-					OR = {
-						is_core_of = CHI
-						is_core_of = PRC
-					}
-					if = {
-						limit = {
-							MAN = {
-								NOT = {
-									has_war_with = ROOT
-								}
-							}
-						}
-						NOT = {
-							is_owned_by = ROOT
-						}
+					MAN = {
+						exists = yes
+						is_ally_with = ROOT
 					}
 				}
-				add_claim_by = MAN
+				MAN = {
+					create_wargoal = {
+						target = CHI
+						type = annex_everything
+					}
+					create_wargoal = {
+						target = PRC
+						type = annex_everything
+					}
+					add_offsite_building = {
+						type = industrial_complex level = 16
+					}
+					add_offsite_building = {
+						type = arms_factory level = 11
+					}
+					add_ideas = {
+						tot_economic_mobilisation
+					}
+				}
 			}
 		}
 		
@@ -5816,9 +5811,21 @@ JAP_kwantung_army_decisions = {
 						state = 747
 					}
 				}
-				set_temp_variable = { dest_owner = MAN }
+				if = {
+					limit = {
+						MAN = {
+							exists = yes
+							is_ally_with = ROOT
+						}
+					}
+					set_temp_variable = { dest_owner = MAN }
+				}
+				else = {
+					set_temp_variable = { dest_owner = ROOT }
+				}
 				transfer_state_to_conditionnel_owner = yes
-				add_claim_by = MAN
+				add_compliance_70_conditionnel_owner = yes
+				add_claim_by = var:dest_owner
 			}
 			ROOT = {
 				declare_war_on = { target = CHI type = annex_everything }
@@ -5830,16 +5837,16 @@ JAP_kwantung_army_decisions = {
 					threat = 20
 					name = "Nanjing Massacre"
 				}
-			}
-			MAN = {
-				declare_war_on = { target = CHI type = annex_everything }
-				declare_war_on = { target = PRC type = annex_everything }
 				add_offsite_building = {
 					type = industrial_complex level = 16
 				}
 				add_offsite_building = {
 					type = arms_factory level = 11
 				}
+			}
+			MAN = {
+				declare_war_on = { target = CHI type = annex_everything }
+				declare_war_on = { target = PRC type = annex_everything }
 				add_ideas = {
 					tot_economic_mobilisation
 				}
@@ -5876,7 +5883,11 @@ JAP_kwantung_army_decisions = {
 		icon = GFX_decision_jap_conquer_china #GFX_decision_generic_ignite_civil_war
 		
 		activation = {
-			country_exists = MAN
+			country_exists = JAP
+			has_game_rule = {
+				rule = hearts_of_mod_auto_decisions_bonus
+				option = ENABLED
+			}
 		}
 		
 		available = {
@@ -5918,9 +5929,21 @@ JAP_kwantung_army_decisions = {
 						state = 613
 					}
 				}
-				set_temp_variable = { dest_owner = MAN }
+				if = {
+					limit = {
+						MAN = {
+							exists = yes
+							is_ally_with = ROOT
+						}
+					}
+					set_temp_variable = { dest_owner = MAN }
+				}
+				else = {
+					set_temp_variable = { dest_owner = ROOT }
+				}
 				transfer_state_to_conditionnel_owner = yes
-				add_claim_by = MAN
+				add_compliance_70_conditionnel_owner = yes
+				add_claim_by = var:dest_owner
 			}
 			news_event = { id = news.121 }
 		}
@@ -5933,7 +5956,11 @@ JAP_kwantung_army_decisions = {
 		icon = GFX_decision_jap_conquer_china #GFX_decision_generic_ignite_civil_war
 		
 		activation = {
-			country_exists = MAN
+			country_exists = JAP
+			has_game_rule = {
+				rule = hearts_of_mod_auto_decisions_bonus
+				option = ENABLED
+			}
 		}
 		
 		available = {
@@ -5963,17 +5990,55 @@ JAP_kwantung_army_decisions = {
 						}
 					}
 					OR = {
-						state = 1039
-						state = 608
 						state = 614
 						state = 1038
 						state = 597
 						state = 743
 					}
 				}
-				set_temp_variable = { dest_owner = MAN }
+				if = {
+					limit = {
+						MAN = {
+							exists = yes
+							is_ally_with = ROOT
+						}
+					}
+					set_temp_variable = { dest_owner = MAN }
+				}
+				else = {
+					set_temp_variable = { dest_owner = ROOT }
+				}
 				transfer_state_to_conditionnel_owner = yes
-				add_claim_by = MAN
+				add_compliance_70_conditionnel_owner = yes
+				add_claim_by = var:dest_owner
+			}
+			every_state = {
+				limit = {
+					OWNER = {
+						NOT = {
+							has_war_with = ROOT
+						}
+					}
+					OR = {
+						state = 1039
+						state = 608
+					}
+				}
+				if = {
+					limit = {
+						MAN = {
+							exists = yes
+							is_ally_with = ROOT
+						}
+					}
+					set_temp_variable = { dest_owner = MAN }
+				}
+				else = {
+					set_temp_variable = { dest_owner = ROOT }
+				}
+				transfer_state_to_conditionnel_owner = yes
+				add_compliance_70_conditionnel_owner = yes
+				add_claim_by = var:dest_owner
 			}
 		}
 	}
@@ -5995,7 +6060,10 @@ JAP_kwantung_army_decisions = {
 		fire_only_once = yes
 		
 		activation = {
-			always = no
+			has_game_rule = {
+				rule = hearts_of_mod_auto_decisions_bonus
+				option = DISABLED
+			}
 		}
 		
 		visible = {
@@ -6085,7 +6153,10 @@ JAP_kwantung_army_decisions = {
 		fire_only_once = yes
 		
 		activation = {
-			always = no
+			has_game_rule = {
+				rule = hearts_of_mod_auto_decisions_bonus
+				option = DISABLED
+			}
 		}
 		
 		visible = {
@@ -6127,7 +6198,10 @@ JAP_kwantung_army_decisions = {
 		icon = GFX_decision_jap_conquer_china #GFX_decision_generic_ignite_civil_war
 		
 		available = {
-			hidden_trigger = { always = no }
+			has_game_rule = {
+				rule = hearts_of_mod_auto_decisions_bonus
+				option = DISABLED
+			}
 		}
 		
 		days_mission_timeout = 365

@@ -9,6 +9,28 @@
     RULE_OPTION_HEARTS_OF_MOD_FALL_OF_MOSCOW_ENABLED_DESC:0 "L'événement de la chute de Moscou peut se produire."
     RULE_OPTION_HEARTS_OF_MOD_FALL_OF_MOSCOW_DISABLED_DESC:0 "L'événement de la chute de Moscou ne se produira jamais."
 
+
+    RULE_HEARTS_OF_MOD_ENABLE_TRUE_CONDITIONNAL_SURRENDER:0 "§YCapitulation conditionnelle§!"
+
+    RULE_OPTION_HEARTS_OF_MOD_ENABLE_TRUE_CONDITIONNAL_SURRENDER_ENABLED_DESC:0 "Permet d'activer une action diplomatique permettant à un pays de se rendre. Cette action est également disponible pour l'IA."
+    RULE_OPTION_HEARTS_OF_MOD_ENABLE_TRUE_CONDITIONNAL_SURRENDER_DISABLED_DESC:0 "Désactive l'action diplomatique permettant à un pays de se rendre."
+    
+    # Auto decisions bonus
+    RULE_HEARTS_OF_MOD_AUTO_DECISIONS_BONUS:0 "Décisions d'annexion automatique"
+    
+    RULE_OPTION_HEARTS_OF_MOD_AUTO_DECISIONS_BONUS_ENABLED_DESC:0 "Active les décisions qui permettent d'annexer automatiquement des territoires."
+    RULE_OPTION_HEARTS_OF_MOD_AUTO_DECISIONS_BONUS_DISABLED_DESC:0 "Désactive les décisions d'annexion automatique de territoires."
+
+    # No Grind
+    RULE_HEARTS_OF_MOD_NO_GRIND:0 "No Grind (jusqu'à 1938.9.27)"
+    RULE_OPTION_HEARTS_OF_MOD_NO_GRIND_ENABLED_DESC:0 "Empêche tous les personnages de gagner de l'expérience jusqu'à une certaine date."
+    RULE_OPTION_HEARTS_OF_MOD_NO_GRIND_DISABLED_DESC:0 "Les personnages peuvent gagner de l'expérience normalement dès le début."
+
+    # France de Vichy si IA
+    RULE_HEARTS_OF_MOD_VICHY_FRANCE_AI:0 "France de Vichy si IA"
+    RULE_OPTION_HEARTS_OF_MOD_VICHY_FRANCE_AI_ENABLED_DESC:0 "Active la formation de la France de Vichy lorsque la France est contrôlée par l'IA."
+    RULE_OPTION_HEARTS_OF_MOD_VICHY_FRANCE_AI_DISABLED_DESC:0 "Désactive la formation automatique de la France de Vichy pour l'IA."
+
     # DIFFICULTES PERSONNALISES
     # Options de base
     RULE_OPTION_HOM_RANDOM_ENABLED:0 "Aléatoire (activé)"
@@ -40,3 +62,15 @@
     RULE_HOM_ITA_BONUS_AI:0 "@ITA Italie - Bonus & IA"
     RULE_HOM_JAP_BONUS_AI:0 "@JAP Japon - Bonus & IA"
     RULE_HOM_USA_BONUS_AI:0 "@USA USA - Bonus & IA"
+    RULE_HOM_CAN_BONUS_AI:0 "@CAN Canada - Bonus & IA"
+    RULE_HOM_AST_BONUS_AI:0 "@AST Australie - Bonus & IA"
+    RULE_HOM_ROM_BONUS_AI:0 "@ROM Roumanie - Bonus & IA"
+    RULE_HOM_BUL_BONUS_AI:0 "@BUL Bulgarie - Bonus & IA"
+    RULE_HOM_RAJ_BONUS_AI:0 "@RAJ Raj britannique - Bonus & IA"
+
+    # Affichage des objectifs nationaux historiques et non historiques
+    RULE_ALLOW_AHISTORICAL:0 "Affichage des objectifs nationaux"
+    RULE_OPTION_HISTORICAL_ONLY:0 "Objectifs historiques uniquement"
+    RULE_ALLOW_HISTORICAL_ONLY_DESC:0 "Seuls les objectifs nationaux historiques sont affichés. Les objectifs non historiques sont masqués."
+    RULE_OPTION_AHISTORICAL_ENABLED:0 "Inclure les objectifs non historiques"
+    RULE_ALLOW_AHISTORICAL_ENABLED_DESC:0 "Les objectifs nationaux non historiques sont également affichés, en complément des objectifs historiques."

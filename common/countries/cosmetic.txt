@@ -1848,3 +1848,8 @@ CZE_SLO_bohemia_expansion = {
 	color_ui = rgb { 255 166 2 }
 }
 
+# MOD
+QUE = {
+	color = rgb { 0 102 255 }
+	color_ui = rgb { 0 31 77 }
+}

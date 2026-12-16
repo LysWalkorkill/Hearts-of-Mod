@@ -263,30 +263,30 @@ characters = {
 			legacy_id=0
 		}
 	}
-	FRA_jeanne_dorleans = {
-		name = FRA_jeanne_dorleans
-		gender = male
-		portraits = {
-			civilian = {
-				large = GFX_portrait_FRA_jeanne_dorleans_large
-				small = GFX_idea_FRA_jeanne_dorleans_small
-			}
-			army = {
-				large = GFX_portrait_FRA_jeanne_dorleans_large
-				small = GFX_idea_FRA_jeanne_dorleans_small
-			}
-		}
-		corps_commander={
+	# FRA_jeanne_dorleans = {
+	# 	name = FRA_jeanne_dorleans
+	# 	gender = male
+	# 	portraits = {
+	# 		civilian = {
+	# 			large = GFX_portrait_FRA_jeanne_dorleans_large
+	# 			small = GFX_idea_FRA_jeanne_dorleans_small
+	# 		}
+	# 		army = {
+	# 			large = GFX_portrait_FRA_jeanne_dorleans_large
+	# 			small = GFX_idea_FRA_jeanne_dorleans_small
+	# 		}
+	# 	}
+	# 	corps_commander={
 		
-			traits = { brilliant_strategist infantry_leader }
-			skill=2
-			attack_skill=1
-			defense_skill=1
-			planning_skill=2
-			logistics_skill=2
-			legacy_id=0
-		}
-	}
+	# 		traits = { brilliant_strategist infantry_leader }
+	# 		skill=2
+	# 		attack_skill=1
+	# 		defense_skill=1
+	# 		planning_skill=2
+	# 		logistics_skill=2
+	# 		legacy_id=0
+	# 	}
+	# }
 	FRA_lucien_dalsace = {
 		name = FRA_lucien_dalsace
 		gender = male

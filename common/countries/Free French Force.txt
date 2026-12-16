@@ -1,6 +1,7 @@
 #use_legacy_ai_pp_spend = yes
 
-graphical_culture = asian_gfx
-graphical_culture_2d = asian_2d	 
+graphical_culture = FRA
+graphical_culture_2d = FRA	 
 
-color = { 255 120 71 }
+color = rgb { 31 42 223 } 
+color_ui = rgb { 31 42 223 }
