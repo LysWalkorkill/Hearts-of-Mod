@@ -1217,8 +1217,8 @@ ARG_military_union_south_america = {
 }
 
 URG_german = {
-	color = rgb { 0 0 0 }
-	color_ui = rgb { 0 0 0 }
+	color = rgb { 102 102 153 }
+	color_ui = rgb { 71 71 107 }
 }
 
 ARG_soviet_aligned_communism = {
@@ -1248,8 +1248,8 @@ PAR_anti_imperialism = {
 }
 
 URG_anti_imperialism = {
-	color = rgb { 0 0 0 }
-	color_ui = rgb { 0 0 0 }
+	color = rgb { 255 255 0 }
+	color_ui = rgb { 255 255 0 }
 }
 
 PAR_greater_paraguay = {
@@ -1258,8 +1258,8 @@ PAR_greater_paraguay = {
 }
 
 URG_greater_uruguay = {
-color = rgb { 0 0 0 }
-	color_ui = rgb { 0 0 0 }
+	color = rgb { 46 96 115 }
+	color_ui = rgb { 46 96 115  }
 }
 
 BRA_america_do_sul = {
@@ -1288,8 +1288,8 @@ CHL_amerindian_federation = {
 }
 
 URG_is_unaligned_URG_but_has_normal_URG_flag = {
-color = rgb { 0 0 0 }
-	color_ui = rgb { 0 0 0 }
+	color = rgb { 171  190  153 }
+	color_ui = rgb { 171  190  153 }
 }
 
 LGF_UNIFIED = {
