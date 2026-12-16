@@ -1961,6 +1961,6 @@ DISABLED_NATION_CT_GENERIC = {
 }
 
 DISABLED_NATION_CT = {
-	color = rgb { 100 20 35 }
-	color_ui = rgb { 100 20 35 }
+	color = rgb { 35 35 35 }
+	color_ui = rgb { 35 35 35 }
 }
