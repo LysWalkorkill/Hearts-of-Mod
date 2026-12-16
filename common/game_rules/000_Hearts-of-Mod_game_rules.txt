@@ -136,6 +136,22 @@ RULE_ALLOW_AHISTORICAL = {
 }
 
 # NEW FOCUS
+hearts_of_mod_new_focus_cub = {
+	name = "RULE_HEARTS_OF_MOD_NEW_FOCUS_CUB"
+	group = "RULE_GROUP_HEARTS_OF_MOD"
+	option = {
+		name = ENABLED
+		text = "RULE_OPTION_ENABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_NEW_FOCUS_ENABLED_DESC"
+		allow_achievements = yes
+	}
+	default = {
+		name = DISABLED
+		text = "RULE_OPTION_DISABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_NEW_FOCUS_DISABLED_DESC"
+		allow_achievements = yes
+	}
+}
 
 # GAME MODES
 

@@ -4,10 +4,6 @@ focus_tree = {
 		factor = 0
 		modifier = {
 			add = 10
-			tag = ZZZ
-		}
-		modifier = {
-			add = 10
 			tag = FFL
 		}
 		modifier = {
@@ -33,6 +29,10 @@ focus_tree = {
 		modifier = {
 			add = 10
 			tag = CUB
+			has_game_rule = {
+				rule = hearts_of_mod_new_focus_cub
+				option = DISABLED
+			}
 		}
 		modifier = {
 			add = 10
@@ -42,11 +42,7 @@ focus_tree = {
 			add = 10
 			tag = DOM
 		}
-		
-		#modifier = {
-		#	add = 10
-		#		tag = TUR
-		#	}
+
 		modifier = {
 			add = 10
 			tag = LIB
@@ -91,10 +87,14 @@ focus_tree = {
 			add = 10
 			tag = LBA
 		}
-		# modifier = {
-		# 	add = 10
-		# 	tag = PER
-		# }
+		modifier = {
+			add = 1
+			tag = TUR
+		}
+		modifier = {
+			add = 1
+			tag = PER
+		}
 		modifier = {
 			add = 10
 			tag = NEP
@@ -102,6 +102,22 @@ focus_tree = {
 		modifier = {
 			add = 10
 			tag = BHU
+		}
+		modifier = {
+			factor = 0
+			has_game_rule = {
+				rule = hearts_of_mod_disabled_nations
+				option = DISABLED
+			}
+			is_historical_focus_on = no
+			has_game_rule = {
+				rule = RULE_OPTION_HISTORICAL_ONLY
+				option = DISABLED
+			}
+		}
+		modifier = {
+			add = 1000
+			tag = ZZZ
 		}
 	}
 	default = no
