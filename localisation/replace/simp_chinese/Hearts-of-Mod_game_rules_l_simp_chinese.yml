@@ -78,6 +78,8 @@
     RULE_HEARTS_OF_MOD_NEW_FOCUS_CUB:0 "@CUB 古巴 - 新国家焦点树"
     RULE_OPTION_HEARTS_OF_MOD_NEW_FOCUS_ENABLED_DESC:0 "为相关国家启用新的国家焦点树。"
     RULE_OPTION_HEARTS_OF_MOD_NEW_FOCUS_DISABLED_DESC:0 "相关国家保留其原有的国家焦点树。"
+    RULE_HEARTS_OF_MOD_NEW_FOCUS_UAE:0 "@UAE 阿联酋 - 新国家焦点树"
+    RULE_HEARTS_OF_MOD_NEW_FOCUS_TAH:0 "@TAH 大溪地 - 新国家焦点树"
 
     # 吞并伊拉克
     RULE_HEARTS_OF_MOD_ANNEX_IRAQ:0 "@ENG 英国 - 吞并伊拉克"
