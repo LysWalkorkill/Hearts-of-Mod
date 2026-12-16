@@ -86,5 +86,5 @@
 
     # 禁用国家
     RULE_HEARTS_OF_MOD_DISABLED_NATIONS:0 "禁用国家"
-    RULE_OPTION_HEARTS_OF_MOD_DISABLED_NATIONS_ENABLED_DESC:0 "为相关国家添加 MIN_AI_disabled 国家精神，从而禁用这些国家。"
-    RULE_OPTION_HEARTS_OF_MOD_DISABLED_NATIONS_DISABLED_DESC:0 "相关国家不会被禁用，也不会获得 MIN_AI_disabled 国家精神。"
+    RULE_OPTION_HEARTS_OF_MOD_DISABLED_NATIONS_ENABLED_DESC:0 "为相关国家添加 $MIN_AI_disabled$ 国家精神，从而禁用这些国家。"
+    RULE_OPTION_HEARTS_OF_MOD_DISABLED_NATIONS_DISABLED_DESC:0 "相关国家不会被禁用，也不会获得 $MIN_AI_disabled$ 国家精神。"

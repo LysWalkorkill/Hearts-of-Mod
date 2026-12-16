@@ -93,5 +93,5 @@
 
     # Disabled nations
     RULE_HEARTS_OF_MOD_DISABLED_NATIONS:0 "Disable nations"
-    RULE_OPTION_HEARTS_OF_MOD_DISABLED_NATIONS_ENABLED_DESC:0 "Disables the affected countries by assigning them the MIN_AI_disabled national idea."
-    RULE_OPTION_HEARTS_OF_MOD_DISABLED_NATIONS_DISABLED_DESC:0 "The affected countries are not disabled and do not receive the MIN_AI_disabled national idea."
+    RULE_OPTION_HEARTS_OF_MOD_DISABLED_NATIONS_ENABLED_DESC:0 "Disables the affected countries by assigning them the $MIN_AI_disabled$ national idea."
+    RULE_OPTION_HEARTS_OF_MOD_DISABLED_NATIONS_DISABLED_DESC:0 "The affected countries are not disabled and do not receive the $MIN_AI_disabled$ national idea."
