@@ -14,6 +14,12 @@ on_actions = {
 						tree = generic_focus # à remplacer
 						keep_completed = yes
 					}
+					if = {
+						limit = {
+							has_idea = MIN_AI_disabled
+						}
+						set_cosmetic_tag = DISABLED_NATION_CT
+					}
 				}
 			}
 		}
@@ -31,6 +37,12 @@ on_actions = {
 						tree = generic_focus # à remplacer
 						keep_completed = yes
 					}
+					if = {
+						limit = {
+							has_idea = MIN_AI_disabled
+						}
+						set_cosmetic_tag = DISABLED_NATION_CT
+					}
 				}
 			}
 		}
@@ -47,6 +59,12 @@ on_actions = {
 					load_focus_tree = {
 						tree = generic_focus # à remplacer
 						keep_completed = yes
+					}
+					if = {
+						limit = {
+							has_idea = MIN_AI_disabled
+						}
+						set_cosmetic_tag = DISABLED_NATION_CT
 					}
 				}
 			}
