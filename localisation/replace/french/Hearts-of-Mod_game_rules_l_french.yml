@@ -95,3 +95,8 @@
     RULE_HEARTS_OF_MOD_DISABLED_NATIONS:0 "Désactivation des nations"
     RULE_OPTION_HEARTS_OF_MOD_DISABLED_NATIONS_ENABLED_DESC:0 "Désactive les pays concernés en leur attribuant l'idée nationale $MIN_AI_disabled$."
     RULE_OPTION_HEARTS_OF_MOD_DISABLED_NATIONS_DISABLED_DESC:0 "Les pays concernés ne sont pas désactivés et ne reçoivent pas l'idée nationale $MIN_AI_disabled$."
+    
+    # IA améliorée
+    RULE_HEARTS_OF_MOD_BETTER_AI:0 "IA améliorée"
+    RULE_OPTION_HEARTS_OF_MOD_BETTER_AI_ENABLED_DESC:0 "Améliore le comportement militaire de l'IA, notamment la conception et l'utilisation de ses divisions ainsi que de ses modèles de chars, d'avions et de navires."
+    RULE_OPTION_HEARTS_OF_MOD_BETTER_AI_DISABLED_DESC:0 "L'IA conserve son comportement et ses modèles militaires d'origine, tels que définis dans Hearts of Iron IV (version vanilla)."
