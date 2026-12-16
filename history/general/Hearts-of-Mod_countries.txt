@@ -52,6 +52,7 @@ every_possible_country = {
 						tag = SIK
 					}
 				}
+				tag = FFL
 				tag = IRQ
 				tag = OMA
 				tag = BRM
