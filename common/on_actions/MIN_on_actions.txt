@@ -893,85 +893,10 @@ on_actions = {
                     amount = 2
                     state = 608
                 }
-                
-                add_ideas = MIN_AI_disabled
-            }
-            ## Black area
-            ZZZ = {
-                every_state = {
-                    limit = {
-                        OR = {
-                            region = 127
-                        }
-                    }
-                    transfer_state_to = PREV
-                    add_core_of = PREV
-                }
             }
             LIB = {
                 transfer_state = 290
                 add_state_core = 290
-            }
-            ## Disabled nations
-            CUB = {
-                add_ideas = MIN_AI_disabled
-            }
-            HAI = {
-                add_ideas = MIN_AI_disabled
-            }
-            DOM = {
-                add_ideas = MIN_AI_disabled
-            }
-            GUA = {
-                add_ideas = MIN_AI_disabled
-            }
-            ELS = {
-                add_ideas = MIN_AI_disabled
-            }
-            HON = {
-                add_ideas = MIN_AI_disabled
-            }
-            NIC = {
-                add_ideas = MIN_AI_disabled
-            }
-            COS = {
-                add_ideas = MIN_AI_disabled
-            }
-            PAN = {
-                add_ideas = MIN_AI_disabled
-            }
-            COL = {
-                add_ideas = MIN_AI_disabled
-            }
-            VEN = {
-                add_ideas = MIN_AI_disabled
-            }
-            ECU = {
-                add_ideas = MIN_AI_disabled
-            }
-            PRU = {
-                add_ideas = MIN_AI_disabled
-            }
-            BOL = {
-                add_ideas = MIN_AI_disabled
-            }
-            PAR = {
-                add_ideas = MIN_AI_disabled
-            }
-            CHL = {
-                add_ideas = MIN_AI_disabled
-            }
-            ARG = {
-                add_ideas = MIN_AI_disabled
-            }
-            URG = {
-                add_ideas = MIN_AI_disabled
-            }
-            LIB = {
-                add_ideas = MIN_AI_disabled
-            }
-            LBA = {
-                add_ideas = MIN_AI_disabled
             }
             POR = {
                 add_state_core = 171
@@ -1000,35 +925,71 @@ on_actions = {
                 add_state_core = 783
                 add_state_core = 699
                 add_state_core = 297
-                # Ideas
-                add_ideas = MIN_AI_disabled
             }
-            TUR = {
-                add_ideas = MIN_AI_disabled
+        }
+        ## Black area
+        effect = {
+            ZZZ = {
+                every_state = {
+                    limit = {
+                        OR = {
+                            region = 127
+                        }
+                    }
+                    transfer_state_to = PREV
+                    add_core_of = PREV
+                }
             }
-            SWI = {
-                add_ideas = MIN_AI_disabled
-            }
-            SAU = {
-                add_ideas = MIN_AI_disabled
-            }
-            YEM = {
-                add_ideas = MIN_AI_disabled
-            }
-            AFG = {
-                add_ideas = MIN_AI_disabled
-            }
-            TIB = {
-                add_ideas = MIN_AI_disabled
-            }
-            NEP = {
-                add_ideas = MIN_AI_disabled
-            }
-            BHU = {
-                add_ideas = MIN_AI_disabled
-            }
-            INS = {
-                add_ideas = MIN_AI_disabled
+        }
+        ## Disabled nations
+        effect = {
+            if = {
+                limit = {
+                    has_game_rule = {
+                        rule = hearts_of_mod_disabled_nations
+                        option = ENABLED
+                    }
+                }
+                every_possible_country = {
+                    limit = {
+                        OR = {
+                            exists = no
+                            OR = {
+                                tag = CUB
+                                tag = HAI
+                                tag = DOM
+                                tag = GUA
+                                tag = ELS
+                                tag = NIC
+                                tag = COS
+                                tag = PAN
+                                tag = COL
+                                tag = VEN
+                                tag = ECU
+                                tag = PRU
+                                tag = BOL
+                                tag = PAR
+                                tag = CHL
+                                tag = ARG
+                                tag = URG
+                                tag = LIB
+                                tag = LBA
+                                tag = POR
+                                tag = TUR
+                                tag = SWI
+                                tag = SAU
+                                tag = YEM
+                                tag = AFG
+                                tag = TIB
+                                tag = NEP
+                                tag = BHU
+                                tag = INS
+                                tag = CHI
+                            }
+                        }
+                    }
+                    add_ideas = MIN_AI_disabled
+                }
             }
         }
     }

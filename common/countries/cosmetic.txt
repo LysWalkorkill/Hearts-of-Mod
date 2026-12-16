@@ -1853,3 +1853,8 @@ QUE = {
 	color = rgb { 0 102 255 }
 	color_ui = rgb { 0 31 77 }
 }
+
+DISABLED_NATION_CT = {
+	color = rgb { 0 0 0 }
+	color_ui = rgb { 0 0 0 }
+}

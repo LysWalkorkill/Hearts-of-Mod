@@ -88,6 +88,17 @@ ideas = {
 				production_factory_efficiency_gain_factor = -1
 				production_factory_max_efficiency_factor = -1
 			}
+			on_add = {
+				set_cosmetic_tag = DISABLED_NATION_CT
+			}
+			on_remove = {
+				if = {
+					limit = {
+						has_cosmetic_tag = DISABLED_NATION_CT
+					}
+				}
+				drop_cosmetic_tag = yes
+			}
 		}
 		MIN_minors_buildings_slots = {
 			picture = SOV_rebuild_the_savior_cathedral_ccp_sov_compatibility
