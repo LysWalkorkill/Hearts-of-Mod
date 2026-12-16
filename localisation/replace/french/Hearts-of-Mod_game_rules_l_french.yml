@@ -85,6 +85,8 @@
     RULE_HEARTS_OF_MOD_NEW_FOCUS_CUB:0 "@CUB Cuba - Nouvel arbre de priorité"
     RULE_OPTION_HEARTS_OF_MOD_NEW_FOCUS_ENABLED_DESC:0 "Permet d'utiliser un nouvel arbre de priorités nationales pour le pays concerné."
     RULE_OPTION_HEARTS_OF_MOD_NEW_FOCUS_DISABLED_DESC:0 "Le pays concerné conserve son arbre de priorités nationales habituel."
+    RULE_HEARTS_OF_MOD_NEW_FOCUS_UAE:0 "@UAE Émirats arabes unis - Nouvel arbre de priorité"
+    RULE_HEARTS_OF_MOD_NEW_FOCUS_TAH:0 "@TAH Tahiti - Nouvel arbre de priorité"
 
     # Annexion de l'Irak
     RULE_HEARTS_OF_MOD_ANNEX_IRAQ:0 "@ENG Royaume-Uni - Annexion de l'Irak"
