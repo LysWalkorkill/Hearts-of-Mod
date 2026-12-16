@@ -83,6 +83,23 @@ hearts_of_mod_vichy_france_ai = {
 	}
 }
 
+hearts_of_mod_annex_iraq = {
+	name = "RULE_HEARTS_OF_MOD_ANNEX_IRAQ"
+	group = "RULE_GROUP_HEARTS_OF_MOD"
+	default = {
+		name = ENABLED
+		text = "RULE_OPTION_ENABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_IRAQ_ENABLED_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = DISABLED
+		text = "RULE_OPTION_DISABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_IRAQ_DISABLED_DESC"
+		allow_achievements = yes
+	}
+}
+
 RULE_ALLOW_AHISTORICAL = {
 	name = "RULE_ALLOW_AHISTORICAL"
 	group = "RULE_GROUP_HEARTS_OF_MOD"
@@ -100,6 +117,10 @@ RULE_ALLOW_AHISTORICAL = {
 		allow_achievements = yes
 	}
 }
+
+# NEW FOCUS
+
+# GAME MODES
 
 # CUSTOM DIFFICULTY
 # --- GERMANY ---

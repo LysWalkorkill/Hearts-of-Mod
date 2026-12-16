@@ -48,12 +48,20 @@ on_actions = {
                 1060 = { add_compliance = 70 }
                 transfer_state = 698
                 698 = { add_compliance = 70 }
-                annex_country = { target = IRQ transfer_troops = no }
-                1010 = { add_compliance = 70 }
-                676 = { add_compliance = 70 }
-                291 = { add_compliance = 70 }
-                675 = { add_compliance = 70 }
-                1011 = { add_compliance = 70 }
+                if = {
+                    limit = {
+                        has_game_rule = {
+                            rule = hearts_of_mod_annex_iraq
+                            option = ENABLED
+                        }
+                    }
+                    annex_country = { target = IRQ transfer_troops = no }
+                    1010 = { add_compliance = 70 }
+                    676 = { add_compliance = 70 }
+                    291 = { add_compliance = 70 }
+                    675 = { add_compliance = 70 }
+                    1011 = { add_compliance = 70 }
+                }
                 
                 # Ideas
                 add_ideas = MIN_peacetime_training
@@ -1030,6 +1038,10 @@ on_actions = {
                 limit = {
                     original_tag = GER
                     date > 1936.06.08
+                    has_game_rule = {
+                        rule = hearts_of_mod_auto_decisions_bonus
+                        option = ENABLED
+                    }
                 }
                 country_event = {
                     id = germany.129
@@ -1041,6 +1053,10 @@ on_actions = {
                 limit = {
                     original_tag = GER
                     date > 1936.11.13
+                     has_game_rule = {
+                        rule = hearts_of_mod_auto_decisions_bonus
+                        option = ENABLED
+                    }
                 }
                 country_event = {
                     id = germany.130
@@ -1052,6 +1068,10 @@ on_actions = {
                 limit = {
                     original_tag = GER
                     date > 1936.12.11
+                     has_game_rule = {
+                        rule = hearts_of_mod_auto_decisions_bonus
+                        option = ENABLED
+                    }
                 }
                 country_event = {
                     id = germany.131
@@ -1063,6 +1083,10 @@ on_actions = {
                 limit = {
                     original_tag = GER
                     date > 1937.01.24
+                     has_game_rule = {
+                        rule = hearts_of_mod_auto_decisions_bonus
+                        option = ENABLED
+                    }
                 }
                 country_event = {
                     id = germany.132
@@ -1074,6 +1098,10 @@ on_actions = {
                 limit = {
                     original_tag = GER
                     date > 1938.12.31
+                     has_game_rule = {
+                        rule = hearts_of_mod_auto_decisions_bonus
+                        option = ENABLED
+                    }
                 }
                 country_event = {
                     id = germany.133
