@@ -258,6 +258,41 @@ hearts_of_mod_game_mode_fuhrer_conquest = {
 	}
 }
 
+hearts_of_mod_game_mode_battle_royale = {
+	name = "RULE_HEARTS_OF_MOD_GAME_MODE_BATTLE_ROYALE"
+	group = "RULE_GROUP_HEARTS_OF_MOD"
+	option = {
+		name = ENABLED
+		text = "RULE_OPTION_ENABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_BATTLE_ROYALE_ENABLED_DESC"
+		allow_achievements = no
+	}
+	default = {
+		name = DISABLED
+		text = "RULE_OPTION_DISABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_BATTLE_ROYALE_DISABLED_DESC"
+		allow_achievements = yes
+	}
+}
+
+hearts_of_mod_game_mode_draw = {
+	name = "RULE_HEARTS_OF_MOD_GAME_MODE_DRAW"
+	group = "RULE_GROUP_HEARTS_OF_MOD"
+	option = {
+		name = ENABLED
+		text = "RULE_OPTION_ENABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_DRAW_ENABLED_DESC"
+		allow_achievements = no
+	}
+	default = {
+		name = DISABLED
+		text = "RULE_OPTION_DISABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_DRAW_DISABLED_DESC"
+		allow_achievements = yes
+	}
+}
+
+
 # CUSTOM DIFFICULTY
 # --- GERMANY ---
 hom_ger_bonus_ai = {
