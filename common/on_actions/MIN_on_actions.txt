@@ -723,6 +723,7 @@ on_actions = {
             }
             ## East Hebei Autonomous Government
             EHA = {
+                remove_ideas = MIN_AI_disabled
                 transfer_state = 609
                 add_state_core = 609
             }
