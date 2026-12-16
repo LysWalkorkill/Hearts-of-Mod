@@ -53,6 +53,16 @@ every_possible_country = {
 					}
 				}
 				tag = IRQ
+				tag = OMA
+				tag = BRM
+				tag = FFL
+				tag = SYR
+				tag = LEB
+				tag = PAL
+				tag = ETH
+				tag = AFA
+				tag = NZL
+				tag = COG
 			}
 		}
 	}
