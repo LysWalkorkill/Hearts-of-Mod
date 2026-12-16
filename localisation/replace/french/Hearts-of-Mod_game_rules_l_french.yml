@@ -77,11 +77,18 @@
 
     
     # Modes de jeu
+    # Modes de jeu
     RULE_HEARTS_OF_MOD_GAME_MODE_FUHRER_CONQUEST:0 "@GER Conquête du Führer"
     RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_FUHRER_CONQUEST_ENABLED_DESC:0 "Les États contrôlés par l'Allemagne deviennent automatiquement des cœurs nationaux."
     RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_FUHRER_CONQUEST_DISABLED_DESC:0 "Les États contrôlés par l'Allemagne ne deviennent pas automatiquement des cœurs nationaux."
+    RULE_HEARTS_OF_MOD_GAME_MODE_BATTLE_ROYALE:0 "Battle Royale"
+    RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_BATTLE_ROYALE_ENABLED_DESC:0 "Modifie la carte et place les pays en guerre les uns contre les autres afin de conquérir le monde."
+    RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_BATTLE_ROYALE_DISABLED_DESC:0 "Désactive le mode Battle Royale et conserve le déroulement normal de la partie."
+    RULE_HEARTS_OF_MOD_GAME_MODE_DRAW:0 "Tirage"
+    RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_DRAW_ENABLED_DESC:0 "À intervalles réguliers, deux pays appartenant à des factions ennemies peuvent accéder à des décisions de tirage pour obtenir des récompenses."
+    RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_DRAW_DISABLED_DESC:0 "Désactive le système de tirages et ses décisions de récompense."
 
-    # Nouveaux arbres de priorités nationales
+# Nouveaux arbres de priorités nationales
     RULE_HEARTS_OF_MOD_NEW_FOCUS_CUB:0 "@CUB Cuba - Nouvel arbre de priorité"
     RULE_OPTION_HEARTS_OF_MOD_NEW_FOCUS_ENABLED_DESC:0 "Permet d'utiliser un nouvel arbre de priorités nationales pour le pays concerné."
     RULE_OPTION_HEARTS_OF_MOD_NEW_FOCUS_DISABLED_DESC:0 "Le pays concerné conserve son arbre de priorités nationales habituel."
