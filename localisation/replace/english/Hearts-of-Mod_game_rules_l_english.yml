@@ -74,3 +74,24 @@
     RULE_ALLOW_HISTORICAL_ONLY_DESC:0 "Only historical national focuses are shown. Ahistorical focuses are hidden."
     RULE_OPTION_AHISTORICAL_ENABLED:0 "Include ahistorical focuses"
     RULE_ALLOW_AHISTORICAL_ENABLED_DESC:0 "Ahistorical national focuses are shown alongside historical focuses."
+
+    
+    # Game modes
+    RULE_HEARTS_OF_MOD_GAME_MODE_FUHRER_CONQUEST:0 "Fuhrer's Conquest"
+    RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_FUHRER_CONQUEST_ENABLED_DESC:0 "States controlled by Germany automatically become core states."
+    RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_FUHRER_CONQUEST_DISABLED_DESC:0 "States controlled by Germany do not automatically become core states."
+
+    # New national focus trees
+    RULE_HEARTS_OF_MOD_NEW_FOCUS_CUB:0 "@CUB Cuba - New Focus Tree"
+    RULE_OPTION_HEARTS_OF_MOD_NEW_FOCUS_ENABLED_DESC:0 "Enables a new national focus tree for the country concerned."
+    RULE_OPTION_HEARTS_OF_MOD_NEW_FOCUS_DISABLED_DESC:0 "The country concerned keeps its usual national focus tree."
+
+    # Annexation of Iraq
+    RULE_HEARTS_OF_MOD_ANNEX_IRAQ:0 "@ENG United Kingdom - Annexation of Iraq"
+    RULE_OPTION_HEARTS_OF_MOD_ANNEX_IRAQ_ENABLED_DESC:0 "The United Kingdom annexes Iraq."
+    RULE_OPTION_HEARTS_OF_MOD_ANNEX_IRAQ_DISABLED_DESC:0 "The United Kingdom does not automatically annex Iraq."
+
+    # Disabled nations
+    RULE_HEARTS_OF_MOD_DISABLED_NATIONS:0 "Disable nations"
+    RULE_OPTION_HEARTS_OF_MOD_DISABLED_NATIONS_ENABLED_DESC:0 "Disables the affected countries by assigning them the MIN_AI_disabled national idea."
+    RULE_OPTION_HEARTS_OF_MOD_DISABLED_NATIONS_DISABLED_DESC:0 "The affected countries are not disabled and do not receive the MIN_AI_disabled national idea."
