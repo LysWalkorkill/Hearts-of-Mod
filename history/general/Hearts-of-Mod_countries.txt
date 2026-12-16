@@ -1,0 +1,60 @@
+# Disabled countries
+every_possible_country = {
+	limit = {
+		OR = {
+			exists = no
+			OR = {
+				tag = CUB
+				tag = HAI
+				tag = DOM
+				tag = GUA
+				tag = ELS
+				tag = NIC
+				tag = COS
+				tag = PAN
+				tag = COL
+				tag = VEN
+				tag = ECU
+				tag = PRU
+				tag = BOL
+				tag = PAR
+				tag = CHL
+				tag = ARG
+				tag = URG
+				tag = LIB
+				tag = LBA
+				tag = POR
+				tag = TUR
+				tag = SWI
+				tag = SAU
+				tag = YEM
+				tag = AFG
+				tag = TIB
+				tag = NEP
+				tag = BHU
+				tag = INS
+				OR = {
+					tag = CHI
+					tag = PRC
+					OR = {
+						tag = SND
+						tag = HBC
+						tag = SHX
+						tag = XIC
+						tag = NXM
+						tag = GSM
+						tag = XSM
+						tag = SIC
+						tag = YUN
+						tag = GXC
+						tag = GDC
+						tag = KHM
+						tag = SIK
+					}
+				}
+				tag = IRQ
+			}
+		}
+	}
+	add_ideas = MIN_AI_disabled
+}
