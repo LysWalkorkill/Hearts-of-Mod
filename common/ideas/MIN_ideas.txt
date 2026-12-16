@@ -89,7 +89,18 @@ ideas = {
 				production_factory_max_efficiency_factor = -1
 			}
 			on_add = {
-				set_cosmetic_tag = DISABLED_NATION_CT
+				if = {
+					limit = {
+						OR = {
+							has_focus_tree = generic_focus
+							has_focus_tree = ai_disabled_focus
+						}
+					}
+					set_cosmetic_tag = DISABLED_NATION_CT_GENERIC
+				}
+				else = {
+					set_cosmetic_tag = DISABLED_NATION_CT
+				}
 				if = {
 					limit = {
 						has_focus_tree = generic_focus
@@ -103,7 +114,10 @@ ideas = {
 			on_remove = {
 				if = {
 					limit = {
-						has_cosmetic_tag = DISABLED_NATION_CT
+						OR = {
+							has_cosmetic_tag = DISABLED_NATION_CT_GENERIC
+							has_cosmetic_tag = DISABLED_NATION_CT
+						}
 					}
 					drop_cosmetic_tag = yes
 				}
