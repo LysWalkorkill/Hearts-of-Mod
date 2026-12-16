@@ -117,6 +117,23 @@ hearts_of_mod_disabled_nations = {
 	}
 }
 
+hearts_of_mod_better_ai = {
+	name = "RULE_HEARTS_OF_MOD_BETTER_AI"
+	group = "RULE_GROUP_HEARTS_OF_MOD"
+	option = {
+		name = ENABLED
+		text = "RULE_OPTION_ENABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_BETTER_AI_ENABLED_DESC"
+		allow_achievements = yes
+	}
+	default = {
+		name = DISABLED
+		text = "RULE_OPTION_DISABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_BETTER_AI_DISABLED_DESC"
+		allow_achievements = yes
+	}
+}
+
 RULE_ALLOW_AHISTORICAL = {
 	name = "RULE_ALLOW_AHISTORICAL"
 	group = "RULE_GROUP_HEARTS_OF_MOD"
