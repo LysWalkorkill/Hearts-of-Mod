@@ -99,7 +99,7 @@
     RULE_OPTION_HEARTS_OF_MOD_DISABLED_NATIONS_DISABLED_DESC:0 "相关国家不会被禁用，也不会获得 $MIN_AI_disabled$ 国家精神。"
     
     # 改进AI
-    RULE_HEARTS_OF_MOD_BETTER_AI:0 "改进AI"
+    RULE_HEARTS_OF_MOD_BETTER_AI:0 "通用改进AI"
     RULE_OPTION_HEARTS_OF_MOD_BETTER_AI_ENABLED_DESC:0 "改进AI的军事行为，尤其是师的编制与运用，以及坦克、飞机和舰船的设计。"
     RULE_OPTION_HEARTS_OF_MOD_BETTER_AI_DISABLED_DESC:0 "AI保留《钢铁雄心IV》原版的行为和军事设计。"
     RULE_HOM_GER_BETTER_AI:0 "@GER 德国 - 改进AI"
