@@ -89,6 +89,17 @@ on_actions = {
 						}
 						set_cosmetic_tag = DISABLED_NATION_CT
 					}
+					add_ideas = { JOR_british_subsidy JOR_hashem_cabinet }
+					if = {
+						limit = {
+							date > 1938.12.31
+						}
+						complete_national_focus = JOR_emirate_budget
+						complete_national_focus = JOR_peakes_arab_legion
+						complete_national_focus = JOR_emir_and_council
+						unlock_national_focus = JOR_palestine_crisis
+						complete_national_focus = JOR_abu_al_huda_cabinet
+					}
 				}
 			}
 		}

@@ -68,7 +68,7 @@ recruit_character = JOR_fuad_nassar
 recruit_character = JOR_ali_ahmad_al_hiyari
 recruit_character = JOR_radi_hassan_innab
 
-add_ideas = { JOR_british_subsidy JOR_hashem_cabinet }
+# add_ideas = { JOR_british_subsidy JOR_hashem_cabinet }
 
 1939.1.1 = {
 
@@ -76,12 +76,12 @@ add_ideas = { JOR_british_subsidy JOR_hashem_cabinet }
 	add_command_power = 100
 	
 	# Historical progress of the emirate by January 1939
-	complete_national_focus = JOR_emirate_budget
-	complete_national_focus = JOR_peakes_arab_legion
-	complete_national_focus = JOR_emir_and_council
-	unlock_national_focus = JOR_palestine_crisis
+	# complete_national_focus = JOR_emirate_budget
+	# complete_national_focus = JOR_peakes_arab_legion
+	# complete_national_focus = JOR_emir_and_council
+	# unlock_national_focus = JOR_palestine_crisis
 	add_stability = 0.04
-	complete_national_focus = JOR_abu_al_huda_cabinet
+	# complete_national_focus = JOR_abu_al_huda_cabinet
 
 	set_technology = {
 		tech_support = 1
