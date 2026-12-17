@@ -1,0 +1,63 @@
+on_actions = {
+	# ROOT is new controller, FROM is old controller, FROM.FROM is state ID.
+	on_state_control_changed = {
+		# Fuhrer Conquest
+		effect = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = hearts_of_mod_game_mode_fuhrer_conquest
+						option = ENABLED
+					}
+					ROOT = {
+						tag = GER
+						NOT = {
+							has_country_flag = fuhrer_lose
+						}
+					}
+					FROM.FROM = {
+						NOT = {
+							is_core_of = ROOT
+						}
+						NOT = {
+							has_state_flag = fuhrer_conquest
+						}
+					}
+				}
+				FROM.FROM = {
+					add_core_of = ROOT
+				}
+			}
+		}
+	}
+	# ROOT is capitulated country, FROM is winner.
+	on_capitulation = {
+		# Fuhrer Conquest
+		effect = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = hearts_of_mod_game_mode_fuhrer_conquest
+						option = ENABLED
+					}
+					ROOT = {
+						tag = GER
+						NOT = {
+							has_country_flag = fuhrer_lose
+						}
+					}
+				}
+				ROOT = {
+					set_country_flag = fuhrer_lose
+					every_core_state = {
+						limit = {
+							has_state_flag = fuhrer_conquest
+						}
+						remove_core_of = ROOT
+						add_claim_by = ROOT
+					}
+				}
+			}
+		}
+	}
+}

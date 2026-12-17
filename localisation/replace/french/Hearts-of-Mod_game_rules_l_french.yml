@@ -68,4 +68,44 @@
     RULE_HOM_BUL_BONUS_AI:0 "@BUL Bulgarie - Bonus & IA"
     RULE_HOM_RAJ_BONUS_AI:0 "@RAJ Raj britannique - Bonus & IA"
 
+    # Affichage des objectifs nationaux historiques et non historiques
+    RULE_ALLOW_AHISTORICAL:0 "Affichage des objectifs nationaux"
+    RULE_OPTION_HISTORICAL_ONLY:0 "Objectifs historiques uniquement"
+    RULE_ALLOW_HISTORICAL_ONLY_DESC:0 "Seuls les objectifs nationaux historiques sont affichés. Les objectifs non historiques sont masqués."
+    RULE_OPTION_AHISTORICAL_ENABLED:0 "Inclure les objectifs non historiques"
+    RULE_ALLOW_AHISTORICAL_ENABLED_DESC:0 "Les objectifs nationaux non historiques sont également affichés, en complément des objectifs historiques."
+
     
+    # Modes de jeu
+    # Modes de jeu
+    RULE_HEARTS_OF_MOD_GAME_MODE_FUHRER_CONQUEST:0 "@GER Conquête du Führer"
+    RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_FUHRER_CONQUEST_ENABLED_DESC:0 "Les États contrôlés par l'Allemagne deviennent automatiquement des cœurs nationaux."
+    RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_FUHRER_CONQUEST_DISABLED_DESC:0 "Les États contrôlés par l'Allemagne ne deviennent pas automatiquement des cœurs nationaux."
+    RULE_HEARTS_OF_MOD_GAME_MODE_BATTLE_ROYALE:0 "Battle Royale"
+    RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_BATTLE_ROYALE_ENABLED_DESC:0 "Modifie la carte et place les pays en guerre les uns contre les autres afin de conquérir le monde."
+    RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_BATTLE_ROYALE_DISABLED_DESC:0 "Désactive le mode Battle Royale et conserve le déroulement normal de la partie."
+    RULE_HEARTS_OF_MOD_GAME_MODE_DRAW:0 "Tirage"
+    RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_DRAW_ENABLED_DESC:0 "À intervalles réguliers, deux pays appartenant à des factions ennemies peuvent accéder à des décisions de tirage pour obtenir des récompenses."
+    RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_DRAW_DISABLED_DESC:0 "Désactive le système de tirages et ses décisions de récompense."
+
+# Nouveaux arbres de priorités nationales
+    RULE_HEARTS_OF_MOD_NEW_FOCUS_CUB:0 "@CUB Cuba - Nouvel arbre de priorité"
+    RULE_OPTION_HEARTS_OF_MOD_NEW_FOCUS_ENABLED_DESC:0 "Permet d'utiliser un nouvel arbre de priorités nationales pour le pays concerné."
+    RULE_OPTION_HEARTS_OF_MOD_NEW_FOCUS_DISABLED_DESC:0 "Le pays concerné conserve son arbre de priorités nationales habituel."
+    RULE_HEARTS_OF_MOD_NEW_FOCUS_UAE:0 "@UAE Émirats arabes unis - Nouvel arbre de priorité"
+    RULE_HEARTS_OF_MOD_NEW_FOCUS_TAH:0 "@TAH Tahiti - Nouvel arbre de priorité"
+
+    # Annexion de l'Irak
+    RULE_HEARTS_OF_MOD_ANNEX_IRAQ:0 "@ENG Royaume-Uni - Annexion de l'Irak"
+    RULE_OPTION_HEARTS_OF_MOD_ANNEX_IRAQ_ENABLED_DESC:0 "Le Royaume-Uni annexe l'Irak."
+    RULE_OPTION_HEARTS_OF_MOD_ANNEX_IRAQ_DISABLED_DESC:0 "Le Royaume-Uni n'annexe pas automatiquement l'Irak."
+
+    # Désactivation des nations
+    RULE_HEARTS_OF_MOD_DISABLED_NATIONS:0 "Désactivation des nations"
+    RULE_OPTION_HEARTS_OF_MOD_DISABLED_NATIONS_ENABLED_DESC:0 "Désactive les pays concernés en leur attribuant l'idée nationale $MIN_AI_disabled$."
+    RULE_OPTION_HEARTS_OF_MOD_DISABLED_NATIONS_DISABLED_DESC:0 "Les pays concernés ne sont pas désactivés et ne reçoivent pas l'idée nationale $MIN_AI_disabled$."
+    
+    # IA améliorée
+    RULE_HEARTS_OF_MOD_BETTER_AI:0 "IA améliorée"
+    RULE_OPTION_HEARTS_OF_MOD_BETTER_AI_ENABLED_DESC:0 "Améliore le comportement militaire de l'IA, notamment la conception et l'utilisation de ses divisions ainsi que de ses modèles de chars, d'avions et de navires."
+    RULE_OPTION_HEARTS_OF_MOD_BETTER_AI_DISABLED_DESC:0 "L'IA conserve son comportement et ses modèles militaires d'origine, tels que définis dans Hearts of Iron IV (version vanilla)."

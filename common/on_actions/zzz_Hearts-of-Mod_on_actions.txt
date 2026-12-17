@@ -55,7 +55,7 @@ on_actions = {
 				}
 			}
 		}
-		# Force pays de l'Axe de rester dans l'Axe si historique
+		# Force pays de la faction GER de rester dans leur faction si historique
 		effect = {
 			if = {
 				limit = {
@@ -80,18 +80,132 @@ on_actions = {
 				}
 			}
 		}
-	
-
+		# Force pays de la faction ENG de rester dans leur faction si historique
 		effect = {
 			if = {
-				limit = { country_exists = CUB }
-				CUB = {
-					recruit_character = CUB_liisa_sevrodona
+				limit = {
+					is_historical_focus_on = yes
+				}
+				every_country = {
+					limit = {
+						is_subject = no
+						is_in_faction_with = ENG
+					}
+					set_country_flag = force_ally_ENG
+					add_ai_strategy = {
+						type = alliance
+						id = ENG
+						value = 1000
+					}
+					add_ai_strategy = {
+						type = befriend
+						id = ENG		
+						value = 500
+					}
 				}
 			}
 		}
-	
-}
+		# Force pays de la faction USA de rester dans leur faction si historique
+		effect = {
+			if = {
+				limit = {
+					is_historical_focus_on = yes
+				}
+				every_country = {
+					limit = {
+						is_subject = no
+						is_in_faction_with = USA
+					}
+					set_country_flag = force_ally_USA
+					add_ai_strategy = {
+						type = alliance
+						id = USA
+						value = 1000
+					}
+					add_ai_strategy = {
+						type = befriend
+						id = USA		
+						value = 500
+					}
+				}
+			}
+		}
+		# Force pays de la faction CHI de rester dans leur faction si historique
+		effect = {
+			if = {
+				limit = {
+					is_historical_focus_on = yes
+				}
+				every_country = {
+					limit = {
+						is_subject = no
+						is_in_faction_with = CHI
+					}
+					set_country_flag = force_ally_CHI
+					add_ai_strategy = {
+						type = alliance
+						id = CHI
+						value = 1000
+					}
+					add_ai_strategy = {
+						type = befriend
+						id = CHI		
+						value = 500
+					}
+				}
+			}
+		}
+		# Force pays de la faction JAP de rester dans leur faction si historique
+		effect = {
+			if = {
+				limit = {
+					is_historical_focus_on = yes
+				}
+				every_country = {
+					limit = {
+						is_subject = no
+						is_in_faction_with = JAP
+					}
+					set_country_flag = force_ally_JAP
+					add_ai_strategy = {
+						type = alliance
+						id = JAP
+						value = 1000
+					}
+					add_ai_strategy = {
+						type = befriend
+						id = JAP		
+						value = 500
+					}
+				}
+			}
+		}
+		# Force pays de la faction SOV de rester dans leur faction si historique
+		effect = {
+			if = {
+				limit = {
+					is_historical_focus_on = yes
+				}
+				every_country = {
+					limit = {
+						is_subject = no
+						is_in_faction_with = SOV
+					}
+					set_country_flag = force_ally_SOV
+					add_ai_strategy = {
+						type = alliance
+						id = SOV
+						value = 1000
+					}
+					add_ai_strategy = {
+						type = befriend
+						id = SOV		
+						value = 500
+					}
+				}
+			}
+		}
+	}
 	on_daily = {
 		# Retire les effets si plus allié de GER
 		effect = {
@@ -115,6 +229,136 @@ on_actions = {
 				add_ai_strategy = {
 					type = befriend
 					id = GER		
+					value = -500
+				}
+			}
+		}
+		# Retire les effets si plus allié de ENG
+		effect = {
+			every_possible_country = {
+				limit = {
+					has_country_flag = force_ally_ENG
+					OR = {
+						has_capitulated = yes
+						exists = no
+						NOT = {
+							is_in_faction_with = ENG
+						}
+					}
+				}
+				clr_country_flag = force_ally_ENG
+				add_ai_strategy = {
+					type = alliance
+					id = ENG
+					value = -1000
+				}
+				add_ai_strategy = {
+					type = befriend
+					id = ENG		
+					value = -500
+				}
+			}
+		}
+		# Retire les effets si plus allié de USA
+		effect = {
+			every_possible_country = {
+				limit = {
+					has_country_flag = force_ally_USA
+					OR = {
+						has_capitulated = yes
+						exists = no
+						NOT = {
+							is_in_faction_with = USA
+						}
+					}
+				}
+				clr_country_flag = force_ally_USA
+				add_ai_strategy = {
+					type = alliance
+					id = USA
+					value = -1000
+				}
+				add_ai_strategy = {
+					type = befriend
+					id = USA		
+					value = -500
+				}
+			}
+		}
+		# Retire les effets si plus allié de CHI
+		effect = {
+			every_possible_country = {
+				limit = {
+					has_country_flag = force_ally_CHI
+					OR = {
+						has_capitulated = yes
+						exists = no
+						NOT = {
+							is_in_faction_with = CHI
+						}
+					}
+				}
+				clr_country_flag = force_ally_CHI
+				add_ai_strategy = {
+					type = alliance
+					id = CHI
+					value = -1000
+				}
+				add_ai_strategy = {
+					type = befriend
+					id = CHI		
+					value = -500
+				}
+			}
+		}
+		# Retire les effets si plus allié de JAP
+		effect = {
+			every_possible_country = {
+				limit = {
+					has_country_flag = force_ally_JAP
+					OR = {
+						has_capitulated = yes
+						exists = no
+						NOT = {
+							is_in_faction_with = JAP
+						}
+					}
+				}
+				clr_country_flag = force_ally_JAP
+				add_ai_strategy = {
+					type = alliance
+					id = JAP
+					value = -1000
+				}
+				add_ai_strategy = {
+					type = befriend
+					id = JAP		
+					value = -500
+				}
+			}
+		}
+		# Retire les effets si plus allié de SOV
+		effect = {
+			every_possible_country = {
+				limit = {
+					has_country_flag = force_ally_SOV
+					OR = {
+						has_capitulated = yes
+						exists = no
+						NOT = {
+							is_in_faction_with = SOV
+						}
+					}
+				}
+				clr_country_flag = force_ally_SOV
+				add_ai_strategy = {
+					type = alliance
+					id = SOV
+					value = -1000
+				}
+				add_ai_strategy = {
+					type = befriend
+					id = SOV		
 					value = -500
 				}
 			}

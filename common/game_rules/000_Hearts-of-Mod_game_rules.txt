@@ -35,13 +35,13 @@ hearts_of_mod_enable_true_conditionnal_surrender = {
 hearts_of_mod_auto_decisions_bonus = {
 	name = "RULE_HEARTS_OF_MOD_AUTO_DECISIONS_BONUS"
 	group = "RULE_GROUP_HEARTS_OF_MOD"
-	default = {
+	option = {
 		name = ENABLED
 		text = "RULE_OPTION_ENABLED"
 		desc = "RULE_OPTION_HEARTS_OF_MOD_AUTO_DECISIONS_BONUS_ENABLED_DESC"
 		allow_achievements = yes
 	}
-	option = {
+	default = {
 		name = DISABLED
 		text = "RULE_OPTION_DISABLED"
 		desc = "RULE_OPTION_HEARTS_OF_MOD_AUTO_DECISIONS_BONUS_DISABLED_DESC"
@@ -52,13 +52,13 @@ hearts_of_mod_auto_decisions_bonus = {
 hearts_of_mod_no_grind = {
 	name = "RULE_HEARTS_OF_MOD_NO_GRIND"
 	group = "RULE_GROUP_HEARTS_OF_MOD"
-	default = {
+	option = {
 		name = ENABLED
 		text = "RULE_OPTION_ENABLED"
 		desc = "RULE_OPTION_HEARTS_OF_MOD_NO_GRIND_ENABLED_DESC"
 		allow_achievements = yes
 	}
-	option = {
+	default = {
 		name = DISABLED
 		text = "RULE_OPTION_DISABLED"
 		desc = "RULE_OPTION_HEARTS_OF_MOD_NO_GRIND_DISABLED_DESC"
@@ -82,6 +82,180 @@ hearts_of_mod_vichy_france_ai = {
 		allow_achievements = yes
 	}
 }
+
+hearts_of_mod_annex_iraq = {
+	name = "RULE_HEARTS_OF_MOD_ANNEX_IRAQ"
+	group = "RULE_GROUP_HEARTS_OF_MOD"
+	default = {
+		name = ENABLED
+		text = "RULE_OPTION_ENABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_IRAQ_ENABLED_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = DISABLED
+		text = "RULE_OPTION_DISABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_IRAQ_DISABLED_DESC"
+		allow_achievements = yes
+	}
+}
+
+hearts_of_mod_disabled_nations = {
+	name = "RULE_HEARTS_OF_MOD_DISABLED_NATIONS"
+	group = "RULE_GROUP_HEARTS_OF_MOD"
+	default = {
+		name = ENABLED
+		text = "RULE_OPTION_ENABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_DISABLED_NATIONS_ENABLED_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = DISABLED
+		text = "RULE_OPTION_DISABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_DISABLED_NATIONS_DISABLED_DESC"
+		allow_achievements = yes
+	}
+}
+
+hearts_of_mod_better_ai = {
+	name = "RULE_HEARTS_OF_MOD_BETTER_AI"
+	group = "RULE_GROUP_HEARTS_OF_MOD"
+	option = {
+		name = ENABLED
+		text = "RULE_OPTION_ENABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_BETTER_AI_ENABLED_DESC"
+		allow_achievements = yes
+	}
+	default = {
+		name = DISABLED
+		text = "RULE_OPTION_DISABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_BETTER_AI_DISABLED_DESC"
+		allow_achievements = yes
+	}
+}
+
+RULE_ALLOW_AHISTORICAL = {
+	name = "RULE_ALLOW_AHISTORICAL"
+	group = "RULE_GROUP_HEARTS_OF_MOD"
+	icon = "GFX_take_over_faction_leadership"
+	default = {
+		name = "HISTORICAL_ONLY"
+		text = RULE_OPTION_HISTORICAL_ONLY
+		desc = "RULE_ALLOW_HISTORICAL_ONLY_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = "AHISTORICAL_ENABLED"
+		text = "RULE_OPTION_AHISTORICAL_ENABLED"
+		desc = "RULE_ALLOW_AHISTORICAL_ENABLED_DESC"
+		allow_achievements = yes
+	}
+}
+
+# NEW FOCUS
+hearts_of_mod_new_focus_cub = {
+	name = "RULE_HEARTS_OF_MOD_NEW_FOCUS_CUB"
+	group = "RULE_GROUP_HEARTS_OF_MOD"
+	option = {
+		name = ENABLED
+		text = "RULE_OPTION_ENABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_NEW_FOCUS_ENABLED_DESC"
+		allow_achievements = yes
+	}
+	default = {
+		name = DISABLED
+		text = "RULE_OPTION_DISABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_NEW_FOCUS_DISABLED_DESC"
+		allow_achievements = yes
+	}
+}
+
+hearts_of_mod_new_focus_uae = {
+	name = "RULE_HEARTS_OF_MOD_NEW_FOCUS_UAE"
+	group = "RULE_GROUP_HEARTS_OF_MOD"
+	option = {
+		name = ENABLED
+		text = "RULE_OPTION_ENABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_NEW_FOCUS_ENABLED_DESC"
+		allow_achievements = yes
+	}
+	default = {
+		name = DISABLED
+		text = "RULE_OPTION_DISABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_NEW_FOCUS_DISABLED_DESC"
+		allow_achievements = yes
+	}
+}
+
+hearts_of_mod_new_focus_tah = {
+	name = "RULE_HEARTS_OF_MOD_NEW_FOCUS_TAH"
+	group = "RULE_GROUP_HEARTS_OF_MOD"
+	option = {
+		name = ENABLED
+		text = "RULE_OPTION_ENABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_NEW_FOCUS_ENABLED_DESC"
+		allow_achievements = yes
+	}
+	default = {
+		name = DISABLED
+		text = "RULE_OPTION_DISABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_NEW_FOCUS_DISABLED_DESC"
+		allow_achievements = yes
+	}
+}
+
+# GAME MODES
+hearts_of_mod_game_mode_fuhrer_conquest = {
+	name = "RULE_HEARTS_OF_MOD_GAME_MODE_FUHRER_CONQUEST"
+	group = "RULE_GROUP_HEARTS_OF_MOD"
+	option = {
+		name = ENABLED
+		text = "RULE_OPTION_ENABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_FUHRER_CONQUEST_ENABLED_DESC"
+		allow_achievements = no
+	}
+	default = {
+		name = DISABLED
+		text = "RULE_OPTION_DISABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_FUHRER_CONQUEST_DISABLED_DESC"
+		allow_achievements = yes
+	}
+}
+
+hearts_of_mod_game_mode_battle_royale = {
+	name = "RULE_HEARTS_OF_MOD_GAME_MODE_BATTLE_ROYALE"
+	group = "RULE_GROUP_HEARTS_OF_MOD"
+	option = {
+		name = ENABLED
+		text = "RULE_OPTION_ENABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_BATTLE_ROYALE_ENABLED_DESC"
+		allow_achievements = no
+	}
+	default = {
+		name = DISABLED
+		text = "RULE_OPTION_DISABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_BATTLE_ROYALE_DISABLED_DESC"
+		allow_achievements = yes
+	}
+}
+
+hearts_of_mod_game_mode_draw = {
+	name = "RULE_HEARTS_OF_MOD_GAME_MODE_DRAW"
+	group = "RULE_GROUP_HEARTS_OF_MOD"
+	option = {
+		name = ENABLED
+		text = "RULE_OPTION_ENABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_DRAW_ENABLED_DESC"
+		allow_achievements = no
+	}
+	default = {
+		name = DISABLED
+		text = "RULE_OPTION_DISABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_DRAW_DISABLED_DESC"
+		allow_achievements = yes
+	}
+}
+
 
 # CUSTOM DIFFICULTY
 # --- GERMANY ---

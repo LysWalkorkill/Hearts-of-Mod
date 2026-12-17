@@ -8364,6 +8364,10 @@
 				}
 			}
 		}
+		will_lead_to_war_with = SPR
+		will_lead_to_war_with = SPA
+		will_lead_to_war_with = SPC
+		will_lead_to_war_with = SPD
 	}
 	focus = {
 		id = FRA_unite_the_crowns
@@ -8385,9 +8389,14 @@
 		available = {
 			if = {
 				limit = {
-					country_exists = SPB
+					any_country = {
+						original_tag = SPB
+						exists = yes
+					}
 				}
-				SPB = {
+				
+				any_country = {
+					original_tag = SPB
 					NOT = { has_war_with = SPA }
 					NOT = { has_war_with = SPC }
 					NOT = { has_war_with = SPD }
@@ -8395,15 +8404,32 @@
 						is_in_faction = no
 						is_in_faction_with = ROOT
 					}
-					NOT = {
-						has_war_with = ROOT
+					OR = {
+						NOT = {
+							has_war_with = ROOT
+						}
+						AND = {
+							has_war_with = ROOT
+							has_capitulated = yes
+						}
 					}
 				}
 			}
-			else = {
-				any_state = {
-					is_core_of = SPB
-					is_controlled_by = ROOT
+			any_state = {
+				custom_trigger_tooltip = {
+					tooltip = is_state_spain_tt
+					has_state_flag = is_state_spain
+				}
+				set_temp_variable = {
+					this_state = THIS
+				}
+				
+				CONTROLLER = {
+					OR = {
+						tag = ROOT
+						is_subject_of = ROOT
+					}
+					has_full_control_of_state = var:this_state
 				}
 			}
 			is_subject = no
@@ -8418,21 +8444,107 @@
 		available_if_capitulated = no
 
 		completion_reward = {
+			SPB = {
+				every_core_state = {
+					add_core_of = ROOT
+				}
+				if = {
+					limit = {
+						exists = yes
+						OR = {
+							is_in_faction_with = ROOT
+							is_subject_of = ROOT
+						}
+					}
+					ROOT = {
+						annex_country = { target = PREV transfer_troops = yes }
+					}
+				}
+			}
 			if = {
 				limit = {
-					country_exists = SPB
+					any_state = {
+						set_temp_variable = {
+							this_state = THIS
+						}
+						has_state_flag = is_state_spain
+						CONTROLLER = {
+							OR = {
+								tag = ROOT
+								is_subject_of = ROOT
+							}
+							has_full_control_of_state = var:this_state
+						}
+					}
 				}
-				annex_country = { target = SPB transfer_troops = yes }
+				every_state = {
+					limit = {
+						has_state_flag = is_state_spain
+					}
+					set_temp_variable = {
+						this_state = THIS
+					}
+					remove_claim_by = SPB
+					if = {
+						limit = {
+							CONTROLLER = {
+								OR = {
+									tag = ROOT
+									is_subject_of = ROOT
+								}
+								has_full_control_of_state = var:this_state
+							}
+						}
+						transfer_state_to = ROOT
+						add_core_of = ROOT
+					}
+					else_if = {
+						limit = {
+							NOT = {
+								country_exists = SPB
+							}
+						}
+						add_core_of = ROOT
+					}
+				}
+				add_stability = -0.1
+				if = {
+					limit = {
+						NOT = {
+							has_cosmetic_tag = EUR_UNIFIED
+						}
+					}
+					set_cosmetic_tag = FRANCO_SPAIN
+				}
 			}
-			every_state = {
+			if = {
 				limit = {
-					is_core_of = SPB
+					any_country = {
+						exists = yes
+						original_tag = SPB
+					}
 				}
-				add_core_of = ROOT
+				set_temp_variable = {
+					from_v = ROOT
+				}
+				every_other_country = {
+					limit = {
+						OR = {
+							original_tag = SPB
+						}
+					}
+					
+					THIS = {
+						country_event = {
+							id = useful-events-quarior-anschluss.1
+							hours = 6
+							random_hours = 4
+						}
+					}
+				}
 			}
-			add_stability = -0.1
-			set_cosmetic_tag = FRANCO_SPAIN
 		}
+		will_lead_to_war_with = SPB
 	}
 	focus = {
 		id = FRA_two_countries_two_crowns
@@ -8452,15 +8564,74 @@
 		}
 
 		available = {
+			if = {
+				limit = {
+					any_country = {
+						original_tag = SPB
+						exists = yes
+					}
+				}
+				
+				any_country = {
+					original_tag = SPB
+					NOT = { has_war_with = SPA }
+					NOT = { has_war_with = SPC }
+					NOT = { has_war_with = SPD }
+					OR = {
+						is_in_faction = no
+						is_in_faction_with = ROOT
+					}
+					OR = {
+						NOT = {
+							has_war_with = ROOT
+						}
+						AND = {
+							has_war_with = ROOT
+							has_capitulated = yes
+						}
+					}
+				}
+			}
+			any_state = {
+				custom_trigger_tooltip = {
+					tooltip = is_state_spain_tt
+					has_state_flag = is_state_spain
+				}
+				set_temp_variable = {
+					this_state = THIS
+				}
+				CONTROLLER = {
+					OR = {
+						tag = ROOT
+						tag = SPB
+						is_subject_of = ROOT
+					}
+					has_full_control_of_state = var:this_state
+				}
+			}
 			is_subject = no
-			country_exists = SPB
 			SPB = {
 				OR = {
+					exists = no
 					is_in_faction = no
 					is_in_faction_with = ROOT
 				}
 				NOT = {
 					has_war_with = ROOT
+				}
+			}
+			if = {
+				limit = {
+					SPB = {
+						exists = yes
+						NOT = {
+							is_subject_of = ROOT
+						}
+					}
+				}
+				OR = {
+					is_in_faction = no
+					is_faction_leader = yes
 				}
 			}
 		}
@@ -8474,22 +8645,58 @@
 		available_if_capitulated = no
 
 		completion_reward = {
+			set_rule = { can_create_factions = yes }
+			SPB = {
+				if = {
+					limit = {
+						exists = no
+					}
+					ROOT = { puppet = PREV }
+				}
+				every_state = {
+					limit = {
+						has_state_flag = is_state_spain
+					}
+					set_temp_variable = {
+						this_state = THIS
+					}
+					add_core_of = PREV
+					remove_claim_by = ROOT
+					if = {
+						limit = {
+							CONTROLLER = {
+								OR = {
+									tag = ROOT
+									tag = PREV.PREV
+									is_subject_of = ROOT
+								}
+								has_full_control_of_state = var:this_state
+							}
+						}
+						transfer_state_to = PREV
+					}
+				}
+			}
 			if = {
 				limit = {
 					is_in_faction = no
 				}
-				set_rule = { can_create_factions = yes }
-				create_faction = FRA_legitimist_faction
+				create_faction_from_template = {
+					template = faction_template_anti_communist
+					name = FRA_legitimist_faction
+					icon = GFX_faction_logo_generic_5 
+				}
 			}
 			if = {
 				limit = {
-					SPB = { is_in_faction = no }
+					is_faction_leader = yes
+					SPB = { 
+						is_in_faction = no
+					}
 				}
-				add_to_faction = SPB
+				country_event = { id = generic.5 days = 1 }
 			}
-			custom_effect_tooltip = generic_skip_one_line_tt
 			add_stability = 0.1
-			custom_effect_tooltip = generic_skip_one_line_tt
 			add_to_tech_sharing_group = FRA_legitimist_tech_sharing
 			SPB = { add_to_tech_sharing_group = FRA_legitimist_tech_sharing }
 		}

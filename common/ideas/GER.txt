@@ -4188,6 +4188,10 @@ ideas = {
 				always = no
 			}
 
+			available = {
+				always = no
+			}
+
 			removal_cost = -1
 
 			modifier = { #REMINDER to always update these if the dynamic modifier is altered!
@@ -4200,6 +4204,10 @@ ideas = {
 			picture = ger_mefo_bills 
 		
 			allowed = {
+				always = no
+			}
+
+			available = {
 				always = no
 			}
 
@@ -4218,6 +4226,10 @@ ideas = {
 				always = no
 			}
 
+			available = {
+				always = no
+			}
+
 			removal_cost = -1
 
 			modifier = { #REMINDER to always update these if the dynamic modifier is altered!
@@ -4231,6 +4243,10 @@ ideas = {
 			picture = GER_army
 		
 			allowed = {
+				always = no
+			}
+
+			available = {
 				always = no
 			}
 
@@ -4269,6 +4285,10 @@ ideas = {
 				always = no
 			}
 
+			available = {
+				always = no
+			}
+
 			removal_cost = -1
 
 			modifier = { #REMINDER to always update these if the dynamic modifier is altered!
@@ -4282,6 +4302,10 @@ ideas = {
 			picture = GER_autarky 
 		
 			allowed = {
+				always = no
+			}
+
+			available = {
 				always = no
 			}
 
@@ -5511,6 +5535,69 @@ ideas = {
 
 			traits = { armored_car_manufacturer }
 		}
+
+		GER_henschel_kassel_manufacturer = {
+
+			name = "GER_henschel_kassel_organization"
+
+			picture = GER_henschel_civilian
+			
+			allowed = {
+				original_tag = GER
+			}
+
+			# available = {
+			# 	controls_state = 55
+			# }
+
+			visible = {
+			}
+
+			research_bonus = {
+				train_tech = 0.15
+				support_tech = 0.07
+			}
+
+			equipment_bonus = {
+				train_equipment = {
+					build_cost_ic = -0.10
+					armor_value = 0.10
+					air_attack = 0.10
+					instant = yes
+				}
+			}
+
+			cost = 150
+
+			traits = { train_equipment_manufacturer }
+
+			ai_will_do = {
+				factor = 0
+			}
+		}
+
+		GER_focke_achgelis = {
+
+			name = "GER_focke_achgelis_organization"
+
+			picture = GER_focke_achgelis
+
+			allowed = {
+				original_tag = GER
+				has_dlc = "Gotterdammerung"
+			}
+
+			research_bonus = {
+				support_tech = 0.05
+				air_equipment = 0.05
+			}
+
+			traits = { helicopter_equipment_manufacturer }
+
+			ai_will_do = {
+				factor = 0
+			}
+		}
 	}
 
 	industrial_concern = {
@@ -5552,6 +5639,7 @@ ideas = {
 			allowed = {
 				original_tag = GER
 			}
+
 
 			visible = {
 				OR = {
@@ -5951,6 +6039,33 @@ ideas = {
 
 	
 	hidden_ideas = {
+
+		# The AI needs help with their supply
+		# "We'll be home before christmas"
+		GER_barbarossa_ai = {
+			name = GER_barbarossa
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = fascism
+			}
+
+			removal_cost = -1
+
+			picture = generic_acquire_tanks
+
+			modifier = {
+				supply_consumption_factor = -0.15
+			}
+
+			targeted_modifier = {
+				tag = SOV
+				attack_bonus_against = 0.10
+				breakthrough_bonus_against = 0.15
+			}
+		}
 
 		fascism_drift_ARG = {
 

@@ -68,4 +68,44 @@
     RULE_HOM_BUL_BONUS_AI:0 "@BUL Bulgaria - Bonuses & AI"
     RULE_HOM_RAJ_BONUS_AI:0 "@RAJ British Raj - Bonuses & AI"
 
+    # Historical and ahistorical national focus visibility
+    RULE_ALLOW_AHISTORICAL:0 "National Focus Visibility"
+    RULE_OPTION_HISTORICAL_ONLY:0 "Historical focuses only"
+    RULE_ALLOW_HISTORICAL_ONLY_DESC:0 "Only historical national focuses are shown. Ahistorical focuses are hidden."
+    RULE_OPTION_AHISTORICAL_ENABLED:0 "Include ahistorical focuses"
+    RULE_ALLOW_AHISTORICAL_ENABLED_DESC:0 "Ahistorical national focuses are shown alongside historical focuses."
+
     
+    # Game modes
+    # Game modes
+    RULE_HEARTS_OF_MOD_GAME_MODE_FUHRER_CONQUEST:0 "@GER Fuhrer's Conquest"
+    RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_FUHRER_CONQUEST_ENABLED_DESC:0 "States controlled by Germany automatically become core states."
+    RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_FUHRER_CONQUEST_DISABLED_DESC:0 "States controlled by Germany do not automatically become core states."
+    RULE_HEARTS_OF_MOD_GAME_MODE_BATTLE_ROYALE:0 "Battle Royale"
+    RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_BATTLE_ROYALE_ENABLED_DESC:0 "Changes the map and places countries at war with one another to conquer the world."
+    RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_BATTLE_ROYALE_DISABLED_DESC:0 "Disables Battle Royale mode and keeps the normal course of the game."
+    RULE_HEARTS_OF_MOD_GAME_MODE_DRAW:0 "Draw"
+    RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_DRAW_ENABLED_DESC:0 "At regular intervals, two countries belonging to enemy factions can access draw decisions to obtain rewards."
+    RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_DRAW_DISABLED_DESC:0 "Disables the draw system and its reward decisions."
+
+# New national focus trees
+    RULE_HEARTS_OF_MOD_NEW_FOCUS_CUB:0 "@CUB Cuba - New Focus Tree"
+    RULE_OPTION_HEARTS_OF_MOD_NEW_FOCUS_ENABLED_DESC:0 "Enables a new national focus tree for the country concerned."
+    RULE_OPTION_HEARTS_OF_MOD_NEW_FOCUS_DISABLED_DESC:0 "The country concerned keeps its usual national focus tree."
+    RULE_HEARTS_OF_MOD_NEW_FOCUS_UAE:0 "@UAE United Arab Emirates - New Focus Tree"
+    RULE_HEARTS_OF_MOD_NEW_FOCUS_TAH:0 "@TAH Tahiti - New Focus Tree"
+
+    # Annexation of Iraq
+    RULE_HEARTS_OF_MOD_ANNEX_IRAQ:0 "@ENG United Kingdom - Annexation of Iraq"
+    RULE_OPTION_HEARTS_OF_MOD_ANNEX_IRAQ_ENABLED_DESC:0 "The United Kingdom annexes Iraq."
+    RULE_OPTION_HEARTS_OF_MOD_ANNEX_IRAQ_DISABLED_DESC:0 "The United Kingdom does not automatically annex Iraq."
+
+    # Disabled nations
+    RULE_HEARTS_OF_MOD_DISABLED_NATIONS:0 "Disable nations"
+    RULE_OPTION_HEARTS_OF_MOD_DISABLED_NATIONS_ENABLED_DESC:0 "Disables the affected countries by assigning them the $MIN_AI_disabled$ national idea."
+    RULE_OPTION_HEARTS_OF_MOD_DISABLED_NATIONS_DISABLED_DESC:0 "The affected countries are not disabled and do not receive the $MIN_AI_disabled$ national idea."
+    
+    # Better AI
+    RULE_HEARTS_OF_MOD_BETTER_AI:0 "Improved AI"
+    RULE_OPTION_HEARTS_OF_MOD_BETTER_AI_ENABLED_DESC:0 "Improves the AI's military behavior, particularly the design and use of its divisions, tank designs, aircraft designs, and ships."
+    RULE_OPTION_HEARTS_OF_MOD_BETTER_AI_DISABLED_DESC:0 "The AI retains its original behavior and military designs as defined in Hearts of Iron IV (vanilla)."

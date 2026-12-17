@@ -7,3 +7,4 @@
   is_killed_NOT:0 "Isn't killed"
   is_stalked:0 "Is stalked"
   is_stalked_NOT:0 "Isn't stalked"
+  is_state_spain_tt:0 "Is a state of Spain"

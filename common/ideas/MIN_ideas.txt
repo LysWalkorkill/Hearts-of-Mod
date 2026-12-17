@@ -88,6 +88,49 @@ ideas = {
 				production_factory_efficiency_gain_factor = -1
 				production_factory_max_efficiency_factor = -1
 			}
+			on_add = {
+				if = {
+					limit = {
+						OR = {
+							has_focus_tree = generic_focus
+							has_focus_tree = ai_disabled_focus
+						}
+					}
+					set_cosmetic_tag = DISABLED_NATION_CT_GENERIC
+				}
+				else = {
+					set_cosmetic_tag = DISABLED_NATION_CT
+				}
+				if = {
+					limit = {
+						has_focus_tree = generic_focus
+					}
+					load_focus_tree = {
+						tree = ai_disabled_focus
+						keep_completed = yes
+					}
+				}
+			}
+			on_remove = {
+				if = {
+					limit = {
+						OR = {
+							has_cosmetic_tag = DISABLED_NATION_CT_GENERIC
+							has_cosmetic_tag = DISABLED_NATION_CT
+						}
+					}
+					drop_cosmetic_tag = yes
+				}
+				if = {
+					limit = {
+						has_focus_tree = ai_disabled_focus
+					}
+					load_focus_tree = {
+						tree = generic_focus
+						keep_completed = yes
+					}
+				}
+			}
 		}
 		MIN_minors_buildings_slots = {
 			picture = SOV_rebuild_the_savior_cathedral_ccp_sov_compatibility
