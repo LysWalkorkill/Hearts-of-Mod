@@ -1,0 +1,16 @@
+on_actions = {
+	on_assume_faction_leadership = {
+		effect = {
+			if = {
+				limit = { FROM = { has_country_flag = JOR_saadabad_registered_host } }
+				FROM = { clr_country_flag = JOR_saadabad_registered_host }
+				set_country_flag = JOR_saadabad_registered_host
+			}
+		}
+	}
+	on_leave_faction = {
+		effect = {
+			clr_country_flag = JOR_saadabad_registered_host
+		}
+	}
+}

@@ -94,6 +94,7 @@
     RULE_OPTION_HEARTS_OF_MOD_NEW_FOCUS_DISABLED_DESC:0 "The country concerned keeps its usual national focus tree."
     RULE_HEARTS_OF_MOD_NEW_FOCUS_UAE:0 "@UAE United Arab Emirates - New Focus Tree"
     RULE_HEARTS_OF_MOD_NEW_FOCUS_TAH:0 "@TAH Tahiti - New Focus Tree"
+    RULE_HEARTS_OF_MOD_NEW_FOCUS_JOR:0 "@JOR Jordan - New Focus Tree"
 
     # Annexation of Iraq
     RULE_HEARTS_OF_MOD_ANNEX_IRAQ:0 "@ENG United Kingdom - Annexation of Iraq"
@@ -106,6 +107,18 @@
     RULE_OPTION_HEARTS_OF_MOD_DISABLED_NATIONS_DISABLED_DESC:0 "The affected countries are not disabled and do not receive the $MIN_AI_disabled$ national idea."
     
     # Better AI
-    RULE_HEARTS_OF_MOD_BETTER_AI:0 "Improved AI"
+    RULE_HEARTS_OF_MOD_BETTER_AI:0 "Improved AI (Generic)"
     RULE_OPTION_HEARTS_OF_MOD_BETTER_AI_ENABLED_DESC:0 "Improves the AI's military behavior, particularly the design and use of its divisions, tank designs, aircraft designs, and ships."
     RULE_OPTION_HEARTS_OF_MOD_BETTER_AI_DISABLED_DESC:0 "The AI retains its original behavior and military designs as defined in Hearts of Iron IV (vanilla)."
+    RULE_HOM_GER_BETTER_AI:0 "@GER Germany - Improved AI"
+    RULE_HOM_SOV_BETTER_AI:0 "@SOV Soviet Union - Improved AI"
+    RULE_HOM_ENG_BETTER_AI:0 "@ENG United Kingdom - Improved AI"
+    RULE_HOM_FRA_BETTER_AI:0 "@FRA France - Improved AI"
+    RULE_HOM_ITA_BETTER_AI:0 "@ITA Italy - Improved AI"
+    RULE_HOM_JAP_BETTER_AI:0 "@JAP Japan - Improved AI"
+    RULE_HOM_USA_BETTER_AI:0 "@USA USA - Improved AI"
+    RULE_HOM_CAN_BETTER_AI:0 "@CAN Canada - Improved AI"
+    RULE_HOM_AST_BETTER_AI:0 "@AST Australia - Improved AI"
+    RULE_HOM_ROM_BETTER_AI:0 "@ROM Romania - Improved AI"
+    RULE_HOM_BUL_BETTER_AI:0 "@BUL Bulgaria - Improved AI"
+    RULE_HOM_RAJ_BETTER_AI:0 "@RAJ British Raj - Improved AI"

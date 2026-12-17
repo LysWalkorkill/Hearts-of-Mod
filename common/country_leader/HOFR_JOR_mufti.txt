@@ -1,0 +1,6 @@
+leader_traits = {
+	JOR_talal_continuity = { random = no stability_factor = 0.04 }
+	JOR_mufti_authoritarian = { random = no political_power_gain = 0.10 war_support_factor = 0.05 stability_factor = -0.03 }
+	JOR_administrator_of_the_emirate = { random = no political_power_gain = 0.10 }
+	JOR_regional_diplomat = { random = no trade_opinion_factor = 0.10 }
+}

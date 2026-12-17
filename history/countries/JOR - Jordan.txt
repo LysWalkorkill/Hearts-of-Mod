@@ -1,0 +1,118 @@
+capital = 455
+
+oob = "JOR_1936"
+
+# Starting tech
+set_technology = {
+	infantry_weapons = 1
+}
+
+IF = {
+	limit = {
+		has_dlc = "Battle for the Bosporus"
+	}
+	set_technology = { camelry = 1 }
+}
+
+if = {
+	limit = {
+		NOT = {
+			has_dlc = "No Step Back"
+		}
+	}
+	set_technology = { gwtank = 1 }
+}
+
+set_convoys = 5
+
+# TODO_GoE - Add DLC checks
+set_cosmetic_tag = JOR_emirate
+
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1936.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	democratic = 25
+	fascism = 20
+	communism = 5
+	neutrality = 50
+}
+
+recruit_character = JOR_abdullah_bin_al_hussein
+recruit_character = JOR_talal_bin_abdullah
+recruit_character = JOR_mohammed_amin_al_husseini
+recruit_character = JOR_ibrahim_hashem
+recruit_character = JOR_muhammad_subhi_abu_ghanimah
+recruit_character = JOR_najati_sidqi
+recruit_character = JOR_michael_jordan
+recruit_character = JOR_samir_al_rifai
+recruit_character = JOR_tawfik_abu_al_huda
+JOR_abdullah_bin_al_hussein = { add_country_leader_trait = JOR_hashemite_arbitrator }
+recruit_character = JOR_hashim_kheir
+recruit_character = JOR_saeed_al_mufti
+recruit_character = JOR_suleiman_al_nabulsi
+recruit_character = JOR_emile_touma
+recruit_character = JOR_tawfiq_tubi
+recruit_character = JOR_fawzi_al_qawuqji
+recruit_character = JOR_frederick_peake
+# Reserve characters receive their roles through focuses and events.
+recruit_character = JOR_john_bagot_glubb
+recruit_character = JOR_habis_al_majali
+recruit_character = JOR_abdullah_al_tal
+recruit_character = JOR_rida_al_rikabi
+recruit_character = JOR_fuad_nassar
+recruit_character = JOR_ali_ahmad_al_hiyari
+recruit_character = JOR_radi_hassan_innab
+
+# add_ideas = { JOR_british_subsidy JOR_hashem_cabinet }
+
+1939.1.1 = {
+
+	add_political_power = 1198
+	add_command_power = 100
+	
+	# Historical progress of the emirate by January 1939
+	# complete_national_focus = JOR_emirate_budget
+	# complete_national_focus = JOR_peakes_arab_legion
+	# complete_national_focus = JOR_emir_and_council
+	# unlock_national_focus = JOR_palestine_crisis
+	add_stability = 0.04
+	# complete_national_focus = JOR_abu_al_huda_cabinet
+
+	set_technology = {
+		tech_support = 1
+		tech_recon = 1
+		support_weapons = 1
+		gw_artillery = 1
+
+		#doctrines
+		#air_superiority = 1
+
+		#electronics
+		electronic_mechanical_engineering = 1
+		radio = 1
+		mechanical_computing = 1
+		computing_machine = 1
+
+		#industry
+		basic_machine_tools = 1
+		improved_machine_tools = 1
+		advanced_machine_tools = 1
+		construction1 = 1
+		construction2 = 1
+		dispersed_industry = 1
+		dispersed_industry2 = 1
+	}
+
+	set_grand_doctrine = grand_battleplan
+	set_grand_doctrine = new_fleet_in_being
+	set_grand_doctrine = new_strategic_destruction
+
+	complete_special_project = {
+		project = sp:sp_air_radar
+	}
+}

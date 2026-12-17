@@ -1,0 +1,89 @@
+JOR_good_neighbor_agreements = {
+	JOR_reopen_neighbor_dialogues = {
+		icon = GFX_decision_category_military_operation
+		allowed = { original_tag = JOR }
+		visible = { has_completed_focus = JOR_good_neighbor_policy }
+		available = {
+			OR = {
+				IRQ = { JOR_can_sign_neighbor_agreement = yes }
+				SYR = { JOR_can_sign_neighbor_agreement = yes }
+				LEB = { JOR_can_sign_neighbor_agreement = yes }
+				TUR = { JOR_can_sign_neighbor_agreement = yes }
+				SAU = { JOR_can_sign_neighbor_agreement = yes }
+				YEM = { JOR_can_sign_neighbor_agreement = yes }
+				OMA = { JOR_can_sign_neighbor_agreement = yes }
+				EGY = { JOR_can_sign_neighbor_agreement = yes }
+				PER = { JOR_can_sign_neighbor_agreement = yes }
+				AFG = { JOR_can_sign_neighbor_agreement = yes }
+			}
+		}
+		cost = 15
+		days_re_enable = 60
+		ai_will_do = { factor = 12 }
+		complete_effect = {
+			IRQ = { if = { limit = { JOR_can_sign_neighbor_agreement = yes } JOR_sign_neighbor_agreement = yes } }
+			SYR = { if = { limit = { JOR_can_sign_neighbor_agreement = yes } JOR_sign_neighbor_agreement = yes } }
+			LEB = { if = { limit = { JOR_can_sign_neighbor_agreement = yes } JOR_sign_neighbor_agreement = yes } }
+			TUR = { if = { limit = { JOR_can_sign_neighbor_agreement = yes } JOR_sign_neighbor_agreement = yes } }
+			SAU = { if = { limit = { JOR_can_sign_neighbor_agreement = yes } JOR_sign_neighbor_agreement = yes } }
+			YEM = { if = { limit = { JOR_can_sign_neighbor_agreement = yes } JOR_sign_neighbor_agreement = yes } }
+			OMA = { if = { limit = { JOR_can_sign_neighbor_agreement = yes } JOR_sign_neighbor_agreement = yes } }
+			EGY = { if = { limit = { JOR_can_sign_neighbor_agreement = yes } JOR_sign_neighbor_agreement = yes } }
+			PER = { if = { limit = { JOR_can_sign_neighbor_agreement = yes } JOR_sign_neighbor_agreement = yes } }
+			AFG = { if = { limit = { JOR_can_sign_neighbor_agreement = yes } JOR_sign_neighbor_agreement = yes } }
+		}
+	}
+
+	JOR_petition_league_of_nations = {
+		icon = GFX_decision_category_military_operation
+		allowed = { original_tag = JOR }
+		visible = { has_completed_focus = JOR_aden_arbitration }
+		available = {
+			country_exists = ENG
+			is_subject = no
+			NOT = { has_war_with = ENG }
+			NOT = { has_country_flag = JOR_aden_petition_pending }
+			JOR_aden_transfer_possible = yes
+		}
+		cost = 35
+		fire_only_once = yes
+		ai_will_do = { factor = 10 }
+		complete_effect = {
+			set_country_flag = JOR_aden_petition_pending
+			ENG = { country_event = { id = hofr_jor_diplomacy.1 } }
+		}
+	}
+
+	JOR_petition_united_nations = {
+		icon = GFX_decision_category_military_operation
+		allowed = { original_tag = JOR }
+		visible = { has_completed_focus = JOR_aden_arbitration }
+		available = {
+			country_exists = ENG
+			is_subject = no
+			NOT = { has_war_with = ENG }
+			NOT = { has_country_flag = JOR_aden_petition_pending }
+			JOR_aden_transfer_possible = yes
+			count_triggers = {
+				amount = 3
+				IRQ = { JOR_has_neighbor_agreement = yes }
+				SYR = { JOR_has_neighbor_agreement = yes }
+				LEB = { JOR_has_neighbor_agreement = yes }
+				TUR = { JOR_has_neighbor_agreement = yes }
+				SAU = { JOR_has_neighbor_agreement = yes }
+				YEM = { JOR_has_neighbor_agreement = yes }
+				OMA = { JOR_has_neighbor_agreement = yes }
+				EGY = { JOR_has_neighbor_agreement = yes }
+				PER = { JOR_has_neighbor_agreement = yes }
+				AFG = { JOR_has_neighbor_agreement = yes }
+			}
+		}
+		cost = 60
+		fire_only_once = yes
+		ai_will_do = { factor = 10 }
+		complete_effect = {
+			set_country_flag = JOR_aden_petition_pending
+			ENG = { country_event = { id = hofr_jor_diplomacy.2 } }
+		}
+	}
+}

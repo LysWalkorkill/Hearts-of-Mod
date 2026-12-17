@@ -1,0 +1,90 @@
+JOR_decolonization_agenda = {
+	JOR_decolonize_middle_east = {
+		icon = GFX_decision_category_military_operation
+		allowed = { original_tag = JOR }
+		targets = { ENG FRA VIC ITA BEL POR SPR HOL SAF GER JAP }
+		target_root_trigger = { has_completed_focus = JOR_rikabi_levant }
+		target_trigger = {
+			FROM = {
+				exists = yes
+				OR = {
+					JOR_can_decolonize_country_pal = yes
+					JOR_can_decolonize_country_syr = yes
+					JOR_can_decolonize_country_leb = yes
+					JOR_can_decolonize_country_irq = yes
+					JOR_can_decolonize_country_kuw = yes
+					JOR_can_decolonize_country_bhr = yes
+					JOR_can_decolonize_country_qat = yes
+					JOR_can_decolonize_country_uae = yes
+					JOR_can_decolonize_country_oma = yes
+					JOR_can_decolonize_country_yem = yes
+				}
+			}
+		}
+		visible = { has_completed_focus = JOR_rikabi_levant }
+		available = {
+			is_subject = no
+			NOT = { has_war_with = FROM }
+			FROM = { NOT = { has_country_flag = JOR_middle_east_decolonization_pending } }
+		}
+		cost = 50
+		days_re_enable = 120
+		ai_will_do = { factor = 6 }
+		complete_effect = {
+			FROM = {
+				set_country_flag = { flag = JOR_middle_east_decolonization_pending days = 30 }
+				country_event = { id = hofr_jor_rikabi.10 }
+			}
+		}
+	}
+
+	JOR_decolonize_africa = {
+		icon = GFX_decision_category_military_operation
+		allowed = { original_tag = JOR }
+		targets = { ENG FRA VIC ITA BEL POR SPR HOL SAF GER JAP }
+		target_root_trigger = { has_completed_focus = JOR_rikabi_africa }
+		target_trigger = {
+			FROM = {
+				exists = yes
+				OR = {
+					JOR_can_decolonize_country_egy = yes
+					JOR_can_decolonize_country_sud = yes
+					JOR_can_decolonize_country_lba = yes
+					JOR_can_decolonize_country_tun = yes
+					JOR_can_decolonize_country_alg = yes
+					JOR_can_decolonize_country_mor = yes
+					JOR_can_decolonize_country_eth = yes
+					JOR_can_decolonize_country_eri = yes
+					JOR_can_decolonize_country_som = yes
+					JOR_can_decolonize_country_ken = yes
+					JOR_can_decolonize_country_uga = yes
+					JOR_can_decolonize_country_tzn = yes
+					JOR_can_decolonize_country_cog = yes
+					JOR_can_decolonize_country_ang = yes
+					JOR_can_decolonize_country_mzb = yes
+					JOR_can_decolonize_country_zam = yes
+					JOR_can_decolonize_country_zim = yes
+					JOR_can_decolonize_country_mad = yes
+					JOR_can_decolonize_country_nga = yes
+					JOR_can_decolonize_country_gha = yes
+					JOR_can_decolonize_country_sen = yes
+				}
+			}
+		}
+		visible = { has_completed_focus = JOR_rikabi_africa }
+		available = {
+			is_subject = no
+			NOT = { has_war_with = FROM }
+			FROM = { NOT = { has_country_flag = JOR_africa_decolonization_pending } }
+		}
+		cost = 50
+		days_re_enable = 120
+		ai_will_do = { factor = 6 }
+		complete_effect = {
+			FROM = {
+				set_country_flag = { flag = JOR_africa_decolonization_pending days = 30 }
+				country_event = { id = hofr_jor_rikabi.11 }
+			}
+		}
+	}
+}

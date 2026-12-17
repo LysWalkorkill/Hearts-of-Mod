@@ -87,6 +87,7 @@
     RULE_OPTION_HEARTS_OF_MOD_NEW_FOCUS_DISABLED_DESC:0 "相关国家保留其原有的国家焦点树。"
     RULE_HEARTS_OF_MOD_NEW_FOCUS_UAE:0 "@UAE 阿联酋 - 新国家焦点树"
     RULE_HEARTS_OF_MOD_NEW_FOCUS_TAH:0 "@TAH 大溪地 - 新国家焦点树"
+    RULE_HEARTS_OF_MOD_NEW_FOCUS_JOR:0 "@JOR 约旦 - 新国家焦点树"
 
     # 吞并伊拉克
     RULE_HEARTS_OF_MOD_ANNEX_IRAQ:0 "@ENG 英国 - 吞并伊拉克"
@@ -99,6 +100,18 @@
     RULE_OPTION_HEARTS_OF_MOD_DISABLED_NATIONS_DISABLED_DESC:0 "相关国家不会被禁用，也不会获得 $MIN_AI_disabled$ 国家精神。"
     
     # 改进AI
-    RULE_HEARTS_OF_MOD_BETTER_AI:0 "改进AI"
+    RULE_HEARTS_OF_MOD_BETTER_AI:0 "通用改进AI"
     RULE_OPTION_HEARTS_OF_MOD_BETTER_AI_ENABLED_DESC:0 "改进AI的军事行为，尤其是师的编制与运用，以及坦克、飞机和舰船的设计。"
     RULE_OPTION_HEARTS_OF_MOD_BETTER_AI_DISABLED_DESC:0 "AI保留《钢铁雄心IV》原版的行为和军事设计。"
+    RULE_HOM_GER_BETTER_AI:0 "@GER 德国 - 改进AI"
+    RULE_HOM_SOV_BETTER_AI:0 "@SOV 苏联 - 改进AI"
+    RULE_HOM_ENG_BETTER_AI:0 "@ENG 英国 - 改进AI"
+    RULE_HOM_FRA_BETTER_AI:0 "@FRA 法国 - 改进AI"
+    RULE_HOM_ITA_BETTER_AI:0 "@ITA 意大利 - 改进AI"
+    RULE_HOM_JAP_BETTER_AI:0 "@JAP 日本 - 改进AI"
+    RULE_HOM_USA_BETTER_AI:0 "@USA 美国 - 改进AI"
+    RULE_HOM_CAN_BETTER_AI:0 "@CAN 加拿大 - 改进AI"
+    RULE_HOM_AST_BETTER_AI:0 "@AST 澳大利亚 - 改进AI"
+    RULE_HOM_ROM_BETTER_AI:0 "@ROM 罗马尼亚 - 改进AI"
+    RULE_HOM_BUL_BETTER_AI:0 "@BUL 保加利亚 - 改进AI"
+    RULE_HOM_RAJ_BETTER_AI:0 "@RAJ 英属印度 - 改进AI"

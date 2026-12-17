@@ -1,0 +1,96 @@
+spriteTypes = {
+	SpriteType = {
+		name = "GFX_portrait_JOR_Ibrahim_Hashem_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/JOR/Portrait_JOR_Ibrahim_Hashem.png"
+	}
+
+	SpriteType = {
+		name = "GFX_portrait_JOR_Michael_Jordan_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/JOR/Portrait_JOR_Michael_Jordan.png"
+	}
+
+	SpriteType = {
+		name = "GFX_portrait_JOR_Muhammad_Subhi_Abu_Ghanimah_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/JOR/Portrait_JOR_Muhammad_Subhi_Abu_Ghanimah.png"
+	}
+
+	SpriteType = {
+		name = "GFX_portrait_JOR_Najati_Sidqi_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/JOR/Portrait_JOR_Najati_Sidqi.png"
+	}
+
+	SpriteType = {
+		name = "GFX_portrait_JOR_Samir_Al_Rifai_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/JOR/Portrait_JOR_Samir_Al_Rifai.png"
+	}
+
+	SpriteType = {
+		name = "GFX_portrait_JOR_Tawfik_Abu_Al_Huda_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/JOR/Portrait_JOR_Tawfik_Abu_Al_Huda.png"
+	}
+
+	SpriteType = {
+		name = "GFX_portrait_JOR_Fuad_Nassar_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/JOR/Portrait_JOR_Fuad_Nassar.png"
+	}
+	
+	SpriteType = {
+		name = "GFX_Portrait_JOR_Frederick_Peake_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/JOR/Portrait_JOR_Frederick_Peake.png"
+	}
+	
+	SpriteType = {
+		name = "GFX_Portrait_JOR_John_Bagot_Glubb_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/JOR/Portrait_JOR_John_Bagot_Glubb.png"
+	}
+	
+	SpriteType = {
+		name = "GFX_Portrait_JOR_Hashim_Kheir_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/JOR/Portrait_JOR_Hashim_Kheir.png"
+	}
+	
+	SpriteType = {
+		name = "GFX_Portrait_JOR_Rida_al_Rikabi_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/JOR/Portrait_JOR_Rida_al_Rikabi.png"
+	}
+	
+	SpriteType = {
+		name = "GFX_Portrait_JOR_Radi_Hassan_Innab_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/JOR/Portrait_JOR_Radi_Hassan_Innab.png"
+	}
+	
+	SpriteType = {
+		name = "GFX_Portrait_JOR_Habis_al_Majali_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/JOR/Portrait_JOR_Habis_al_Majali.png"
+	}
+	
+	SpriteType = {
+		name = "GFX_Portrait_JOR_Abdullah_al_Tal_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/JOR/Portrait_JOR_Abdullah_al_Tal.png"
+	}
+	
+	SpriteType = {
+		name = "GFX_Portrait_JOR_Ali_Ahmad_al_Hiyari_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/JOR/Portrait_JOR_Ali_Ahmad_al_Hiyari.png"
+	}
+
+	SpriteType = {
+		name = "GFX_portrait_JOR_Talal_of_Jordany_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/JOR/Portrait_JOR_Talal_of_Jordany.png"
+	}
+
+	SpriteType = {
+		name = "GFX_portrait_JOR_Talal_of_Jordany_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/JOR/Portrait_JOR_Talal_of_Jordany_small.png"
+	}
+
+	SpriteType = {
+		name = "GFX_portrait_JOR_Mohammed_Amin_al_Husseini_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/JOR/Portrait_JOR_Mohammed_Amin_al_Husseini.png"
+	}
+
+	SpriteType = {
+		name = "GFX_portrait_JOR_Mohammed_Amin_al_Husseini_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/JOR/Portrait_JOR_Mohammed_Amin_al_Husseini_small.png"
+	}
+}

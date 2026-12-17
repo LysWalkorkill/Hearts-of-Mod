@@ -1,0 +1,5 @@
+opinion_modifiers = {
+	JOR_levantine_trade = { value = 15 years = 5 }
+	JOR_british_cooperation = { value = 25 years = 8 }
+	JOR_arab_league_ties = { value = 25 }
+}

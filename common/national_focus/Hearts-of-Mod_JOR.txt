@@ -1,0 +1,2503 @@
+focus_tree = {
+	id = HOFR_JOR_historical_focus
+	country = {
+		factor = 0
+	}
+	default = no
+	reset_on_civilwar = no
+	continuous_focus_position = { x = 35 y = 720 }
+	initial_show_position = { focus = JOR_glubb_command }
+
+	# Industry
+	focus = {
+		id = JOR_emirate_budget
+		icon = GFX_focus_generic_currency_reforms
+		x = 14
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 7 }
+		completion_reward = {
+			add_political_power = 50
+			if = {
+				limit = { has_idea = JOR_british_subsidy }
+				swap_ideas = { remove_idea = JOR_british_subsidy add_idea = JOR_revised_british_subsidy }
+			}
+		}
+	}
+
+	focus = {
+		id = JOR_russeifa_phosphates
+		icon = GFX_focus_generic_mining_industry
+		prerequisite = { focus = JOR_emirate_budget }
+		x = 12
+		y = 1
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		cancel_if_invalid = yes
+		available = {
+			owns_state = 455
+			has_full_control_of_state = 455
+		}
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_tech_bonus = { name = JOR_russeifa_phosphates bonus = 0.5 uses = 1 category = industry }
+			455 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = JOR_hejaz_railway
+		icon = GFX_focus_generic_railroad
+		prerequisite = { focus = JOR_emirate_budget }
+		x = 14
+		y = 1
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		cancel_if_invalid = yes
+		available = {
+			owns_state = 455
+			has_full_control_of_state = 455
+		}
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			if = {
+				limit = {
+					can_build_railway = {
+						build_only_on_allied = yes
+						start_province = 11976
+						target_province = 7151
+					}
+				}
+				build_railway = {
+					level = 2
+					build_only_on_allied = yes
+					start_province = 11976
+					target_province = 7151
+				}
+			}
+			add_equipment_to_stockpile = { type = train_equipment_1 amount = 5 }
+		}
+	}
+
+	focus = {
+		id = JOR_northern_granaries
+		icon = GFX_focus_generic_farmland
+		prerequisite = { focus = JOR_emirate_budget }
+		x = 16
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		cancel_if_invalid = yes
+		available = {
+			owns_state = 455
+			has_full_control_of_state = 455
+		}
+		ai_will_do = { factor = 4 }
+		completion_reward = {
+			455 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+			}
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = JOR_amman_zarqa_workshops
+		icon = GFX_goal_generic_construct_mil_factory
+		prerequisite = { focus = JOR_russeifa_phosphates }
+		prerequisite = { focus = JOR_hejaz_railway }
+		x = 13
+		y = 2
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		cancel_if_invalid = yes
+		available = {
+			owns_state = 455
+			has_full_control_of_state = 455
+		}
+		ai_will_do = { factor = 7 }
+		completion_reward = {
+			add_tech_bonus = { name = JOR_amman_zarqa_workshops bonus = 0.5 uses = 1 category = electronics }
+			455 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 30 }
+		}
+	}
+
+	focus = {
+		id = JOR_levantine_markets
+		icon = GFX_goal_generic_trade
+		prerequisite = { focus = JOR_amman_zarqa_workshops }
+		prerequisite = { focus = JOR_northern_granaries }
+		x = 15
+		y = 3
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		cancel_if_invalid = yes
+		available = {
+			owns_state = 455
+			has_full_control_of_state = 455
+		}
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			455 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			every_other_country = {
+				limit = {
+					is_neighbor_of = ROOT
+					NOT = { has_war_with = ROOT }
+				}
+				add_opinion_modifier = { target = ROOT modifier = JOR_levantine_trade }
+				ROOT = { add_opinion_modifier = { target = PREV modifier = JOR_levantine_trade } }
+			}
+		}
+	}
+
+	# Arab Legion
+	focus = {
+		id = JOR_peakes_arab_legion
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 20
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			army_experience = 10
+			add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 250 }
+			add_ideas = JOR_peake_legion
+		}
+	}
+
+	focus = {
+		id = JOR_desert_patrols
+		icon = GFX_focus_generic_camel_corps
+		prerequisite = { focus = JOR_peakes_arab_legion }
+		x = 19
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		cancel_if_invalid = yes
+		available = {
+			owns_state = 455
+			has_full_control_of_state = 455
+		}
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			if = {
+				limit = { has_dlc = "Battle for the Bosporus" }
+				set_technology = { camelry = 1 }
+				load_oob = "JOR_desert_patrols_camel"
+			}
+			else = {
+				load_oob = "JOR_desert_patrols_cavalry"
+			}
+		}
+	}
+
+	focus = {
+		id = JOR_glubb_command
+		icon = GFX_goal_generic_army_doctrines
+		prerequisite = { focus = JOR_peakes_arab_legion }
+		x = 21
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 17 }
+		completion_reward = {
+			if = {
+				limit = { NOT = { any_army_leader = { is_character = JOR_john_bagot_glubb } } }
+				add_corps_commander_role = {
+					character = JOR_john_bagot_glubb
+					traits = { desert_fox }
+					skill = 3
+					attack_skill = 2
+					defense_skill = 2
+					planning_skill = 3
+					logistics_skill = 3
+				}
+			}
+			swap_ideas = { remove_idea = JOR_peake_legion add_idea = JOR_glubb_legion }
+			country_event = { id = hofr_jor.3 }
+			custom_effect_tooltip = JOR_enable_glubb_chief_tt
+		}
+	}
+
+	focus = {
+		id = JOR_motorized_squadrons
+		icon = GFX_goal_generic_army_motorized
+		prerequisite = { focus = JOR_glubb_command }
+		prerequisite = { focus = JOR_amman_zarqa_workshops }
+		x = 19
+		y = 3
+		cost = 7
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		available = {
+			country_exists = ENG
+			NOT = { has_war_with = ENG }
+		}
+		ai_will_do = { factor = 7 }
+		completion_reward = {
+			add_tech_bonus = { name = JOR_motorized_squadrons bonus = 0.5 uses = 1 category = motorized_equipment }
+			set_technology = { motorised_infantry = 1 }
+			add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 100 producer = ENG }
+			if = {
+				limit = { has_dlc = "La Resistance" }
+				set_technology = { armored_car1 = 1 }
+				add_equipment_to_stockpile = { type = gw_armored_car_equipment amount = 30 producer = ENG }
+				division_template = {
+					name = "Escadrons motorises de la Legion"
+					regiments = {
+						motorized = { x = 0 y = 0 }
+						motorized = { x = 0 y = 1 }
+						armored_car = { x = 1 y = 0 }
+					}
+				}
+			}
+			else = {
+				division_template = {
+					name = "Escadrons motorises de la Legion"
+					regiments = {
+						motorized = { x = 0 y = 0 }
+						motorized = { x = 0 y = 1 }
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = JOR_serve_with_britain
+		icon = GFX_goal_generic_military_deal
+		prerequisite = { focus = JOR_glubb_command }
+		prerequisite = { focus = JOR_back_london }
+		x = 22
+		y = 4
+		cost = 5
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		available = {
+			country_exists = ENG
+			NOT = { has_war_with = ENG }
+		}
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			army_experience = 10
+			custom_effect_tooltip = JOR_unlock_cooperation_tt
+		}
+	}
+
+	focus = {
+		id = JOR_legion_cadres
+		icon = GFX_focus_generic_manpower
+		prerequisite = { focus = JOR_serve_with_britain }
+		x = 21
+		y = 5
+		cost = 7
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			army_experience = 15
+			swap_ideas = { remove_idea = JOR_glubb_legion add_idea = JOR_professional_legion }
+			add_doctrine_cost_reduction = { name = JOR_legion_cadres cost_reduction = 0.25 uses = 1 category = land_doctrine }
+		}
+	}
+
+	# Government and diplomacy
+	focus = {
+		id = JOR_emir_and_council
+		icon = GFX_focus_generic_court
+		x = 32
+		y = 0
+		cost = 5
+		mutually_exclusive = { focus = JOR_independentist_bloc focus = JOR_workers_committees focus = JOR_nationalist_directorate focus = JOR_rikabi_veterans }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			NOT = { has_country_flag = JOR_mufti_branch_committed }
+			has_government = neutrality
+		}
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_stability = 0.04
+		}
+	}
+
+	focus = {
+		id = JOR_palestine_crisis
+		icon = GFX_goal_generic_political_pressure
+		x = 24
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			country_event = { id = hofr_jor.1 }
+		}
+	}
+
+	focus = {
+		id = JOR_rikabi_cabinet
+		icon = GFX_focus_generic_improve_the_administration
+		x = 30
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 7 modifier = { factor = 0 is_historical_focus_on = yes } }
+		prerequisite = { focus = JOR_emir_and_council }
+		available = { JOR_can_appoint_rikabi_prime_minister = yes }
+		completion_reward = {
+			JOR_clear_active_cabinet = yes
+			add_ideas = JOR_rikabi_cabinet_idea
+		}
+	}
+
+	focus = {
+		id = JOR_abu_al_huda_cabinet
+		icon = GFX_focus_generic_improve_the_administration_2
+		prerequisite = { focus = JOR_emir_and_council focus = JOR_independentist_bloc }
+		x = 33
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			NOT = { has_country_flag = JOR_mufti_branch_committed }
+			OR = { has_government = neutrality has_government = democratic }
+			NOT = { has_completed_focus = JOR_rikabi_veterans }
+		}
+		ai_will_do = { factor = 19 }
+		completion_reward = {
+			JOR_select_abu_cabinet = yes
+			if = {
+				limit = { country_exists = ENG }
+				add_opinion_modifier = { target = ENG modifier = JOR_british_cooperation }
+				ENG = { add_opinion_modifier = { target = ROOT modifier = JOR_british_cooperation } }
+			}
+		}
+	}
+
+	focus = {
+		id = JOR_back_london
+		mutually_exclusive = { focus = JOR_independentist_bloc focus = JOR_workers_committees focus = JOR_nationalist_directorate focus = JOR_preserve_neutrality focus = JOR_rikabi_veterans }
+		icon = GFX_focus_generic_british_trade
+		prerequisite = { focus = JOR_abu_al_huda_cabinet }
+		x = 31
+		y = 2
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			NOT = { has_country_flag = JOR_mufti_branch_committed }
+			has_government = neutrality
+			ENG = { exists = yes has_war = yes }
+			NOT = { has_war_with = ENG }
+		}
+		ai_will_do = { factor = 24 }
+		completion_reward = {
+			add_war_support = 0.05
+			add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 500 producer = ENG }
+			country_event = { id = hofr_jor.2 }
+		}
+	}
+
+	focus = {
+		id = JOR_alexandria_protocol
+		icon = GFX_focus_generic_diplomatic_treaty
+		prerequisite = { focus = JOR_abu_al_huda_cabinet }
+		x = 34
+		y = 2
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			NOT = { has_country_flag = JOR_mufti_branch_committed }
+			has_government = neutrality
+			has_completed_focus = JOR_emir_and_council
+			NOT = { has_completed_focus = JOR_rikabi_veterans }
+		}
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			country_event = { id = hofr_jor.4 }
+		}
+	}
+
+	focus = {
+		id = JOR_found_arab_league
+		icon = GFX_goal_generic_major_alliance
+		prerequisite = { focus = JOR_alexandria_protocol }
+		x = 34
+		y = 3
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			NOT = { has_country_flag = JOR_mufti_branch_committed }
+			has_government = neutrality
+			NOT = { has_completed_focus = JOR_rikabi_veterans }
+		}
+		ai_will_do = { factor = 25 }
+		completion_reward = {
+			add_political_power = 50
+			country_event = { id = hofr_jor.5 }
+		}
+	}
+
+	focus = {
+		id = JOR_prepare_london_treaty
+		icon = GFX_focus_generic_treaty
+		prerequisite = { focus = JOR_found_arab_league }
+		prerequisite = { focus = JOR_back_london focus = JOR_preserve_neutrality }
+		x = 33
+		y = 4
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			NOT = { has_country_flag = JOR_mufti_branch_committed }
+			has_government = neutrality
+			country_exists = ENG
+			NOT = { has_war_with = ENG }
+			OR = { is_subject = no is_subject_of = ENG }
+		}
+		ai_will_do = { factor = 30 }
+		completion_reward = {
+			country_event = { id = hofr_jor.6 }
+			custom_effect_tooltip = JOR_london_treaty_tt
+		}
+	}
+
+	focus = {
+		id = JOR_independentist_bloc
+		icon = GFX_goal_generic_national_unity
+		x = 40
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		mutually_exclusive = { focus = JOR_back_london focus = JOR_workers_committees focus = JOR_nationalist_directorate focus = JOR_preserve_neutrality focus = JOR_rikabi_veterans focus = JOR_emir_and_council focus = JOR_abdullah_assassination }
+		available = {
+			has_government = neutrality
+		}
+		ai_will_do = { factor = 3 modifier = { factor = 0 is_historical_focus_on = yes } }
+		completion_reward = {
+			add_popularity = { ideology = democratic popularity = 0.10 }
+			add_political_power = 35
+		}
+	}
+
+	focus = {
+		id = JOR_constituent_assembly
+		icon = GFX_focus_generic_universal_suffrage
+		x = 40
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = JOR_independentist_bloc }
+		available = {
+			has_government = neutrality
+		}
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_stability = 0.03
+			add_popularity = { ideology = democratic popularity = 0.10 }
+		}
+	}
+
+	focus = {
+		id = JOR_elect_hashem
+		icon = GFX_focus_generic_election
+		x = 40
+		y = 2
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = JOR_constituent_assembly }
+		available = {
+			has_government = neutrality
+		}
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			set_country_flag = JOR_break_with_allies
+			JOR_leave_allies = yes
+			JOR_end_emirate_administration = yes
+			set_politics = { ruling_party = democratic elections_allowed = yes }
+			promote_character = { character = JOR_ibrahim_hashem ideology = conservatism }
+			add_ideas = JOR_independence_charter
+			if = {
+				limit = { is_subject = yes }
+				OVERLORD = { country_event = { id = hofr_jor_expansion.1 } }
+			}
+			else = { add_stability = 0.03 }
+		}
+	}
+
+	focus = {
+		id = JOR_federal_congress
+		icon = GFX_focus_generic_freedom_council
+		x = 40
+		y = 4
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = JOR_constitutional_crown focus = JOR_parliamentary_republic }
+		available = {
+			has_government = democratic
+			is_subject = no
+		}
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.04
+		}
+	}
+
+	focus = {
+		id = JOR_elect_hashim_kheir
+		icon = GFX_focus_ITA_democratic_leadership
+		x = 42
+		y = 4
+		cost = 5
+		prerequisite = { focus = JOR_constitutional_crown focus = JOR_parliamentary_republic }
+		available = { has_government = democratic }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_country_leader_role = { character = JOR_hashim_kheir promote_leader = yes country_leader = { ideology = conservatism } }
+		}
+	}
+
+	focus = {
+		id = JOR_workers_committees
+		icon = GFX_focus_generic_workers
+		x = 46
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		mutually_exclusive = { focus = JOR_back_london focus = JOR_independentist_bloc focus = JOR_nationalist_directorate focus = JOR_preserve_neutrality focus = JOR_rikabi_veterans focus = JOR_emir_and_council focus = JOR_abdullah_assassination }
+		available = {
+			has_government = neutrality
+		}
+		ai_will_do = { factor = 3 modifier = { factor = 0 is_historical_focus_on = yes } }
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.14 }
+			add_political_power = 35
+		}
+	}
+
+	focus = {
+		id = JOR_cross_border_unions
+		icon = GFX_focus_generic_workers_and_farmers_rise
+		x = 46
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = JOR_workers_committees }
+		available = {
+			has_government = neutrality
+		}
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.12 }
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = JOR_proclaim_peoples_government
+		icon = GFX_focus_generic_communist
+		x = 46
+		y = 2
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = JOR_cross_border_unions }
+		available = {
+			has_government = neutrality
+		}
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			set_country_flag = JOR_break_with_allies
+			JOR_leave_allies = yes
+			JOR_end_emirate_cabinet = yes
+			set_politics = { ruling_party = communism elections_allowed = no }
+			country_event = { id = hofr_jor_politics.1 }
+			add_ideas = JOR_peoples_committees
+			if = {
+				limit = { is_subject = yes }
+				OVERLORD = { country_event = { id = hofr_jor_expansion.1 } }
+			}
+			else = { add_stability = 0.03 }
+		}
+	}
+
+	focus = {
+		id = JOR_peoples_congress
+		icon = GFX_focus_generic_red_flags
+		x = 46
+		y = 4
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = JOR_agricultural_cooperatives focus = JOR_nationalize_workshops }
+		available = {
+			has_government = communism
+			is_subject = no
+		}
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_political_power = 50
+			add_manpower = 2500
+		}
+	}
+
+	focus = {
+		id = JOR_nationalist_directorate
+		icon = GFX_focus_generic_spread_fascism
+		x = 52
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		mutually_exclusive = { focus = JOR_back_london focus = JOR_independentist_bloc focus = JOR_workers_committees focus = JOR_preserve_neutrality focus = JOR_rikabi_veterans focus = JOR_emir_and_council focus = JOR_abdullah_assassination }
+		available = {
+			has_government = neutrality
+		}
+		ai_will_do = { factor = 3 modifier = { factor = 0 is_historical_focus_on = yes } }
+		completion_reward = {
+			add_popularity = { ideology = fascism popularity = 0.12 }
+			add_political_power = 35
+		}
+	}
+
+	focus = {
+		id = JOR_mobilize_the_directorate
+		icon = GFX_focus_generic_fascist_troops
+		x = 52
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = JOR_nationalist_directorate }
+		available = {
+			has_government = neutrality
+		}
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_popularity = { ideology = fascism popularity = 0.12 }
+			add_war_support = 0.04
+		}
+	}
+
+	focus = {
+		id = JOR_install_abu_ghanimah
+		icon = GFX_focus_generic_fascist_propaganda
+		x = 52
+		y = 2
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = JOR_mobilize_the_directorate }
+		available = {
+			has_government = neutrality
+		}
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			set_country_flag = JOR_break_with_allies
+			JOR_leave_allies = yes
+			JOR_end_emirate_cabinet = yes
+			set_politics = { ruling_party = fascism elections_allowed = no }
+			promote_character = { character = JOR_muhammad_subhi_abu_ghanimah ideology = fascism_ideology }
+			add_ideas = JOR_centralized_command
+			if = {
+				limit = { is_subject = yes }
+				OVERLORD = { country_event = { id = hofr_jor_expansion.1 } }
+			}
+			else = { add_stability = 0.03 }
+		}
+	}
+
+	focus = {
+		id = JOR_regional_ultimatums
+		icon = GFX_goal_generic_territory_or_war
+		x = 52
+		y = 4
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = JOR_directorate_reserves focus = JOR_state_procurement }
+		available = {
+			has_government = fascism
+			is_subject = no
+		}
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_political_power = 50
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = JOR_lemir_et_le_conseil_legislatif
+		icon = GFX_focus_generic_monarchy_1
+		x = 36
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = JOR_emir_and_council }
+		available = {
+			NOT = { has_country_flag = JOR_mufti_branch_committed }
+			has_government = neutrality
+			NOT = { has_completed_focus = JOR_rikabi_veterans }
+		}
+		ai_will_do = { factor = 4 }
+		completion_reward = {
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = JOR_hashemite_diplomacy
+		icon = GFX_goal_generic_improve_relations
+		x = 34
+		y = 5
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = JOR_prepare_london_treaty }
+		available = {
+			has_government = neutrality
+			is_subject = no
+			has_cosmetic_tag = JOR_hashemite_transjordan
+		}
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = JOR_regional_conference
+		icon = GFX_focus_generic_conference
+		x = 43
+		y = 6
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = JOR_hashemite_diplomacy focus = JOR_federal_congress focus = JOR_peoples_congress focus = JOR_regional_ultimatums focus = JOR_rikabi_congress }
+		mutually_exclusive = { focus = JOR_good_neighbor_policy }
+		available = { is_subject = no }
+		ai_will_do = { factor = 12 modifier = { factor = 0 is_historical_focus_on = yes has_government = neutrality } }
+		completion_reward = { add_political_power = 35 }
+	}
+
+	focus = {
+		id = JOR_levant
+		icon = GFX_focus_generic_attack_syria
+		x = 40
+		y = 7
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = JOR_regional_conference }
+		available = {
+			is_subject = no
+		}
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			add_state_claim = 454
+			add_state_claim = 554
+			add_state_claim = 677
+			add_state_claim = 680
+			add_state_claim = 799
+			add_state_claim = 553
+			custom_effect_tooltip = JOR_regional_decisions_tt
+		}
+	}
+
+	focus = {
+		id = JOR_mesopotamia
+		icon = GFX_focus_generic_attack_iraq
+		x = 43
+		y = 7
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = JOR_regional_conference }
+		available = {
+			is_subject = no
+		}
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			add_state_claim = 291
+			add_state_claim = 675
+			add_state_claim = 676
+			add_state_claim = 1010
+			add_state_claim = 1011
+			custom_effect_tooltip = JOR_regional_decisions_tt
+		}
+	}
+
+	focus = {
+		id = JOR_arabia_egypt
+		icon = GFX_focus_generic_influence_middle_east
+		x = 48
+		y = 7
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = JOR_regional_conference }
+		available = {
+			is_subject = no
+		}
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			add_state_claim = 679
+			add_state_claim = 453
+			add_state_claim = 446
+			custom_effect_tooltip = JOR_regional_decisions_tt
+		}
+	}
+
+	focus = {
+		id = JOR_regional_union
+		icon = GFX_focus_generic_annex_country
+		x = 43
+		y = 8
+		cost = 7
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = JOR_levant }
+		prerequisite = { focus = JOR_mesopotamia }
+		prerequisite = { focus = JOR_arabia_egypt }
+		available = {
+			owns_state = 454
+			has_full_control_of_state = 454
+			owns_state = 554
+			has_full_control_of_state = 554
+			owns_state = 677
+			has_full_control_of_state = 677
+			owns_state = 680
+			has_full_control_of_state = 680
+			owns_state = 799
+			has_full_control_of_state = 799
+			owns_state = 291
+			has_full_control_of_state = 291
+			owns_state = 675
+			has_full_control_of_state = 675
+			owns_state = 676
+			has_full_control_of_state = 676
+			owns_state = 1010
+			has_full_control_of_state = 1010
+			owns_state = 1011
+			has_full_control_of_state = 1011
+			owns_state = 679
+			has_full_control_of_state = 679
+			owns_state = 453
+			has_full_control_of_state = 453
+			owns_state = 446
+			has_full_control_of_state = 446
+		}
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			add_state_core = 454
+			add_state_core = 554
+			add_state_core = 677
+			add_state_core = 680
+			add_state_core = 799
+			add_state_core = 553
+			every_state = { limit = { is_core_of = KUW } add_core_of = ROOT }
+			add_state_core = 291
+			add_state_core = 675
+			add_state_core = 676
+			add_state_core = 1010
+			add_state_core = 1011
+			add_state_core = 679
+			add_state_core = 453
+			add_state_core = 446
+			add_stability = 0.05
+			add_political_power = 75
+		}
+	}
+
+	focus = {
+		id = JOR_municipal_councils
+		icon = GFX_focus_generic_public_meetings
+		x = 32
+		y = 3
+		cost = 5
+		prerequisite = { focus = JOR_lemir_et_le_conseil_legislatif }
+		available = {
+			NOT = { has_country_flag = JOR_mufti_branch_committed }
+			has_government = neutrality
+			NOT = { has_completed_focus = JOR_rikabi_veterans }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			add_stability = 0.03
+			add_political_power = 35
+		}
+	}
+
+	focus = {
+		id = JOR_hashim_public_works
+		icon = GFX_focus_generic_public_works
+		x = 36
+		y = 4
+		cost = 5
+		prerequisite = { focus = JOR_municipal_councils }
+		cancel_if_invalid = yes
+		available = {
+			owns_state = 455
+			has_full_control_of_state = 455
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			455 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = JOR_rural_clinics
+		icon = GFX_focus_generic_field_hostpital
+		x = 36
+		y = 3
+		cost = 5
+		prerequisite = { focus = JOR_lemir_et_le_conseil_legislatif }
+		available = {
+			NOT = { has_country_flag = JOR_mufti_branch_committed }
+			has_government = neutrality
+			NOT = { has_completed_focus = JOR_rikabi_veterans }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			add_ideas = JOR_district_clinics
+			add_stability = 0.02
+		}
+	}
+
+	focus = {
+		id = JOR_preserve_neutrality
+		icon = GFX_goal_generic_neutrality_focus
+		x = 28
+		y = 2
+		cost = 5
+		prerequisite = { focus = JOR_abu_al_huda_cabinet }
+		mutually_exclusive = { focus = JOR_back_london focus = JOR_independentist_bloc focus = JOR_workers_committees focus = JOR_nationalist_directorate focus = JOR_rikabi_veterans }
+		available = {
+			NOT = { has_country_flag = JOR_mufti_branch_committed }
+			has_government = neutrality
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 6 modifier = { factor = 0 is_historical_focus_on = yes } }
+		completion_reward = {
+			add_stability = 0.06
+			add_political_power = 50
+			add_ideas = JOR_prudent_neutrality
+		}
+	}
+
+	focus = {
+		id = JOR_officer_school
+		icon = GFX_focus_generic_military_academy
+		x = 17
+		y = 2
+		cost = 5
+		prerequisite = { focus = JOR_peakes_arab_legion }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			add_tech_bonus = { name = JOR_officer_school bonus = 0.5 uses = 1 category = infantry_weapons }
+			if = {
+				limit = { NOT = { any_army_leader = { is_character = JOR_habis_al_majali } } }
+				add_corps_commander_role = {
+					character = JOR_habis_al_majali
+					skill = 2 attack_skill = 3 defense_skill = 2 planning_skill = 2 logistics_skill = 1
+				}
+			}
+			if = {
+				limit = { NOT = { any_army_leader = { is_character = JOR_abdullah_al_tal } } }
+				add_corps_commander_role = {
+					character = JOR_abdullah_al_tal
+					skill = 2 attack_skill = 2 defense_skill = 3 planning_skill = 1 logistics_skill = 1
+				}
+			}
+			army_experience = 10
+			custom_effect_tooltip = JOR_enable_majali_chief_tt
+		}
+	}
+
+	focus = {
+		id = JOR_army_arabization
+		icon = GFX_focus_generic_diverse_army
+		x = 17
+		y = 3
+		cost = 5
+		prerequisite = { focus = JOR_officer_school }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			add_ideas = JOR_arabized_army
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = JOR_legion_supply_service
+		icon = GFX_focus_generic_supply_line
+		x = 17
+		y = 4
+		cost = 5
+		prerequisite = { focus = JOR_motorized_squadrons }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			add_tech_bonus = { name = JOR_legion_supply_service bonus = 0.5 uses = 1 category = support_tech }
+			add_ideas = JOR_legion_supply_idea
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 40 }
+		}
+	}
+
+	focus = {
+		id = JOR_recall_rikabi
+		icon = GFX_focus_generic_soldier_salute
+		x = 20
+		y = 2
+		cost = 5
+		prerequisite = { focus = JOR_peakes_arab_legion }
+		available = {
+			NOT = { has_country_flag = JOR_rikabi_deceased }
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 6 modifier = { factor = 0 is_historical_focus_on = yes } }
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_country_flag = JOR_rikabi_deceased } }
+				add_corps_commander_role = {
+					character = JOR_rida_al_rikabi
+					skill = 3
+					attack_skill = 2
+					defense_skill = 3
+					planning_skill = 4
+					logistics_skill = 2
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = JOR_constitutional_crown
+		icon = GFX_focus_generic_monarchy_2
+		x = 39
+		y = 3
+		cost = 5
+		prerequisite = { focus = JOR_elect_hashem }
+		mutually_exclusive = { focus = JOR_parliamentary_republic }
+		available = {
+			has_government = democratic
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			add_ideas = JOR_limited_crown
+			add_ideas = JOR_abdullah_national_symbol
+			set_cosmetic_tag = JOR_constitutional_jordan
+		}
+	}
+
+	focus = {
+		id = JOR_parliamentary_republic
+		icon = GFX_focus_generic_vote
+		x = 41
+		y = 3
+		cost = 5
+		prerequisite = { focus = JOR_elect_hashem }
+		mutually_exclusive = { focus = JOR_constitutional_crown }
+		available = {
+			has_government = democratic
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			set_cosmetic_tag = JOR_parliamentary_republic_tag
+			add_ideas = JOR_elected_parliament
+			add_political_power = 30
+		}
+	}
+
+	focus = {
+		id = JOR_agricultural_cooperatives
+		icon = GFX_focus_generic_modernizing_agriculture
+		x = 45
+		y = 3
+		cost = 5
+		prerequisite = { focus = JOR_proclaim_peoples_government }
+		available = {
+			has_government = communism
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			add_ideas = JOR_cooperative_economy
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = JOR_nationalize_workshops
+		icon = GFX_focus_generic_expropriate_industrialist
+		x = 47
+		y = 3
+		cost = 5
+		prerequisite = { focus = JOR_proclaim_peoples_government }
+		available = {
+			has_government = communism
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			add_ideas = JOR_national_industry
+			add_war_support = 0.03
+		}
+	}
+
+	focus = {
+		id = JOR_directorate_reserves
+		icon = GFX_focus_generic_limited_social_mobilization
+		x = 51
+		y = 3
+		cost = 5
+		prerequisite = { focus = JOR_install_abu_ghanimah }
+		mutually_exclusive = { focus = JOR_state_procurement }
+		available = {
+			has_government = fascism
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			add_ideas = JOR_directorate_mobilization
+			add_manpower = 3500
+		}
+	}
+
+	focus = {
+		id = JOR_state_procurement
+		icon = GFX_focus_generic_price_controls
+		x = 53
+		y = 3
+		cost = 5
+		prerequisite = { focus = JOR_install_abu_ghanimah }
+		mutually_exclusive = { focus = JOR_directorate_reserves }
+		available = {
+			has_government = fascism
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			add_ideas = JOR_directed_economy
+			add_political_power = 30
+		}
+	}
+
+	focus = {
+		id = JOR_federal_economic_area
+		icon = GFX_focus_generic_monetary_union
+		x = 41
+		y = 5
+		cost = 5
+		prerequisite = { focus = JOR_federal_congress }
+		available = {
+			has_government = democratic
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			add_ideas = JOR_federal_economy
+		}
+	}
+
+	focus = {
+		id = JOR_literacy_campaign
+		icon = GFX_focus_generic_education
+		x = 46
+		y = 5
+		cost = 5
+		prerequisite = { focus = JOR_peoples_congress }
+		available = {
+			has_government = communism
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			add_ideas = JOR_peoples_education
+		}
+	}
+
+	focus = {
+		id = JOR_directorate_armaments
+		icon = GFX_focus_generic_military_industry
+		x = 52
+		y = 5
+		cost = 5
+		prerequisite = { focus = JOR_regional_ultimatums }
+		cancel_if_invalid = yes
+		available = {
+			has_government = fascism
+			owns_state = 455
+			has_full_control_of_state = 455
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			add_tech_bonus = { name = JOR_directorate_armaments bonus = 0.5 uses = 1 category = artillery }
+			455 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = JOR_good_neighbor_policy
+		icon = GFX_focus_generic_world_peace
+		x = 33
+		y = 6
+		cost = 5
+		prerequisite = { focus = JOR_hashemite_diplomacy focus = JOR_federal_congress focus = JOR_peoples_congress focus = JOR_regional_ultimatums focus = JOR_rikabi_sovereignty }
+		mutually_exclusive = { focus = JOR_regional_conference }
+		available = {
+			is_subject = no
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 12 modifier = { add = 30 is_historical_focus_on = yes } }
+		completion_reward = {
+			add_political_power = 35
+		}
+	}
+
+	focus = {
+		id = JOR_mashreq_dialogue
+		icon = GFX_focus_generic_anti_fascist_diplomacy
+		x = 29
+		y = 7
+		cost = 5
+		prerequisite = { focus = JOR_good_neighbor_policy }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			IRQ = { if = { limit = { JOR_can_sign_neighbor_agreement = yes } JOR_sign_neighbor_agreement = yes } }
+			SYR = { if = { limit = { JOR_can_sign_neighbor_agreement = yes } JOR_sign_neighbor_agreement = yes } }
+			LEB = { if = { limit = { JOR_can_sign_neighbor_agreement = yes } JOR_sign_neighbor_agreement = yes } }
+			add_political_power = 15
+		}
+	}
+
+	focus = {
+		id = JOR_anatolian_dialogue
+		icon = GFX_focus_generic_befriend_turkey
+		x = 31
+		y = 7
+		cost = 5
+		prerequisite = { focus = JOR_good_neighbor_policy }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			TUR = { if = { limit = { JOR_can_sign_neighbor_agreement = yes } JOR_sign_neighbor_agreement = yes } }
+			add_political_power = 15
+		}
+	}
+
+	focus = {
+		id = JOR_peninsula_dialogue
+		icon = GFX_focus_generic_befriend_saudi_arabia
+		x = 33
+		y = 7
+		cost = 5
+		prerequisite = { focus = JOR_good_neighbor_policy }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			SAU = { if = { limit = { JOR_can_sign_neighbor_agreement = yes } JOR_sign_neighbor_agreement = yes } }
+			YEM = { if = { limit = { JOR_can_sign_neighbor_agreement = yes } JOR_sign_neighbor_agreement = yes } }
+			OMA = { if = { limit = { JOR_can_sign_neighbor_agreement = yes } JOR_sign_neighbor_agreement = yes } }
+			add_political_power = 15
+		}
+	}
+
+	focus = {
+		id = JOR_egyptian_dialogue
+		icon = GFX_focus_generic_the_suez
+		x = 35
+		y = 7
+		cost = 5
+		prerequisite = { focus = JOR_good_neighbor_policy }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			EGY = { if = { limit = { JOR_can_sign_neighbor_agreement = yes } JOR_sign_neighbor_agreement = yes } }
+			add_political_power = 15
+		}
+	}
+
+	focus = {
+		id = JOR_eastern_dialogue
+		icon = GFX_focus_generic_befriend_iran
+		x = 37
+		y = 7
+		cost = 5
+		prerequisite = { focus = JOR_good_neighbor_policy }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			PER = { if = { limit = { JOR_can_sign_neighbor_agreement = yes } JOR_sign_neighbor_agreement = yes } }
+			AFG = { if = { limit = { JOR_can_sign_neighbor_agreement = yes } JOR_sign_neighbor_agreement = yes } }
+			add_political_power = 15
+		}
+	}
+
+	focus = {
+		id = JOR_aden_arbitration
+		icon = GFX_goal_generic_forceful_treaty
+		x = 33
+		y = 8
+		cost = 5
+		prerequisite = { focus = JOR_peninsula_dialogue }
+		available = {
+			is_subject = no
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			custom_effect_tooltip = JOR_aden_petitions_tt
+		}
+	}
+
+	focus = {
+		id = JOR_abdullah_figurehead
+		icon = GFX_focus_generic_monarchist_sentiment
+		x = 29
+		y = 4
+		cost = 5
+		prerequisite = { focus = JOR_emir_and_council focus = JOR_constitutional_crown }
+		available = {
+			NOT = { has_country_flag = JOR_mufti_branch_committed }
+			OR = { AND = { has_government = neutrality NOT = { has_completed_focus = JOR_rikabi_government } } AND = { has_government = democratic has_completed_focus = JOR_constitutional_crown } }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			add_ideas = JOR_abdullah_national_symbol
+		}
+	}
+
+	focus = {
+		id = JOR_rikabi_veterans
+		icon = GFX_focus_generic_advanced_military_studies
+		x = 58
+		y = 0
+		cost = 5
+		mutually_exclusive = { focus = JOR_back_london focus = JOR_independentist_bloc focus = JOR_workers_committees focus = JOR_nationalist_directorate focus = JOR_preserve_neutrality focus = JOR_emir_and_council focus = JOR_abdullah_assassination }
+		available = {
+			has_government = neutrality
+			NOT = { has_country_flag = JOR_rikabi_deceased }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 6 modifier = { factor = 0 is_historical_focus_on = yes } }
+		completion_reward = {
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = JOR_rikabi_government
+		icon = GFX_focus_generic_military_dictatorship
+		x = 58
+		y = 1
+		cost = 5
+		prerequisite = { focus = JOR_rikabi_veterans }
+		available = {
+			has_government = neutrality
+			NOT = { has_country_flag = JOR_rikabi_deceased }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_country_flag = JOR_rikabi_deceased } }
+				JOR_end_emirate_cabinet = yes
+				remove_ideas = JOR_abdullah_national_symbol
+				set_country_flag = JOR_rikabi_mandate
+				set_cosmetic_tag = JOR_arab_jordanian_junta
+				add_country_leader_role = {
+					character = JOR_rida_al_rikabi
+					promote_leader = yes
+					country_leader = { ideology = despotism traits = { JOR_rikabi_sovereigntist } }
+				}
+				add_ideas = JOR_decolonization_mandate
+				if = {
+					limit = { is_subject = yes }
+					OVERLORD = { country_event = { id = hofr_jor_expansion.1 } }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = JOR_rikabi_sovereignty
+		icon = GFX_focus_generic_national_security
+		x = 58
+		y = 2
+		cost = 5
+		prerequisite = { focus = JOR_rikabi_government }
+		available = {
+			is_subject = no
+			has_country_flag = JOR_rikabi_mandate
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			add_stability = 0.04
+			add_political_power = 40
+		}
+	}
+
+	focus = {
+		id = JOR_rikabi_levant
+		icon = GFX_focus_generic_attack_lebanon
+		x = 56
+		y = 3
+		cost = 5
+		prerequisite = { focus = JOR_rikabi_sovereignty }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			custom_effect_tooltip = JOR_middle_east_decolonization_tt
+		}
+	}
+
+	focus = {
+		id = JOR_rikabi_africa
+		icon = GFX_focus_generic_africa_liberation
+		x = 60
+		y = 3
+		cost = 5
+		prerequisite = { focus = JOR_rikabi_sovereignty }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			custom_effect_tooltip = JOR_africa_decolonization_tt
+		}
+	}
+
+	focus = {
+		id = JOR_rikabi_congress
+		icon = GFX_focus_generic_commission
+		x = 58
+		y = 4
+		cost = 5
+		prerequisite = { focus = JOR_rikabi_levant }
+		prerequisite = { focus = JOR_rikabi_africa }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			swap_ideas = { remove_idea = JOR_decolonization_mandate add_idea = JOR_amman_congress_spirit }
+			add_political_power = 60
+		}
+	}
+
+	focus = {
+		id = JOR_palestinian_independence
+		icon = GFX_focus_generic_government_in_exile
+		x = 24
+		y = 1
+		cost = 5
+		prerequisite = { focus = JOR_palestine_crisis }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 6 modifier = { factor = 0 is_historical_focus_on = yes } }
+		available = {
+			JOR_can_recognize_palestine = yes
+		}
+		completion_reward = {
+			JOR_recognize_independent_palestine = yes
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = JOR_annex_palestine
+		icon = GFX_focus_generic_annex_country_2
+		x = 24
+		y = 2
+		cost = 5
+		prerequisite = { focus = JOR_palestinian_independence }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 3 modifier = { factor = 0 is_historical_focus_on = yes } }
+		available = {
+			is_subject = no
+			any_country = {
+				tag = PAL
+				is_subject = no
+				owns_state = 454
+				has_full_control_of_state = 454
+				NOT = { has_war_with = ROOT }
+			}
+		}
+		completion_reward = {
+			annex_country = { target = PAL transfer_troops = yes }
+			if = { limit = { owns_state = 454 } add_state_core = 454 }
+		}
+	}
+
+	focus = {
+		id = JOR_support_levantine_revolt
+		icon = GFX_focus_generic_infiltration
+		x = 54
+		y = 2
+		cost = 5
+		prerequisite = { focus = JOR_rikabi_government }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 8 }
+		available = {
+			is_subject = no
+			JOR_can_support_levantine_revolt = yes
+		}
+		completion_reward = {
+			custom_effect_tooltip = JOR_levant_revolt_tt
+			JOR_launch_levantine_revolt = yes
+		}
+	}
+
+	focus = {
+		id = JOR_request_kuw_from_britain
+		icon = GFX_goal_generic_demand_territory
+		x = 26
+		y = 1
+		cost = 5
+		prerequisite = { focus = JOR_palestine_crisis }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 5 modifier = { factor = 0 is_historical_focus_on = yes } }
+		available = {
+			country_exists = ENG
+			NOT = { has_war_with = ENG }
+			any_state = { JOR_british_kuw_territory = yes }
+		}
+		completion_reward = {
+			ENG = { country_event = { id = hofr_jor_levant.10 } }
+		}
+	}
+
+	focus = {
+		id = JOR_request_irq_from_britain
+		icon = GFX_goal_generic_more_territorial_claims
+		x = 28
+		y = 1
+		cost = 5
+		prerequisite = { focus = JOR_palestine_crisis }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 5 modifier = { factor = 0 is_historical_focus_on = yes } }
+		available = {
+			country_exists = ENG
+			NOT = { has_war_with = ENG }
+			any_state = { JOR_british_irq_territory = yes }
+		}
+		completion_reward = {
+			ENG = { country_event = { id = hofr_jor_levant.11 } }
+		}
+	}
+
+	focus = {
+		id = JOR_integrate_the_levant
+		icon = GFX_focus_generic_subjugation
+		x = 54
+		y = 4
+		cost = 5
+		prerequisite = { focus = JOR_support_levantine_revolt }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 5 modifier = { factor = 0 is_historical_focus_on = yes } }
+		available = {
+			is_subject = no
+			has_country_flag = JOR_levant_revolt_started
+			any_country = {
+				tag = SYR
+				is_subject = no
+				owns_state = 554
+				has_full_control_of_state = 554
+				JOR_syria_fighting_mandatory_power = no
+				NOT = { has_war_with = ROOT }
+			}
+		}
+		completion_reward = {
+			if = {
+				limit = { any_country = { tag = LEB is_subject = no owns_state = 553 } }
+				annex_country = { target = LEB transfer_troops = yes }
+			}
+			annex_country = { target = SYR transfer_troops = yes }
+			add_state_core = 553
+			every_owned_state = {
+				limit = { OR = { is_core_of = SYR is_core_of = LEB } }
+				add_core_of = JOR
+			}
+		}
+	}
+
+	focus = {
+		id = JOR_democratic_rifai_cabinet
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 36
+		y = 2
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 7 modifier = { factor = 0 is_historical_focus_on = yes } }
+		prerequisite = { focus = JOR_abu_al_huda_cabinet }
+		available = {
+			OR = { has_government = neutrality has_government = democratic }
+		}
+		completion_reward = {
+			JOR_select_rifai_cabinet = yes
+		}
+	}
+
+	focus = {
+		id = JOR_democratic_hashem_cabinet
+		icon = GFX_focus_generic_social_democracy
+		x = 38
+		y = 4
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 7 modifier = { factor = 0 is_historical_focus_on = yes } }
+		prerequisite = { focus = JOR_democratic_rifai_cabinet }
+		available = {
+			OR = { has_government = neutrality has_government = democratic }
+		}
+		completion_reward = {
+			JOR_select_hashem_cabinet = yes
+			custom_effect_tooltip = JOR_reconstitute_cabinet_tt
+		}
+	}
+
+	focus = {
+		id = JOR_abdullah_assassination
+		icon = GFX_focus_generic_conspiracy
+		x = 65
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 4 modifier = { factor = 0 is_historical_focus_on = yes } }
+		mutually_exclusive = { focus = JOR_independentist_bloc focus = JOR_workers_committees focus = JOR_nationalist_directorate focus = JOR_rikabi_veterans }
+		available = {
+			has_government = neutrality
+			has_country_leader = { character = JOR_abdullah_bin_al_hussein ruling_only = yes }
+		}
+		completion_reward = {
+			country_event = { id = hofr_jor_mufti.1 }
+		}
+	}
+
+	focus = {
+		id = JOR_talal_interregnum
+		icon = GFX_focus_generic_royal_wedding
+		x = 65
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 5 modifier = { factor = 0 is_historical_focus_on = yes } }
+		prerequisite = { focus = JOR_abdullah_assassination }
+		available = {
+			has_country_leader = { character = JOR_talal_bin_abdullah ruling_only = yes }
+		}
+		completion_reward = {
+			add_stability = 0.04
+			add_popularity = { ideology = fascism popularity = 0.12 }
+		}
+	}
+
+	focus = {
+		id = JOR_mufti_takes_power
+		icon = GFX_focus_generic_islamic_propaganda
+		x = 65
+		y = 2
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 5 modifier = { factor = 0 is_historical_focus_on = yes } }
+		prerequisite = { focus = JOR_talal_interregnum }
+		available = {
+			has_country_leader = { character = JOR_talal_bin_abdullah ruling_only = yes }
+		}
+		completion_reward = {
+			country_event = { id = hofr_jor_mufti.2 }
+		}
+	}
+
+	focus = {
+		id = JOR_mufti_palestine
+		icon = GFX_goal_generic_occupy_start_war
+		x = 62
+		y = 3
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 7 modifier = { factor = 0 is_historical_focus_on = yes } }
+		prerequisite = { focus = JOR_mufti_takes_power }
+		available = {
+			has_government = fascism
+			has_country_leader = { character = JOR_mohammed_amin_al_husseini ruling_only = yes }
+		}
+		completion_reward = {
+			every_state = {
+				limit = { OR = { state = 454 is_core_of = PAL is_core_of = ISR } NOT = { is_owned_by = ROOT } }
+				add_claim_by = ROOT
+			}
+			custom_effect_tooltip = JOR_mufti_claims_tt
+		}
+	}
+
+	focus = {
+		id = JOR_mufti_arabia
+		icon = GFX_goal_generic_major_war
+		x = 64
+		y = 3
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 7 modifier = { factor = 0 is_historical_focus_on = yes } }
+		prerequisite = { focus = JOR_mufti_takes_power }
+		available = {
+			has_government = fascism
+			has_country_leader = { character = JOR_mohammed_amin_al_husseini ruling_only = yes }
+		}
+		completion_reward = {
+			every_state = {
+				limit = { is_core_of = SAU NOT = { is_owned_by = ROOT } }
+				add_claim_by = ROOT
+			}
+			custom_effect_tooltip = JOR_mufti_claims_tt
+		}
+	}
+
+	focus = {
+		id = JOR_mufti_yemen
+		icon = GFX_goal_generic_occupy_states_coastal
+		x = 66
+		y = 3
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 7 modifier = { factor = 0 is_historical_focus_on = yes } }
+		prerequisite = { focus = JOR_mufti_takes_power }
+		available = {
+			has_government = fascism
+			has_country_leader = { character = JOR_mohammed_amin_al_husseini ruling_only = yes }
+		}
+		completion_reward = {
+			every_state = {
+				limit = { OR = { is_core_of = YEM state = 992 } NOT = { is_owned_by = ROOT } }
+				add_claim_by = ROOT
+			}
+			custom_effect_tooltip = JOR_mufti_claims_tt
+		}
+	}
+
+	focus = {
+		id = JOR_mufti_oman
+		icon = GFX_goal_generic_occupy_states_ongoing_war
+		x = 68
+		y = 3
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 7 modifier = { factor = 0 is_historical_focus_on = yes } }
+		prerequisite = { focus = JOR_mufti_takes_power }
+		available = {
+			has_government = fascism
+			has_country_leader = { character = JOR_mohammed_amin_al_husseini ruling_only = yes }
+		}
+		completion_reward = {
+			every_state = {
+				limit = { OR = { is_core_of = OMA state = 1015 } NOT = { is_owned_by = ROOT } }
+				add_claim_by = ROOT
+			}
+			custom_effect_tooltip = JOR_mufti_claims_tt
+		}
+	}
+
+	focus = {
+		id = JOR_mufti_axis_outreach
+		icon = GFX_goal_generic_dangerous_deal
+		x = 72
+		y = 3
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 5 modifier = { factor = 0 is_historical_focus_on = yes } }
+		prerequisite = { focus = JOR_mufti_takes_power }
+		available = {
+			has_government = fascism
+			has_country_leader = { character = JOR_mohammed_amin_al_husseini ruling_only = yes }
+			is_subject = no
+			any_country = { tag = GER has_government = fascism NOT = { has_war_with = ROOT } }
+		}
+		completion_reward = {
+			add_opinion_modifier = { target = GER modifier = JOR_mufti_axis_contacts }
+			GER = { add_opinion_modifier = { target = ROOT modifier = JOR_mufti_axis_contacts } }
+			add_ideas = JOR_mufti_axis_contacts_idea
+		}
+	}
+
+	focus = {
+		id = JOR_mufti_axis_capital
+		icon = GFX_focus_generic_german_trade
+		x = 70
+		y = 4
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 5 modifier = { factor = 0 is_historical_focus_on = yes } }
+		prerequisite = { focus = JOR_mufti_axis_outreach }
+		available = {
+			has_government = fascism
+			has_country_leader = { character = JOR_mohammed_amin_al_husseini ruling_only = yes }
+			is_subject = no
+			any_country = { tag = GER has_government = fascism NOT = { has_war_with = ROOT } }
+		}
+		completion_reward = {
+			GER = { country_event = { id = hofr_jor_mufti.3 } }
+		}
+	}
+
+	focus = {
+		id = JOR_mufti_axis_membership
+		icon = GFX_goal_generic_military_sphere
+		x = 72
+		y = 4
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 5 modifier = { factor = 0 is_historical_focus_on = yes } }
+		prerequisite = { focus = JOR_mufti_axis_outreach }
+		available = {
+			has_government = fascism
+			has_country_leader = { character = JOR_mohammed_amin_al_husseini ruling_only = yes }
+			is_subject = no
+			any_country = { tag = GER has_government = fascism NOT = { has_war_with = ROOT } }
+			is_in_faction = no
+			any_country = { tag = GER is_faction_leader = yes }
+		}
+		bypass = {
+			any_country = { tag = GER is_in_faction_with = ROOT }
+		}
+		completion_reward = {
+			GER = { country_event = { id = hofr_jor_mufti.5 } }
+		}
+	}
+
+	focus = {
+		id = JOR_mufti_axis_military_aid
+		icon = GFX_goal_generic_axis_build_infantry
+		x = 74
+		y = 4
+		cost = 5
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 5 modifier = { factor = 0 is_historical_focus_on = yes } }
+		prerequisite = { focus = JOR_mufti_axis_outreach }
+		available = {
+			has_government = fascism
+			has_country_leader = { character = JOR_mohammed_amin_al_husseini ruling_only = yes }
+			is_subject = no
+			any_country = { tag = GER has_government = fascism NOT = { has_war_with = ROOT } }
+		}
+		completion_reward = {
+			GER = { country_event = { id = hofr_jor_mufti.4 } }
+		}
+	}
+
+	focus = {
+		id = JOR_mufti_palestinian_armored_corps
+		icon = GFX_focus_generic_tank_assault
+		x = 74
+		y = 5
+		cost = 5
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 5 modifier = { factor = 0 is_historical_focus_on = yes } }
+		prerequisite = { focus = JOR_mufti_axis_military_aid }
+		available = {
+			has_government = fascism
+			has_country_leader = { character = JOR_mohammed_amin_al_husseini ruling_only = yes }
+			has_country_flag = JOR_mufti_military_aid_received
+			owns_state = 455
+			has_full_control_of_state = 455
+		}
+		completion_reward = {
+			load_oob = "JOR_palestinian_armored_corps"
+			army_experience = 25
+		}
+	}
+
+	focus = {
+		id = JOR_invite_grand_mufti
+		icon = GFX_focus_generic_sympathetic_judges
+		x = 55
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 7 modifier = { factor = 0 is_historical_focus_on = yes } }
+		prerequisite = { focus = JOR_nationalist_directorate focus = JOR_rikabi_veterans }
+		available = {
+			NOT = { has_country_leader = { character = JOR_mohammed_amin_al_husseini ruling_only = yes } }
+		}
+		completion_reward = {
+
+			custom_effect_tooltip = JOR_enable_grand_mufti_advisor_tt
+		}
+	}
+
+	focus = {
+		id = JOR_collectivize_agriculture
+		icon = GFX_focus_generic_land_redistribution
+		x = 44
+		y = 4
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 7 modifier = { factor = 0 is_historical_focus_on = yes } }
+		prerequisite = { focus = JOR_agricultural_cooperatives }
+		available = {
+			has_government = communism
+		}
+		completion_reward = {
+			add_ideas = JOR_collective_farms
+			if = {
+				limit = { owns_state = 455 has_full_control_of_state = 455 }
+				455 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+		}
+	}
+
+	focus = {
+		id = JOR_collectivize_industry
+		icon = GFX_focus_generic_communist_industry
+		x = 48
+		y = 4
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 7 modifier = { factor = 0 is_historical_focus_on = yes } }
+		prerequisite = { focus = JOR_nationalize_workshops }
+		available = {
+			has_government = communism
+		}
+		completion_reward = {
+			add_ideas = JOR_collectivized_industry
+			add_offsite_building = { type = arms_factory level = 1 }
+		}
+	}
+
+	focus = {
+		id = JOR_cult_of_personality
+		icon = GFX_goal_generic_propaganda
+		x = 44
+		y = 5
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 7 modifier = { factor = 0 is_historical_focus_on = yes } }
+		prerequisite = { focus = JOR_peoples_congress }
+		available = {
+			has_government = communism
+		}
+		completion_reward = {
+			add_ideas = JOR_party_leader_cult
+			add_popularity = { ideology = communism popularity = 0.08 }
+		}
+	}
+
+	focus = {
+		id = JOR_five_year_plan
+		icon = GFX_focus_generic_central_planning
+		x = 46
+		y = 6
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 7 modifier = { factor = 0 is_historical_focus_on = yes } }
+		prerequisite = { focus = JOR_collectivize_agriculture }
+		prerequisite = { focus = JOR_collectivize_industry }
+		available = {
+			has_government = communism
+		}
+		completion_reward = {
+			add_timed_idea = { idea = JOR_five_year_economic_plan days = 1825 }
+			add_offsite_building = { type = industrial_complex level = 2 }
+		}
+	}
+
+	focus = {
+		id = JOR_apply_to_comintern
+		icon = GFX_focus_generic_join_comintern
+		x = 48
+		y = 5
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 7 modifier = { factor = 0 is_historical_focus_on = yes } }
+		prerequisite = { focus = JOR_peoples_congress }
+		available = {
+			has_government = communism
+			is_subject = no
+			is_in_faction = no
+			SOV = { exists = yes has_government = communism is_faction_leader = yes NOT = { has_war_with = ROOT } }
+		}
+		bypass = {
+			SOV = { exists = yes has_government = communism is_in_faction_with = ROOT }
+		}
+		completion_reward = {
+			SOV = { country_event = { id = hofr_jor_alliances.1 } }
+		}
+	}
+
+	focus = {
+		id = JOR_request_soviet_economic_advisors
+		icon = GFX_focus_generic_industrial_experts
+		x = 48
+		y = 6
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 7 modifier = { factor = 0 is_historical_focus_on = yes } }
+		prerequisite = { focus = JOR_apply_to_comintern }
+		available = {
+			has_government = communism
+			SOV = { exists = yes has_government = communism is_in_faction_with = ROOT }
+		}
+		completion_reward = {
+			SOV = { country_event = { id = hofr_jor_alliances.3 } }
+		}
+	}
+
+	focus = {
+		id = JOR_enter_saadabad
+		icon = GFX_goal_generic_alliance
+		x = 56
+		y = 4
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 7 modifier = { factor = 0 is_historical_focus_on = yes } }
+		prerequisite = { focus = JOR_install_abu_ghanimah }
+		available = {
+			has_country_leader = { character = JOR_muhammad_subhi_abu_ghanimah ruling_only = yes }
+			is_subject = no
+			is_in_faction = no
+			OR = {
+				NOT = { any_country = { JOR_saadabad_faction_host = yes } }
+				any_country = { JOR_saadabad_faction_host = yes NOT = { has_war_with = ROOT } }
+			}
+		}
+		bypass = {
+			JOR_saadabad_pact_member = yes
+		}
+		completion_reward = {
+			JOR_form_or_join_saadabad = yes
+			custom_effect_tooltip = JOR_saadabad_effect_tt
+		}
+	}
+
+	focus = {
+		id = JOR_saadabad_council
+		icon = GFX_focus_generic_balkan_diplomacy
+		x = 56
+		y = 5
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 7 modifier = { factor = 0 is_historical_focus_on = yes } }
+		prerequisite = { focus = JOR_enter_saadabad }
+		available = {
+			JOR_saadabad_pact_member = yes
+		}
+		completion_reward = {
+			add_political_power = 35
+			if = {
+				limit = { is_faction_leader = yes }
+				every_other_country = {
+					limit = {
+						JOR_saadabad_signatory = yes
+						is_subject = no
+						is_in_faction = no
+						NOT = { has_war_with = ROOT }
+					}
+					country_event = { id = hofr_jor_alliances.5 }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = JOR_saadabad_transit
+		icon = GFX_focus_generic_reinforcing_the_supply_network
+		x = 54
+		y = 6
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 7 modifier = { factor = 0 is_historical_focus_on = yes } }
+		prerequisite = { focus = JOR_saadabad_council }
+		available = {
+			JOR_saadabad_pact_member = yes
+			JOR_saadabad_other_signatory = yes
+		}
+		completion_reward = {
+			add_ideas = JOR_saadabad_commercial_agreements
+			if = {
+				limit = { owns_state = 455 has_full_control_of_state = 455 }
+				455 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+		}
+	}
+
+	focus = {
+		id = JOR_saadabad_staff_talks
+		icon = GFX_focus_generic_military_mission
+		x = 58
+		y = 6
+		cost = 5
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 7 modifier = { factor = 0 is_historical_focus_on = yes } }
+		prerequisite = { focus = JOR_saadabad_council }
+		available = {
+			JOR_saadabad_pact_member = yes
+			JOR_saadabad_other_signatory = yes
+		}
+		completion_reward = {
+			army_experience = 25
+			add_ideas = JOR_saadabad_joint_staffs
+		}
+	}
+
+	focus = {
+		id = JOR_saadabad_research
+		icon = GFX_goal_generic_scientific_exchange
+		x = 56
+		y = 7
+		cost = 5
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 7 modifier = { factor = 0 is_historical_focus_on = yes } }
+		prerequisite = { focus = JOR_saadabad_transit focus = JOR_saadabad_staff_talks }
+		available = {
+			JOR_saadabad_pact_member = yes
+			JOR_saadabad_other_signatory = yes
+		}
+		completion_reward = {
+			add_to_tech_sharing_group = JOR_saadabad_research_group
+			every_other_country = {
+				limit = {
+					JOR_saadabad_signatory = yes
+					is_in_faction_with = ROOT
+				}
+				add_to_tech_sharing_group = JOR_saadabad_research_group
+			}
+		}
+	}
+
+	focus = {
+		id = JOR_naval_staff
+		icon = GFX_goal_generic_build_navy
+		x = 3
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 5 }
+		completion_reward = { add_tech_bonus = { name = JOR_naval_staff bonus = 0.5 uses = 2 category = naval_equipment } navy_experience = 15 }
+	}
+
+	focus = {
+		id = JOR_coastal_fleet
+		icon = GFX_focus_generic_coastal_fort
+		x = 2
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 5 }
+		prerequisite = { focus = JOR_naval_staff }
+		completion_reward = { add_tech_bonus = { name = JOR_coastal_fleet bonus = 0.5 uses = 2 category = dd_tech } navy_experience = 15 }
+	}
+
+	focus = {
+		id = JOR_naval_engineering
+		icon = GFX_focus_generic_navy_research_bonus
+		x = 4
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 5 }
+		prerequisite = { focus = JOR_naval_staff }
+		completion_reward = { add_tech_bonus = { name = JOR_naval_engineering bonus = 0.5 uses = 2 category = naval_equipment } navy_experience = 15 }
+	}
+
+	focus = {
+		id = JOR_naval_training
+		icon = GFX_focus_generic_naval_discipline
+		x = 3
+		y = 2
+		cost = 5
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 5 }
+		prerequisite = { focus = JOR_coastal_fleet }
+		completion_reward = { add_tech_bonus = { name = JOR_naval_training bonus = 0.5 uses = 2 category = naval_equipment } navy_experience = 15 }
+	}
+
+	focus = {
+		id = JOR_air_staff
+		icon = GFX_goal_generic_build_airforce
+		x = 8
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 5 }
+		completion_reward = { add_tech_bonus = { name = JOR_air_staff bonus = 0.5 uses = 2 category = air_equipment } air_experience = 15 }
+	}
+
+	focus = {
+		id = JOR_fighter_program
+		icon = GFX_goal_generic_air_fighter
+		x = 7
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 5 }
+		prerequisite = { focus = JOR_air_staff }
+		completion_reward = { add_tech_bonus = { name = JOR_fighter_program bonus = 0.5 uses = 2 category = light_air } air_experience = 15 }
+	}
+
+	focus = {
+		id = JOR_bomber_program
+		icon = GFX_goal_generic_air_bomber
+		x = 9
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 5 }
+		prerequisite = { focus = JOR_air_staff }
+		completion_reward = { add_tech_bonus = { name = JOR_bomber_program bonus = 0.5 uses = 2 category = medium_air } air_experience = 15 }
+	}
+
+	focus = {
+		id = JOR_air_training
+		icon = GFX_focus_generic_pilot_training
+		x = 8
+		y = 2
+		cost = 5
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 5 }
+		prerequisite = { focus = JOR_fighter_program }
+		completion_reward = { add_tech_bonus = { name = JOR_air_training bonus = 0.5 uses = 2 category = air_equipment } air_experience = 15 }
+	}
+
+	focus = {
+		id = JOR_return_to_allies
+		icon = GFX_focus_generic_approach_the_west
+		x = 39
+		y = 5
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 5 }
+		prerequisite = { focus = JOR_federal_congress }
+		available = { has_government = democratic is_subject = no is_in_faction = no ENG = { is_faction_leader = yes has_government = democratic NOT = { has_war_with = ROOT } } }
+		completion_reward = { clr_country_flag = JOR_break_with_allies ENG = { add_to_faction = ROOT } }
+	}
+
+	focus = {
+		id = JOR_escort_destroyers
+		icon = GFX_focus_generic_destroyer
+		x = 2
+		y = 3
+		cost = 5
+		prerequisite = { focus = JOR_coastal_fleet }
+		ai_will_do = { factor = 5 }
+		completion_reward = { navy_experience = 10 add_tech_bonus = { name = JOR_escort_destroyers bonus = 0.5 uses = 1 category = dd_tech } }
+	}
+
+	focus = {
+		id = JOR_submarine_flotilla
+		icon = GFX_goal_generic_navy_submarine
+		x = 0
+		y = 3
+		cost = 5
+		prerequisite = { focus = JOR_coastal_fleet }
+		ai_will_do = { factor = 5 }
+		completion_reward = { navy_experience = 10 add_tech_bonus = { name = JOR_submarine_flotilla bonus = 0.5 uses = 1 category = ss_tech } }
+	}
+
+	focus = {
+		id = JOR_cruiser_designs
+		icon = GFX_goal_generic_navy_cruiser
+		x = 4
+		y = 3
+		cost = 5
+		prerequisite = { focus = JOR_naval_engineering }
+		ai_will_do = { factor = 5 }
+		completion_reward = { navy_experience = 10 add_tech_bonus = { name = JOR_cruiser_designs bonus = 0.5 uses = 1 category = naval_equipment } }
+	}
+
+	focus = {
+		id = JOR_anti_submarine
+		icon = GFX_goal_generic_navy_anti_submarine
+		x = 2
+		y = 4
+		cost = 5
+		prerequisite = { focus = JOR_escort_destroyers }
+		ai_will_do = { factor = 5 }
+		completion_reward = { navy_experience = 25 }
+	}
+
+	focus = {
+		id = JOR_naval_academy
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		x = 4
+		y = 4
+		cost = 5
+		prerequisite = { focus = JOR_naval_training }
+		ai_will_do = { factor = 5 }
+		completion_reward = { navy_experience = 35 }
+	}
+
+	focus = {
+		id = JOR_red_sea_fleet
+		icon = GFX_focus_generic_mediterranean_sea_focus
+		x = 3
+		y = 5
+		cost = 5
+		prerequisite = { focus = JOR_naval_academy }
+		ai_will_do = { factor = 5 }
+		completion_reward = { navy_experience = 30 add_war_support = 0.03 }
+	}
+
+	focus = {
+		id = JOR_close_air_support
+		icon = GFX_goal_generic_CAS
+		x = 6
+		y = 3
+		cost = 5
+		prerequisite = { focus = JOR_fighter_program }
+		ai_will_do = { factor = 5 }
+		completion_reward = { air_experience = 10 add_tech_bonus = { name = JOR_close_air_support bonus = 0.5 uses = 1 category = light_air } }
+	}
+
+	focus = {
+		id = JOR_aircraft_industry
+		icon = GFX_focus_generic_aircraft_production
+		x = 8
+		y = 3
+		cost = 5
+		prerequisite = { focus = JOR_air_training }
+		ai_will_do = { factor = 5 }
+		completion_reward = { add_political_power = 35 air_experience = 15 }
+	}
+
+	focus = {
+		id = JOR_long_range_bombers
+		icon = GFX_focus_generic_long_range_aircraft
+		x = 10
+		y = 3
+		cost = 5
+		prerequisite = { focus = JOR_bomber_program }
+		ai_will_do = { factor = 5 }
+		completion_reward = { air_experience = 10 add_tech_bonus = { name = JOR_long_range_bombers bonus = 0.5 uses = 1 category = heavy_air } }
+	}
+
+	focus = {
+		id = JOR_air_defense
+		icon = GFX_focus_generic_air_defense
+		x = 6
+		y = 4
+		cost = 5
+		prerequisite = { focus = JOR_close_air_support }
+		ai_will_do = { factor = 5 }
+		completion_reward = { air_experience = 10 add_tech_bonus = { name = JOR_air_defense bonus = 0.5 uses = 1 technology = interwar_antiair technology = antiair1 technology = antiair2 technology = antiair3 technology = antiair4 technology = antiair5 } }
+	}
+
+	focus = {
+		id = JOR_air_academy
+		icon = GFX_focus_generic_flight_instructors
+		x = 8
+		y = 4
+		cost = 5
+		prerequisite = { focus = JOR_aircraft_industry }
+		ai_will_do = { factor = 5 }
+		completion_reward = { air_experience = 35 }
+	}
+
+	focus = {
+		id = JOR_maritime_patrol
+		icon = GFX_goal_generic_air_naval_bomber
+		x = 10
+		y = 4
+		cost = 5
+		prerequisite = { focus = JOR_long_range_bombers }
+		ai_will_do = { factor = 5 }
+		completion_reward = { air_experience = 10 add_tech_bonus = { name = JOR_maritime_patrol bonus = 0.5 uses = 1 category = naval_air } }
+	}
+
+	focus = {
+		id = JOR_air_supremacy
+		icon = GFX_goal_generic_air_doctrine
+		x = 8
+		y = 5
+		cost = 5
+		prerequisite = { focus = JOR_air_academy }
+		ai_will_do = { factor = 5 }
+		completion_reward = { air_experience = 30 add_war_support = 0.03 }
+	}
+
+	focus = {
+		id = JOR_industrial_tools
+		icon = GFX_focus_generic_modernize_industry
+		x = 12
+		y = 4
+		cost = 5
+		prerequisite = { focus = JOR_amman_zarqa_workshops }
+		ai_will_do = { factor = 5 }
+		completion_reward = { add_political_power = 25 add_tech_bonus = { name = JOR_industrial_tools bonus = 0.5 uses = 1 category = industry } }
+	}
+
+	focus = {
+		id = JOR_industrial_research
+		icon = GFX_focus_generic_industry_3
+		x = 14
+		y = 5
+		cost = 5
+		prerequisite = { focus = JOR_industrial_tools }
+		ai_will_do = { factor = 5 }
+		completion_reward = { add_stability = 0.02 add_tech_bonus = { name = JOR_industrial_research bonus = 0.5 uses = 1 category = electronics } }
+	}
+
+	focus = {
+		id = JOR_artillery_school
+		icon = GFX_goal_generic_army_artillery
+		x = 19
+		y = 4
+		cost = 5
+		prerequisite = { focus = JOR_motorized_squadrons }
+		ai_will_do = { factor = 5 }
+		completion_reward = { army_experience = 15 add_tech_bonus = { name = JOR_artillery_school bonus = 0.5 uses = 1 category = artillery } }
+	}
+
+	focus = {
+		id = JOR_signals_corps
+		icon = GFX_focus_generic_radio_communication
+		x = 19
+		y = 5
+		cost = 5
+		prerequisite = { focus = JOR_artillery_school }
+		ai_will_do = { factor = 5 }
+		completion_reward = { army_experience = 15 add_tech_bonus = { name = JOR_signals_corps bonus = 0.5 uses = 1 category = electronics } }
+	}
+}

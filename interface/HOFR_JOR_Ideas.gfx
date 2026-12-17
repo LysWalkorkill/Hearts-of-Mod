@@ -1,0 +1,95 @@
+spriteTypes = {
+	SpriteType = {
+		name = "GFX_idea_jor_ibrahim_hashem"
+		texturefile = "gfx/interface/ideas/idea_jor_ibrahim_hashem.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_idea_jor_frederick_peake"
+		texturefile = "gfx/interface/ideas/idea_jor_frederick_peake.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_idea_jor_rida_al_rikabi"
+		texturefile = "gfx/interface/ideas/idea_jor_rida_al_rikabi.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_idea_jor_ali_ahmad_al_hiyari"
+		texturefile = "gfx/interface/ideas/idea_jor_ali_ahmad_al_hiyari.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_idea_jor_john_bagot_glubb"
+		texturefile = "gfx/interface/ideas/idea_jor_john_bagot_glubb.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_idea_jor_hashim_kheir"
+		texturefile = "gfx/interface/ideas/idea_jor_hashim_kheir.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_idea_jor_fuad_nassar"
+		texturefile = "gfx/interface/ideas/idea_jor_fuad_nassar.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_idea_jor_mohammed_amin_al_husseini"
+		texturefile = "gfx/interface/ideas/idea_jor_mohammed_amin_al_husseini.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_idea_jor_radi_hassan_innab"
+		texturefile = "gfx/interface/ideas/idea_jor_radi_hassan_innab.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_idea_jor_tawfik_abu_al_huda"
+		texturefile = "gfx/interface/ideas/idea_jor_tawfik_abu_al_huda.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_idea_jor_habis_al_majali"
+		texturefile = "gfx/interface/ideas/idea_jor_habis_al_majali.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_idea_jor_abdullah_al_tal"
+		texturefile = "gfx/interface/ideas/idea_jor_abdullah_al_tal.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_idea_jor_samir_al_rifai"
+		texturefile = "gfx/interface/ideas/idea_jor_samir_al_rifai.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_idea_jor_najati_sidqi"
+		texturefile = "gfx/interface/ideas/idea_jor_najati_sidqi.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_idea_jor_cabinet_hashem"
+		texturefile = "gfx/interface/ideas/idea_jor_cabinet_hashem.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_idea_jor_cabinet_al_huda"
+		texturefile = "gfx/interface/ideas/idea_jor_cabinet_al_huda.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_idea_jor_cabinet_al_rifai"
+		texturefile = "gfx/interface/ideas/idea_jor_cabinet_al_rifai.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_idea_jor_cabinet_al_rikabi"
+		texturefile = "gfx/interface/ideas/idea_jor_cabinet_al_rikabi.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_abdallah_i"
+		texturefile = "gfx/interface/ideas/idea_abdallah_i.dds"
+	}
+}

@@ -1,0 +1,342 @@
+add_namespace = hofr_jor_expansion
+
+country_event = {
+	id = hofr_jor_expansion.1
+	title = hofr_jor_expansion.1.t
+	desc = hofr_jor_expansion.1.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = hofr_jor_expansion.1.a
+		ai_chance = {
+			factor = 50
+			modifier = { add = 30 FROM = { has_government = democratic } }
+			modifier = { factor = 0.5 FROM = { has_government = fascism } }
+		}
+		if = {
+			limit = { FROM = { is_subject_of = ROOT } }
+			set_autonomy = { target = FROM autonomy_state = autonomy_free end_wars = no }
+		}
+		FROM = { add_stability = 0.03 }
+	}
+	option = {
+		name = hofr_jor_expansion.1.b
+		ai_chance = { factor = 25 }
+		FROM = { country_event = { id = hofr_jor_expansion.2 } }
+	}
+}
+
+country_event = {
+	id = hofr_jor_expansion.2
+	title = hofr_jor_expansion.2.t
+	desc = hofr_jor_expansion.2.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = hofr_jor_expansion.2.a
+		if = {
+			limit = { is_subject_of = FROM }
+			OVERLORD = { set_autonomy = { target = ROOT autonomy_state = autonomy_free end_wars = no } }
+			add_timed_idea = { idea = JOR_independence_dispute days = 180 }
+			add_political_power = -30
+		}
+	}
+}
+
+country_event = {
+	id = hofr_jor_expansion.10
+	title = hofr_jor_expansion.10.t
+	desc = hofr_jor_expansion.10.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+
+	option = {
+		name = hofr_jor_expansion.10.a
+		ai_chance = {
+			factor = 8
+			modifier = { add = 12 FROM = { has_completed_focus = JOR_hashemite_diplomacy } }
+			modifier = { add = 16 FROM = { has_completed_focus = JOR_federal_congress } }
+			modifier = { add = 30 has_government = communism FROM = { has_completed_focus = JOR_peoples_congress } }
+			modifier = { add = 25 is_in_faction_with = FROM }
+		}
+		if = {
+			limit = { NOT = { has_war_with = FROM } }
+			if = {
+				limit = { owns_state = 454 has_full_control_of_state = 454 }
+				FROM = { transfer_state = 454 }
+			}
+		}
+		clr_country_flag = JOR_palestine_proposal_pending
+	}
+	option = {
+		name = hofr_jor_expansion.10.b
+		ai_chance = {
+			factor = 55
+			modifier = { add = 25 FROM = { has_completed_focus = JOR_regional_ultimatums } }
+		}
+		clr_country_flag = JOR_palestine_proposal_pending
+		if = {
+			limit = {
+				NOT = { OR = { has_war_with = FROM is_in_faction_with = FROM } }
+				OR = { owns_state = 454 }
+			}
+			FROM = {
+				create_wargoal = { type = take_state_focus target = ROOT generator = { 454 } expire = 180 }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = hofr_jor_expansion.11
+	title = hofr_jor_expansion.11.t
+	desc = hofr_jor_expansion.11.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+
+	option = {
+		name = hofr_jor_expansion.11.a
+		ai_chance = {
+			factor = 8
+			modifier = { add = 12 FROM = { has_completed_focus = JOR_hashemite_diplomacy } }
+			modifier = { add = 16 FROM = { has_completed_focus = JOR_federal_congress } }
+			modifier = { add = 30 has_government = communism FROM = { has_completed_focus = JOR_peoples_congress } }
+			modifier = { add = 25 is_in_faction_with = FROM }
+		}
+		if = {
+			limit = { NOT = { has_war_with = FROM } }
+			if = {
+				limit = { owns_state = 554 has_full_control_of_state = 554 }
+				FROM = { transfer_state = 554 }
+			}
+			if = {
+				limit = { owns_state = 677 has_full_control_of_state = 677 }
+				FROM = { transfer_state = 677 }
+			}
+			if = {
+				limit = { owns_state = 680 has_full_control_of_state = 680 }
+				FROM = { transfer_state = 680 }
+			}
+			if = {
+				limit = { owns_state = 799 has_full_control_of_state = 799 }
+				FROM = { transfer_state = 799 }
+			}
+		}
+		clr_country_flag = JOR_syria_proposal_pending
+	}
+	option = {
+		name = hofr_jor_expansion.11.b
+		ai_chance = {
+			factor = 55
+			modifier = { add = 25 FROM = { has_completed_focus = JOR_regional_ultimatums } }
+		}
+		clr_country_flag = JOR_syria_proposal_pending
+		if = {
+			limit = {
+				NOT = { OR = { has_war_with = FROM is_in_faction_with = FROM } }
+				OR = { owns_state = 554 owns_state = 677 owns_state = 680 owns_state = 799 }
+			}
+			FROM = {
+				create_wargoal = { type = take_state_focus target = ROOT generator = { 554 677 680 799 } expire = 180 }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = hofr_jor_expansion.12
+	title = hofr_jor_expansion.12.t
+	desc = hofr_jor_expansion.12.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+
+	option = {
+		name = hofr_jor_expansion.12.a
+		ai_chance = {
+			factor = 8
+			modifier = { add = 12 FROM = { has_completed_focus = JOR_hashemite_diplomacy } }
+			modifier = { add = 16 FROM = { has_completed_focus = JOR_federal_congress } }
+			modifier = { add = 30 has_government = communism FROM = { has_completed_focus = JOR_peoples_congress } }
+			modifier = { add = 25 is_in_faction_with = FROM }
+		}
+		if = {
+			limit = { NOT = { has_war_with = FROM } }
+			if = {
+				limit = { owns_state = 553 has_full_control_of_state = 553 }
+				FROM = { transfer_state = 553 }
+			}
+		}
+		clr_country_flag = JOR_lebanon_proposal_pending
+	}
+	option = {
+		name = hofr_jor_expansion.12.b
+		ai_chance = {
+			factor = 55
+			modifier = { add = 25 FROM = { has_completed_focus = JOR_regional_ultimatums } }
+		}
+		clr_country_flag = JOR_lebanon_proposal_pending
+		if = {
+			limit = {
+				NOT = { OR = { has_war_with = FROM is_in_faction_with = FROM } }
+				OR = { owns_state = 553 }
+			}
+			FROM = {
+				create_wargoal = { type = take_state_focus target = ROOT generator = { 553 } expire = 180 }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = hofr_jor_expansion.13
+	title = hofr_jor_expansion.13.t
+	desc = hofr_jor_expansion.13.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+
+	option = {
+		name = hofr_jor_expansion.13.a
+		ai_chance = {
+			factor = 8
+			modifier = { add = 12 FROM = { has_completed_focus = JOR_hashemite_diplomacy } }
+			modifier = { add = 16 FROM = { has_completed_focus = JOR_federal_congress } }
+			modifier = { add = 30 has_government = communism FROM = { has_completed_focus = JOR_peoples_congress } }
+			modifier = { add = 25 is_in_faction_with = FROM }
+		}
+		if = {
+			limit = { NOT = { has_war_with = FROM } }
+			if = {
+				limit = { owns_state = 291 has_full_control_of_state = 291 }
+				FROM = { transfer_state = 291 }
+			}
+			if = {
+				limit = { owns_state = 675 has_full_control_of_state = 675 }
+				FROM = { transfer_state = 675 }
+			}
+			if = {
+				limit = { owns_state = 676 has_full_control_of_state = 676 }
+				FROM = { transfer_state = 676 }
+			}
+			if = {
+				limit = { owns_state = 1010 has_full_control_of_state = 1010 }
+				FROM = { transfer_state = 1010 }
+			}
+			if = {
+				limit = { owns_state = 1011 has_full_control_of_state = 1011 }
+				FROM = { transfer_state = 1011 }
+			}
+		}
+		clr_country_flag = JOR_iraq_proposal_pending
+	}
+	option = {
+		name = hofr_jor_expansion.13.b
+		ai_chance = {
+			factor = 55
+			modifier = { add = 25 FROM = { has_completed_focus = JOR_regional_ultimatums } }
+		}
+		clr_country_flag = JOR_iraq_proposal_pending
+		if = {
+			limit = {
+				NOT = { OR = { has_war_with = FROM is_in_faction_with = FROM } }
+				OR = { owns_state = 291 owns_state = 675 owns_state = 676 owns_state = 1010 owns_state = 1011 }
+			}
+			FROM = {
+				create_wargoal = { type = take_state_focus target = ROOT generator = { 291 675 676 1010 1011 } expire = 180 }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = hofr_jor_expansion.14
+	title = hofr_jor_expansion.14.t
+	desc = hofr_jor_expansion.14.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+
+	option = {
+		name = hofr_jor_expansion.14.a
+		ai_chance = {
+			factor = 8
+			modifier = { add = 12 FROM = { has_completed_focus = JOR_hashemite_diplomacy } }
+			modifier = { add = 16 FROM = { has_completed_focus = JOR_federal_congress } }
+			modifier = { add = 30 has_government = communism FROM = { has_completed_focus = JOR_peoples_congress } }
+			modifier = { add = 25 is_in_faction_with = FROM }
+		}
+		if = {
+			limit = { NOT = { has_war_with = FROM } }
+			if = {
+				limit = { owns_state = 679 has_full_control_of_state = 679 }
+				FROM = { transfer_state = 679 }
+			}
+		}
+		clr_country_flag = JOR_hejaz_proposal_pending
+	}
+	option = {
+		name = hofr_jor_expansion.14.b
+		ai_chance = {
+			factor = 55
+			modifier = { add = 25 FROM = { has_completed_focus = JOR_regional_ultimatums } }
+		}
+		clr_country_flag = JOR_hejaz_proposal_pending
+		if = {
+			limit = {
+				NOT = { OR = { has_war_with = FROM is_in_faction_with = FROM } }
+				OR = { owns_state = 679 }
+			}
+			FROM = {
+				create_wargoal = { type = take_state_focus target = ROOT generator = { 679 } expire = 180 }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = hofr_jor_expansion.15
+	title = hofr_jor_expansion.15.t
+	desc = hofr_jor_expansion.15.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+
+	option = {
+		name = hofr_jor_expansion.15.a
+		ai_chance = {
+			factor = 8
+			modifier = { add = 12 FROM = { has_completed_focus = JOR_hashemite_diplomacy } }
+			modifier = { add = 16 FROM = { has_completed_focus = JOR_federal_congress } }
+			modifier = { add = 30 has_government = communism FROM = { has_completed_focus = JOR_peoples_congress } }
+			modifier = { add = 25 is_in_faction_with = FROM }
+		}
+		if = {
+			limit = { NOT = { has_war_with = FROM } }
+			if = {
+				limit = { owns_state = 453 has_full_control_of_state = 453 }
+				FROM = { transfer_state = 453 }
+			}
+			if = {
+				limit = { owns_state = 446 has_full_control_of_state = 446 }
+				FROM = { transfer_state = 446 }
+			}
+		}
+		clr_country_flag = JOR_suez_proposal_pending
+	}
+	option = {
+		name = hofr_jor_expansion.15.b
+		ai_chance = {
+			factor = 55
+			modifier = { add = 25 FROM = { has_completed_focus = JOR_regional_ultimatums } }
+		}
+		clr_country_flag = JOR_suez_proposal_pending
+		if = {
+			limit = {
+				NOT = { OR = { has_war_with = FROM is_in_faction_with = FROM } }
+				OR = { owns_state = 453 owns_state = 446 }
+			}
+			FROM = {
+				create_wargoal = { type = take_state_focus target = ROOT generator = { 453 446 } expire = 180 }
+			}
+		}
+	}
+}

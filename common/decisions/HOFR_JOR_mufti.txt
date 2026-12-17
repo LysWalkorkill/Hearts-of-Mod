@@ -1,0 +1,68 @@
+JOR_mufti_regional_agenda = {
+	JOR_mufti_press_claims = {
+		icon = GFX_decision_category_military_operation
+		allowed = { original_tag = JOR }
+		target_root_trigger = {
+			has_country_leader = { character = JOR_mohammed_amin_al_husseini ruling_only = yes }
+			JOR_mufti_regional_policy_started = yes
+		}
+		target_trigger = {
+			FROM = {
+				NOT = { original_tag = JOR }
+				any_owned_state = { JOR_mufti_claimed_region = yes is_claimed_by = ROOT }
+			}
+		}
+		available = {
+			is_subject = no
+			NOT = {
+				OR = {
+					has_war_with = FROM
+					is_in_faction_with = FROM
+					has_wargoal_against = FROM
+				}
+			}
+		}
+		cost = 25
+		days_re_enable = 90
+		ai_will_do = { factor = 4 }
+		complete_effect = {
+			create_wargoal = { target = FROM type = take_claimed_state expire = 180 }
+		}
+	}
+
+	JOR_mufti_integrate_territory = {
+		icon = GFX_decision_category_military_operation
+		allowed = { original_tag = JOR }
+		available = {
+			any_owned_state = {
+				JOR_mufti_claimed_region = yes
+				is_controlled_by = ROOT
+				NOT = { is_core_of = ROOT }
+			}
+		}
+		cost = 35
+		days_re_enable = 30
+		ai_will_do = { factor = 12 }
+		complete_effect = {
+			every_owned_state = {
+				limit = {
+					JOR_mufti_claimed_region = yes
+					is_controlled_by = ROOT
+					NOT = { is_core_of = ROOT }
+				}
+				add_core_of = ROOT
+			}
+		}
+	}
+}
+
+JOR_democratic_cabinet_agenda = {
+	JOR_reconstitute_cabinet = {
+		allowed = { original_tag = JOR }
+		available = { OR = { has_government = democratic has_government = neutrality } }
+		cost = 25
+		days_re_enable = 90
+		ai_will_do = { factor = 0 }
+		complete_effect = { country_event = { id = hofr_jor_mufti.10 } }
+	}
+}
