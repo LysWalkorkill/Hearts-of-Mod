@@ -1,0 +1,8 @@
+leader_traits = {
+	JOR_grand_mufti_of_jerusalem_trait = {
+		random = no
+		war_support_factor = 0.15
+		political_power_factor = 0.05
+		research_speed_factor = -0.05
+	}
+}

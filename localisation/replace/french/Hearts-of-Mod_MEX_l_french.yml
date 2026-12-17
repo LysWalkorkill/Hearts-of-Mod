@@ -35,6 +35,7 @@
     MEX_annex_honduras:0 "Annexer [HON.GetNameDef]"
     MEX_annex_salvador:0 "Annexer [ELS.GetNameDef]"
     MEX_annex_nicaragua:0 "Annexer [NIC.GetNameDef]"
+    MEX_annex_costa_rica:0 "Annexer [COS.GetNameDef]"
 
 
     Hearts-of-Mod_MEX_annexion.1.title:0 "Un état rejoint le Mexique"

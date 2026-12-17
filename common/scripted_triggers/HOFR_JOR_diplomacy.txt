@@ -1,0 +1,28 @@
+JOR_can_sign_neighbor_agreement = {
+	exists = yes
+	is_subject = no
+	NOT = { has_war_with = ROOT }
+	NOT = { has_country_flag = JOR_neighbor_agreement_signed }
+}
+
+JOR_has_neighbor_agreement = {
+	exists = yes
+	is_subject = no
+	NOT = { has_war_with = ROOT }
+	has_country_flag = JOR_neighbor_agreement_signed
+}
+
+JOR_british_yemeni_territory = {
+	is_core_of = YEM
+	is_controlled_by = OWNER
+	OWNER = { OR = { tag = ENG is_subject_of = ENG } }
+}
+
+JOR_aden_transfer_possible = {
+	YEM = { exists = yes is_subject = no NOT = { has_war_with = ENG } }
+	OR = {
+		659 = { JOR_british_yemeni_territory = yes }
+		906 = { JOR_british_yemeni_territory = yes }
+		992 = { JOR_british_yemeni_territory = yes }
+	}
+}

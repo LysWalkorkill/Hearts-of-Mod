@@ -1,0 +1,25 @@
+add_namespace = hofr_jor_politics
+
+country_event = {
+	id = hofr_jor_politics.1
+	title = hofr_jor_politics.1.t
+	desc = hofr_jor_politics.1.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = hofr_jor_politics.1.a
+		ai_chance = { factor = 50 }
+		promote_character = { character = JOR_najati_sidqi ideology = marxism }
+	}
+	option = {
+		name = hofr_jor_politics.1.b
+		ai_chance = { factor = 50 }
+		add_country_leader_role = {
+			character = JOR_fuad_nassar
+			promote_leader = yes
+			country_leader = { ideology = leninism traits = { JOR_labor_organizer } }
+		}
+	}
+}

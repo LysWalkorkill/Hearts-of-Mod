@@ -1,0 +1,526 @@
+JOR_can_decolonize_country_pal = {
+	OR = {
+		PAL = { is_subject_of = PREV }
+		AND = {
+			OR = {
+				NOT = { country_exists = PAL }
+				PAL = { exists = yes is_subject = no NOT = { has_war_with = PREV } }
+			}
+			any_owned_state = {
+				is_core_of = PAL
+				is_controlled_by = OWNER
+				NOT = { is_core_of = OWNER }
+			}
+		}
+	}
+}
+
+JOR_can_decolonize_country_syr = {
+	OR = {
+		SYR = { is_subject_of = PREV }
+		AND = {
+			OR = {
+				NOT = { country_exists = SYR }
+				SYR = { exists = yes is_subject = no NOT = { has_war_with = PREV } }
+			}
+			any_owned_state = {
+				is_core_of = SYR
+				is_controlled_by = OWNER
+				NOT = { is_core_of = OWNER }
+			}
+		}
+	}
+}
+
+JOR_can_decolonize_country_leb = {
+	OR = {
+		LEB = { is_subject_of = PREV }
+		AND = {
+			OR = {
+				NOT = { country_exists = LEB }
+				LEB = { exists = yes is_subject = no NOT = { has_war_with = PREV } }
+			}
+			any_owned_state = {
+				is_core_of = LEB
+				is_controlled_by = OWNER
+				NOT = { is_core_of = OWNER }
+			}
+		}
+	}
+}
+
+JOR_can_decolonize_country_irq = {
+	OR = {
+		IRQ = { is_subject_of = PREV }
+		AND = {
+			OR = {
+				NOT = { country_exists = IRQ }
+				IRQ = { exists = yes is_subject = no NOT = { has_war_with = PREV } }
+			}
+			any_owned_state = {
+				is_core_of = IRQ
+				is_controlled_by = OWNER
+				NOT = { is_core_of = OWNER }
+			}
+		}
+	}
+}
+
+JOR_can_decolonize_country_kuw = {
+	OR = {
+		KUW = { is_subject_of = PREV }
+		AND = {
+			OR = {
+				NOT = { country_exists = KUW }
+				KUW = { exists = yes is_subject = no NOT = { has_war_with = PREV } }
+			}
+			any_owned_state = {
+				is_core_of = KUW
+				is_controlled_by = OWNER
+				NOT = { is_core_of = OWNER }
+			}
+		}
+	}
+}
+
+JOR_can_decolonize_country_bhr = {
+	OR = {
+		BHR = { is_subject_of = PREV }
+		AND = {
+			OR = {
+				NOT = { country_exists = BHR }
+				BHR = { exists = yes is_subject = no NOT = { has_war_with = PREV } }
+			}
+			any_owned_state = {
+				is_core_of = BHR
+				is_controlled_by = OWNER
+				NOT = { is_core_of = OWNER }
+			}
+		}
+	}
+}
+
+JOR_can_decolonize_country_qat = {
+	OR = {
+		QAT = { is_subject_of = PREV }
+		AND = {
+			OR = {
+				NOT = { country_exists = QAT }
+				QAT = { exists = yes is_subject = no NOT = { has_war_with = PREV } }
+			}
+			any_owned_state = {
+				is_core_of = QAT
+				is_controlled_by = OWNER
+				NOT = { is_core_of = OWNER }
+			}
+		}
+	}
+}
+
+JOR_can_decolonize_country_uae = {
+	OR = {
+		UAE = { is_subject_of = PREV }
+		AND = {
+			OR = {
+				NOT = { country_exists = UAE }
+				UAE = { exists = yes is_subject = no NOT = { has_war_with = PREV } }
+			}
+			any_owned_state = {
+				is_core_of = UAE
+				is_controlled_by = OWNER
+				NOT = { is_core_of = OWNER }
+			}
+		}
+	}
+}
+
+JOR_can_decolonize_country_oma = {
+	OR = {
+		OMA = { is_subject_of = PREV }
+		AND = {
+			OR = {
+				NOT = { country_exists = OMA }
+				OMA = { exists = yes is_subject = no NOT = { has_war_with = PREV } }
+			}
+			any_owned_state = {
+				is_core_of = OMA
+				is_controlled_by = OWNER
+				NOT = { is_core_of = OWNER }
+			}
+		}
+	}
+}
+
+JOR_can_decolonize_country_yem = {
+	OR = {
+		YEM = { is_subject_of = PREV }
+		AND = {
+			OR = {
+				NOT = { country_exists = YEM }
+				YEM = { exists = yes is_subject = no NOT = { has_war_with = PREV } }
+			}
+			any_owned_state = {
+				is_core_of = YEM
+				is_controlled_by = OWNER
+				NOT = { is_core_of = OWNER }
+			}
+		}
+	}
+}
+
+JOR_can_decolonize_country_egy = {
+	OR = {
+		EGY = { is_subject_of = PREV }
+		AND = {
+			OR = {
+				NOT = { country_exists = EGY }
+				EGY = { exists = yes is_subject = no NOT = { has_war_with = PREV } }
+			}
+			any_owned_state = {
+				is_core_of = EGY
+				is_controlled_by = OWNER
+				NOT = { is_core_of = OWNER }
+			}
+		}
+	}
+}
+
+JOR_can_decolonize_country_sud = {
+	OR = {
+		SUD = { is_subject_of = PREV }
+		AND = {
+			OR = {
+				NOT = { country_exists = SUD }
+				SUD = { exists = yes is_subject = no NOT = { has_war_with = PREV } }
+			}
+			any_owned_state = {
+				is_core_of = SUD
+				is_controlled_by = OWNER
+				NOT = { is_core_of = OWNER }
+			}
+		}
+	}
+}
+
+JOR_can_decolonize_country_lba = {
+	OR = {
+		LBA = { is_subject_of = PREV }
+		AND = {
+			OR = {
+				NOT = { country_exists = LBA }
+				LBA = { exists = yes is_subject = no NOT = { has_war_with = PREV } }
+			}
+			any_owned_state = {
+				is_core_of = LBA
+				is_controlled_by = OWNER
+				NOT = { is_core_of = OWNER }
+			}
+		}
+	}
+}
+
+JOR_can_decolonize_country_tun = {
+	OR = {
+		TUN = { is_subject_of = PREV }
+		AND = {
+			OR = {
+				NOT = { country_exists = TUN }
+				TUN = { exists = yes is_subject = no NOT = { has_war_with = PREV } }
+			}
+			any_owned_state = {
+				is_core_of = TUN
+				is_controlled_by = OWNER
+				NOT = { is_core_of = OWNER }
+			}
+		}
+	}
+}
+
+JOR_can_decolonize_country_alg = {
+	OR = {
+		ALG = { is_subject_of = PREV }
+		AND = {
+			OR = {
+				NOT = { country_exists = ALG }
+				ALG = { exists = yes is_subject = no NOT = { has_war_with = PREV } }
+			}
+			any_owned_state = {
+				is_core_of = ALG
+				is_controlled_by = OWNER
+				NOT = { is_core_of = OWNER }
+			}
+		}
+	}
+}
+
+JOR_can_decolonize_country_mor = {
+	OR = {
+		MOR = { is_subject_of = PREV }
+		AND = {
+			OR = {
+				NOT = { country_exists = MOR }
+				MOR = { exists = yes is_subject = no NOT = { has_war_with = PREV } }
+			}
+			any_owned_state = {
+				is_core_of = MOR
+				is_controlled_by = OWNER
+				NOT = { is_core_of = OWNER }
+			}
+		}
+	}
+}
+
+JOR_can_decolonize_country_eth = {
+	OR = {
+		ETH = { is_subject_of = PREV }
+		AND = {
+			OR = {
+				NOT = { country_exists = ETH }
+				ETH = { exists = yes is_subject = no NOT = { has_war_with = PREV } }
+			}
+			any_owned_state = {
+				is_core_of = ETH
+				is_controlled_by = OWNER
+				NOT = { is_core_of = OWNER }
+			}
+		}
+	}
+}
+
+JOR_can_decolonize_country_eri = {
+	OR = {
+		ERI = { is_subject_of = PREV }
+		AND = {
+			OR = {
+				NOT = { country_exists = ERI }
+				ERI = { exists = yes is_subject = no NOT = { has_war_with = PREV } }
+			}
+			any_owned_state = {
+				is_core_of = ERI
+				is_controlled_by = OWNER
+				NOT = { is_core_of = OWNER }
+			}
+		}
+	}
+}
+
+JOR_can_decolonize_country_som = {
+	OR = {
+		SOM = { is_subject_of = PREV }
+		AND = {
+			OR = {
+				NOT = { country_exists = SOM }
+				SOM = { exists = yes is_subject = no NOT = { has_war_with = PREV } }
+			}
+			any_owned_state = {
+				is_core_of = SOM
+				is_controlled_by = OWNER
+				NOT = { is_core_of = OWNER }
+			}
+		}
+	}
+}
+
+JOR_can_decolonize_country_ken = {
+	OR = {
+		KEN = { is_subject_of = PREV }
+		AND = {
+			OR = {
+				NOT = { country_exists = KEN }
+				KEN = { exists = yes is_subject = no NOT = { has_war_with = PREV } }
+			}
+			any_owned_state = {
+				is_core_of = KEN
+				is_controlled_by = OWNER
+				NOT = { is_core_of = OWNER }
+			}
+		}
+	}
+}
+
+JOR_can_decolonize_country_uga = {
+	OR = {
+		UGA = { is_subject_of = PREV }
+		AND = {
+			OR = {
+				NOT = { country_exists = UGA }
+				UGA = { exists = yes is_subject = no NOT = { has_war_with = PREV } }
+			}
+			any_owned_state = {
+				is_core_of = UGA
+				is_controlled_by = OWNER
+				NOT = { is_core_of = OWNER }
+			}
+		}
+	}
+}
+
+JOR_can_decolonize_country_tzn = {
+	OR = {
+		TZN = { is_subject_of = PREV }
+		AND = {
+			OR = {
+				NOT = { country_exists = TZN }
+				TZN = { exists = yes is_subject = no NOT = { has_war_with = PREV } }
+			}
+			any_owned_state = {
+				is_core_of = TZN
+				is_controlled_by = OWNER
+				NOT = { is_core_of = OWNER }
+			}
+		}
+	}
+}
+
+JOR_can_decolonize_country_cog = {
+	OR = {
+		COG = { is_subject_of = PREV }
+		AND = {
+			OR = {
+				NOT = { country_exists = COG }
+				COG = { exists = yes is_subject = no NOT = { has_war_with = PREV } }
+			}
+			any_owned_state = {
+				is_core_of = COG
+				is_controlled_by = OWNER
+				NOT = { is_core_of = OWNER }
+			}
+		}
+	}
+}
+
+JOR_can_decolonize_country_ang = {
+	OR = {
+		ANG = { is_subject_of = PREV }
+		AND = {
+			OR = {
+				NOT = { country_exists = ANG }
+				ANG = { exists = yes is_subject = no NOT = { has_war_with = PREV } }
+			}
+			any_owned_state = {
+				is_core_of = ANG
+				is_controlled_by = OWNER
+				NOT = { is_core_of = OWNER }
+			}
+		}
+	}
+}
+
+JOR_can_decolonize_country_mzb = {
+	OR = {
+		MZB = { is_subject_of = PREV }
+		AND = {
+			OR = {
+				NOT = { country_exists = MZB }
+				MZB = { exists = yes is_subject = no NOT = { has_war_with = PREV } }
+			}
+			any_owned_state = {
+				is_core_of = MZB
+				is_controlled_by = OWNER
+				NOT = { is_core_of = OWNER }
+			}
+		}
+	}
+}
+
+JOR_can_decolonize_country_zam = {
+	OR = {
+		ZAM = { is_subject_of = PREV }
+		AND = {
+			OR = {
+				NOT = { country_exists = ZAM }
+				ZAM = { exists = yes is_subject = no NOT = { has_war_with = PREV } }
+			}
+			any_owned_state = {
+				is_core_of = ZAM
+				is_controlled_by = OWNER
+				NOT = { is_core_of = OWNER }
+			}
+		}
+	}
+}
+
+JOR_can_decolonize_country_zim = {
+	OR = {
+		ZIM = { is_subject_of = PREV }
+		AND = {
+			OR = {
+				NOT = { country_exists = ZIM }
+				ZIM = { exists = yes is_subject = no NOT = { has_war_with = PREV } }
+			}
+			any_owned_state = {
+				is_core_of = ZIM
+				is_controlled_by = OWNER
+				NOT = { is_core_of = OWNER }
+			}
+		}
+	}
+}
+
+JOR_can_decolonize_country_mad = {
+	OR = {
+		MAD = { is_subject_of = PREV }
+		AND = {
+			OR = {
+				NOT = { country_exists = MAD }
+				MAD = { exists = yes is_subject = no NOT = { has_war_with = PREV } }
+			}
+			any_owned_state = {
+				is_core_of = MAD
+				is_controlled_by = OWNER
+				NOT = { is_core_of = OWNER }
+			}
+		}
+	}
+}
+
+JOR_can_decolonize_country_nga = {
+	OR = {
+		NGA = { is_subject_of = PREV }
+		AND = {
+			OR = {
+				NOT = { country_exists = NGA }
+				NGA = { exists = yes is_subject = no NOT = { has_war_with = PREV } }
+			}
+			any_owned_state = {
+				is_core_of = NGA
+				is_controlled_by = OWNER
+				NOT = { is_core_of = OWNER }
+			}
+		}
+	}
+}
+
+JOR_can_decolonize_country_gha = {
+	OR = {
+		GHA = { is_subject_of = PREV }
+		AND = {
+			OR = {
+				NOT = { country_exists = GHA }
+				GHA = { exists = yes is_subject = no NOT = { has_war_with = PREV } }
+			}
+			any_owned_state = {
+				is_core_of = GHA
+				is_controlled_by = OWNER
+				NOT = { is_core_of = OWNER }
+			}
+		}
+	}
+}
+
+JOR_can_decolonize_country_sen = {
+	OR = {
+		SEN = { is_subject_of = PREV }
+		AND = {
+			OR = {
+				NOT = { country_exists = SEN }
+				SEN = { exists = yes is_subject = no NOT = { has_war_with = PREV } }
+			}
+			any_owned_state = {
+				is_core_of = SEN
+				is_controlled_by = OWNER
+				NOT = { is_core_of = OWNER }
+			}
+		}
+	}
+}
