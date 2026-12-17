@@ -40,8 +40,8 @@
 	NDefines.NCountry.BASE_MAX_COMMAND_POWER = 120.0
 
 	-- 72 divisions par général
-	NDefines.NMilitary.CORPS_COMMANDER_DIVISIONS_CAP = 72
-	NDefines.NMilitary.FIELD_MARSHAL_DIVISIONS_CAP = 72
+	NDefines.NMilitary.CORPS_COMMANDER_DIVISIONS_CAP = 35
+	NDefines.NMilitary.FIELD_MARSHAL_DIVISIONS_CAP = 35
 
     -- No XP for training
 	NDefines.NMilitary.UNIT_EXPERIENCE_PER_TRAINING_DAY = 0.0015 -- 0.0015
@@ -194,4 +194,6 @@
 	NDefines_Graphics.NGraphics.DRAW_SHADOWS_FADE_LENGTH = 0
 	NDefines_Graphics.NGraphics.DRAW_FOW_CUTOFF = 0
 	NDefines_Graphics.NGraphics.DRAW_FOW_FADE_LENGTH = 0
-
+	NDefines.NCountry.FUEL_CAPACITY_DEFAULT = 50000
+	NDefines.NCountry.FUEL_CAPACITY_PER_FUEL_SILO = 300000
+	NDefines.NAir.AIR_SUPPLY_CONVERSION_SCALE = 0.05
