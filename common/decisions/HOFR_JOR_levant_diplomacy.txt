@@ -1,0 +1,62 @@
+JOR_levant_resistance = {
+	JOR_relaunch_levantine_revolt = {
+		icon = GFX_decision_category_military_operation
+		allowed = { original_tag = JOR }
+		visible = {
+			has_completed_focus = JOR_support_levantine_revolt
+			NOT = { has_country_flag = JOR_levant_revolt_started }
+		}
+		available = { is_subject = no JOR_can_support_levantine_revolt = yes }
+		cost = 0
+		days_re_enable = 14
+		ai_will_do = { factor = 12 }
+		complete_effect = { JOR_launch_levantine_revolt = yes }
+	}
+
+	JOR_joint_levantine_command = {
+		icon = GFX_decision_category_military_operation
+		allowed = { original_tag = SYR }
+		visible = { has_country_flag = JOR_levant_war_start country_exists = LEB NOT = { owns_state = 553 } }
+		available = {
+			JOR_syria_fighting_mandatory_power = yes
+			any_country = {
+				tag = LEB
+				is_subject = no
+				owns_state = 553
+				NOT = { has_war_with = SYR }
+				OR = {
+					AND = { SYR = { has_country_flag = JOR_levant_authority_fra } has_war_with = FRA }
+					AND = { SYR = { has_country_flag = JOR_levant_authority_vic } has_war_with = VIC }
+				}
+			}
+		}
+		cost = 15
+		days_re_enable = 30
+		ai_will_do = { factor = 40 }
+		complete_effect = { LEB = { country_event = { id = hofr_jor_levant.20 } } }
+	}
+
+	JOR_request_levantine_white_peace = {
+		icon = GFX_decision_category_military_operation
+		allowed = { original_tag = SYR }
+		visible = { has_country_flag = JOR_levant_war_start JOR_syria_fighting_mandatory_power = yes }
+		available = {
+			owns_state = 553
+			has_country_flag = { flag = JOR_levant_war_start days > 89 }
+			JOR_syria_fighting_mandatory_power = yes
+		}
+		cost = 0
+		fire_only_once = yes
+		ai_will_do = { factor = 100 }
+		complete_effect = {
+			if = {
+				limit = { has_country_flag = JOR_levant_authority_fra has_war_with = FRA }
+				FRA = { country_event = { id = hofr_jor_levant.21 } }
+			}
+			else_if = {
+				limit = { has_country_flag = JOR_levant_authority_vic has_war_with = VIC }
+				VIC = { country_event = { id = hofr_jor_levant.21 } }
+			}
+		}
+	}
+}

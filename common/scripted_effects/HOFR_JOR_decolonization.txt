@@ -1,0 +1,805 @@
+JOR_decolonize_country_pal = {
+	if = {
+		limit = { JOR_can_decolonize_country_pal = yes }
+		if = {
+			limit = { NOT = { country_exists = PAL } }
+			release = PAL
+		}
+		if = {
+			limit = { PAL = { is_subject_of = PREV } }
+			set_autonomy = { target = PAL autonomy_state = autonomy_free end_wars = no }
+		}
+		if = {
+			limit = { PAL = { exists = yes is_subject = no NOT = { has_war_with = PREV } } }
+			every_owned_state = {
+				limit = {
+					is_core_of = PAL
+					is_controlled_by = OWNER
+					NOT = { is_core_of = OWNER }
+				}
+				transfer_state_to = PAL
+			}
+			PAL = { add_opinion_modifier = { target = JOR modifier = JOR_decolonization_supported } }
+		}
+	}
+}
+
+JOR_decolonize_country_syr = {
+	if = {
+		limit = { JOR_can_decolonize_country_syr = yes }
+		if = {
+			limit = { NOT = { country_exists = SYR } }
+			release = SYR
+		}
+		if = {
+			limit = { SYR = { is_subject_of = PREV } }
+			set_autonomy = { target = SYR autonomy_state = autonomy_free end_wars = no }
+		}
+		if = {
+			limit = { SYR = { exists = yes is_subject = no NOT = { has_war_with = PREV } } }
+			every_owned_state = {
+				limit = {
+					is_core_of = SYR
+					is_controlled_by = OWNER
+					NOT = { is_core_of = OWNER }
+				}
+				transfer_state_to = SYR
+			}
+			SYR = { add_opinion_modifier = { target = JOR modifier = JOR_decolonization_supported } }
+		}
+	}
+}
+
+JOR_decolonize_country_leb = {
+	if = {
+		limit = { JOR_can_decolonize_country_leb = yes }
+		if = {
+			limit = { NOT = { country_exists = LEB } }
+			release = LEB
+		}
+		if = {
+			limit = { LEB = { is_subject_of = PREV } }
+			set_autonomy = { target = LEB autonomy_state = autonomy_free end_wars = no }
+		}
+		if = {
+			limit = { LEB = { exists = yes is_subject = no NOT = { has_war_with = PREV } } }
+			every_owned_state = {
+				limit = {
+					is_core_of = LEB
+					is_controlled_by = OWNER
+					NOT = { is_core_of = OWNER }
+				}
+				transfer_state_to = LEB
+			}
+			LEB = { add_opinion_modifier = { target = JOR modifier = JOR_decolonization_supported } }
+		}
+	}
+}
+
+JOR_decolonize_country_irq = {
+	if = {
+		limit = { JOR_can_decolonize_country_irq = yes }
+		if = {
+			limit = { NOT = { country_exists = IRQ } }
+			release = IRQ
+		}
+		if = {
+			limit = { IRQ = { is_subject_of = PREV } }
+			set_autonomy = { target = IRQ autonomy_state = autonomy_free end_wars = no }
+		}
+		if = {
+			limit = { IRQ = { exists = yes is_subject = no NOT = { has_war_with = PREV } } }
+			every_owned_state = {
+				limit = {
+					is_core_of = IRQ
+					is_controlled_by = OWNER
+					NOT = { is_core_of = OWNER }
+				}
+				transfer_state_to = IRQ
+			}
+			IRQ = { add_opinion_modifier = { target = JOR modifier = JOR_decolonization_supported } }
+		}
+	}
+}
+
+JOR_decolonize_country_kuw = {
+	if = {
+		limit = { JOR_can_decolonize_country_kuw = yes }
+		if = {
+			limit = { NOT = { country_exists = KUW } }
+			release = KUW
+		}
+		if = {
+			limit = { KUW = { is_subject_of = PREV } }
+			set_autonomy = { target = KUW autonomy_state = autonomy_free end_wars = no }
+		}
+		if = {
+			limit = { KUW = { exists = yes is_subject = no NOT = { has_war_with = PREV } } }
+			every_owned_state = {
+				limit = {
+					is_core_of = KUW
+					is_controlled_by = OWNER
+					NOT = { is_core_of = OWNER }
+				}
+				transfer_state_to = KUW
+			}
+			KUW = { add_opinion_modifier = { target = JOR modifier = JOR_decolonization_supported } }
+		}
+	}
+}
+
+JOR_decolonize_country_bhr = {
+	if = {
+		limit = { JOR_can_decolonize_country_bhr = yes }
+		if = {
+			limit = { NOT = { country_exists = BHR } }
+			release = BHR
+		}
+		if = {
+			limit = { BHR = { is_subject_of = PREV } }
+			set_autonomy = { target = BHR autonomy_state = autonomy_free end_wars = no }
+		}
+		if = {
+			limit = { BHR = { exists = yes is_subject = no NOT = { has_war_with = PREV } } }
+			every_owned_state = {
+				limit = {
+					is_core_of = BHR
+					is_controlled_by = OWNER
+					NOT = { is_core_of = OWNER }
+				}
+				transfer_state_to = BHR
+			}
+			BHR = { add_opinion_modifier = { target = JOR modifier = JOR_decolonization_supported } }
+		}
+	}
+}
+
+JOR_decolonize_country_qat = {
+	if = {
+		limit = { JOR_can_decolonize_country_qat = yes }
+		if = {
+			limit = { NOT = { country_exists = QAT } }
+			release = QAT
+		}
+		if = {
+			limit = { QAT = { is_subject_of = PREV } }
+			set_autonomy = { target = QAT autonomy_state = autonomy_free end_wars = no }
+		}
+		if = {
+			limit = { QAT = { exists = yes is_subject = no NOT = { has_war_with = PREV } } }
+			every_owned_state = {
+				limit = {
+					is_core_of = QAT
+					is_controlled_by = OWNER
+					NOT = { is_core_of = OWNER }
+				}
+				transfer_state_to = QAT
+			}
+			QAT = { add_opinion_modifier = { target = JOR modifier = JOR_decolonization_supported } }
+		}
+	}
+}
+
+JOR_decolonize_country_uae = {
+	if = {
+		limit = { JOR_can_decolonize_country_uae = yes }
+		if = {
+			limit = { NOT = { country_exists = UAE } }
+			release = UAE
+		}
+		if = {
+			limit = { UAE = { is_subject_of = PREV } }
+			set_autonomy = { target = UAE autonomy_state = autonomy_free end_wars = no }
+		}
+		if = {
+			limit = { UAE = { exists = yes is_subject = no NOT = { has_war_with = PREV } } }
+			every_owned_state = {
+				limit = {
+					is_core_of = UAE
+					is_controlled_by = OWNER
+					NOT = { is_core_of = OWNER }
+				}
+				transfer_state_to = UAE
+			}
+			UAE = { add_opinion_modifier = { target = JOR modifier = JOR_decolonization_supported } }
+		}
+	}
+}
+
+JOR_decolonize_country_oma = {
+	if = {
+		limit = { JOR_can_decolonize_country_oma = yes }
+		if = {
+			limit = { NOT = { country_exists = OMA } }
+			release = OMA
+		}
+		if = {
+			limit = { OMA = { is_subject_of = PREV } }
+			set_autonomy = { target = OMA autonomy_state = autonomy_free end_wars = no }
+		}
+		if = {
+			limit = { OMA = { exists = yes is_subject = no NOT = { has_war_with = PREV } } }
+			every_owned_state = {
+				limit = {
+					is_core_of = OMA
+					is_controlled_by = OWNER
+					NOT = { is_core_of = OWNER }
+				}
+				transfer_state_to = OMA
+			}
+			OMA = { add_opinion_modifier = { target = JOR modifier = JOR_decolonization_supported } }
+		}
+	}
+}
+
+JOR_decolonize_country_yem = {
+	if = {
+		limit = { JOR_can_decolonize_country_yem = yes }
+		if = {
+			limit = { NOT = { country_exists = YEM } }
+			release = YEM
+		}
+		if = {
+			limit = { YEM = { is_subject_of = PREV } }
+			set_autonomy = { target = YEM autonomy_state = autonomy_free end_wars = no }
+		}
+		if = {
+			limit = { YEM = { exists = yes is_subject = no NOT = { has_war_with = PREV } } }
+			every_owned_state = {
+				limit = {
+					is_core_of = YEM
+					is_controlled_by = OWNER
+					NOT = { is_core_of = OWNER }
+				}
+				transfer_state_to = YEM
+			}
+			YEM = { add_opinion_modifier = { target = JOR modifier = JOR_decolonization_supported } }
+		}
+	}
+}
+
+JOR_decolonize_country_egy = {
+	if = {
+		limit = { JOR_can_decolonize_country_egy = yes }
+		if = {
+			limit = { NOT = { country_exists = EGY } }
+			release = EGY
+		}
+		if = {
+			limit = { EGY = { is_subject_of = PREV } }
+			set_autonomy = { target = EGY autonomy_state = autonomy_free end_wars = no }
+		}
+		if = {
+			limit = { EGY = { exists = yes is_subject = no NOT = { has_war_with = PREV } } }
+			every_owned_state = {
+				limit = {
+					is_core_of = EGY
+					is_controlled_by = OWNER
+					NOT = { is_core_of = OWNER }
+				}
+				transfer_state_to = EGY
+			}
+			EGY = { add_opinion_modifier = { target = JOR modifier = JOR_decolonization_supported } }
+		}
+	}
+}
+
+JOR_decolonize_country_sud = {
+	if = {
+		limit = { JOR_can_decolonize_country_sud = yes }
+		if = {
+			limit = { NOT = { country_exists = SUD } }
+			release = SUD
+		}
+		if = {
+			limit = { SUD = { is_subject_of = PREV } }
+			set_autonomy = { target = SUD autonomy_state = autonomy_free end_wars = no }
+		}
+		if = {
+			limit = { SUD = { exists = yes is_subject = no NOT = { has_war_with = PREV } } }
+			every_owned_state = {
+				limit = {
+					is_core_of = SUD
+					is_controlled_by = OWNER
+					NOT = { is_core_of = OWNER }
+				}
+				transfer_state_to = SUD
+			}
+			SUD = { add_opinion_modifier = { target = JOR modifier = JOR_decolonization_supported } }
+		}
+	}
+}
+
+JOR_decolonize_country_lba = {
+	if = {
+		limit = { JOR_can_decolonize_country_lba = yes }
+		if = {
+			limit = { NOT = { country_exists = LBA } }
+			release = LBA
+		}
+		if = {
+			limit = { LBA = { is_subject_of = PREV } }
+			set_autonomy = { target = LBA autonomy_state = autonomy_free end_wars = no }
+		}
+		if = {
+			limit = { LBA = { exists = yes is_subject = no NOT = { has_war_with = PREV } } }
+			every_owned_state = {
+				limit = {
+					is_core_of = LBA
+					is_controlled_by = OWNER
+					NOT = { is_core_of = OWNER }
+				}
+				transfer_state_to = LBA
+			}
+			LBA = { add_opinion_modifier = { target = JOR modifier = JOR_decolonization_supported } }
+		}
+	}
+}
+
+JOR_decolonize_country_tun = {
+	if = {
+		limit = { JOR_can_decolonize_country_tun = yes }
+		if = {
+			limit = { NOT = { country_exists = TUN } }
+			release = TUN
+		}
+		if = {
+			limit = { TUN = { is_subject_of = PREV } }
+			set_autonomy = { target = TUN autonomy_state = autonomy_free end_wars = no }
+		}
+		if = {
+			limit = { TUN = { exists = yes is_subject = no NOT = { has_war_with = PREV } } }
+			every_owned_state = {
+				limit = {
+					is_core_of = TUN
+					is_controlled_by = OWNER
+					NOT = { is_core_of = OWNER }
+				}
+				transfer_state_to = TUN
+			}
+			TUN = { add_opinion_modifier = { target = JOR modifier = JOR_decolonization_supported } }
+		}
+	}
+}
+
+JOR_decolonize_country_alg = {
+	if = {
+		limit = { JOR_can_decolonize_country_alg = yes }
+		if = {
+			limit = { NOT = { country_exists = ALG } }
+			release = ALG
+		}
+		if = {
+			limit = { ALG = { is_subject_of = PREV } }
+			set_autonomy = { target = ALG autonomy_state = autonomy_free end_wars = no }
+		}
+		if = {
+			limit = { ALG = { exists = yes is_subject = no NOT = { has_war_with = PREV } } }
+			every_owned_state = {
+				limit = {
+					is_core_of = ALG
+					is_controlled_by = OWNER
+					NOT = { is_core_of = OWNER }
+				}
+				transfer_state_to = ALG
+			}
+			ALG = { add_opinion_modifier = { target = JOR modifier = JOR_decolonization_supported } }
+		}
+	}
+}
+
+JOR_decolonize_country_mor = {
+	if = {
+		limit = { JOR_can_decolonize_country_mor = yes }
+		if = {
+			limit = { NOT = { country_exists = MOR } }
+			release = MOR
+		}
+		if = {
+			limit = { MOR = { is_subject_of = PREV } }
+			set_autonomy = { target = MOR autonomy_state = autonomy_free end_wars = no }
+		}
+		if = {
+			limit = { MOR = { exists = yes is_subject = no NOT = { has_war_with = PREV } } }
+			every_owned_state = {
+				limit = {
+					is_core_of = MOR
+					is_controlled_by = OWNER
+					NOT = { is_core_of = OWNER }
+				}
+				transfer_state_to = MOR
+			}
+			MOR = { add_opinion_modifier = { target = JOR modifier = JOR_decolonization_supported } }
+		}
+	}
+}
+
+JOR_decolonize_country_eth = {
+	if = {
+		limit = { JOR_can_decolonize_country_eth = yes }
+		if = {
+			limit = { NOT = { country_exists = ETH } }
+			release = ETH
+		}
+		if = {
+			limit = { ETH = { is_subject_of = PREV } }
+			set_autonomy = { target = ETH autonomy_state = autonomy_free end_wars = no }
+		}
+		if = {
+			limit = { ETH = { exists = yes is_subject = no NOT = { has_war_with = PREV } } }
+			every_owned_state = {
+				limit = {
+					is_core_of = ETH
+					is_controlled_by = OWNER
+					NOT = { is_core_of = OWNER }
+				}
+				transfer_state_to = ETH
+			}
+			ETH = { add_opinion_modifier = { target = JOR modifier = JOR_decolonization_supported } }
+		}
+	}
+}
+
+JOR_decolonize_country_eri = {
+	if = {
+		limit = { JOR_can_decolonize_country_eri = yes }
+		if = {
+			limit = { NOT = { country_exists = ERI } }
+			release = ERI
+		}
+		if = {
+			limit = { ERI = { is_subject_of = PREV } }
+			set_autonomy = { target = ERI autonomy_state = autonomy_free end_wars = no }
+		}
+		if = {
+			limit = { ERI = { exists = yes is_subject = no NOT = { has_war_with = PREV } } }
+			every_owned_state = {
+				limit = {
+					is_core_of = ERI
+					is_controlled_by = OWNER
+					NOT = { is_core_of = OWNER }
+				}
+				transfer_state_to = ERI
+			}
+			ERI = { add_opinion_modifier = { target = JOR modifier = JOR_decolonization_supported } }
+		}
+	}
+}
+
+JOR_decolonize_country_som = {
+	if = {
+		limit = { JOR_can_decolonize_country_som = yes }
+		if = {
+			limit = { NOT = { country_exists = SOM } }
+			release = SOM
+		}
+		if = {
+			limit = { SOM = { is_subject_of = PREV } }
+			set_autonomy = { target = SOM autonomy_state = autonomy_free end_wars = no }
+		}
+		if = {
+			limit = { SOM = { exists = yes is_subject = no NOT = { has_war_with = PREV } } }
+			every_owned_state = {
+				limit = {
+					is_core_of = SOM
+					is_controlled_by = OWNER
+					NOT = { is_core_of = OWNER }
+				}
+				transfer_state_to = SOM
+			}
+			SOM = { add_opinion_modifier = { target = JOR modifier = JOR_decolonization_supported } }
+		}
+	}
+}
+
+JOR_decolonize_country_ken = {
+	if = {
+		limit = { JOR_can_decolonize_country_ken = yes }
+		if = {
+			limit = { NOT = { country_exists = KEN } }
+			release = KEN
+		}
+		if = {
+			limit = { KEN = { is_subject_of = PREV } }
+			set_autonomy = { target = KEN autonomy_state = autonomy_free end_wars = no }
+		}
+		if = {
+			limit = { KEN = { exists = yes is_subject = no NOT = { has_war_with = PREV } } }
+			every_owned_state = {
+				limit = {
+					is_core_of = KEN
+					is_controlled_by = OWNER
+					NOT = { is_core_of = OWNER }
+				}
+				transfer_state_to = KEN
+			}
+			KEN = { add_opinion_modifier = { target = JOR modifier = JOR_decolonization_supported } }
+		}
+	}
+}
+
+JOR_decolonize_country_uga = {
+	if = {
+		limit = { JOR_can_decolonize_country_uga = yes }
+		if = {
+			limit = { NOT = { country_exists = UGA } }
+			release = UGA
+		}
+		if = {
+			limit = { UGA = { is_subject_of = PREV } }
+			set_autonomy = { target = UGA autonomy_state = autonomy_free end_wars = no }
+		}
+		if = {
+			limit = { UGA = { exists = yes is_subject = no NOT = { has_war_with = PREV } } }
+			every_owned_state = {
+				limit = {
+					is_core_of = UGA
+					is_controlled_by = OWNER
+					NOT = { is_core_of = OWNER }
+				}
+				transfer_state_to = UGA
+			}
+			UGA = { add_opinion_modifier = { target = JOR modifier = JOR_decolonization_supported } }
+		}
+	}
+}
+
+JOR_decolonize_country_tzn = {
+	if = {
+		limit = { JOR_can_decolonize_country_tzn = yes }
+		if = {
+			limit = { NOT = { country_exists = TZN } }
+			release = TZN
+		}
+		if = {
+			limit = { TZN = { is_subject_of = PREV } }
+			set_autonomy = { target = TZN autonomy_state = autonomy_free end_wars = no }
+		}
+		if = {
+			limit = { TZN = { exists = yes is_subject = no NOT = { has_war_with = PREV } } }
+			every_owned_state = {
+				limit = {
+					is_core_of = TZN
+					is_controlled_by = OWNER
+					NOT = { is_core_of = OWNER }
+				}
+				transfer_state_to = TZN
+			}
+			TZN = { add_opinion_modifier = { target = JOR modifier = JOR_decolonization_supported } }
+		}
+	}
+}
+
+JOR_decolonize_country_cog = {
+	if = {
+		limit = { JOR_can_decolonize_country_cog = yes }
+		if = {
+			limit = { NOT = { country_exists = COG } }
+			release = COG
+		}
+		if = {
+			limit = { COG = { is_subject_of = PREV } }
+			set_autonomy = { target = COG autonomy_state = autonomy_free end_wars = no }
+		}
+		if = {
+			limit = { COG = { exists = yes is_subject = no NOT = { has_war_with = PREV } } }
+			every_owned_state = {
+				limit = {
+					is_core_of = COG
+					is_controlled_by = OWNER
+					NOT = { is_core_of = OWNER }
+				}
+				transfer_state_to = COG
+			}
+			COG = { add_opinion_modifier = { target = JOR modifier = JOR_decolonization_supported } }
+		}
+	}
+}
+
+JOR_decolonize_country_ang = {
+	if = {
+		limit = { JOR_can_decolonize_country_ang = yes }
+		if = {
+			limit = { NOT = { country_exists = ANG } }
+			release = ANG
+		}
+		if = {
+			limit = { ANG = { is_subject_of = PREV } }
+			set_autonomy = { target = ANG autonomy_state = autonomy_free end_wars = no }
+		}
+		if = {
+			limit = { ANG = { exists = yes is_subject = no NOT = { has_war_with = PREV } } }
+			every_owned_state = {
+				limit = {
+					is_core_of = ANG
+					is_controlled_by = OWNER
+					NOT = { is_core_of = OWNER }
+				}
+				transfer_state_to = ANG
+			}
+			ANG = { add_opinion_modifier = { target = JOR modifier = JOR_decolonization_supported } }
+		}
+	}
+}
+
+JOR_decolonize_country_mzb = {
+	if = {
+		limit = { JOR_can_decolonize_country_mzb = yes }
+		if = {
+			limit = { NOT = { country_exists = MZB } }
+			release = MZB
+		}
+		if = {
+			limit = { MZB = { is_subject_of = PREV } }
+			set_autonomy = { target = MZB autonomy_state = autonomy_free end_wars = no }
+		}
+		if = {
+			limit = { MZB = { exists = yes is_subject = no NOT = { has_war_with = PREV } } }
+			every_owned_state = {
+				limit = {
+					is_core_of = MZB
+					is_controlled_by = OWNER
+					NOT = { is_core_of = OWNER }
+				}
+				transfer_state_to = MZB
+			}
+			MZB = { add_opinion_modifier = { target = JOR modifier = JOR_decolonization_supported } }
+		}
+	}
+}
+
+JOR_decolonize_country_zam = {
+	if = {
+		limit = { JOR_can_decolonize_country_zam = yes }
+		if = {
+			limit = { NOT = { country_exists = ZAM } }
+			release = ZAM
+		}
+		if = {
+			limit = { ZAM = { is_subject_of = PREV } }
+			set_autonomy = { target = ZAM autonomy_state = autonomy_free end_wars = no }
+		}
+		if = {
+			limit = { ZAM = { exists = yes is_subject = no NOT = { has_war_with = PREV } } }
+			every_owned_state = {
+				limit = {
+					is_core_of = ZAM
+					is_controlled_by = OWNER
+					NOT = { is_core_of = OWNER }
+				}
+				transfer_state_to = ZAM
+			}
+			ZAM = { add_opinion_modifier = { target = JOR modifier = JOR_decolonization_supported } }
+		}
+	}
+}
+
+JOR_decolonize_country_zim = {
+	if = {
+		limit = { JOR_can_decolonize_country_zim = yes }
+		if = {
+			limit = { NOT = { country_exists = ZIM } }
+			release = ZIM
+		}
+		if = {
+			limit = { ZIM = { is_subject_of = PREV } }
+			set_autonomy = { target = ZIM autonomy_state = autonomy_free end_wars = no }
+		}
+		if = {
+			limit = { ZIM = { exists = yes is_subject = no NOT = { has_war_with = PREV } } }
+			every_owned_state = {
+				limit = {
+					is_core_of = ZIM
+					is_controlled_by = OWNER
+					NOT = { is_core_of = OWNER }
+				}
+				transfer_state_to = ZIM
+			}
+			ZIM = { add_opinion_modifier = { target = JOR modifier = JOR_decolonization_supported } }
+		}
+	}
+}
+
+JOR_decolonize_country_mad = {
+	if = {
+		limit = { JOR_can_decolonize_country_mad = yes }
+		if = {
+			limit = { NOT = { country_exists = MAD } }
+			release = MAD
+		}
+		if = {
+			limit = { MAD = { is_subject_of = PREV } }
+			set_autonomy = { target = MAD autonomy_state = autonomy_free end_wars = no }
+		}
+		if = {
+			limit = { MAD = { exists = yes is_subject = no NOT = { has_war_with = PREV } } }
+			every_owned_state = {
+				limit = {
+					is_core_of = MAD
+					is_controlled_by = OWNER
+					NOT = { is_core_of = OWNER }
+				}
+				transfer_state_to = MAD
+			}
+			MAD = { add_opinion_modifier = { target = JOR modifier = JOR_decolonization_supported } }
+		}
+	}
+}
+
+JOR_decolonize_country_nga = {
+	if = {
+		limit = { JOR_can_decolonize_country_nga = yes }
+		if = {
+			limit = { NOT = { country_exists = NGA } }
+			release = NGA
+		}
+		if = {
+			limit = { NGA = { is_subject_of = PREV } }
+			set_autonomy = { target = NGA autonomy_state = autonomy_free end_wars = no }
+		}
+		if = {
+			limit = { NGA = { exists = yes is_subject = no NOT = { has_war_with = PREV } } }
+			every_owned_state = {
+				limit = {
+					is_core_of = NGA
+					is_controlled_by = OWNER
+					NOT = { is_core_of = OWNER }
+				}
+				transfer_state_to = NGA
+			}
+			NGA = { add_opinion_modifier = { target = JOR modifier = JOR_decolonization_supported } }
+		}
+	}
+}
+
+JOR_decolonize_country_gha = {
+	if = {
+		limit = { JOR_can_decolonize_country_gha = yes }
+		if = {
+			limit = { NOT = { country_exists = GHA } }
+			release = GHA
+		}
+		if = {
+			limit = { GHA = { is_subject_of = PREV } }
+			set_autonomy = { target = GHA autonomy_state = autonomy_free end_wars = no }
+		}
+		if = {
+			limit = { GHA = { exists = yes is_subject = no NOT = { has_war_with = PREV } } }
+			every_owned_state = {
+				limit = {
+					is_core_of = GHA
+					is_controlled_by = OWNER
+					NOT = { is_core_of = OWNER }
+				}
+				transfer_state_to = GHA
+			}
+			GHA = { add_opinion_modifier = { target = JOR modifier = JOR_decolonization_supported } }
+		}
+	}
+}
+
+JOR_decolonize_country_sen = {
+	if = {
+		limit = { JOR_can_decolonize_country_sen = yes }
+		if = {
+			limit = { NOT = { country_exists = SEN } }
+			release = SEN
+		}
+		if = {
+			limit = { SEN = { is_subject_of = PREV } }
+			set_autonomy = { target = SEN autonomy_state = autonomy_free end_wars = no }
+		}
+		if = {
+			limit = { SEN = { exists = yes is_subject = no NOT = { has_war_with = PREV } } }
+			every_owned_state = {
+				limit = {
+					is_core_of = SEN
+					is_controlled_by = OWNER
+					NOT = { is_core_of = OWNER }
+				}
+				transfer_state_to = SEN
+			}
+			SEN = { add_opinion_modifier = { target = JOR modifier = JOR_decolonization_supported } }
+		}
+	}
+}

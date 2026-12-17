@@ -1,0 +1,23 @@
+JOR_form_or_join_saadabad = {
+	if = {
+		limit = {
+			any_country = {
+				JOR_saadabad_faction_host = yes
+				NOT = { has_war_with = ROOT }
+			}
+		}
+		random_country = {
+			limit = {
+				JOR_saadabad_faction_host = yes
+				NOT = { has_war_with = ROOT }
+			}
+			set_country_flag = JOR_saadabad_registered_host
+			add_to_faction = ROOT
+		}
+	}
+	else_if = {
+		limit = { NOT = { any_country = { JOR_saadabad_faction_host = yes } } }
+		create_faction = JOR_saadabad_pact_name
+		set_country_flag = JOR_saadabad_registered_host
+	}
+}

@@ -1,0 +1,10 @@
+JOR_end_emirate_cabinet = {
+	JOR_clear_active_cabinet = yes
+	JOR_end_emirate_administration = yes
+}
+
+JOR_end_emirate_administration = {
+	remove_ideas = { JOR_british_subsidy JOR_revised_british_subsidy }
+	clr_country_flag = JOR_london_negotiations
+	drop_cosmetic_tag = yes
+}

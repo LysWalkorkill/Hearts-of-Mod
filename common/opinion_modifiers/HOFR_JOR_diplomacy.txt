@@ -1,0 +1,6 @@
+opinion_modifiers = {
+	JOR_neighbor_agreement = { value = 40 }
+	JOR_support_yemen_in_london = { value = 60 }
+	JOR_decolonization_supported = { value = 45 }
+	JOR_decolonization_refused = { value = -30 }
+}

@@ -1,0 +1,4 @@
+opinion_modifiers = {
+	JOR_mufti_axis_contacts = { value = 45 }
+	JOR_rifai_diplomatic_approach = { value = 20 }
+}

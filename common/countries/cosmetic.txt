@@ -1537,6 +1537,11 @@ JOR_emirate = {
 	color_ui = rgb { 255 73 121 }
 }
 
+JOR_hashemite_transjordan = {
+	color = rgb { 201 56 93 }
+	color_ui = rgb { 255 73 121 }
+}
+
 SYR_mandate = {
 	color = rgb { 57  113  228 }
 	color_ui = rgb { 57  113  228 }
@@ -1853,3 +1858,13 @@ QUE = {
 	color = rgb { 0 102 255 }
 	color_ui = rgb { 0 31 77 }
 }
+
+JOR_constitutional_jordan = { color = rgb { 201 56 93 } color_ui = rgb { 255 73 121 } }
+
+JOR_palestinian_religious_authority = {
+	color = rgb { 31 106 64 }
+	color_ui = rgb { 44 131 82 }
+}
+
+JOR_arab_jordanian_junta = { color = rgb { 125 112 72 } color_ui = rgb { 155 140 90 } }
+JOR_parliamentary_republic_tag = { color = rgb { 201 56 93 } color_ui = rgb { 255 73 121 } }
