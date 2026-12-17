@@ -69,5 +69,28 @@ on_actions = {
 				}
 			}
 		}
+		# Chargement focus JOR
+		effect = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = hearts_of_mod_new_focus_jor
+						option = ENABLED
+					}
+				}
+				JOR = {
+					load_focus_tree = {
+						tree = HOFR_JOR_historical_focus
+						keep_completed = yes
+					}
+					if = {
+						limit = {
+							has_idea = MIN_AI_disabled
+						}
+						set_cosmetic_tag = DISABLED_NATION_CT
+					}
+				}
+			}
+		}
 	}
 }

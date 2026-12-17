@@ -2,7 +2,6 @@ focus_tree = {
 	id = HOFR_JOR_historical_focus
 	country = {
 		factor = 0
-		modifier = { add = 30 tag = JOR }
 	}
 	default = no
 	reset_on_civilwar = no
