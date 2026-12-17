@@ -1,0 +1,85 @@
+JOR_recognize_independent_palestine = {
+	if = {
+		limit = { NOT = { country_exists = PAL } }
+		454 = { OWNER = { release = PAL } }
+	}
+	if = {
+		limit = { country_exists = PAL }
+		PAL = {
+			if = {
+				limit = { is_subject = yes }
+				OVERLORD = {
+					set_autonomy = {
+						target = PAL
+						autonomy_state = autonomy_free
+						end_wars = no
+					}
+				}
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 454 }
+					454 = {
+						is_controlled_by = OWNER
+						OWNER = { OR = { tag = ENG tag = JOR } }
+					}
+				}
+				transfer_state = 454
+			}
+		}
+	}
+}
+
+JOR_launch_levantine_revolt = {
+	if = {
+		limit = { JOR_can_support_levantine_revolt = yes }
+		set_country_flag = JOR_levant_revolt_pending
+		clr_country_flag = JOR_levant_authority_fra
+		clr_country_flag = JOR_levant_authority_vic
+		if = {
+			limit = { JOR_can_address_fra_mandates = yes }
+			set_country_flag = JOR_levant_authority_fra
+			FRA = {
+				if = {
+					limit = { NOT = { country_exists = SYR } }
+					release = SYR
+				}
+				if = {
+					limit = { any_subject_country = { tag = SYR } }
+					set_autonomy = { target = SYR autonomy_state = autonomy_free end_wars = no }
+				}
+				if = {
+					limit = { NOT = { country_exists = LEB } }
+					release = LEB
+				}
+				if = {
+					limit = { any_subject_country = { tag = LEB } }
+					set_autonomy = { target = LEB autonomy_state = autonomy_free end_wars = no }
+				}
+			}
+		}
+		else_if = {
+			limit = { JOR_can_address_vic_mandates = yes }
+			set_country_flag = JOR_levant_authority_vic
+			VIC = {
+				if = {
+					limit = { NOT = { country_exists = SYR } }
+					release = SYR
+				}
+				if = {
+					limit = { any_subject_country = { tag = SYR } }
+					set_autonomy = { target = SYR autonomy_state = autonomy_free end_wars = no }
+				}
+				if = {
+					limit = { NOT = { country_exists = LEB } }
+					release = LEB
+				}
+				if = {
+					limit = { any_subject_country = { tag = LEB } }
+					set_autonomy = { target = LEB autonomy_state = autonomy_free end_wars = no }
+				}
+			}
+		}
+		country_event = { id = hofr_jor_levant.1 days = 1 }
+	}
+}

@@ -1,0 +1,15 @@
+on_actions = {
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					tag = JOR
+					# Strict threshold so the next valid calendar day is 27 May.
+					date > 1942.5.26
+					NOT = { has_country_flag = JOR_rikabi_deceased }
+				}
+				country_event = { id = hofr_jor_rikabi.1 }
+			}
+		}
+	}
+}

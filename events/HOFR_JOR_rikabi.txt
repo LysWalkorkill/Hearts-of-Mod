@@ -1,0 +1,181 @@
+add_namespace = hofr_jor_rikabi
+
+country_event = {
+	id = hofr_jor_rikabi.1
+	title = hofr_jor_rikabi.1.t
+	desc = {
+		text = hofr_jor_rikabi.1.succession
+		trigger = { has_country_flag = JOR_majali_succession }
+	}
+	desc = {
+		text = hofr_jor_rikabi.1.d
+		trigger = { NOT = { has_country_flag = JOR_majali_succession } }
+	}
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	immediate = {
+		set_country_flag = JOR_rikabi_deceased
+		if = {
+			limit = { has_country_leader = { character = JOR_rida_al_rikabi ruling_only = yes } }
+			set_country_flag = JOR_majali_succession
+			if = {
+				limit = { NOT = { any_army_leader = { is_character = JOR_habis_al_majali } } }
+				add_corps_commander_role = {
+					character = JOR_habis_al_majali
+					skill = 2 attack_skill = 3 defense_skill = 2 planning_skill = 2 logistics_skill = 1
+				}
+			}
+			add_country_leader_role = {
+				character = JOR_habis_al_majali
+				promote_leader = yes
+				country_leader = { ideology = despotism traits = { JOR_majali_successor } }
+			}
+		}
+		if = { limit = { has_character = JOR_rida_al_rikabi } retire_character = JOR_rida_al_rikabi }
+	}
+	option = { name = hofr_jor_rikabi.1.a }
+}
+
+country_event = {
+	id = hofr_jor_rikabi.10
+	title = hofr_jor_rikabi.10.t
+	desc = hofr_jor_rikabi.10.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = hofr_jor_rikabi.10.a
+		trigger = {
+			NOT = { has_war_with = FROM }
+			OR = {
+				JOR_can_decolonize_country_pal = yes
+				JOR_can_decolonize_country_syr = yes
+				JOR_can_decolonize_country_leb = yes
+				JOR_can_decolonize_country_irq = yes
+				JOR_can_decolonize_country_kuw = yes
+				JOR_can_decolonize_country_bhr = yes
+				JOR_can_decolonize_country_qat = yes
+				JOR_can_decolonize_country_uae = yes
+				JOR_can_decolonize_country_oma = yes
+				JOR_can_decolonize_country_yem = yes
+			}
+		}
+		ai_chance = {
+			factor = 20
+			modifier = { add = 30 FROM = { has_completed_focus = JOR_rikabi_congress } }
+			modifier = { add = 20 has_capitulated = yes }
+		}
+		clr_country_flag = JOR_middle_east_decolonization_pending
+		JOR_decolonize_country_pal = yes
+		JOR_decolonize_country_syr = yes
+		JOR_decolonize_country_leb = yes
+		JOR_decolonize_country_irq = yes
+		JOR_decolonize_country_kuw = yes
+		JOR_decolonize_country_bhr = yes
+		JOR_decolonize_country_qat = yes
+		JOR_decolonize_country_uae = yes
+		JOR_decolonize_country_oma = yes
+		JOR_decolonize_country_yem = yes
+		FROM = { country_event = { id = hofr_jor_rikabi.12 } }
+	}
+	option = {
+		name = hofr_jor_rikabi.10.b
+		ai_chance = { factor = 60 }
+		clr_country_flag = JOR_middle_east_decolonization_pending
+		add_opinion_modifier = { target = FROM modifier = JOR_decolonization_refused }
+		FROM = { country_event = { id = hofr_jor_rikabi.13 } }
+	}
+}
+
+country_event = {
+	id = hofr_jor_rikabi.11
+	title = hofr_jor_rikabi.11.t
+	desc = hofr_jor_rikabi.11.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = hofr_jor_rikabi.11.a
+		trigger = {
+			NOT = { has_war_with = FROM }
+			OR = {
+				JOR_can_decolonize_country_egy = yes
+				JOR_can_decolonize_country_sud = yes
+				JOR_can_decolonize_country_lba = yes
+				JOR_can_decolonize_country_tun = yes
+				JOR_can_decolonize_country_alg = yes
+				JOR_can_decolonize_country_mor = yes
+				JOR_can_decolonize_country_eth = yes
+				JOR_can_decolonize_country_eri = yes
+				JOR_can_decolonize_country_som = yes
+				JOR_can_decolonize_country_ken = yes
+				JOR_can_decolonize_country_uga = yes
+				JOR_can_decolonize_country_tzn = yes
+				JOR_can_decolonize_country_cog = yes
+				JOR_can_decolonize_country_ang = yes
+				JOR_can_decolonize_country_mzb = yes
+				JOR_can_decolonize_country_zam = yes
+				JOR_can_decolonize_country_zim = yes
+				JOR_can_decolonize_country_mad = yes
+				JOR_can_decolonize_country_nga = yes
+				JOR_can_decolonize_country_gha = yes
+				JOR_can_decolonize_country_sen = yes
+			}
+		}
+		ai_chance = {
+			factor = 20
+			modifier = { add = 30 FROM = { has_completed_focus = JOR_rikabi_congress } }
+			modifier = { add = 20 has_capitulated = yes }
+		}
+		clr_country_flag = JOR_africa_decolonization_pending
+		JOR_decolonize_country_egy = yes
+		JOR_decolonize_country_sud = yes
+		JOR_decolonize_country_lba = yes
+		JOR_decolonize_country_tun = yes
+		JOR_decolonize_country_alg = yes
+		JOR_decolonize_country_mor = yes
+		JOR_decolonize_country_eth = yes
+		JOR_decolonize_country_eri = yes
+		JOR_decolonize_country_som = yes
+		JOR_decolonize_country_ken = yes
+		JOR_decolonize_country_uga = yes
+		JOR_decolonize_country_tzn = yes
+		JOR_decolonize_country_cog = yes
+		JOR_decolonize_country_ang = yes
+		JOR_decolonize_country_mzb = yes
+		JOR_decolonize_country_zam = yes
+		JOR_decolonize_country_zim = yes
+		JOR_decolonize_country_mad = yes
+		JOR_decolonize_country_nga = yes
+		JOR_decolonize_country_gha = yes
+		JOR_decolonize_country_sen = yes
+		FROM = { country_event = { id = hofr_jor_rikabi.12 } }
+	}
+	option = {
+		name = hofr_jor_rikabi.11.b
+		ai_chance = { factor = 60 }
+		clr_country_flag = JOR_africa_decolonization_pending
+		add_opinion_modifier = { target = FROM modifier = JOR_decolonization_refused }
+		FROM = { country_event = { id = hofr_jor_rikabi.13 } }
+	}
+}
+
+country_event = {
+	id = hofr_jor_rikabi.12
+	title = hofr_jor_rikabi.12.t
+	desc = hofr_jor_rikabi.12.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = { name = hofr_jor_rikabi.12.a add_political_power = 25 }
+}
+
+country_event = {
+	id = hofr_jor_rikabi.13
+	title = hofr_jor_rikabi.13.t
+	desc = hofr_jor_rikabi.13.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = { name = hofr_jor_rikabi.13.a }
+}

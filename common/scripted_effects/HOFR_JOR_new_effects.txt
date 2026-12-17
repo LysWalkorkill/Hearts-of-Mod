@@ -1,0 +1,3 @@
+JOR_leave_allies = {
+ if = { limit = { is_in_faction_with = ENG } leave_faction = yes }
+}

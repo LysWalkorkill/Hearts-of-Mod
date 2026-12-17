@@ -1,0 +1,6 @@
+JOR_decolonization_agenda = {
+	icon = GFX_decision_category_military_operation
+	allowed = { original_tag = JOR }
+	visible = { OR = { has_completed_focus = JOR_rikabi_levant has_completed_focus = JOR_rikabi_africa } }
+	priority = 35
+}

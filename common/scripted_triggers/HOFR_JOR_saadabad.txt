@@ -1,0 +1,46 @@
+JOR_saadabad_signatory = {
+	OR = { original_tag = PER original_tag = IRQ original_tag = TUR original_tag = AFG }
+}
+
+JOR_saadabad_faction_host = {
+	exists = yes
+	is_faction_leader = yes
+	OR = {
+		has_country_flag = JOR_saadabad_registered_host
+		AND = {
+			JOR_saadabad_signatory = yes
+			any_allied_country = {
+				is_in_faction_with = PREV
+				JOR_saadabad_signatory = yes
+			}
+			all_allied_country = {
+				OR = {
+					NOT = { is_in_faction_with = PREV }
+					JOR_saadabad_signatory = yes
+					original_tag = JOR
+				}
+			}
+		}
+	}
+}
+
+JOR_saadabad_pact_member = {
+	custom_trigger_tooltip = {
+		tooltip = JOR_saadabad_membership_tt
+		is_in_faction = yes
+		OR = {
+			JOR_saadabad_faction_host = yes
+			any_allied_country = {
+				is_in_faction_with = PREV
+				JOR_saadabad_faction_host = yes
+			}
+		}
+	}
+}
+
+JOR_saadabad_other_signatory = {
+	any_allied_country = {
+		is_in_faction_with = PREV
+		JOR_saadabad_signatory = yes
+	}
+}

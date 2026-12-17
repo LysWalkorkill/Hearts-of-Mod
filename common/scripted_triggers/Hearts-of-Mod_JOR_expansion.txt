@@ -1,0 +1,55 @@
+JOR_can_receive_palestine_offer = {
+	NOT = { has_country_flag = JOR_palestine_proposal_pending }
+	NOT = { has_war_with = ROOT }
+	OR = {
+		AND = { owns_state = 454 has_full_control_of_state = 454 }
+	}
+}
+
+JOR_can_receive_syria_offer = {
+	NOT = { has_country_flag = JOR_syria_proposal_pending }
+	NOT = { has_war_with = ROOT }
+	OR = {
+		AND = { owns_state = 554 has_full_control_of_state = 554 }
+		AND = { owns_state = 677 has_full_control_of_state = 677 }
+		AND = { owns_state = 680 has_full_control_of_state = 680 }
+		AND = { owns_state = 799 has_full_control_of_state = 799 }
+	}
+}
+
+JOR_can_receive_lebanon_offer = {
+	NOT = { has_country_flag = JOR_lebanon_proposal_pending }
+	NOT = { has_war_with = ROOT }
+	OR = {
+		AND = { owns_state = 553 has_full_control_of_state = 553 }
+	}
+}
+
+JOR_can_receive_iraq_offer = {
+	NOT = { has_country_flag = JOR_iraq_proposal_pending }
+	NOT = { has_war_with = ROOT }
+	OR = {
+		AND = { owns_state = 291 has_full_control_of_state = 291 }
+		AND = { owns_state = 675 has_full_control_of_state = 675 }
+		AND = { owns_state = 676 has_full_control_of_state = 676 }
+		AND = { owns_state = 1010 has_full_control_of_state = 1010 }
+		AND = { owns_state = 1011 has_full_control_of_state = 1011 }
+	}
+}
+
+JOR_can_receive_hejaz_offer = {
+	NOT = { has_country_flag = JOR_hejaz_proposal_pending }
+	NOT = { has_war_with = ROOT }
+	OR = {
+		AND = { owns_state = 679 has_full_control_of_state = 679 }
+	}
+}
+
+JOR_can_receive_suez_offer = {
+	NOT = { has_country_flag = JOR_suez_proposal_pending }
+	NOT = { has_war_with = ROOT }
+	OR = {
+		AND = { owns_state = 453 has_full_control_of_state = 453 }
+		AND = { owns_state = 446 has_full_control_of_state = 446 }
+	}
+}

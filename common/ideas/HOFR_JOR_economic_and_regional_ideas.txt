@@ -1,0 +1,87 @@
+ideas = {
+	country = {
+		JOR_collective_farms = {
+			picture = generic_economic_increase
+			allowed = { original_tag = JOR }
+			cancel = {
+				NOT = { has_government = communism }
+			}
+			modifier = {
+				local_resources_factor = 0.10
+				production_speed_infrastructure_factor = 0.15
+			}
+		}
+
+		JOR_collectivized_industry = {
+			picture = generic_economic_increase
+			allowed = { original_tag = JOR }
+			cancel = {
+				NOT = { has_government = communism }
+			}
+			modifier = {
+				industrial_capacity_factory = 0.08
+				production_factory_efficiency_gain_factor = 0.05
+			}
+		}
+
+		JOR_party_leader_cult = {
+			picture = generic_economic_increase
+			allowed = { original_tag = JOR }
+			cancel = {
+				NOT = { has_government = communism }
+			}
+			modifier = {
+				stability_factor = 0.05
+				political_power_factor = 0.10
+			}
+		}
+
+		JOR_five_year_economic_plan = {
+			picture = generic_economic_increase
+			allowed = { original_tag = JOR }
+			cancel = {
+				NOT = { has_government = communism }
+			}
+			modifier = {
+				production_speed_buildings_factor = 0.10
+				industrial_capacity_factory = 0.10
+			}
+		}
+
+		JOR_soviet_economic_advisors = {
+			picture = generic_economic_increase
+			allowed = { original_tag = JOR }
+			cancel = {
+				NOT = { SOV = { exists = yes has_government = communism is_in_faction_with = ROOT } }
+			}
+			modifier = {
+				industrial_capacity_factory = 0.10
+				production_speed_buildings_factor = 0.10
+			}
+		}
+
+		JOR_saadabad_commercial_agreements = {
+			picture = generic_economic_increase
+			allowed = { original_tag = JOR }
+			cancel = {
+				NOT = { JOR_saadabad_pact_member = yes }
+			}
+			modifier = {
+				trade_opinion_factor = 0.15
+				production_speed_infrastructure_factor = 0.10
+			}
+		}
+
+		JOR_saadabad_joint_staffs = {
+			picture = generic_economic_increase
+			allowed = { original_tag = JOR }
+			cancel = {
+				NOT = { JOR_saadabad_pact_member = yes }
+			}
+			modifier = {
+				planning_speed = 0.12
+				max_planning = 0.05
+			}
+		}
+	}
+}
