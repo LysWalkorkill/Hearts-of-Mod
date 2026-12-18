@@ -307,7 +307,7 @@ hearts_of_mod_better_ai = {
 # BETTER AI - PER COUNTRY
 hearts_of_mod_better_ai_eng = {
 	name = "RULE_HEARTS_OF_MOD_BETTER_AI_ENG"
-	group = "RULE_GROUP_HEARTS_OF_MOD"
+	group = "RULE_GROUP_HOF_BETTER_AI"
 	option = {
 		name = ENABLED
 		text = "RULE_OPTION_ENABLED"
@@ -324,7 +324,7 @@ hearts_of_mod_better_ai_eng = {
 
 hearts_of_mod_better_ai_ger = {
 	name = "RULE_HEARTS_OF_MOD_BETTER_AI_GER"
-	group = "RULE_GROUP_HEARTS_OF_MOD"
+	group = "RULE_GROUP_HOF_BETTER_AI"
 	option = {
 		name = ENABLED
 		text = "RULE_OPTION_ENABLED"
@@ -341,7 +341,7 @@ hearts_of_mod_better_ai_ger = {
 
 hearts_of_mod_better_ai_ita = {
 	name = "RULE_HEARTS_OF_MOD_BETTER_AI_ITA"
-	group = "RULE_GROUP_HEARTS_OF_MOD"
+	group = "RULE_GROUP_HOF_BETTER_AI"
 	option = {
 		name = ENABLED
 		text = "RULE_OPTION_ENABLED"
@@ -358,7 +358,7 @@ hearts_of_mod_better_ai_ita = {
 
 hearts_of_mod_better_ai_fra = {
 	name = "RULE_HEARTS_OF_MOD_BETTER_AI_FRA"
-	group = "RULE_GROUP_HEARTS_OF_MOD"
+	group = "RULE_GROUP_HOF_BETTER_AI"
 	option = {
 		name = ENABLED
 		text = "RULE_OPTION_ENABLED"
@@ -375,7 +375,7 @@ hearts_of_mod_better_ai_fra = {
 
 hearts_of_mod_better_ai_sov = {
 	name = "RULE_HEARTS_OF_MOD_BETTER_AI_SOV"
-	group = "RULE_GROUP_HEARTS_OF_MOD"
+	group = "RULE_GROUP_HOF_BETTER_AI"
 	option = {
 		name = ENABLED
 		text = "RULE_OPTION_ENABLED"
@@ -392,7 +392,7 @@ hearts_of_mod_better_ai_sov = {
 
 hearts_of_mod_better_ai_usa = {
 	name = "RULE_HEARTS_OF_MOD_BETTER_AI_USA"
-	group = "RULE_GROUP_HEARTS_OF_MOD"
+	group = "RULE_GROUP_HOF_BETTER_AI"
 	option = {
 		name = ENABLED
 		text = "RULE_OPTION_ENABLED"
@@ -409,7 +409,7 @@ hearts_of_mod_better_ai_usa = {
 
 hearts_of_mod_better_ai_jap = {
 	name = "RULE_HEARTS_OF_MOD_BETTER_AI_JAP"
-	group = "RULE_GROUP_HEARTS_OF_MOD"
+	group = "RULE_GROUP_HOF_BETTER_AI"
 	option = {
 		name = ENABLED
 		text = "RULE_OPTION_ENABLED"
