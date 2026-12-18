@@ -134,6 +134,23 @@ hearts_of_mod_annex_congo = {
 	}
 }
 
+hearts_of_mod_annex_azores = {
+	name = "RULE_HEARTS_OF_MOD_ANNEX_AZORES"
+	group = "RULE_GROUP_HOF_CONFIGURATION"
+	default = {
+		name = ENABLED
+		text = "RULE_OPTION_ENABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_AZORES_ENABLED_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = DISABLED
+		text = "RULE_OPTION_DISABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_AZORES_DISABLED_DESC"
+		allow_achievements = yes
+	}
+}
+
 hearts_of_mod_annex_spanish_morocco = {
 	name = "RULE_HEARTS_OF_MOD_ANNEX_SPANISH_MOROCCO"
 	group = "RULE_GROUP_HOF_CONFIGURATION"
