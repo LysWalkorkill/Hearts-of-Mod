@@ -15,7 +15,6 @@ every_state = {
 				tag = LEB
 				tag = COG
 				tag = PAN
-				tag = KAZ
 				tag = ETH
 				tag = AFA
 				tag = SND
@@ -31,6 +30,7 @@ every_state = {
 				tag = XIC
 				tag = GSM
 				tag = SIK
+				tag = TIB
 			}
 		}
 	}

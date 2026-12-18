@@ -952,6 +952,7 @@ on_actions = {
                     annex_country = { target = GXC transfer_troops = no }
                     annex_country = { target = GDC transfer_troops = no }
                     annex_country = { target = KHM transfer_troops = no }
+                    annex_country = { target = TIB transfer_troops = no }
                 }
                 PRC = {
                     annex_country = { target = SHX transfer_troops = no }
