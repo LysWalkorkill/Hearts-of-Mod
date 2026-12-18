@@ -1,0 +1,93 @@
+ideas = {
+	country = {
+		JOR_british_subsidy = {
+			picture = generic_economic_increase
+			allowed = { original_tag = JOR }
+			modifier = {
+				political_power_gain = 0.05
+			}
+		}
+
+		JOR_revised_british_subsidy = {
+			picture = generic_economic_increase
+			allowed = { original_tag = JOR }
+			modifier = {
+				political_power_gain = 0.10
+				consumer_goods_factor = -0.05
+			}
+		}
+
+		JOR_hashem_cabinet = {
+			picture = jor_cabinet_hashem
+			allowed = { original_tag = JOR }
+			modifier = {
+				stability_factor = 0.15
+			}
+		}
+
+		JOR_abu_al_huda_government = {
+			picture = jor_cabinet_al_huda
+			allowed = { original_tag = JOR }
+			modifier = {
+				political_power_gain = 0.10
+				production_speed_buildings_factor = 0.10
+			}
+		}
+
+		JOR_al_rifai_government = {
+			picture = jor_cabinet_al_rifai
+			allowed = { original_tag = JOR }
+			modifier = {
+				political_power_gain = 0.05
+				stability_factor = 0.02
+				trade_opinion_factor = 0.25
+				improve_relations_maintain_cost_factor = -0.25
+			}
+			on_add = {
+				every_other_country = {
+					add_opinion_modifier = { target = JOR modifier = JOR_rifai_diplomatic_approach }
+				}
+			}
+			on_remove = {
+				every_other_country = {
+					remove_opinion_modifier = { target = JOR modifier = JOR_rifai_diplomatic_approach }
+				}
+			}
+		}
+
+		JOR_hashem_independence_cabinet = {
+			picture = jor_cabinet_hashem
+			allowed = { original_tag = JOR }
+			modifier = {
+				political_power_gain = 0.10
+				stability_factor = 0.15
+			}
+		}
+
+		JOR_peake_legion = {
+			picture = generic_infantry_bonus
+			allowed = { original_tag = JOR }
+			modifier = {
+				supply_consumption_factor = -0.03
+			}
+		}
+
+		JOR_glubb_legion = {
+			picture = generic_infantry_bonus
+			allowed = { original_tag = JOR }
+			modifier = {
+				supply_consumption_factor = -0.05
+				army_org_factor = 0.03
+			}
+		}
+
+		JOR_professional_legion = {
+			picture = generic_infantry_bonus
+			allowed = { original_tag = JOR }
+			modifier = {
+				supply_consumption_factor = -0.07
+				army_org_factor = 0.05
+			}
+		}
+	}
+}

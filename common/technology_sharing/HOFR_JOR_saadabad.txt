@@ -1,0 +1,10 @@
+technology_sharing_group = {
+	id = JOR_saadabad_research_group
+	name = JOR_saadabad_research_group
+	desc = JOR_saadabad_research_group_desc
+	picture = GFX_technology_sharing_default
+	research_sharing_per_country_bonus = 0.06
+	is_faction_sharing = yes
+	categories = { industry infantry }
+	available = { JOR_saadabad_pact_member = yes }
+}

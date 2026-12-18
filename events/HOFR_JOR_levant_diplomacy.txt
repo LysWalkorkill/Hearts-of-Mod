@@ -1,0 +1,496 @@
+add_namespace = hofr_jor_levant
+
+country_event = {
+	id = hofr_jor_levant.1
+	is_triggered_only = yes
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = {
+				has_country_flag = JOR_levant_revolt_pending
+				has_country_flag = JOR_levant_authority_fra
+				country_exists = FRA
+				any_country = { tag = SYR is_subject = no }
+				any_country = { tag = LEB is_subject = no }
+			}
+			SYR = {
+				if = { limit = { is_in_faction_with = FRA } leave_faction = yes }
+			}
+			LEB = {
+				if = { limit = { is_in_faction_with = FRA } leave_faction = yes }
+			}
+		}
+		if = {
+			limit = {
+				has_country_flag = JOR_levant_revolt_pending
+				has_country_flag = JOR_levant_authority_vic
+				country_exists = VIC
+				any_country = { tag = SYR is_subject = no }
+				any_country = { tag = LEB is_subject = no }
+			}
+			SYR = {
+				if = { limit = { is_in_faction_with = VIC } leave_faction = yes }
+			}
+			LEB = {
+				if = { limit = { is_in_faction_with = VIC } leave_faction = yes }
+			}
+		}
+		country_event = { id = hofr_jor_levant.2 days = 1 }
+	}
+}
+
+country_event = {
+	id = hofr_jor_levant.2
+	is_triggered_only = yes
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = {
+				has_country_flag = JOR_levant_revolt_pending
+				has_country_flag = JOR_levant_authority_fra
+				country_exists = FRA
+				any_country = { tag = SYR is_subject = no }
+				any_country = { tag = LEB is_subject = no }
+				any_country = { tag = SYR NOT = { is_in_faction_with = FRA } }
+				any_country = { tag = LEB NOT = { is_in_faction_with = FRA } }
+				OR = {
+					has_country_flag = JOR_levant_rifles_delivered
+					has_equipment = { infantry_equipment > 499 }
+				}
+			}
+			if = {
+				limit = { NOT = { has_country_flag = JOR_levant_rifles_delivered } }
+				send_equipment = { equipment = infantry_equipment amount = 250 target = SYR }
+				send_equipment = { equipment = infantry_equipment amount = 250 target = LEB }
+				set_country_flag = JOR_levant_rifles_delivered
+			}
+			SYR = {
+				if = {
+					limit = { NOT = { has_war_with = FRA } }
+					declare_war_on = { target = FRA type = annex_everything }
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_country_flag = JOR_levant_revolt_pending
+				has_country_flag = JOR_levant_authority_fra
+				country_exists = FRA
+				any_country = { tag = SYR is_subject = no }
+				any_country = { tag = LEB is_subject = no }
+				any_country = { tag = SYR has_war_with = FRA }
+			}
+			SYR = {
+				set_country_flag = JOR_levant_authority_fra
+				if = {
+					limit = { NOT = { has_country_flag = JOR_levant_war_start } }
+					set_country_flag = JOR_levant_war_start
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_country_flag = JOR_levant_revolt_pending
+				has_country_flag = JOR_levant_authority_vic
+				country_exists = VIC
+				any_country = { tag = SYR is_subject = no }
+				any_country = { tag = LEB is_subject = no }
+				any_country = { tag = SYR NOT = { is_in_faction_with = VIC } }
+				any_country = { tag = LEB NOT = { is_in_faction_with = VIC } }
+				OR = {
+					has_country_flag = JOR_levant_rifles_delivered
+					has_equipment = { infantry_equipment > 499 }
+				}
+			}
+			if = {
+				limit = { NOT = { has_country_flag = JOR_levant_rifles_delivered } }
+				send_equipment = { equipment = infantry_equipment amount = 250 target = SYR }
+				send_equipment = { equipment = infantry_equipment amount = 250 target = LEB }
+				set_country_flag = JOR_levant_rifles_delivered
+			}
+			SYR = {
+				if = {
+					limit = { NOT = { has_war_with = VIC } }
+					declare_war_on = { target = VIC type = annex_everything }
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_country_flag = JOR_levant_revolt_pending
+				has_country_flag = JOR_levant_authority_vic
+				country_exists = VIC
+				any_country = { tag = SYR is_subject = no }
+				any_country = { tag = LEB is_subject = no }
+				any_country = { tag = SYR has_war_with = VIC }
+			}
+			SYR = {
+				set_country_flag = JOR_levant_authority_vic
+				if = {
+					limit = { NOT = { has_country_flag = JOR_levant_war_start } }
+					set_country_flag = JOR_levant_war_start
+				}
+			}
+		}
+		country_event = { id = hofr_jor_levant.3 days = 1 }
+	}
+}
+
+country_event = {
+	id = hofr_jor_levant.3
+	is_triggered_only = yes
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = {
+				has_country_flag = JOR_levant_revolt_pending
+				has_country_flag = JOR_levant_authority_fra
+				country_exists = FRA
+				any_country = { tag = SYR is_subject = no }
+				any_country = { tag = LEB is_subject = no }
+				any_country = { tag = SYR has_war_with = FRA }
+			}
+			SYR = {
+				set_country_flag = JOR_levant_authority_fra
+				if = {
+					limit = { NOT = { has_country_flag = JOR_levant_war_start } }
+					set_country_flag = JOR_levant_war_start
+				}
+			}
+			LEB = {
+				if = {
+					limit = { NOT = { has_war_with = FRA } }
+					add_to_war = {
+						targeted_alliance = SYR
+						enemy = FRA
+						hostility_reason = asked_to_join
+						single_target_only = yes
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_country_flag = JOR_levant_revolt_pending
+				has_country_flag = JOR_levant_authority_vic
+				country_exists = VIC
+				any_country = { tag = SYR is_subject = no }
+				any_country = { tag = LEB is_subject = no }
+				any_country = { tag = SYR has_war_with = VIC }
+			}
+			SYR = {
+				set_country_flag = JOR_levant_authority_vic
+				if = {
+					limit = { NOT = { has_country_flag = JOR_levant_war_start } }
+					set_country_flag = JOR_levant_war_start
+				}
+			}
+			LEB = {
+				if = {
+					limit = { NOT = { has_war_with = VIC } }
+					add_to_war = {
+						targeted_alliance = SYR
+						enemy = VIC
+						hostility_reason = asked_to_join
+						single_target_only = yes
+					}
+				}
+			}
+		}
+		country_event = { id = hofr_jor_levant.6 days = 1 }
+	}
+}
+
+country_event = {
+	id = hofr_jor_levant.6
+	is_triggered_only = yes
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = {
+				has_country_flag = JOR_levant_revolt_pending
+				has_country_flag = JOR_levant_authority_fra
+				country_exists = FRA
+				any_country = { tag = SYR is_subject = no }
+				any_country = { tag = LEB is_subject = no }
+				any_country = { tag = SYR has_war_with = FRA }
+			}
+			LEB = { if = { limit = { NOT = { has_war_with = FRA } } declare_war_on = { target = FRA type = annex_everything } } }
+		}
+		if = {
+			limit = {
+				has_country_flag = JOR_levant_revolt_pending
+				has_country_flag = JOR_levant_authority_vic
+				country_exists = VIC
+				any_country = { tag = SYR is_subject = no }
+				any_country = { tag = LEB is_subject = no }
+				any_country = { tag = SYR has_war_with = VIC }
+			}
+			LEB = { if = { limit = { NOT = { has_war_with = VIC } } declare_war_on = { target = VIC type = annex_everything } } }
+		}
+		country_event = { id = hofr_jor_levant.7 days = 1 }
+	}
+}
+
+country_event = {
+	id = hofr_jor_levant.7
+	is_triggered_only = yes
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = {
+				has_country_flag = JOR_levant_revolt_pending
+				has_country_flag = JOR_levant_authority_fra
+				country_exists = FRA
+				any_country = { tag = SYR is_subject = no }
+				any_country = { tag = LEB is_subject = no }
+				any_country = { tag = SYR has_war_with = FRA }
+				any_country = { tag = LEB has_war_with = FRA }
+			}
+			set_country_flag = JOR_levant_revolt_started
+			SYR = {
+				set_country_flag = JOR_levant_authority_fra
+				if = {
+					limit = { NOT = { has_country_flag = JOR_levant_war_start } }
+					set_country_flag = JOR_levant_war_start
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_country_flag = JOR_levant_revolt_pending
+				has_country_flag = JOR_levant_authority_vic
+				country_exists = VIC
+				any_country = { tag = SYR is_subject = no }
+				any_country = { tag = LEB is_subject = no }
+				any_country = { tag = SYR has_war_with = VIC }
+				any_country = { tag = LEB has_war_with = VIC }
+			}
+			set_country_flag = JOR_levant_revolt_started
+			SYR = {
+				set_country_flag = JOR_levant_authority_vic
+				if = {
+					limit = { NOT = { has_country_flag = JOR_levant_war_start } }
+					set_country_flag = JOR_levant_war_start
+				}
+			}
+		}
+		clr_country_flag = JOR_levant_revolt_pending
+		if = {
+			limit = { has_country_flag = JOR_levant_revolt_started }
+			country_event = { id = hofr_jor_levant.4 }
+		}
+		else = { country_event = { id = hofr_jor_levant.5 } }
+
+	}
+}
+
+country_event = {
+	id = hofr_jor_levant.4
+	is_triggered_only = yes
+	title = hofr_jor_levant.4.t
+	desc = hofr_jor_levant.4.d
+	picture = GFX_report_event_generic_sign_treaty1
+
+	option = {
+		name = hofr_jor_levant.4.a
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {
+	id = hofr_jor_levant.5
+	is_triggered_only = yes
+	title = hofr_jor_levant.5.t
+	desc = hofr_jor_levant.5.d
+	picture = GFX_report_event_generic_sign_treaty1
+
+	option = {
+		name = hofr_jor_levant.5.a
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {
+	id = hofr_jor_levant.10
+	is_triggered_only = yes
+	title = hofr_jor_levant.10.t
+	desc = hofr_jor_levant.10.d
+	picture = GFX_report_event_generic_sign_treaty1
+
+	option = {
+		name = hofr_jor_levant.10.a
+		ai_chance = { factor = 100 }
+		if = {
+			limit = { any_state = { JOR_british_kuw_territory = yes } }
+			every_state = {
+				limit = { JOR_british_kuw_territory = yes }
+				transfer_state_to = JOR
+				add_core_of = JOR
+			}
+			if = {
+				limit = { country_exists = JOR }
+				JOR = { country_event = { id = hofr_jor_levant.12 } }
+			}
+		}
+	}
+
+	option = {
+		name = hofr_jor_levant.10.b
+		ai_chance = { factor = 0 }
+		FROM = { country_event = { id = hofr_jor_levant.14 } }
+	}
+}
+
+country_event = {
+	id = hofr_jor_levant.12
+	is_triggered_only = yes
+	title = hofr_jor_levant.12.t
+	desc = hofr_jor_levant.12.d
+	picture = GFX_report_event_generic_sign_treaty1
+
+	option = {
+		name = hofr_jor_levant.12.a
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {
+	id = hofr_jor_levant.11
+	is_triggered_only = yes
+	title = hofr_jor_levant.11.t
+	desc = hofr_jor_levant.11.d
+	picture = GFX_report_event_generic_sign_treaty1
+
+	option = {
+		name = hofr_jor_levant.11.a
+		ai_chance = { factor = 100 }
+		if = {
+			limit = { any_state = { JOR_british_irq_territory = yes } }
+			every_state = {
+				limit = { JOR_british_irq_territory = yes }
+				transfer_state_to = JOR
+				add_core_of = JOR
+			}
+			if = {
+				limit = { country_exists = JOR }
+				JOR = { country_event = { id = hofr_jor_levant.13 } }
+			}
+		}
+	}
+
+	option = {
+		name = hofr_jor_levant.11.b
+		ai_chance = { factor = 0 }
+		FROM = { country_event = { id = hofr_jor_levant.14 } }
+	}
+}
+
+country_event = {
+	id = hofr_jor_levant.13
+	is_triggered_only = yes
+	title = hofr_jor_levant.13.t
+	desc = hofr_jor_levant.13.d
+	picture = GFX_report_event_generic_sign_treaty1
+
+	option = {
+		name = hofr_jor_levant.13.a
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {
+	id = hofr_jor_levant.14
+	is_triggered_only = yes
+	title = hofr_jor_levant.14.t
+	desc = hofr_jor_levant.14.d
+	picture = GFX_report_event_generic_sign_treaty1
+
+	option = {
+		name = hofr_jor_levant.14.a
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {
+	id = hofr_jor_levant.20
+	is_triggered_only = yes
+	title = hofr_jor_levant.20.t
+	desc = hofr_jor_levant.20.d
+	picture = GFX_report_event_generic_sign_treaty1
+
+	option = {
+		name = hofr_jor_levant.20.a
+		ai_chance = { factor = 100 }
+		if = {
+			limit = {
+				owns_state = 553
+				any_country = { tag = SYR is_subject = no JOR_syria_fighting_mandatory_power = yes }
+				NOT = { has_war_with = SYR }
+			}
+			SYR = { annex_country = { target = LEB transfer_troops = yes } }
+		}
+	}
+
+	option = {
+		name = hofr_jor_levant.20.b
+		ai_chance = { factor = 0 }
+	}
+}
+
+country_event = {
+	id = hofr_jor_levant.21
+	is_triggered_only = yes
+	title = hofr_jor_levant.21.t
+	desc = hofr_jor_levant.21.d
+	picture = GFX_report_event_generic_sign_treaty1
+
+	option = {
+		name = hofr_jor_levant.21.a
+		ai_chance = { factor = 90 }
+		if = {
+			limit = { has_war_with = FROM FROM = { owns_state = 553 } }
+			FROM = {
+				white_peace = { tag = ROOT message = JOR_levant_armistice_tt }
+				country_event = { id = hofr_jor_levant.22 }
+			}
+		}
+	}
+
+	option = {
+		name = hofr_jor_levant.21.b
+		ai_chance = { factor = 10 }
+		FROM = { country_event = { id = hofr_jor_levant.23 } }
+	}
+}
+
+country_event = {
+	id = hofr_jor_levant.22
+	is_triggered_only = yes
+	title = hofr_jor_levant.22.t
+	desc = hofr_jor_levant.22.d
+	picture = GFX_report_event_generic_sign_treaty1
+
+	option = {
+		name = hofr_jor_levant.22.a
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {
+	id = hofr_jor_levant.23
+	is_triggered_only = yes
+	title = hofr_jor_levant.23.t
+	desc = hofr_jor_levant.23.d
+	picture = GFX_report_event_generic_sign_treaty1
+
+	option = {
+		name = hofr_jor_levant.23.a
+		ai_chance = { factor = 1 }
+	}
+}

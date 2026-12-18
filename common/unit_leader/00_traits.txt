@@ -1288,9 +1288,6 @@ leader_traits = {
 		modifier = {
 			army_infantry_defence_factor = 0.13
 		}
-		corps_commander_modifier = {
-			max_commander_army_size = 10
-		}
 		
 		slot = high_command
 		specialist_advisor_trait = army_infantry_1
@@ -1305,8 +1302,14 @@ leader_traits = {
 	}
 	skilled_staffer = { 
 		type = corps_commander
-		gain_xp = {
-			always = no # not gainable
+		gain_xp_leader = {
+			if = {
+				limit = { is_leading_army_group = yes }
+				check_variable = { num_units > 99 }
+			}
+			else = {
+				check_variable = { num_units > 23 }
+			}
 		}
 		custom_gain_xp_trigger_tooltip = fighting_with_enough_units
 		
@@ -1914,9 +1917,6 @@ leader_traits = {
 		modifier = {
 			max_dig_in = 5
 			recon_factor_while_entrenched = 0.25
-		}
-		corps_commander_modifier = {
-			max_commander_army_size = 20
 		}
 		
 		ai_will_do = {

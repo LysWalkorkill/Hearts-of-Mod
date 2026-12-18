@@ -1,0 +1,29 @@
+JOR_mufti_claimed_region = {
+	OR = {
+		AND = {
+			ROOT = { has_completed_focus = JOR_mufti_palestine }
+			OR = { state = 454 is_core_of = PAL is_core_of = ISR }
+		}
+		AND = {
+			ROOT = { has_completed_focus = JOR_mufti_arabia }
+			is_core_of = SAU
+		}
+		AND = {
+			ROOT = { has_completed_focus = JOR_mufti_yemen }
+			OR = { is_core_of = YEM state = 992 }
+		}
+		AND = {
+			ROOT = { has_completed_focus = JOR_mufti_oman }
+			OR = { is_core_of = OMA state = 1015 }
+		}
+	}
+}
+
+JOR_mufti_regional_policy_started = {
+	OR = {
+		has_completed_focus = JOR_mufti_palestine
+		has_completed_focus = JOR_mufti_arabia
+		has_completed_focus = JOR_mufti_yemen
+		has_completed_focus = JOR_mufti_oman
+	}
+}
