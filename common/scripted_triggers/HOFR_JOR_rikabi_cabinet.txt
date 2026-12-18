@@ -1,0 +1,11 @@
+JOR_can_appoint_rikabi_prime_minister = {
+	has_completed_focus = JOR_emir_and_council
+	has_country_leader = { character = JOR_abdullah_bin_al_hussein ruling_only = yes }
+	has_character = JOR_rida_al_rikabi
+	NOT = {
+		OR = {
+			has_country_flag = JOR_rikabi_deceased
+			has_country_flag = JOR_mufti_branch_committed
+		}
+	}
+}

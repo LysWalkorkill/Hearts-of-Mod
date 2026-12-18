@@ -1,0 +1,18 @@
+leader_traits = {
+	JOR_hashemite_arbitrator = { random = no stability_factor = 0.05 political_power_gain = 0.05 }
+	JOR_conservative_jurist = { random = no stability_factor = 0.04 political_advisor_cost_factor = -0.10 }
+	JOR_centralizing_director = { random = no war_support_factor = 0.06 army_org_factor = 0.03 stability_factor = -0.03 }
+	JOR_internationalist_writer = { random = no political_power_gain = 0.12 stability_factor = 0.05 }
+	JOR_labor_organizer = { random = no conscription_factor = 0.08 industrial_capacity_factory = 0.05 }
+	JOR_rikabi_sovereigntist = { random = no political_power_gain = 0.12 stability_factor = 0.04 }
+	JOR_majali_successor = { random = no army_org_factor = 0.05 war_support_factor = 0.05 }
+	JOR_tawfik_abu_al_huda_advisor_trait = { random = no political_power_gain = 0.10 }
+	JOR_samir_al_rifai_advisor_trait = { random = no trade_opinion_factor = 0.15 }
+	JOR_hashim_kheir_advisor_trait = { random = no production_speed_infrastructure_factor = 0.10 }
+	JOR_saeed_al_mufti_advisor_trait = { random = no stability_factor = 0.04 }
+	JOR_suleiman_al_nabulsi_advisor_trait = { random = no consumer_goods_factor = -0.05 }
+	JOR_emile_touma_advisor_trait = { random = no political_power_gain = 0.10 }
+	JOR_tawfiq_tubi_advisor_trait = { random = no industrial_capacity_factory = 0.05 }
+	JOR_rashid_ali_al_gaylani_advisor_trait = { random = no justify_war_goal_time = -0.15 }
+	JOR_fawzi_al_qawuqji_advisor_trait = { random = no experience_gain_army_factor = 0.10 }
+}

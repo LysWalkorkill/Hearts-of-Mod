@@ -1,0 +1,205 @@
+add_namespace = hofr_jor
+
+country_event = {
+	id = hofr_jor.1
+	title = hofr_jor.1.t
+	desc = hofr_jor.1.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+
+	option = {
+		name = hofr_jor.1.a
+		ai_chance = { factor = 95 }
+		add_stability = 0.04
+		if = {
+			limit = { country_exists = ENG }
+			ENG = { add_opinion_modifier = { target = ROOT modifier = JOR_british_cooperation } }
+		}
+	}
+	option = {
+		name = hofr_jor.1.b
+		ai_chance = { factor = 5 modifier = { factor = 0 is_historical_focus_on = yes } }
+		add_political_power = 25
+		add_stability = -0.02
+		if = {
+			limit = { country_exists = PAL }
+			PAL = { add_opinion_modifier = { target = ROOT modifier = JOR_levantine_trade } }
+		}
+	}
+}
+
+country_event = {
+	id = hofr_jor.2
+	title = hofr_jor.2.t
+	desc = hofr_jor.2.d
+	picture = GFX_report_event_generic_lend_lease
+	is_triggered_only = yes
+
+	option = {
+		name = hofr_jor.2.a
+		ENG = { add_opinion_modifier = { target = ROOT modifier = JOR_british_cooperation } }
+		if = {
+			limit = { is_subject_of = ENG }
+			add_autonomy_score = { value = 75 localization = JOR_back_london }
+		}
+	}
+}
+
+country_event = {
+	id = hofr_jor.3
+	title = hofr_jor.3.t
+	desc = hofr_jor.3.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+
+	option = {
+		name = hofr_jor.3.a
+		army_experience = 5
+	}
+}
+
+country_event = {
+	id = hofr_jor.4
+	title = hofr_jor.4.t
+	desc = hofr_jor.4.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = hofr_jor.4.a
+		if = {
+			limit = { has_completed_focus = JOR_abu_al_huda_cabinet NOT = { has_country_flag = JOR_mufti_branch_committed } }
+			JOR_select_rifai_cabinet = yes
+			add_stability = 0.02
+		}
+	}
+}
+
+country_event = {
+	id = hofr_jor.5
+	title = hofr_jor.5.t
+	desc = hofr_jor.5.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+
+	option = {
+		name = hofr_jor.5.a
+		set_country_flag = JOR_arab_league_member
+		every_other_country = {
+			limit = {
+				OR = {
+					tag = EGY
+					tag = IRQ
+					tag = LEB
+					tag = SAU
+					tag = SYR
+					tag = YEM
+				}
+				NOT = { has_war_with = ROOT }
+			}
+			add_opinion_modifier = { target = ROOT modifier = JOR_arab_league_ties }
+			ROOT = { add_opinion_modifier = { target = PREV modifier = JOR_arab_league_ties } }
+		}
+	}
+}
+
+country_event = {
+	id = hofr_jor.6
+	title = hofr_jor.6.t
+	desc = hofr_jor.6.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = hofr_jor.6.a
+		if = {
+			limit = { NOT = { has_country_flag = JOR_mufti_branch_committed } }
+			JOR_select_hashem_cabinet = yes
+			set_country_flag = JOR_london_negotiations
+			if = {
+				limit = { is_subject_of = ENG }
+				add_autonomy_score = { value = 100 localization = JOR_prepare_london_treaty }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = hofr_jor.7
+	title = hofr_jor.7.t
+	desc = hofr_jor.7.d
+	picture = GFX_report_event_generic_sign_treaty2
+	fire_only_once = yes
+
+	trigger = {
+		tag = JOR
+		has_government = neutrality
+		has_country_flag = JOR_london_negotiations
+		country_exists = ENG
+		NOT = { has_war_with = ENG }
+		OR = { is_subject = no is_subject_of = ENG }
+		owns_state = 455
+		controls_state = 455
+	}
+
+	mean_time_to_happen = { days = 1 }
+
+	option = {
+		name = hofr_jor.7.a
+		if = {
+			limit = { NOT = { has_country_flag = JOR_mufti_branch_committed } }
+			if = {
+				limit = { is_subject_of = ENG }
+				ENG = {
+					set_autonomy = {
+						target = ROOT
+						autonomy_state = autonomy_free
+						end_wars = no
+					}
+				}
+			}
+			set_cosmetic_tag = JOR_hashemite_transjordan
+			remove_ideas = JOR_british_subsidy
+			remove_ideas = JOR_revised_british_subsidy
+			add_stability = 0.05
+			add_political_power = 50
+			clr_country_flag = JOR_london_negotiations
+		}
+	}
+}
+
+country_event = {
+	id = hofr_jor.8
+	title = hofr_jor.8.t
+	desc = hofr_jor.8.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+
+	option = {
+		name = hofr_jor.8.a
+		army_experience = 10
+		add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 40 producer = ENG }
+		if = {
+			limit = { is_subject_of = ENG }
+			add_autonomy_score = { value = 75 localization = JOR_assist_in_iraq }
+		}
+	}
+}
+
+country_event = {
+	id = hofr_jor.9
+	title = hofr_jor.9.t
+	desc = hofr_jor.9.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+
+	option = {
+		name = hofr_jor.9.a
+		army_experience = 10
+		add_equipment_to_stockpile = { type = support_equipment_1 amount = 35 producer = ENG }
+		if = {
+			limit = { is_subject_of = ENG }
+			add_autonomy_score = { value = 75 localization = JOR_assist_in_syria }
+		}
+	}
+}

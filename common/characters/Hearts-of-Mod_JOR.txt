@@ -1,0 +1,307 @@
+characters = {
+	JOR_ibrahim_hashem = {
+		name = JOR_ibrahim_hashem
+		portraits = {
+			civilian = {
+				large = "gfx/Hearts-of-Mod/characters/JOR/Portrait_JOR_Ibrahim_Hashem.png" small = GFX_idea_jor_ibrahim_hashem
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			traits = { JOR_conservative_jurist }
+		}
+	}
+
+	JOR_muhammad_subhi_abu_ghanimah = {
+		name = JOR_muhammad_subhi_abu_ghanimah
+		portraits = {
+			civilian = {
+				large = "gfx/Hearts-of-Mod/characters/JOR/Portrait_JOR_Muhammad_Subhi_Abu_Ghanimah.png" small = "gfx/Hearts-of-Mod/characters/JOR/Portrait_JOR_Muhammad_Subhi_Abu_Ghanimah.png"
+			}
+		}
+		country_leader = {
+			ideology = fascism_ideology
+			traits = { JOR_centralizing_director }
+		}
+	}
+
+	JOR_najati_sidqi = {
+		name = JOR_najati_sidqi
+		portraits = {
+			civilian = {
+				large = "gfx/Hearts-of-Mod/characters/JOR/Portrait_JOR_Najati_Sidqi.png" small = GFX_idea_jor_najati_sidqi
+			}
+		}
+		country_leader = {
+			ideology = marxism
+			traits = { JOR_internationalist_writer }
+		}
+	}
+
+	JOR_michael_jordan = {
+		name = JOR_michael_jordan
+		portraits = {
+			civilian = {
+				large = "gfx/Hearts-of-Mod/characters/JOR/Portrait_JOR_Michael_Jordan.png" small = "gfx/Hearts-of-Mod/characters/JOR/Portrait_JOR_Michael_Jordan.png"
+			}
+		}
+	}
+
+	JOR_samir_al_rifai = {
+		name = JOR_samir_al_rifai
+		portraits = {
+			civilian = {
+				large = "gfx/Hearts-of-Mod/characters/JOR/Portrait_JOR_Samir_Al_Rifai.png" small = GFX_idea_jor_samir_al_rifai
+			}
+		}
+
+		advisor = {
+			slot = political_advisor
+			idea_token = JOR_samir_al_rifai
+			allowed = { original_tag = JOR }
+			traits = { JOR_samir_al_rifai_advisor_trait }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	JOR_tawfik_abu_al_huda = {
+		name = JOR_tawfik_abu_al_huda
+		portraits = {
+			civilian = {
+				large = "gfx/Hearts-of-Mod/characters/JOR/Portrait_JOR_Tawfik_Abu_Al_Huda.png" small = GFX_idea_jor_tawfik_abu_al_huda
+			}
+		}
+
+		advisor = {
+			slot = political_advisor
+			idea_token = JOR_tawfik_abu_al_huda
+			allowed = { original_tag = JOR }
+			traits = { JOR_tawfik_abu_al_huda_advisor_trait }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	JOR_john_bagot_glubb = {
+		name = JOR_john_bagot_glubb
+		portraits = {
+			army = {
+				large = "gfx/Hearts-of-Mod/characters/JOR/Portrait_JOR_John_Bagot_Glubb.png" small = GFX_idea_jor_john_bagot_glubb
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = JOR_john_bagot_glubb
+			allowed = { original_tag = JOR }
+			traits = { army_chief_drill_2 }
+			cost = 100
+			ai_will_do = { factor = 2 }
+			available = {
+				has_completed_focus = JOR_glubb_command
+			}
+		}
+	}
+
+	JOR_hashim_kheir = {
+		name = JOR_hashim_kheir
+		portraits = {
+			civilian = {
+				large = "gfx/Hearts-of-Mod/characters/JOR/Portrait_JOR_Hashim_Kheir.png" small = GFX_idea_jor_hashim_kheir
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = JOR_hashim_kheir
+			allowed = { original_tag = JOR }
+			traits = { JOR_hashim_kheir_advisor_trait }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	JOR_saeed_al_mufti = {
+		name = JOR_saeed_al_mufti
+		portraits = { civilian = { small = GFX_idea_generic_political_advisor_europe_1 } }
+		advisor = {
+			slot = political_advisor
+			idea_token = JOR_saeed_al_mufti
+			allowed = { original_tag = JOR }
+			available = { has_government = democratic }
+			traits = { JOR_saeed_al_mufti_advisor_trait }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	JOR_suleiman_al_nabulsi = {
+		name = JOR_suleiman_al_nabulsi
+		portraits = { civilian = { small = GFX_idea_generic_political_advisor_europe_1 } }
+		advisor = {
+			slot = political_advisor
+			idea_token = JOR_suleiman_al_nabulsi
+			allowed = { original_tag = JOR }
+			available = { has_government = democratic }
+			traits = { JOR_suleiman_al_nabulsi_advisor_trait }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	JOR_emile_touma = {
+		name = JOR_emile_touma
+		portraits = { civilian = { small = GFX_idea_generic_political_advisor_europe_1 } }
+		advisor = {
+			slot = political_advisor
+			idea_token = JOR_emile_touma
+			allowed = { original_tag = JOR }
+			available = { has_government = communism }
+			traits = { JOR_emile_touma_advisor_trait }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	JOR_tawfiq_tubi = {
+		name = JOR_tawfiq_tubi
+		portraits = { civilian = { small = GFX_idea_generic_political_advisor_europe_1 } }
+		advisor = {
+			slot = political_advisor
+			idea_token = JOR_tawfiq_tubi
+			allowed = { original_tag = JOR }
+			available = { has_government = communism }
+			traits = { JOR_tawfiq_tubi_advisor_trait }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	JOR_fawzi_al_qawuqji = {
+		name = JOR_fawzi_al_qawuqji
+		portraits = { civilian = { small = GFX_idea_generic_political_advisor_europe_1 } }
+		advisor = {
+			slot = political_advisor
+			idea_token = JOR_fawzi_al_qawuqji
+			allowed = { original_tag = JOR }
+			available = { has_government = fascism }
+			traits = { JOR_fawzi_al_qawuqji_advisor_trait }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	JOR_rida_al_rikabi = {
+		name = JOR_rida_al_rikabi
+		portraits = { civilian = { large = "gfx/Hearts-of-Mod/characters/JOR/Portrait_JOR_Rida_al_Rikabi.png" small = GFX_idea_jor_rida_al_rikabi } army = { large = "gfx/Hearts-of-Mod/characters/JOR/Portrait_JOR_Rida_al_Rikabi.png" small = GFX_idea_jor_rida_al_rikabi } }
+	}
+
+	JOR_frederick_peake = {
+		name = JOR_frederick_peake
+		portraits = { civilian = { large = "gfx/Hearts-of-Mod/characters/JOR/Portrait_JOR_Frederick_Peake.png" small = GFX_idea_jor_frederick_peake } army = { large = "gfx/Hearts-of-Mod/characters/JOR/Portrait_JOR_Frederick_Peake.png" small = GFX_idea_jor_frederick_peake } }
+		corps_commander = { skill = 3 attack_skill = 2 defense_skill = 2 planning_skill = 3 logistics_skill = 3 }
+		advisor = {
+			slot = army_chief
+			idea_token = JOR_frederick_peake
+			allowed = { original_tag = JOR }
+			traits = { army_chief_defensive_2 }
+			cost = 100
+			ai_will_do = { factor = 2 }
+		}
+	}
+
+	JOR_habis_al_majali = {
+		name = JOR_habis_al_majali
+		portraits = { civilian = { large = "gfx/Hearts-of-Mod/characters/JOR/Portrait_JOR_Habis_al_Majali.png" small = GFX_idea_jor_habis_al_majali } army = { large = "gfx/Hearts-of-Mod/characters/JOR/Portrait_JOR_Habis_al_Majali.png" small = GFX_idea_jor_habis_al_majali } }
+		corps_commander = {
+    skill = 2
+    attack_skill = 3
+    defense_skill = 2
+    planning_skill = 2
+    logistics_skill = 1
+}
+		advisor = {
+			slot = army_chief
+			idea_token = JOR_habis_al_majali
+			allowed = { original_tag = JOR }
+			traits = { army_chief_offensive_2 }
+			cost = 100
+			ai_will_do = { factor = 2 }
+			available = {
+				has_completed_focus = JOR_officer_school
+			}
+		}
+	}
+
+	JOR_abdullah_al_tal = {
+		name = JOR_abdullah_al_tal
+		portraits = { civilian = { large = "gfx/Hearts-of-Mod/characters/JOR/Portrait_JOR_Abdullah_al_Tal.png" small = GFX_idea_jor_abdullah_al_tal } army = { large = "gfx/Hearts-of-Mod/characters/JOR/Portrait_JOR_Abdullah_al_Tal.png" small = GFX_idea_jor_abdullah_al_tal } }
+		corps_commander = {
+    skill = 2
+    attack_skill = 2
+    defense_skill = 3
+    planning_skill = 1
+    logistics_skill = 1
+}
+	}
+	
+	JOR_radi_hassan_innab = {
+		name = JOR_radi_hassan_innab
+		portraits = { civilian = { large = "gfx/Hearts-of-Mod/characters/JOR/Portrait_JOR_Radi_Hassan_Innab.png" small = GFX_idea_jor_radi_hassan_innab } army = { large = "gfx/Hearts-of-Mod/characters/JOR/Portrait_JOR_Radi_Hassan_Innab.png" small = GFX_idea_jor_radi_hassan_innab } }
+		corps_commander = {
+    skill = 3
+    attack_skill = 2
+    defense_skill = 3
+    planning_skill = 3
+    logistics_skill = 2
+}
+	}
+	
+	JOR_ali_ahmad_al_hiyari = {
+		name = JOR_ali_ahmad_al_hiyari
+		portraits = { civilian = { large = "gfx/Hearts-of-Mod/characters/JOR/Portrait_JOR_Ali_Ahmad_al_Hiyari.png" small = GFX_idea_jor_ali_ahmad_al_hiyari } army = { large = "gfx/Hearts-of-Mod/characters/JOR/Portrait_JOR_Ali_Ahmad_al_Hiyari.png" small = GFX_idea_jor_ali_ahmad_al_hiyari } }
+		corps_commander = {
+    skill = 2
+    attack_skill = 2
+    defense_skill = 1
+    planning_skill = 3
+    logistics_skill = 2
+}
+	}
+
+	JOR_fuad_nassar = {
+		name = JOR_fuad_nassar
+		portraits = { civilian = { large = "gfx/Hearts-of-Mod/characters/JOR/Portrait_JOR_Fuad_Nassar.png" small = GFX_idea_jor_fuad_nassar } }
+	}
+
+	JOR_talal_bin_abdullah = {
+		name = JOR_talal_bin_abdullah
+		portraits = {
+			civilian = {
+				large = "gfx/Hearts-of-Mod/characters/JOR/Portrait_JOR_Talal_of_Jordany.png"
+				small = GFX_portrait_JOR_Talal_of_Jordany_small
+			}
+		}
+	}
+
+	JOR_mohammed_amin_al_husseini = {
+		name = JOR_mohammed_amin_al_husseini
+		advisor = {
+			slot = political_advisor
+			idea_token = JOR_grand_mufti_of_jerusalem_advisor
+			allowed = { original_tag = JOR }
+			traits = { JOR_grand_mufti_of_jerusalem_trait }
+			cost = 150
+			ai_will_do = { factor = 2 }
+			available = {
+				has_completed_focus = JOR_invite_grand_mufti
+				NOT = { has_country_leader = { character = JOR_mohammed_amin_al_husseini ruling_only = yes } }
+			}
+		}
+		portraits = {
+			civilian = {
+				large = "gfx/Hearts-of-Mod/characters/JOR/Portrait_JOR_Mohammed_Amin_al_Husseini.png"
+				small = GFX_idea_jor_mohammed_amin_al_husseini
+			}
+		}
+	}
+}

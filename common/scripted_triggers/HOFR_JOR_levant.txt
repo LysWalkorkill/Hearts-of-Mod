@@ -1,0 +1,97 @@
+JOR_can_recognize_palestine = {
+	NOT = {
+		any_country = { tag = PAL has_war_with = ROOT }
+	}
+	OR = {
+		any_country = { tag = PAL owns_state = 454 has_full_control_of_state = 454 }
+		454 = {
+			is_controlled_by = OWNER
+			OWNER = {
+				OR = { tag = ENG tag = JOR }
+				NOT = { has_war_with = ROOT }
+			}
+		}
+	}
+}
+
+JOR_can_address_fra_mandates = {
+	any_country = {
+		tag = FRA
+		OR = {
+			any_subject_country = { tag = SYR }
+			AND = {
+				NOT = { country_exists = SYR }
+				any_owned_state = { is_core_of = SYR is_controlled_by = OWNER }
+			}
+			any_country = { tag = SYR is_subject = no owns_state = 554 }
+		}
+		OR = {
+			any_subject_country = { tag = LEB }
+			AND = {
+				NOT = { country_exists = LEB }
+				any_owned_state = { is_core_of = LEB is_controlled_by = OWNER }
+			}
+			any_country = { tag = LEB is_subject = no owns_state = 553 }
+		}
+	}
+}
+
+JOR_can_address_vic_mandates = {
+	any_country = {
+		tag = VIC
+		OR = {
+			any_subject_country = { tag = SYR }
+			AND = {
+				NOT = { country_exists = SYR }
+				any_owned_state = { is_core_of = SYR is_controlled_by = OWNER }
+			}
+			any_country = { tag = SYR is_subject = no owns_state = 554 }
+		}
+		OR = {
+			any_subject_country = { tag = LEB }
+			AND = {
+				NOT = { country_exists = LEB }
+				any_owned_state = { is_core_of = LEB is_controlled_by = OWNER }
+			}
+			any_country = { tag = LEB is_subject = no owns_state = 553 }
+		}
+	}
+}
+
+JOR_can_support_levantine_revolt = {
+	NOT = { has_country_flag = JOR_levant_revolt_pending }
+	NOT = { has_country_flag = JOR_levant_revolt_started }
+	OR = {
+		has_country_flag = JOR_levant_rifles_delivered
+		has_equipment = { infantry_equipment > 499 }
+	}
+	OR = {
+		JOR_can_address_fra_mandates = yes
+		JOR_can_address_vic_mandates = yes
+	}
+}
+
+JOR_british_kuw_territory = {
+	is_core_of = KUW
+	is_controlled_by = OWNER
+	OWNER = { OR = { tag = ENG is_subject_of = ENG } }
+}
+
+JOR_british_irq_territory = {
+	is_core_of = IRQ
+	is_controlled_by = OWNER
+	OWNER = { OR = { tag = ENG is_subject_of = ENG } }
+}
+
+JOR_syria_fighting_mandatory_power = {
+	OR = {
+		AND = {
+			has_country_flag = JOR_levant_authority_fra
+			has_war_with = FRA
+		}
+		AND = {
+			has_country_flag = JOR_levant_authority_vic
+			has_war_with = VIC
+		}
+	}
+}

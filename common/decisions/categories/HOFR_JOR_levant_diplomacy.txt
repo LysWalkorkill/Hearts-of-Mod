@@ -1,0 +1,10 @@
+JOR_levant_resistance = {
+	icon = GFX_decision_category_military_operation
+	allowed = { OR = { original_tag = JOR original_tag = SYR } }
+	visible = {
+		OR = {
+			AND = { tag = JOR has_completed_focus = JOR_support_levantine_revolt }
+			AND = { tag = SYR has_country_flag = JOR_levant_war_start }
+		}
+	}
+}

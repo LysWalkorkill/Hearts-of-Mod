@@ -1,0 +1,51 @@
+JOR_wartime_cooperation = {
+	JOR_assist_in_iraq = {
+		icon = GFX_decision_category_military_operation
+		allowed = { original_tag = JOR }
+		visible = {
+			has_completed_focus = JOR_serve_with_britain
+		}
+		available = {
+			any_country = { tag = ENG has_war_with = IRQ }
+			NOT = { has_war_with = ENG }
+			controls_state = 455
+		}
+		cost = 15
+		fire_only_once = yes
+		ai_will_do = { factor = 20 }
+		complete_effect = { country_event = { id = hofr_jor.8 } }
+	}
+
+	JOR_assist_in_syria = {
+		icon = GFX_decision_category_military_operation
+		allowed = { original_tag = JOR }
+		visible = {
+			has_completed_focus = JOR_serve_with_britain
+		}
+		available = {
+			country_exists = ENG
+			NOT = { has_war_with = ENG }
+			controls_state = 455
+			OR = {
+				any_country = {
+					tag = VIC
+					has_war_with = ENG
+					OR = {
+						controls_state = 554
+						any_subject_country = { tag = SYR controls_state = 554 }
+					}
+				}
+				any_country = {
+					tag = SYR
+					controls_state = 554
+					has_war_with = ENG
+				}
+			}
+			554 = { NOT = { is_controlled_by = ENG } }
+		}
+		cost = 15
+		fire_only_once = yes
+		ai_will_do = { factor = 20 }
+		complete_effect = { country_event = { id = hofr_jor.9 } }
+	}
+}

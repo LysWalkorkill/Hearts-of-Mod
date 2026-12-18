@@ -94,6 +94,7 @@
     RULE_OPTION_HEARTS_OF_MOD_NEW_FOCUS_DISABLED_DESC:0 "The country concerned keeps its usual national focus tree."
     RULE_HEARTS_OF_MOD_NEW_FOCUS_UAE:0 "@UAE United Arab Emirates - New Focus Tree"
     RULE_HEARTS_OF_MOD_NEW_FOCUS_TAH:0 "@TAH Tahiti - New Focus Tree"
+    RULE_HEARTS_OF_MOD_NEW_FOCUS_JOR:0 "@JOR Jordan - New Focus Tree"
 
     # Annexation of Iraq
     RULE_HEARTS_OF_MOD_ANNEX_IRAQ:0 "@ENG United Kingdom - Annexation of Iraq"

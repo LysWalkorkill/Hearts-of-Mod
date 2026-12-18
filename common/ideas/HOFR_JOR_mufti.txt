@@ -1,0 +1,21 @@
+ideas = {
+	country = {
+		JOR_mufti_axis_contacts_idea = {
+			picture = generic_pp_unity_bonus
+			allowed = { original_tag = JOR }
+			cancel = { NOT = { has_government = fascism } }
+			modifier = { trade_opinion_factor = 0.15 }
+		}
+		JOR_rikabi_cabinet_idea = {
+			picture = jor_cabinet_al_rikabi
+			allowed = { original_tag = JOR }
+			cancel = {
+				NOT = { JOR_can_appoint_rikabi_prime_minister = yes }
+			}
+			modifier = {
+				war_support_factor = 0.08
+				conscription = 0.02
+			}
+		}
+	}
+}
