@@ -1,0 +1,255 @@
+ideas = {
+	country = {
+
+		TAH_dem_1_idee = {
+			allowed = { always = yes }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_pp_unity_bonus
+			modifier = {
+			}
+		}
+
+		TAH_dem_2_idee = {
+			allowed = { always = yes }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_pp_unity_bonus
+			modifier = {
+			}
+		}
+
+		TAH_dem_3_idee = {
+			allowed = { always = yes }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_pp_unity_bonus
+			modifier = {
+			}
+		}
+
+		TAH_dem_4_idee = {
+			allowed = { always = yes }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_pp_unity_bonus
+			modifier = {
+			}
+		}
+
+		TAH_dem_5_idee = {
+			allowed = { always = yes }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_pp_unity_bonus
+			modifier = {
+			}
+		}
+
+		TAH_dem_6_idee = {
+			allowed = { always = yes }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_pp_unity_bonus
+			modifier = {
+			}
+		}
+
+		TAH_dem_7_idee = {
+			allowed = { always = yes }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_pp_unity_bonus
+			modifier = {
+			}
+		}
+
+			TAH_saisie_francaise_idee = {
+			allowed = { always = yes }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_army_problems
+			modifier = {
+				political_power_gain = -0.40
+				stability_factor = -0.15
+				consumer_goods_factor = 0.25
+			}
+		}
+
+			TAH_independance_idee = {
+			allowed = { always = yes }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_flexible_foreign_policy2
+			modifier = {
+				autonomy_gain = 0.5
+			}
+		}
+
+			TAH_democratie_inspirante_idee = {
+			allowed = { always = yes }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_constitutional_guarantees
+			modifier = {
+				research_speed_factor = 0.03
+				industrial_capacity_factory = 0.05
+			}
+		}
+
+		TAH_democratie_rapide_idee = {
+			allowed = { always = yes }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_electronics_concern_3
+			modifier = {
+				research_speed_factor = 0.05
+			}
+		}
+
+		TAH_democratie_structuree_idee = {
+			allowed = { always = yes }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_central_management
+			modifier = {
+				industrial_capacity_factory = 0.03
+			}
+		}
+
+		TAH_democratie_stable_idee = {
+			allowed = { always = yes }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_goods_red_bonus
+			modifier = {
+				consumer_goods_factor = -0.10
+			}
+		}
+
+			TAH_unification_idee = {
+			allowed = { always = yes }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_flexible_foreign_policy
+			modifier = {
+				conscription = 0.02
+			}
+		}
+
+		TAH_moyens_ile_idee = {
+			allowed = { always = yes }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_supply_depot
+			modifier = {
+				production_lack_of_resource_penalty_factor = -0.15
+			}
+		}
+
+		TAH_exploitations_idee = {
+			allowed = { always = yes }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_exploit_mines
+			modifier = {
+				local_resources_factor = 0.10
+			}
+		}
+
+		TAH_integration_natifs_idee = {
+			allowed = { always = yes }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_manpower_bonus
+		}
+
+		TAH_shaman_idee = {
+			allowed = { always = yes }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_morale_bonus
+			modifier = {
+				casualty_trickleback = 0.15
+			}
+		}
+
+		TAH_indigenes_forces_idee = {
+			allowed = { always = yes }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_volunteer_expedition_bonus
+			modifier = {
+				army_attack_factor = -0.03
+				army_defence_factor = -0.03
+			}
+		}
+
+		TAH_armee_pro_idee = {
+			allowed = { always = yes }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_infantry_bonus
+			modifier = {
+				army_attack_factor = 0.03
+				army_defence_factor = 0.03
+			}
+		}
+
+		TAH_fraternite_idee = {
+			allowed = { always = yes }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_victors_of_ww1
+			modifier = {
+				special_forces_cap_flat = 30
+				acclimatization_cold_climate_gain_factor = 0.2
+				acclimatization_hot_climate_gain_factor = 0.2
+			}
+		}
+
+		TAH_navigation_rapide_idee = {
+			allowed = { always = yes }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_naval_manufacturer_1
+			modifier = {
+				naval_speed_factor = 0.10
+			}
+		}
+
+		TAH_etoiles_idee = {
+			allowed = { always = yes }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_electronics_concern_1
+			modifier = {
+				positioning = 0.1
+				naval_night_attack = 0.2
+			}
+		}
+
+		TAH_excellence_navale_idee = {
+			allowed = { always = yes }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_naval_manufacturer_2
+			modifier = {
+				modifier_army_sub_unit_marine_attack_factor = 0.075
+				modifier_army_sub_unit_marine_defence_factor = 0.075
+			}
+		}
+
+		TAH_gooner_idee = {
+			allowed = { always = yes }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_deal_with_the_devil
+			modifier = {
+				stability_factor = -0.25
+				war_support_factor = -0.25
+			}
+		}
+
+	}
+}

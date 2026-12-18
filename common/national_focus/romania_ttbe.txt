@@ -14,7 +14,7 @@
 ### search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
 ### search_filters = { FOCUS_FILTER_HISTORICAL }
 
-focus_tree = {
+focus_tree = { 
 	id = ba_romanian_focus
 	
 	country = {
@@ -2384,34 +2384,73 @@ focus_tree = {
 		}
 
 		completion_reward = {
-			custom_effect_tooltip = ROM_armed_forces_dynamic_modifier_tt
-			add_to_variable = {
-				ROM_army_org_factor = 0.05
-				tooltip = army_org_factor_tt
-			}
-			add_to_variable = {
-				ROM_planning_speed = 0.05
-				tooltip = planning_speed_factor_tt
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			every_army_leader = {
-				random_select_amount = 3
-				limit = { NOT = { has_trait = old_guard } }
-				add_unit_leader_trait = old_guard
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_doctrine_cost_reduction = {
-				name = ROM_learn_from_the_past
-				cost_reduction = 0.25
-				uses = 2
-				category = land_doctrine
-			}
 			if = {
-				limit = {
-					date < 1943.04.01
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				custom_effect_tooltip = ROM_armed_forces_dynamic_modifier_tt
+				add_to_variable = {
+					ROM_army_org_factor = 0.05
+					tooltip = army_org_factor_tt
+				}
+				add_to_variable = {
+					ROM_planning_speed = 0.05
+					tooltip = planning_speed_factor_tt
 				}
 				custom_effect_tooltip = generic_skip_one_line_tt
-				unlock_decision_tooltip = ROM_recall_constantin_prezan				
+				random_army_leader = {
+					limit = { has_trait = infantry_officer NOT = { has_trait = infantry_expert } }
+					add_unit_leader_trait = infantry_expert
+				}
+				custom_effect_tooltip = generic_skip_one_line_tt
+				random_army_leader = {
+					limit = { NOT = { has_trait = infantry_officer } }
+					add_unit_leader_trait = infantry_officer
+				}
+				custom_effect_tooltip = generic_skip_one_line_tt
+				add_doctrine_cost_reduction = {
+					name = ROM_learn_from_the_past
+					cost_reduction = 0.25
+					uses = 2
+					category = land_doctrine
+				}
+				army_experience = 25
+				if = {
+					limit = {
+						date < 1943.04.01
+					}
+					custom_effect_tooltip = generic_skip_one_line_tt
+					unlock_decision_tooltip = ROM_recall_constantin_prezan
+				}
+			}
+			else = {
+				custom_effect_tooltip = ROM_armed_forces_dynamic_modifier_tt
+				add_to_variable = {
+					ROM_army_org_factor = 0.05
+					tooltip = army_org_factor_tt
+				}
+				add_to_variable = {
+					ROM_planning_speed = 0.05
+					tooltip = planning_speed_factor_tt
+				}
+				custom_effect_tooltip = generic_skip_one_line_tt
+				every_army_leader = {
+					random_select_amount = 3
+					limit = { NOT = { has_trait = old_guard } }
+					add_unit_leader_trait = old_guard
+				}
+				custom_effect_tooltip = generic_skip_one_line_tt
+				add_doctrine_cost_reduction = {
+					name = ROM_learn_from_the_past
+					cost_reduction = 0.25
+					uses = 2
+					category = land_doctrine
+				}
+				if = {
+					limit = {
+						date < 1943.04.01
+					}
+					custom_effect_tooltip = generic_skip_one_line_tt
+					unlock_decision_tooltip = ROM_recall_constantin_prezan
+				}
 			}
 		}
 		search_filters = { FOCUS_FILTER_MILITARY_CHARACTER }
@@ -2562,30 +2601,60 @@ focus_tree = {
 			focus = ROM_look_to_the_past
 		}
 		completion_reward = {
-			custom_effect_tooltip = ROM_armed_forces_dynamic_modifier_tt
-			add_to_variable = {
-				ROM_breakthrough_factor = 0.05
-				tooltip = breakthrough_factor_tt
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				custom_effect_tooltip = ROM_armed_forces_dynamic_modifier_tt
+				add_to_variable = {
+					ROM_breakthrough_factor = 0.05
+					tooltip = breakthrough_factor_tt
+				}
+				add_to_variable = {
+					ROM_planning_speed = 0.15
+					tooltip = planning_speed_factor_tt
+				}
+				custom_effect_tooltip = generic_skip_one_line_tt
+				add_doctrine_cost_reduction = {
+					name = ROM_learn_from_the_past
+					cost_reduction = 0.25
+					uses = 2
+					category = land_doctrine
+				}
+				army_experience = 25
+				custom_effect_tooltip = generic_skip_one_line_tt
+				every_army_leader = {
+					random_select_amount = 2
+					limit = { NOT = { has_trait = brilliant_strategist } }
+					add_unit_leader_trait = brilliant_strategist
+				}
+				custom_effect_tooltip = generic_skip_one_line_tt
+				show_unit_leaders_tooltip = ROM_constantin_atanasescu
 			}
-			add_to_variable = {
-				ROM_planning_speed = 0.15
-				tooltip = planning_speed_factor_tt
+			else = {
+				custom_effect_tooltip = ROM_armed_forces_dynamic_modifier_tt
+				add_to_variable = {
+					ROM_breakthrough_factor = 0.05
+					tooltip = breakthrough_factor_tt
+				}
+				add_to_variable = {
+					ROM_planning_speed = 0.15
+					tooltip = planning_speed_factor_tt
+				}
+				custom_effect_tooltip = generic_skip_one_line_tt
+				add_doctrine_cost_reduction = {
+					name = ROM_learn_from_the_past
+					cost_reduction = 0.25
+					uses = 2
+					category = land_doctrine
+				}
+				custom_effect_tooltip = generic_skip_one_line_tt
+				every_army_leader = {
+					random_select_amount = 2
+					limit = { NOT = { has_trait = brilliant_strategist } }
+					add_unit_leader_trait = brilliant_strategist
+				}
+				custom_effect_tooltip = generic_skip_one_line_tt
+				show_unit_leaders_tooltip = ROM_constantin_atanasescu
 			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_doctrine_cost_reduction = {
-				name = ROM_learn_from_the_past
-				cost_reduction = 0.25
-				uses = 2
-				category = land_doctrine
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			every_army_leader = {
-				random_select_amount = 2
-				limit = { NOT = { has_trait = brilliant_strategist } }
-				add_unit_leader_trait = brilliant_strategist
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			show_unit_leaders_tooltip = ROM_constantin_atanasescu			
 		}
 		search_filters = { FOCUS_FILTER_MILITARY_CHARACTER FOCUS_FILTER_HISTORICAL }
 	}
@@ -2991,15 +3060,9 @@ focus_tree = {
 	}
 	focus = {
 		id = ROM_the_new_kingdom
-		icon = GFX_focus_ROM_the_new_kingdom
-
-		relative_position_id = ROM_kickstart_the_ten_year_modernization_plan
-		x = 34
-		y = 0
-
 		offset = {
 			x = -13
-			trigger = {
+			trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
 				has_game_rule = {
 					rule = obsolete_focus_branches_visibility
 					option = HIDE
@@ -3008,6 +3071,41 @@ focus_tree = {
 					has_completed_focus = ROM_undermine_the_monarchy
 					has_completed_focus = ROM_protest_royal_meddling
 					has_completed_focus = ROM_the_general_election
+				}
+			}
+		}
+		icon = GFX_focus_ROM_the_new_kingdom
+
+		relative_position_id = ROM_kickstart_the_ten_year_modernization_plan
+		x = 34
+		y = 0
+
+		offset = {
+			x = -13
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				OR = {
+					has_completed_focus = ROM_undermine_the_monarchy
+					has_completed_focus = ROM_protest_royal_meddling
+					has_completed_focus = ROM_the_general_election
+				}
+			}
+		}
+		offset = {
+			x = -5
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+							
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				OR = {
+					has_completed_focus = ROM_form_an_unofficial_coalition
+					has_completed_focus = ROM_agitate_the_masses
 				}
 			}
 		}
@@ -3036,8 +3134,14 @@ focus_tree = {
 		cost = 5
 
 		available = {
-			#has_country_flag = BA_didnt_help_new_kingdom
-			always = yes
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				has_country_flag = BA_didnt_help_new_kingdom
+			}
+			else = {
+				#has_country_flag = BA_didnt_help_new_kingdom
+				always = yes
+			}
 		}
 
 		completion_reward = {
@@ -3073,8 +3177,14 @@ focus_tree = {
 		cost = 5
 
 		available = {
-			#has_country_flag = BA_helped_new_kingdom
-			always = no
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				has_country_flag = BA_helped_new_kingdom
+			}
+			else = {
+				#has_country_flag = BA_helped_new_kingdom
+				always = no
+			}
 		}
 
 		completion_reward = {
@@ -3150,15 +3260,27 @@ focus_tree = {
 	}
 	focus = {
 		id = ROM_undermine_the_monarchy
+		offset = {
+			x = -9
+			trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = ROM_undermine_the_monarchy
+			}
+		}
+		offset = { x = 2 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_focus_ROM_undermine_the_monarchy
 
 		relative_position_id = ROM_rile_up_the_farmers
-		x = 9
+		x = 7
 		y = 1
 
 		offset = {
-			x = -9
-			trigger = {
+			x = -8
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
 				has_game_rule = {
 					rule = obsolete_focus_branches_visibility
 					option = HIDE
@@ -3458,14 +3580,22 @@ focus_tree = {
 		mutually_exclusive = { focus = ROM_sideline_codreanu }
 		prerequisite = { focus = ROM_restoration_of_order }
 		relative_position_id = ROM_restoration_of_order
-		available = { always = no }
 		x = 3
 		y = 1
 		cost = 5
 
 		available = {
-			NOT = {
-				has_country_flag = ROM_wracked_by_anti_legionary_groups
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				NOT = {
+					has_country_flag = ROM_wracked_by_anti_legionary_groups
+				}
+			}
+			else = {
+				 always = no
+				NOT = {
+					has_country_flag = ROM_wracked_by_anti_legionary_groups
+				}
 			}
 		}
 
@@ -3991,10 +4121,21 @@ focus_tree = {
 ######################################################################################################
 	focus = {
 		id = ROM_protest_royal_meddling
+		offset = {
+			x = 13
+			trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = ROM_protest_royal_meddling
+			}
+		}
+		offset = { x = -1 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_focus_ROM_protest_royal_meddling
 
 		relative_position_id = ROM_alleviate_the_rural_communities
-		x = -12
+		x = -11
 		y = 1
 		
 		cost = 5
@@ -4019,7 +4160,8 @@ focus_tree = {
 
 		offset = {
 			x = 13
-			trigger = {
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
 				has_game_rule = {
 					rule = obsolete_focus_branches_visibility
 					option = HIDE
@@ -4036,20 +4178,59 @@ focus_tree = {
 	}
 	focus = {
 		id = ROM_agitate_the_masses
+		offset = {
+			x = 3
+			trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = ROM_protest_royal_meddling
+			}
+		}
 		icon = GFX_focus_YUG_pan_slavic_congress
 
 		relative_position_id = ROM_protest_royal_meddling
 		y = 1
 		x = -6
 
+		allow_branch = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = obsolete_focus_branches_visibility
+						option = HIDE
+					}
+				}
+				NOT = {
+					has_completed_focus = ROM_the_general_election
+					has_completed_focus = ROM_undermine_the_monarchy
+					has_completed_focus = ROM_form_an_unofficial_coalition
+				}
+			}
+		}
+
 		offset = {
 			x = 3
-			trigger = {
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
 				has_game_rule = {
 					rule = obsolete_focus_branches_visibility
 					option = HIDE
 				}
 				has_completed_focus = ROM_protest_royal_meddling
+			}
+		}
+
+		offset = {
+			x = 3
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = ROM_agitate_the_masses
 			}
 		}
 
@@ -4063,15 +4244,32 @@ focus_tree = {
 		}
 
 		completion_reward = {
-			swap_ideas = {
-				remove_idea = ROM_government_infighting
-				add_idea = ROM_government_infighting_2
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				hidden_effect = {
+					mark_focus_tree_layout_dirty = yes
+				}
+				swap_ideas = {
+					remove_idea = ROM_government_infighting
+					add_idea = ROM_government_infighting_2
+				}
+				#custom_effect_tooltip = generic_skip_one_line_tt
+				add_ideas = ROM_church_opposition_to_communists
+				custom_effect_tooltip = generic_skip_one_line_tt
+				custom_effect_tooltip = available_political_advisor
+				show_ideas_tooltip = ROM_petre_gheorghe
 			}
-			#custom_effect_tooltip = generic_skip_one_line_tt
-			add_ideas = ROM_church_opposition_to_communists
-			custom_effect_tooltip = generic_skip_one_line_tt
-			custom_effect_tooltip = available_political_advisor
-			show_ideas_tooltip = ROM_petre_gheorghe
+			else = {
+				swap_ideas = {
+					remove_idea = ROM_government_infighting
+					add_idea = ROM_government_infighting_2
+				}
+				#custom_effect_tooltip = generic_skip_one_line_tt
+				add_ideas = ROM_church_opposition_to_communists
+				custom_effect_tooltip = generic_skip_one_line_tt
+				custom_effect_tooltip = available_political_advisor
+				show_ideas_tooltip = ROM_petre_gheorghe
+			}
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL_CHARACTER }
 	}
@@ -4119,6 +4317,18 @@ focus_tree = {
 		relative_position_id = ROM_agitate_the_masses
 		x = 3
 		y = 1
+
+		offset = {
+			x = -3
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = ROM_form_an_unofficial_coalition
+			}
+		}
 
 		cost = 5
 
@@ -4315,36 +4525,83 @@ focus_tree = {
 		}
 
 		completion_reward = {
-			remove_ideas = ROM_government_infighting_2
-			custom_effect_tooltip = generic_skip_one_line_tt
-			remove_ideas = ROM_king_carol_ii_ba
-			custom_effect_tooltip = generic_skip_one_line_tt
-			set_politics = {
-				ruling_party = communism
-				elections_allowed = no
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				remove_ideas = ROM_government_infighting_2
+				custom_effect_tooltip = generic_skip_one_line_tt
+				remove_ideas = ROM_king_carol_ii_ba
+				custom_effect_tooltip = generic_skip_one_line_tt
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				custom_effect_tooltip = generic_skip_one_line_tt
+				promote_character = ROM_constantin_ion_parhon
+				hidden_effect = {
+					set_cosmetic_tag = ROM_democratic
+				}
 			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			promote_character = ROM_constantin_ion_parhon
+			else = {
+				remove_ideas = ROM_government_infighting_2
+				custom_effect_tooltip = generic_skip_one_line_tt
+				remove_ideas = ROM_king_carol_ii_ba
+				custom_effect_tooltip = generic_skip_one_line_tt
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				custom_effect_tooltip = generic_skip_one_line_tt
+				promote_character = ROM_constantin_ion_parhon
+			}
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 	}
 	###
 	focus = {
 		id = ROM_form_an_unofficial_coalition
+		offset = {
+			x = 3
+			trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = ROM_protest_royal_meddling
+			}
+		}
 		icon = GFX_focus_ROM_form_an_unofficial_coalition
 
 		relative_position_id = ROM_protest_royal_meddling
 		y = 1
 		x = 0
 
+		allow_branch = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = obsolete_focus_branches_visibility
+						option = HIDE
+					}
+				}
+				NOT = {
+					has_completed_focus = ROM_the_general_election
+					has_completed_focus = ROM_undermine_the_monarchy
+					has_completed_focus = ROM_agitate_the_masses
+				}
+			}
+		}
+
 		offset = {
 			x = 3
-			trigger = {
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
 				has_game_rule = {
 					rule = obsolete_focus_branches_visibility
 					option = HIDE
 				}
 				has_completed_focus = ROM_protest_royal_meddling
+				NOT = {
+					has_completed_focus = ROM_form_an_unofficial_coalition
+				}
 			}
 		}
 
@@ -4638,7 +4895,7 @@ focus_tree = {
 				}
 				remove_ideas = ROM_government_infighting
 			}
-		else = {
+			else = {
 			#else_if = {	#less weird tooltip after focus completion/before starting this branch
 				# limit = {
 				# 	has_idea = ROM_government_infighting_3
@@ -5549,6 +5806,18 @@ focus_tree = {
 		x = 2
 		y = 1
 
+		offset = {
+			x = -3
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = ROM_form_an_unofficial_coalition
+			}
+		}
+
 		cost = 5
 
 		prerequisite = {
@@ -5572,6 +5841,18 @@ focus_tree = {
 		relative_position_id = ROM_the_peoples_revolution
 		x = 1
 		y = 2
+
+		offset = {
+			x = -3
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = ROM_form_an_unofficial_coalition
+			}
+		}
 
 		cost = 10
 
@@ -5698,18 +5979,50 @@ focus_tree = {
 			}
 		}
 		completion_reward = {
-			retire_character = ROM_gheorghe_gheorghiu_dej
-			retire_character = ROM_iosif_chisinevschi
-			retire_character = ROM_emil_bodnaras
-			retire_character = ROM_gheorghe_pintilie
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				if = {
+					limit = {
+						NOT = {
+							has_completed_focus = ROM_purge_the_prison_faction
+						}
+					}
+					effect_tooltip = {
+						retire_character = ROM_gheorghe_gheorghiu_dej
+						retire_character = ROM_iosif_chisinevschi
+						retire_character = ROM_emil_bodnaras
+						retire_character = ROM_gheorghe_pintilie
+					}
+					custom_effect_tooltip = generic_skip_one_line_tt
+				}
+				hidden_effect = {
+					retire_character = ROM_gheorghe_gheorghiu_dej
+					retire_character = ROM_iosif_chisinevschi
+					retire_character = ROM_emil_bodnaras
+					retire_character = ROM_gheorghe_pintilie
+				}
 
-			custom_effect_tooltip = generic_skip_one_line_tt
-			custom_effect_tooltip = available_political_advisor
-			show_ideas_tooltip = ROM_stefan_voitec
+				custom_effect_tooltip = available_political_advisor
+				show_ideas_tooltip = ROM_stefan_voitec
 
-			custom_effect_tooltip = generic_skip_one_line_tt
-			custom_effect_tooltip = available_political_advisor
-			show_ideas_tooltip = ROM_lucretiu_patrascanu
+				custom_effect_tooltip = generic_skip_one_line_tt
+				custom_effect_tooltip = available_political_advisor
+				show_ideas_tooltip = ROM_lucretiu_patrascanu
+			}
+			else = {
+				retire_character = ROM_gheorghe_gheorghiu_dej
+				retire_character = ROM_iosif_chisinevschi
+				retire_character = ROM_emil_bodnaras
+				retire_character = ROM_gheorghe_pintilie
+
+				custom_effect_tooltip = generic_skip_one_line_tt
+				custom_effect_tooltip = available_political_advisor
+				show_ideas_tooltip = ROM_stefan_voitec
+
+				custom_effect_tooltip = generic_skip_one_line_tt
+				custom_effect_tooltip = available_political_advisor
+				show_ideas_tooltip = ROM_lucretiu_patrascanu
+			}
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL_CHARACTER }
 	}
@@ -6150,6 +6463,22 @@ focus_tree = {
 		y = 1
 
 		cost = 5
+
+		allow_branch = {
+			NOT = {
+				AND = {
+					has_game_rule = {
+						rule = obsolete_focus_branches_visibility
+						option = HIDE
+					}
+					OR = {
+						has_completed_focus = ROM_the_general_election
+						has_completed_focus = ROM_undermine_the_monarchy
+						has_completed_focus = ROM_form_an_unofficial_coalition
+					}
+				}
+			}
+		}
 
 		ai_will_do = {
 			base = 1
@@ -6692,6 +7021,16 @@ focus_tree = {
 	####
 	focus = {
 		id = ROM_public_work_programmes
+		offset = {
+			x = 7
+			trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = ROM_protest_royal_meddling
+			}
+		}
 		icon = GFX_focus_generic_low_cost_housing
 
 		relative_position_id = ROM_the_general_election
@@ -6699,13 +7038,18 @@ focus_tree = {
 		y = 1
 
 		offset = {
-			x = 7
-			trigger = {
+			x = 8
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
 				has_game_rule = {
 					rule = obsolete_focus_branches_visibility
 					option = HIDE
 				}
 				has_completed_focus = ROM_protest_royal_meddling
+				NOT = {
+					has_completed_focus = ROM_agitate_the_masses
+					has_completed_focus = ROM_form_an_unofficial_coalition
+				}
 			}
 		}
 
@@ -6868,11 +7212,16 @@ focus_tree = {
 	}
 	focus = {
 		id = ROM_relax_the_royal_dictatorship
+		available = {
+			if = {
+				limit = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } }
+				 always = no
+			}
+		}
 		icon = GFX_focus_SWE_refuge_from_war
 		relative_position_id = ROM_strengthen_the_sentinels
 		prerequisite = { focus = ROM_strengthen_the_sentinels }
 		mutually_exclusive = { focus = ROM_strengthen_german_relations }
-		available = { always = no }
 		x = -3
 		y = 2
 		cost = 5
@@ -6935,26 +7284,66 @@ focus_tree = {
 	}
 	focus = {
 		id = ROM_puppeteer_the_church
+		offset = { x = -1 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_focus_ROM_puppeteer_the_church
 		prerequisite = { focus = ROM_relax_the_royal_dictatorship }
 		relative_position_id = ROM_relax_the_royal_dictatorship
-		x = -3
+		x = -2
 		y = 1
 		cost = 5
 
 		completion_reward = {
 			if = {
-				limit = {
-					has_country_flag = ROM_miron_cristea_has_passed_away_flag
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				if = {
+					limit = {
+						has_country_flag = ROM_miron_cristea_has_passed_away_flag
+					}
+					custom_effect_tooltip = available_political_advisor
+					show_ideas_tooltip = ROM_nicodim_munteanu
 				}
-				custom_effect_tooltip = available_political_advisor
-				show_ideas_tooltip = ROM_nicodim_munteanu
+				else = {
+					custom_effect_tooltip = available_political_advisor
+					show_ideas_tooltip = ROM_miron_cristea
+				}
+				add_political_power = 100
+				custom_effect_tooltip = generic_skip_one_line_tt
+				if = {
+					limit = {
+						NOT = {
+							has_completed_focus = ROM_the_palace_coup
+						}
+					}
+					custom_effect_tooltip = generic_skip_one_line_tt
+					custom_effect_tooltip = ROM_michael_NOT_rulling_tt
+				}
+				if = {
+					limit = {
+						has_completed_focus = ROM_the_palace_coup
+					}
+					custom_effect_tooltip = ROM_michael_rulling_bonus_tt
+					add_political_power = 50
+					add_war_support = 0.05
+					add_popularity = {
+						ideology = neutrality
+						popularity = 0.10
+					}
+				}
 			}
 			else = {
-				custom_effect_tooltip = available_political_advisor
-				show_ideas_tooltip = ROM_miron_cristea	
+				if = {
+					limit = {
+						has_country_flag = ROM_miron_cristea_has_passed_away_flag
+					}
+					custom_effect_tooltip = available_political_advisor
+					show_ideas_tooltip = ROM_nicodim_munteanu
+				}
+				else = {
+					custom_effect_tooltip = available_political_advisor
+					show_ideas_tooltip = ROM_miron_cristea
+				}
+				add_political_power = 100
 			}
-			add_political_power = 100
 		}
 		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL_CHARACTER }
 	}
@@ -6969,9 +7358,37 @@ focus_tree = {
 		prerequisite = { focus = ROM_relax_the_royal_dictatorship }
 
 		completion_reward = {
-			swap_ideas = {
-				remove_idea = ROM_the_sentinels
-				add_idea = ROM_the_sentinels_2
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				swap_ideas = {
+					remove_idea = ROM_the_sentinels
+					add_idea = ROM_the_sentinels_2
+				}
+				if = {
+					limit = {
+						NOT = {
+							has_completed_focus = ROM_the_palace_coup
+						}
+					}
+					custom_effect_tooltip = ROM_michael_NOT_rulling_tt
+				}
+				if = {
+					limit = {
+						has_completed_focus = ROM_the_palace_coup
+					}
+					custom_effect_tooltip = ROM_michael_rulling_bonus_tt
+					custom_effect_tooltip = ROM_armed_forces_dynamic_modifier_tt
+					add_to_variable = {
+						ROM_army_org_factor = 0.05	#Fun fact, Michael was part of the Sentinels when he was younger, and not in a ceremonial way, Carol ensured he had a good education and also experience with the common folk.
+						tooltip = army_org_factor_tt
+					}
+				}
+			}
+			else = {
+				swap_ideas = {
+					remove_idea = ROM_the_sentinels
+					add_idea = ROM_the_sentinels_2
+				}
 			}
 		}
 		search_filters = { FOCUS_FILTER_MANPOWER }
@@ -7007,17 +7424,21 @@ focus_tree = {
 	}
 	focus = {
 		id = ROM_the_palace_coup
+		available = {
+			if = {
+				limit = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } }
+				has_completed_focus = ROM_puppeteer_the_church
+			}
+		}
+		offset = { x = 1 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_focus_ROM_the_palace_coup
 		
 		relative_position_id = ROM_puppeteer_the_church
-		x = 0
+		x = -1
 		y = 1
 		
 		cost = 10
 
-		prerequisite = {
-			focus = ROM_puppeteer_the_church
-		}
 		prerequisite = {
 			focus = ROM_limit_carols_reckless_spending
 		}
@@ -7028,9 +7449,46 @@ focus_tree = {
 		}
 
 		completion_reward = {
-			country_event = { id = BA_romania_flavour.32 hours = 6 }
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				country_event = { id = BA_romania_flavour.32 hours = 6 }
+				custom_effect_tooltip = generic_skip_one_line_tt
+
+				custom_effect_tooltip = ROM_seize_camarilla_wealth_tt
+				random_owned_controlled_state = {
+					prioritize = { 46 }
+					limit = { is_core_of = ROOT }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+				}
+				if = {
+					limit = { has_dlc = "Arms Against Tyranny" }
+					mio:ROM_malaxa_organization_2 = { add_mio_funds = 1000 }
+					mio:ROM_resita_works_organization = { add_mio_funds = 1000 }
+				}
+				if = {
+					limit = { has_completed_focus = ROM_puppeteer_the_church }
+					custom_effect_tooltip = generic_skip_one_line_tt
+					add_war_support = 0.05
+					add_stability = 0.05
+					add_political_power = 40
+				}
+				if = {
+					limit = { has_completed_focus = ROM_expand_the_sentinels }
+					custom_effect_tooltip = generic_skip_one_line_tt
+					custom_effect_tooltip = ROM_armed_forces_dynamic_modifier_tt
+					add_to_variable = { ROM_mobilization_speed = 0.1 tooltip = mobilization_speed_tt }
+				}
+			}
+			else = {
+				country_event = { id = BA_romania_flavour.32 hours = 6 }
+			}
 		}
-		search_filters = { FOCUS_FILTER_HISTORICAL FOCUS_FILTER_POLITICAL }
+		search_filters = { FOCUS_FILTER_POLITICAL }
 	}
 
 	focus = {
@@ -7070,20 +7528,46 @@ focus_tree = {
 		prerequisite = { focus = ROM_aggressive_diplomacy }
 
 		available = {
-			is_faction_leader = yes
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				is_in_faction = yes
+			}
+			else = {
+				is_faction_leader = yes
+			}
 		}
 
 		completion_reward = {
-			add_ideas = ROM_bucharest_pact_spirit
-			custom_effect_tooltip = generic_skip_one_line_tt
-			every_other_country = {
-				limit = { is_in_faction_with = ROOT }
-				country_event = { id = BA_romania_flavour.29 }
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				add_ideas = ROM_bucharest_pact_spirit
+				custom_effect_tooltip = generic_skip_one_line_tt
+				every_other_country = {
+					limit = { is_in_faction_with = ROOT }
+					country_event = { id = BA_romania_flavour.29 }
+				}
+				if = {
+					limit = {
+						is_faction_leader = yes
+					}
+					custom_effect_tooltip = ROM_bucharest_summit_tt
+					custom_effect_tooltip = generic_skip_one_line_tt
+					custom_effect_tooltip = ROM_faction_ideology_warning_tt
+				}
+				add_political_power = 70
 			}
-			custom_effect_tooltip = ROM_bucharest_summit_tt
-			custom_effect_tooltip = generic_skip_one_line_tt
-			custom_effect_tooltip = ROM_faction_ideology_warning_tt		
-			add_political_power = 70	
+			else = {
+				add_ideas = ROM_bucharest_pact_spirit
+				custom_effect_tooltip = generic_skip_one_line_tt
+				every_other_country = {
+					limit = { is_in_faction_with = ROOT }
+					country_event = { id = BA_romania_flavour.29 }
+				}
+				custom_effect_tooltip = ROM_bucharest_summit_tt
+				custom_effect_tooltip = generic_skip_one_line_tt
+				custom_effect_tooltip = ROM_faction_ideology_warning_tt
+				add_political_power = 70
+			}
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 	}
@@ -7101,8 +7585,45 @@ focus_tree = {
 		prerequisite = { focus = ROM_the_bucharest_security_convention }
 
 		completion_reward = {
-			add_political_power = 80
-			add_ideas = ROM_royal_shield_idea
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				add_political_power = 80
+				add_ideas = ROM_royal_shield_idea
+				custom_effect_tooltip = generic_skip_one_line_tt
+				if = {
+					limit = {
+						NOT = {
+							has_completed_focus = ROM_the_palace_coup
+						}
+					}
+					custom_effect_tooltip = ROM_michael_NOT_rulling_tt
+				}
+				if = {
+					limit = { has_completed_focus = ROM_the_palace_coup has_completed_focus = ROM_mobilize_the_royal_guard }
+					custom_effect_tooltip = ROM_michael_rulling_bonus_tt
+					custom_effect_tooltip = ROM_mobilize_the_royal_guard_1_tt
+					hidden_effect = {
+						capital_scope = {
+							create_unit = {
+								division = "name = \"Divizia 2 Garda 'Vlad Tepes'\" division_template = \"Garda Regala\" start_experience_factor = 0.6 start_equipment_factor = 1.0 "
+								owner = ROM
+							}
+							create_unit = {
+								division = "name = \"Divizia 3 Garda 'Stefan cel Mare'\" division_template = \"Garda Regala\" start_experience_factor = 0.6 start_equipment_factor = 1.0 "
+								owner = ROM
+							}
+							create_unit = {
+								division = "name = \"Divizia 4 Garda 'Mircea cel Batran'\" division_template = \"Garda Regala\" start_experience_factor = 0.6 start_equipment_factor = 1.0 "
+								owner = ROM
+							}
+						}
+					}
+				}
+			}
+			else = {
+				add_political_power = 80
+				add_ideas = ROM_royal_shield_idea
+			}
 		}
 		search_filters = { FOCUS_FILTER_MILITARY_CHARACTER FOCUS_FILTER_STABILITY }
 	}
@@ -7120,25 +7641,61 @@ focus_tree = {
 		prerequisite = { focus = ROM_the_bucharest_security_convention }
 
 		completion_reward = {
-			random_owned_controlled_state = {
-				prioritize = { 46 84 }
-				limit = { is_core_of = ROOT }
-				add_extra_state_shared_building_slots = 3
-				add_building_construction = { type = arms_factory level = 3 instant_build = yes }
-			}
-			every_other_country = {
-				limit = { is_in_faction_with = ROOT }
-				add_offsite_building = { type = arms_factory level = 1 }
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			every_country = {
-				limit = {
-					has_idea = ROM_bucharest_pact_spirit
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				random_owned_controlled_state = {
+					prioritize = { 46  }
+					limit = { is_core_of = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 				}
-				swap_ideas = {
-					remove_idea = ROM_bucharest_pact_spirit
-					add_idea = ROM_bucharest_pact_spirit_2
-				}				
+				random_owned_controlled_state = {
+					prioritize = {  84 }
+					limit = { is_core_of = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				}
+				every_other_country = {
+					limit = { is_in_faction_with = ROOT }
+					add_offsite_building = { type = arms_factory level = 2 }
+				}
+				if = {
+					limit = {
+						is_faction_leader = yes
+					}
+					custom_effect_tooltip = generic_skip_one_line_tt
+					every_country = {
+						limit = {
+							has_idea = ROM_bucharest_pact_spirit
+						}
+						swap_ideas = {
+							remove_idea = ROM_bucharest_pact_spirit
+							add_idea = ROM_bucharest_pact_spirit_2
+						}
+					}
+				}
+			}
+			else = {
+				random_owned_controlled_state = {
+					prioritize = { 46 84 }
+					limit = { is_core_of = ROOT }
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+				}
+				every_other_country = {
+					limit = { is_in_faction_with = ROOT }
+					add_offsite_building = { type = arms_factory level = 1 }
+				}
+				custom_effect_tooltip = generic_skip_one_line_tt
+				every_country = {
+					limit = {
+						has_idea = ROM_bucharest_pact_spirit
+					}
+					swap_ideas = {
+						remove_idea = ROM_bucharest_pact_spirit
+						add_idea = ROM_bucharest_pact_spirit_2
+					}
+				}
 			}
 		}
 		search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -7156,6 +7713,13 @@ focus_tree = {
 		
 		prerequisite = { focus = ROM_bulwark_of_monarchism }
 		prerequisite = { focus = ROM_arsenal_of_the_crown }
+
+		available = {
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				is_faction_leader = yes
+			}
+		}
 
 		completion_reward = {
 			unlock_decision_category_tooltip = ROM_anti_extremist_crusade_cat
@@ -7175,91 +7739,193 @@ focus_tree = {
 	}	
 	focus = {
 		id = ROM_align_with_germany
+		offset = { x = -2 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_focus_ger_revive_kaiserreich
 		relative_position_id = ROM_limit_carols_reckless_spending 
 		mutually_exclusive = { focus = ROM_cordon_sanitaire_ba }
 		prerequisite = { focus = ROM_limit_carols_reckless_spending }
-		x = -1
+		x = 1
 		y = 1
 		cost = 5
 
-		bypass = {
-			GER = {
-				OR = {
-					has_government = fascism
-					has_government = communism
-					is_subject = yes
-					exists = no
+		available = {
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				GER = {
+					exists = yes
+					is_subject = no
+					OR = {
+						is_faction_leader = yes
+						is_in_faction = no
+					}
+					NOT = {
+						has_government = fascism
+						has_government = communism
+					}
 				}
-			}			
+			}
+		}
+
+		bypass = {
+			OR = {
+				AND = {
+					has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					is_in_faction = yes
+					OR = {
+						is_in_faction_with = GER
+						NOT = {
+							is_in_faction_with = POL
+						}
+					}
+				}
+				AND = {
+					NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+					GER = {
+						OR = {
+							has_government = fascism
+							has_government = communism
+							is_subject = yes
+							exists = no
+						}
+					}
+				}
+			}
 		}
 
 		bypass_effect = {
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_political_power = 150
-			add_war_support = 0.1
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				set_rule = { can_create_factions = yes }
+			}
+			else = {
+				custom_effect_tooltip = generic_skip_one_line_tt
+				add_political_power = 150
+				add_war_support = 0.1
+			}
 		}
 
 		completion_reward = {
 			if = {
-				limit = {
-					GER = {
-						is_faction_leader = no
-					}
-				}
-				set_rule = { can_create_factions = yes }
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
 				if = {
 					limit = {
-						has_dlc = "No Compromise, No Surrender"
-					}
-					create_faction_from_template = {
-						template = faction_template_european_dominance
-						name = ROM_germany_faction
-					}
-				}
-				else = {
-					create_faction = ROM_germany_faction
-				}
-				GER = {
-					country_event = generic.5
-				}
-				add_political_power = 75			
-			}
-			if = {		
-				limit = {
-					GER = {
-						is_faction_leader = yes
-						OR = {
-							has_government = neutrality
-							has_government = democratic
+						GER = {
+							is_faction_leader = no
 						}
-					}					
+					}
+					set_rule = { can_create_factions = yes }
+					custom_effect_tooltip = generic_skip_one_line_tt
+					if = {
+						limit = {
+							has_dlc = "No Compromise, No Surrender"
+						}
+						create_faction_from_template = {
+							template = faction_template_european_dominance
+							name = ROM_germany_faction
+						}
+					}
+					else = {
+						create_faction = ROM_germany_faction
+					}
+					custom_effect_tooltip = generic_skip_one_line_tt
+					GER = {
+						country_event = generic.5
+					}
+					custom_effect_tooltip = generic_skip_one_line_tt
+					add_political_power = 75
 				}
-				GER = {
-					country_event = generic.2
+				if = {
+					limit = {
+						GER = {
+							is_faction_leader = yes
+						}
+					}
+					GER = {
+						country_event = generic.2
+					}
+					custom_effect_tooltip = generic_skip_one_line_tt
+					add_political_power = 75
 				}
-				add_political_power = 75
+			}
+			else = {
+				if = {
+					limit = {
+						GER = {
+							is_faction_leader = no
+						}
+					}
+					set_rule = { can_create_factions = yes }
+					if = {
+						limit = {
+							has_dlc = "No Compromise, No Surrender"
+						}
+						create_faction_from_template = {
+							template = faction_template_european_dominance
+							name = ROM_germany_faction
+						}
+					}
+					else = {
+						create_faction = ROM_germany_faction
+					}
+					GER = {
+						country_event = generic.5
+					}
+					add_political_power = 75
+				}
+				if = {
+					limit = {
+						GER = {
+							is_faction_leader = yes
+							OR = {
+								has_government = neutrality
+								has_government = democratic
+							}
+						}
+					}
+					GER = {
+						country_event = generic.2
+					}
+					add_political_power = 75
+				}
 			}
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 	}
 	focus = {
 		id = ROM_german_equipment_procurement
+		offset = { x = -3 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_focus_GER_demonstration_of_military_achievements
 		relative_position_id = ROM_align_with_germany
 		prerequisite = {
 			focus = ROM_align_with_germany
 		}
-		x = -2
+		x = 1
 		y = 1
 
 		cost = 5
 
 		available = {
-			GER = {
-				NOT = {
-					has_government = fascism
-					has_government = communism
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				GER = {
+					exists = yes
+					NOT = {
+						has_war_with = ROOT
+					}
+					NOT = {
+						has_government = fascism
+					}
+					NOT = {	#dont merge with the NOT block above, this fixes the tooltip looking weird
+						has_government = communism
+					}
+				}
+			}
+			else = {
+				GER = {
+					NOT = {
+						has_government = fascism
+						has_government = communism
+					}
 				}
 			}
 		}		
@@ -7513,7 +8179,7 @@ focus_tree = {
 				swap_ideas = {
 					remove_idea = ROM_anti_extremist_measures_2
 					add_idea = ROM_anti_extremist_measures_3				
-				}				
+				}
 			}
 			set_rule = {
 				can_puppet = yes
@@ -7981,11 +8647,12 @@ focus_tree = {
 	}
 	focus = {
 		id = ROM_cordon_sanitaire_ba
+		offset = { x = 2 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_focus_generic_befriend_poland
 		text = ROM_the_cordon_sanitaire
 
 		relative_position_id = ROM_limit_carols_reckless_spending
-		x = 1
+		x = -1
 		y = 1
 
 		cost = 5
@@ -7997,31 +8664,38 @@ focus_tree = {
 			focus = ROM_align_with_germany
 		}
 
-		completion_reward = {
-			set_rule = { can_create_factions = yes }
-			custom_effect_tooltip = generic_skip_one_line_tt
-			if = {
-				limit = {
-					POL = {
-						is_faction_leader = yes #Poland did own faction
-						has_capitulated = no
+		bypass = {
+			OR = {
+				AND = {
+					has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					is_in_faction = yes
+					OR = {
+						is_in_faction_with = POL
+						NOT = {
+							is_in_faction_with = GER
+						}
 					}
 				}
-				POL = {
-					country_event = generic.2
-				}
 			}
-			else = {
-				create_faction_from_template = {
-					template = faction_template_miedzymorze_faction
-					name = ROM_CORDON_SANITAIRE_FACTION
-					icon = GFX_faction_logo_cordon_sanitaire
-				}
+		}
+
+		bypass_effect = {
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				set_rule = { can_create_factions = yes }
+			}
+		}
+
+		completion_reward = {
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				set_rule = { can_create_factions = yes }
 				custom_effect_tooltip = generic_skip_one_line_tt
 				if = {
 					limit = {
-						POL = { 
-							exists = yes 
+						POL = {
+							is_faction_leader = yes #Poland did own faction
+							exists = yes
 							has_capitulated = no
 							is_subject = no
 							is_in_faction = no
@@ -8031,11 +8705,77 @@ focus_tree = {
 							}
 						}
 					}
-					POL = { country_event = DOD_romania.10 }
+					POL = {
+						country_event = generic.2
+					}
+				}
+				else = {
+					create_faction_from_template = {
+						template = faction_template_miedzymorze_faction
+						name = ROM_CORDON_SANITAIRE_FACTION
+						icon = GFX_faction_logo_cordon_sanitaire
+					}
+					custom_effect_tooltip = generic_skip_one_line_tt
+					if = {
+						limit = {
+							POL = {
+								exists = yes
+								has_capitulated = no
+								is_subject = no
+								is_in_faction = no
+								OR ={
+									has_government = democratic
+									has_government = neutrality
+								}
+							}
+						}
+						POL = { country_event = { id = BA_romania_flavour.41 hours = 6 } }
+					}
+				}
+				hidden_effect = {
+					news_event = { id = news.317 days = 1 }
 				}
 			}
-			hidden_effect = {
-				news_event = { id = news.317 days = 1 }
+			else = {
+				set_rule = { can_create_factions = yes }
+				custom_effect_tooltip = generic_skip_one_line_tt
+				if = {
+					limit = {
+						POL = {
+							is_faction_leader = yes #Poland did own faction
+							has_capitulated = no
+						}
+					}
+					POL = {
+						country_event = generic.2
+					}
+				}
+				else = {
+					create_faction_from_template = {
+						template = faction_template_miedzymorze_faction
+						name = ROM_CORDON_SANITAIRE_FACTION
+						icon = GFX_faction_logo_cordon_sanitaire
+					}
+					custom_effect_tooltip = generic_skip_one_line_tt
+					if = {
+						limit = {
+							POL = {
+								exists = yes
+								has_capitulated = no
+								is_subject = no
+								is_in_faction = no
+								OR ={
+									has_government = democratic
+									has_government = neutrality
+								}
+							}
+						}
+						POL = { country_event = DOD_romania.10 }
+					}
+				}
+				hidden_effect = {
+					news_event = { id = news.317 days = 1 }
+				}
 			}
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -8228,6 +8968,16 @@ focus_tree = {
 	}
 	focus = {
 		id = ROM_pressure_czechoslovakia
+		offset = {
+			x = 15
+			trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = ROM_protest_royal_meddling
+			}
+		}
 
 		icon = {
 			GFX_focus_generic_attack_slovakia = {
@@ -8253,8 +9003,21 @@ focus_tree = {
 		y = 1
 
 		offset = {
-			x = 15
-			trigger = {
+			x = -3
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = ROM_form_an_unofficial_coalition
+			}
+		}
+
+		offset = {
+			x = 16
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
 				has_game_rule = {
 					rule = obsolete_focus_branches_visibility
 					option = HIDE
@@ -8561,11 +9324,30 @@ focus_tree = {
 			focus = ROM_strengthen_the_sentinels
 		}
 		completion_reward = {
-			unlock_decision_tooltip = ROM_raid_iron_guard_hideouts
-			unlock_decision_tooltip = ROM_denounce_the_iron_guard
-			unlock_decision_tooltip = ROM_deal_with_codreanu
-			#custom_effect_tooltip = generic_skip_one_line_tt
-			#custom_effect_tooltip = ROM_combat_the_iron_guard_tt
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				unlock_decision_tooltip = {
+					decision = ROM_raid_iron_guard_hideouts
+					show_effect_tooltip = yes
+				}
+				unlock_decision_tooltip = {
+					decision = ROM_denounce_the_iron_guard
+					show_effect_tooltip = yes
+				}
+				unlock_decision_tooltip = {
+					decision = ROM_deal_with_codreanu
+					show_effect_tooltip = yes
+				}
+				#custom_effect_tooltip = generic_skip_one_line_tt
+				#custom_effect_tooltip = ROM_combat_the_iron_guard_tt
+			}
+			else = {
+				unlock_decision_tooltip = ROM_raid_iron_guard_hideouts
+				unlock_decision_tooltip = ROM_denounce_the_iron_guard
+				unlock_decision_tooltip = ROM_deal_with_codreanu
+				#custom_effect_tooltip = generic_skip_one_line_tt
+				#custom_effect_tooltip = ROM_combat_the_iron_guard_tt
+			}
 		}
 		search_filters = { FOCUS_FILTER_HISTORICAL }
 	}
@@ -8579,66 +9361,133 @@ focus_tree = {
 		cost = 5
 
 		completion_reward = {
-			hidden_effect = {
-				if = {
-					limit = {
-						is_ai = yes
-						NOT = {
-							has_idea = partial_economic_mobilisation
-						}					
-						NOT = {
-							has_idea = war_economy
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				hidden_effect = {
+					if = {
+						limit = {
+							is_ai = yes
+							NOT = {
+								has_idea = partial_economic_mobilisation
+							}
+							NOT = {
+								has_idea = war_economy
+							}
+							NOT = {
+								has_idea = tot_economic_mobilisation
+							}
 						}
-						NOT = {
-							has_idea = tot_economic_mobilisation
-						}										
+						add_ideas = partial_economic_mobilisation
+						custom_effect_tooltip = generic_skip_one_line_tt
 					}
-					add_ideas = partial_economic_mobilisation
-					custom_effect_tooltip = generic_skip_one_line_tt
+				}
+				custom_effect_tooltip = ROM_armed_forces_dynamic_modifier_tt
+				add_to_variable = {
+					ROM_conscription_factor = 0.05
+					tooltip = conscription_factor_tt
+				}
+				custom_effect_tooltip = generic_skip_one_line_tt
+				add_war_support = 0.1
+				custom_effect_tooltip = generic_skip_one_line_tt
+				custom_effect_tooltip = ROM_mobilize_the_royal_guard_tt
+				custom_effect_tooltip = generic_skip_one_line_tt
+				hidden_effect = {
+					division_template = {
+						name = "Garda Regala"
+						priority = 2	#Elite
+						template_counter = 6	#Icon
+						division_names_group = ROM_INF_01
+						regiments = {
+							infantry = { x = 0 y = 0 }
+							infantry = { x = 0 y = 1 }
+							infantry = { x = 0 y = 2 }
+
+							infantry = { x = 1 y = 0 }
+							infantry = { x = 1 y = 1 }
+							infantry = { x = 1 y = 2 }
+
+							infantry = { x = 2 y = 0 }
+							infantry = { x = 2 y = 1 }
+							infantry = { x = 2 y = 2 }
+
+							artillery_brigade = { x = 3 y = 0 }
+							artillery_brigade = { x = 3 y = 1 }
+						}
+						support = {
+							artillery = { x = 0 y = 0 }
+							engineer = { x = 0 y = 1 }
+						}
+					}
+					capital_scope = {
+						create_unit = {
+							division = "name = \"Divizia 1 Garda 'Mihai Viteazul'\" division_template = \"Garda Regala\" start_experience_factor = 0.6 start_equipment_factor = 1.0 "
+							owner = ROM
+						}
+					}
 				}
 			}
-			custom_effect_tooltip = ROM_armed_forces_dynamic_modifier_tt
-			add_to_variable = {
-				ROM_conscription_factor = 0.05
-				tooltip = conscription_factor_tt
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_war_support = 0.1
-			custom_effect_tooltip = generic_skip_one_line_tt
-			custom_effect_tooltip = ROM_mobilize_the_royal_guard_tt
-			custom_effect_tooltip = generic_skip_one_line_tt
-			hidden_effect = {
-				division_template = {
-					name = "Garda Regala"
-					priority = 1
-					division_names_group = ROM_INF_01
-					regiments = {
-						infantry = { x = 0 y = 0 }
-						infantry = { x = 0 y = 1 }
-						infantry = { x = 0 y = 2 }	
-	
-						infantry = { x = 1 y = 0 }
-						infantry = { x = 1 y = 1 }
-						infantry = { x = 1 y = 2 }
-						
-						infantry = { x = 2 y = 0 }
-						infantry = { x = 2 y = 1 }
-						infantry = { x = 2 y = 2 }
-	
-						artillery_brigade = { x = 3 y = 0 }
-						artillery_brigade = { x = 3 y = 1 }
+			else = {
+				hidden_effect = {
+					if = {
+						limit = {
+							is_ai = yes
+							NOT = {
+								has_idea = partial_economic_mobilisation
+							}
+							NOT = {
+								has_idea = war_economy
+							}
+							NOT = {
+								has_idea = tot_economic_mobilisation
+							}
+						}
+						add_ideas = partial_economic_mobilisation
+						custom_effect_tooltip = generic_skip_one_line_tt
 					}
-					support = {
-						artillery = { x = 0 y = 0 }
-						engineer = { x = 0 y = 1 }
-					}					
 				}
-				capital_scope = {
-					create_unit = {
-						division = "name = \"Divizia 1 Garda 'Mihai Viteazul'\" division_template = \"Garda Regala\" start_experience_factor = 0.6 start_equipment_factor = 1.0 " 
-						owner = ROM
-					}			
-				}						
+				custom_effect_tooltip = ROM_armed_forces_dynamic_modifier_tt
+				add_to_variable = {
+					ROM_conscription_factor = 0.05
+					tooltip = conscription_factor_tt
+				}
+				custom_effect_tooltip = generic_skip_one_line_tt
+				add_war_support = 0.1
+				custom_effect_tooltip = generic_skip_one_line_tt
+				custom_effect_tooltip = ROM_mobilize_the_royal_guard_tt
+				custom_effect_tooltip = generic_skip_one_line_tt
+				hidden_effect = {
+					division_template = {
+						name = "Garda Regala"
+						priority = 1
+						division_names_group = ROM_INF_01
+						regiments = {
+							infantry = { x = 0 y = 0 }
+							infantry = { x = 0 y = 1 }
+							infantry = { x = 0 y = 2 }
+
+							infantry = { x = 1 y = 0 }
+							infantry = { x = 1 y = 1 }
+							infantry = { x = 1 y = 2 }
+
+							infantry = { x = 2 y = 0 }
+							infantry = { x = 2 y = 1 }
+							infantry = { x = 2 y = 2 }
+
+							artillery_brigade = { x = 3 y = 0 }
+							artillery_brigade = { x = 3 y = 1 }
+						}
+						support = {
+							artillery = { x = 0 y = 0 }
+							engineer = { x = 0 y = 1 }
+						}
+					}
+					capital_scope = {
+						create_unit = {
+							division = "name = \"Divizia 1 Garda 'Mihai Viteazul'\" division_template = \"Garda Regala\" start_experience_factor = 0.6 start_equipment_factor = 1.0 "
+							owner = ROM
+						}
+					}
+				}
 			}
 		}
 		search_filters = { FOCUS_FILTER_HISTORICAL }
@@ -8960,36 +9809,72 @@ focus_tree = {
 
 		completion_reward = {
 			if = {
-				limit = {
-					has_completed_focus = ROM_strengthen_the_sentinels
-				}
-
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
 				if = {
 					limit = {
-						has_idea = ROM_ernest_urdarianu
+						has_completed_focus = ROM_strengthen_the_sentinels
 					}
-					remove_ideas = ROM_ernest_urdarianu
-					add_political_power = 50
+
+					if = {
+						limit = {
+							has_idea = ROM_ernest_urdarianu
+						}
+						remove_ideas = ROM_ernest_urdarianu
+						add_political_power = 50
+						custom_effect_tooltip = generic_skip_one_line_tt
+					}
+					add_timed_idea = {
+						idea = ROM_carlist_purge_mild
+						days = 80
+					}
+				}
+				else_if = {
+					limit = {
+						has_completed_focus = ROM_sideline_codreanu
+					}
+					add_timed_idea = {
+						idea = ROM_carlist_purge_extreme
+						days = 40
+					}
 					custom_effect_tooltip = generic_skip_one_line_tt
 				}
-				add_timed_idea = {
-					idea = ROM_carlist_purge_mild
-					days = 80
-				}
+				add_political_power = 200
+				add_stability = -0.05
+				add_war_support = -0.05
 			}
-			else_if = {
-				limit = {
-					has_completed_focus = ROM_sideline_codreanu
+			else = {
+				if = {
+					limit = {
+						has_completed_focus = ROM_strengthen_the_sentinels
+					}
+
+					if = {
+						limit = {
+							has_idea = ROM_ernest_urdarianu
+						}
+						remove_ideas = ROM_ernest_urdarianu
+						add_political_power = 50
+						custom_effect_tooltip = generic_skip_one_line_tt
+					}
+					add_timed_idea = {
+						idea = ROM_carlist_purge_mild
+						days = 80
+					}
 				}
-				add_timed_idea = {
-					idea = ROM_carlist_purge_extreme
-					days = 40
-				}	
-				custom_effect_tooltip = generic_skip_one_line_tt
+				else_if = {
+					limit = {
+						has_completed_focus = ROM_sideline_codreanu
+					}
+					add_timed_idea = {
+						idea = ROM_carlist_purge_extreme
+						days = 40
+					}
+					custom_effect_tooltip = generic_skip_one_line_tt
+				}
+				add_political_power = 200
+				add_stability = -0.1
+				add_war_support = -0.1
 			}
-			add_political_power = 200
-			add_stability = -0.1
-			add_war_support = -0.1
 		}
 		search_filters = { FOCUS_FILTER_HISTORICAL }
 	} 		
@@ -9022,111 +9907,21 @@ focus_tree = {
 			}
 		}
 
-		bypass_effect = {	#Just in case
-			custom_effect_tooltip = ROM_axis_membership_rebellion_warning_tt
-			custom_effect_tooltip = generic_skip_one_line_tt
-			ROM_ion_antonescu = { promote_leader = yes }
+		bypass_effect = {
 			if = {
-				limit = {
-					has_character = ROM_ion_antonescu				
-				}
-				if = {
-					limit = {
-						ROM_ion_antonescu = {
-							NOT = { 
-								has_trait = inspirational_leader
-							}
-						}
-					}
-					ROM_ion_antonescu = {
-						add_trait = { trait = inspirational_leader }
-					}
-				}
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			if = {
-				limit = {
-					has_idea = ROM_king_carol_ii_ba
-				}
-				remove_ideas = ROM_king_carol_ii_ba
-				custom_effect_tooltip = generic_skip_one_line_tt
-			}
-			if = {
-				limit = {
-					has_completed_focus = ROM_strengthen_the_sentinels
-					GER = {
-						has_government = fascism
-						is_faction_leader = yes
-					}
-				}
-				add_country_leader_role = {
-					character = ROM_ion_antonescu
-					promote_leader = yes
-					country_leader = {
-						ideology = fascism_ideology
-						expire = "1965.1.1.1"
-						traits = { ROM_reformer_of_the_military ROM_incorruptible }
-					}
-				}
-				hidden_effect = {
-					#Promotes Michael to country leader for monarchy
-					promote_character = {
-						character = ROM_king_michael
-						ideology = despotism
-					}				
-				}
-				custom_effect_tooltip = generic_skip_one_line_tt
-				set_politics = {
-					ruling_party = fascism
-					elections_allowed = no
-					long_name = ROM_national_legionary_state_long
-					name = ROM_national_legionary_state
-				}
-				custom_effect_tooltip = generic_skip_one_line_tt
-			}			
-			custom_effect_tooltip = ROM_relation_and_mechanic_hint_tt
-			hidden_effect = {
-				if = {
-					limit = {
-						has_completed_focus = ROM_strengthen_the_sentinels
-					}
-					set_cosmetic_tag = ROM_neutrality
-				}
-				#The legioanries will. rebel.
-				country_event = {
-					id = BA_romania_legionary_rebellion.1
-					days = 700
-				}				
-			}			
-		}
-
-		completion_reward = {
-			if = {
-				limit = {
-					NOT = {
-						OR = {
-							is_ally_with = GER
-							has_war_with = GER
-						}						
-					}
-				}
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				#Just in case
 				custom_effect_tooltip = ROM_axis_membership_rebellion_warning_tt
-				custom_effect_tooltip = generic_skip_one_line_tt			
-				GER = {
-					country_event = {
-						id = BA_romania_german_four_year_plan.100 hours = 6
-					}
-				}
 				custom_effect_tooltip = generic_skip_one_line_tt
 				ROM_ion_antonescu = { promote_leader = yes }
 				if = {
 					limit = {
-						has_character = ROM_ion_antonescu				
+						has_character = ROM_ion_antonescu
 					}
 					if = {
 						limit = {
 							ROM_ion_antonescu = {
-								NOT = { 
+								NOT = {
 									has_trait = inspirational_leader
 								}
 							}
@@ -9135,8 +9930,126 @@ focus_tree = {
 							add_trait = { trait = inspirational_leader }
 						}
 					}
-				}			
-				custom_effect_tooltip = generic_skip_one_line_tt			
+				}
+				custom_effect_tooltip = generic_skip_one_line_tt
+				if = {
+					limit = {
+						has_idea = ROM_king_carol_ii_ba
+					}
+					remove_ideas = ROM_king_carol_ii_ba
+					custom_effect_tooltip = generic_skip_one_line_tt
+				}
+				if = {
+					limit = {
+						has_completed_focus = ROM_strengthen_the_sentinels
+						GER = {
+							has_government = fascism
+							is_faction_leader = yes
+						}
+					}
+					add_country_leader_role = {
+						character = ROM_ion_antonescu
+						promote_leader = yes
+						country_leader = {
+							ideology = fascism_ideology
+							expire = "1965.1.1.1"
+							traits = { ROM_reformer_of_the_military ROM_incorruptible }
+						}
+					}
+					hidden_effect = {
+						#Promotes Michael to country leader for monarchy
+						promote_character = {
+							character = ROM_king_michael
+							ideology = despotism
+						}
+					}
+					custom_effect_tooltip = generic_skip_one_line_tt
+					set_politics = {
+						ruling_party = fascism
+						elections_allowed = no
+						long_name = ROM_national_legionary_state_long
+						name = ROM_national_legionary_state
+					}
+					custom_effect_tooltip = generic_skip_one_line_tt
+				}
+				custom_effect_tooltip = ROM_relation_and_mechanic_hint_tt
+				hidden_effect = {
+					if = {
+						limit = {
+							has_completed_focus = ROM_strengthen_the_sentinels
+						}
+						set_cosmetic_tag = ROM_neutrality
+					}
+					#The legioanries will. rebel.
+					country_event = {
+						id = BA_romania_legionary_rebellion.1
+						days = 360
+					}
+				}
+			}
+			else = {
+				#Just in case
+				custom_effect_tooltip = ROM_axis_membership_rebellion_warning_tt
+				custom_effect_tooltip = generic_skip_one_line_tt
+				ROM_ion_antonescu = { promote_leader = yes }
+				if = {
+					limit = {
+						has_character = ROM_ion_antonescu
+					}
+					if = {
+						limit = {
+							ROM_ion_antonescu = {
+								NOT = {
+									has_trait = inspirational_leader
+								}
+							}
+						}
+						ROM_ion_antonescu = {
+							add_trait = { trait = inspirational_leader }
+						}
+					}
+				}
+				custom_effect_tooltip = generic_skip_one_line_tt
+				if = {
+					limit = {
+						has_idea = ROM_king_carol_ii_ba
+					}
+					remove_ideas = ROM_king_carol_ii_ba
+					custom_effect_tooltip = generic_skip_one_line_tt
+				}
+				if = {
+					limit = {
+						has_completed_focus = ROM_strengthen_the_sentinels
+						GER = {
+							has_government = fascism
+							is_faction_leader = yes
+						}
+					}
+					add_country_leader_role = {
+						character = ROM_ion_antonescu
+						promote_leader = yes
+						country_leader = {
+							ideology = fascism_ideology
+							expire = "1965.1.1.1"
+							traits = { ROM_reformer_of_the_military ROM_incorruptible }
+						}
+					}
+					hidden_effect = {
+						#Promotes Michael to country leader for monarchy
+						promote_character = {
+							character = ROM_king_michael
+							ideology = despotism
+						}
+					}
+					custom_effect_tooltip = generic_skip_one_line_tt
+					set_politics = {
+						ruling_party = fascism
+						elections_allowed = no
+						long_name = ROM_national_legionary_state_long
+						name = ROM_national_legionary_state
+					}
+					custom_effect_tooltip = generic_skip_one_line_tt
+				}
 				custom_effect_tooltip = ROM_relation_and_mechanic_hint_tt
 				hidden_effect = {
 					if = {
@@ -9149,7 +10062,117 @@ focus_tree = {
 					country_event = {
 						id = BA_romania_legionary_rebellion.1
 						days = 700
-					}				
+					}
+				}
+			}
+		}
+
+		completion_reward = {
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				if = {
+					limit = {
+						NOT = {
+							OR = {
+								is_ally_with = GER
+								has_war_with = GER
+							}
+						}
+					}
+					custom_effect_tooltip = ROM_axis_membership_rebellion_warning_tt
+					custom_effect_tooltip = generic_skip_one_line_tt
+					GER = {
+						country_event = {
+							id = BA_romania_german_four_year_plan.100 hours = 6
+						}
+					}
+					custom_effect_tooltip = generic_skip_one_line_tt
+					ROM_ion_antonescu = { promote_leader = yes }
+					if = {
+						limit = {
+							has_character = ROM_ion_antonescu
+						}
+						if = {
+							limit = {
+								ROM_ion_antonescu = {
+									NOT = {
+										has_trait = inspirational_leader
+									}
+								}
+							}
+							ROM_ion_antonescu = {
+								add_trait = { trait = inspirational_leader }
+							}
+						}
+					}
+					custom_effect_tooltip = generic_skip_one_line_tt
+					custom_effect_tooltip = ROM_relation_and_mechanic_hint_tt
+					hidden_effect = {
+						if = {
+							limit = {
+								has_completed_focus = ROM_strengthen_the_sentinels
+							}
+							set_cosmetic_tag = ROM_neutrality
+						}
+						#The legioanries will. rebel.
+						country_event = {
+							id = BA_romania_legionary_rebellion.1
+							days = 360
+						}
+					}
+				}
+			}
+			else = {
+				if = {
+					limit = {
+						NOT = {
+							OR = {
+								is_ally_with = GER
+								has_war_with = GER
+							}
+						}
+					}
+					custom_effect_tooltip = ROM_axis_membership_rebellion_warning_tt
+					custom_effect_tooltip = generic_skip_one_line_tt
+					GER = {
+						country_event = {
+							id = BA_romania_german_four_year_plan.100 hours = 6
+						}
+					}
+					custom_effect_tooltip = generic_skip_one_line_tt
+					ROM_ion_antonescu = { promote_leader = yes }
+					if = {
+						limit = {
+							has_character = ROM_ion_antonescu
+						}
+						if = {
+							limit = {
+								ROM_ion_antonescu = {
+									NOT = {
+										has_trait = inspirational_leader
+									}
+								}
+							}
+							ROM_ion_antonescu = {
+								add_trait = { trait = inspirational_leader }
+							}
+						}
+					}
+					custom_effect_tooltip = generic_skip_one_line_tt
+					custom_effect_tooltip = ROM_relation_and_mechanic_hint_tt
+					hidden_effect = {
+						if = {
+							limit = {
+								has_completed_focus = ROM_strengthen_the_sentinels
+							}
+							set_cosmetic_tag = ROM_neutrality
+						}
+						#The legioanries will. rebel.
+						country_event = {
+							id = BA_romania_legionary_rebellion.1
+							days = 700
+						}
+					}
 				}
 			}
 		}
@@ -9302,10 +10325,11 @@ focus_tree = {
 	}
 	focus = {
 		id = ROM_joint_axis_oil_exploitation
+		offset = { x = -1 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_focus_PER_donate_oil_fields
 		prerequisite = { focus = ROM_german_military_mission }
 		relative_position_id = ROM_german_military_mission
-		x = -1
+		x = 0
 		y = 1
 		cost = 10
 
@@ -9827,38 +10851,71 @@ focus_tree = {
 		cost = 10
 
 		available = {
-			has_war_with = SOV
-			OR = {
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				is_subject = no
+				has_war_with = SOV
 				GER = {
-					exists = yes
-					has_war_with = SOV
+					OR = {
+						exists = no
+						has_capitulated = yes
+						has_war_with = SOV
+					}
 				}
-				GER = {
-					exists = no
-				}
-			}
-			OR = {
-				surrender_progress > 0.2
-				AND = {
+				OR = {
 					surrender_progress > 0.1
-					NOT = {
-						ROOT = {
-							has_full_control_of_state = 78
-							has_full_control_of_state = 766
+					GER = {
+						surrender_progress > 0.2
+					}
+					AND = {
+						casualties_inflicted_by = {
+							opponent = SOV
+							thousands > 350
+						}
+						war_length_with = {
+							tag = SOV
+							months > 11
+						}
+						SOV = {
+							surrender_progress < 0.15
 						}
 					}
 				}
-				AND = {
-					casualties_inflicted_by = {
-						opponent = SOV
-						thousands > 350
+			}
+			else = {
+				has_war_with = SOV
+				OR = {
+					GER = {
+						exists = yes
+						has_war_with = SOV
 					}
-					war_length_with = {
-						tag = SOV
-						months > 12
+					GER = {
+						exists = no
 					}
-					SOV = {
-						surrender_progress < 0.15
+				}
+				OR = {
+					surrender_progress > 0.2
+					AND = {
+						surrender_progress > 0.1
+						NOT = {
+							ROOT = {
+								has_full_control_of_state = 78
+								has_full_control_of_state = 766
+							}
+						}
+					}
+					AND = {
+						casualties_inflicted_by = {
+							opponent = SOV
+							thousands > 350
+						}
+						war_length_with = {
+							tag = SOV
+							months > 12
+						}
+						SOV = {
+							surrender_progress < 0.15
+						}
 					}
 				}
 			}
@@ -11244,15 +12301,9 @@ focus_tree = {
 ######################################################################################################
 focus = {
 	id = ROM_finalize_tax_reforms
-	icon = GFX_focus_ROM_finalize_tax_reforms
-
-	relative_position_id = ROM_the_new_kingdom
-	x = 23
-	y = 0
-
-	offset = {
+		offset = {
 		x = -5
-		trigger = {
+		trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
 			has_game_rule = {
 				rule = obsolete_focus_branches_visibility
 				option = HIDE
@@ -11260,9 +12311,9 @@ focus = {
 			has_completed_focus = ROM_protest_royal_meddling
 		}
 	}
-	offset = {
+		offset = {
 		x = -7
-		trigger = {
+		trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
 			has_game_rule = {
 				rule = obsolete_focus_branches_visibility
 				option = HIDE
@@ -11273,6 +12324,82 @@ focus = {
 			}
 		}
 	}
+	icon = GFX_focus_ROM_finalize_tax_reforms
+
+	relative_position_id = ROM_the_new_kingdom
+	x = 23
+	y = 0
+
+	offset = {
+		x = -5
+		trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+			has_game_rule = {
+				rule = obsolete_focus_branches_visibility
+				option = HIDE
+			}
+			has_completed_focus = ROM_protest_royal_meddling
+		}
+	}
+	offset = {
+		x = -4
+		trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+							
+			has_game_rule = {
+				rule = obsolete_focus_branches_visibility
+				option = HIDE
+			}
+			has_completed_focus = ROM_form_an_unofficial_coalition
+		}
+	}
+	offset = {
+		x = -2
+		trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+							
+			has_game_rule = {
+				rule = obsolete_focus_branches_visibility
+				option = HIDE
+			}
+			has_completed_focus = ROM_agitate_the_masses
+		}
+	}
+	offset = {
+		x = -7
+		trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+			has_game_rule = {
+				rule = obsolete_focus_branches_visibility
+				option = HIDE
+			}
+			OR = {
+				has_completed_focus = ROM_undermine_the_monarchy
+				has_completed_focus = ROM_the_general_election
+			}
+		}
+	}
+	offset = {
+		x = -3
+		trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+							
+			has_game_rule = {
+				rule = obsolete_focus_branches_visibility
+				option = HIDE
+			}
+			has_completed_focus = ROM_breadbasket_of_europe
+		}
+	}
+	offset = {
+		x = -4
+		trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+			has_game_rule = {
+				rule = obsolete_focus_branches_visibility
+				option = HIDE
+			}
+			has_completed_focus = ROM_balkan_industrialist
+		}
+	}
+
 	cost = 5
 
 	completion_reward = { 
@@ -11315,17 +12442,57 @@ focus = {
 		y = 1
 		cost = 10
 
+		allow_branch = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = obsolete_focus_branches_visibility
+						option = HIDE
+					}
+				}
+				NOT = {
+					has_completed_focus = ROM_balkan_industrialist
+				}
+			}
+		}
+
+		offset = {
+			x = 3
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_completed_focus = ROM_breadbasket_of_europe
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+			}
+		}
+
 		available_if_capitulated = yes
 
 		completion_reward = {
-			add_dynamic_modifier = { 
-				modifier = ROM_breadbasket_of_europe_idea_modifier
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				hidden_effect = {
+					mark_focus_tree_layout_dirty = yes
+				}
+				add_dynamic_modifier = {
+					modifier = ROM_breadbasket_of_europe_idea_modifier
+				}
+				custom_effect_tooltip = generic_skip_one_line_tt
+				custom_effect_tooltip = ROM_harvest_breadbasket_of_europe_tt
+				set_country_flag = ROM_first_harvest	#This is so the first one is always a goodo ne
 			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			custom_effect_tooltip = ROM_harvest_breadbasket_of_europe_tt	
-			set_country_flag = ROM_first_harvest	#This is so the first one is always a goodo ne		
+			else = {
+				add_dynamic_modifier = {
+					modifier = ROM_breadbasket_of_europe_idea_modifier
+				}
+				custom_effect_tooltip = generic_skip_one_line_tt
+				custom_effect_tooltip = ROM_harvest_breadbasket_of_europe_tt
+				set_country_flag = ROM_first_harvest	#This is so the first one is always a goodo ne
+			}
 		}
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY FOCUS_FILTER_HISTORICAL } 
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY } 
 	}
 	focus = {
 		id = ROM_increase_exports
@@ -11606,7 +12773,7 @@ focus = {
 		ai_will_do = {
 			factor = 60
 		}
-		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_HISTORICAL } 
+		search_filters = { FOCUS_FILTER_INDUSTRY } 
 	}
 	focus = {
 		id = ROM_agricultural_powerhouse_of_balkans
@@ -11646,7 +12813,7 @@ focus = {
 			custom_effect_tooltip = generic_skip_one_line_tt
 			custom_effect_tooltip = ROM_harvest_chances_powerhouse_tt							
 		}
-		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_HISTORICAL } 
+		search_filters = { FOCUS_FILTER_INDUSTRY } 
 		ai_will_do = {
 			factor = 90
 		}
@@ -11845,51 +13012,126 @@ focus = {
 		cost = 10
 		available_if_capitulated = yes
 
+		allow_branch = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = obsolete_focus_branches_visibility
+						option = HIDE
+					}
+				}
+				NOT = {
+					has_completed_focus = ROM_breadbasket_of_europe
+				}
+			}
+		}
+
+		offset = {
+			x = -4
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_completed_focus = ROM_balkan_industrialist
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+			}
+		}
+
 		ai_will_do = {
 			factor = 85
 		}
 		completion_reward = {
-			add_political_power = 100
 			if = {
-				limit = {
-					NOT = {
-					has_idea = partial_economic_mobilisation
-					}					
-					NOT = {
-					has_idea = war_economy
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				hidden_effect = {
+					mark_focus_tree_layout_dirty = yes
+				}
+				add_political_power = 100
+				if = {
+					limit = {
+						NOT = {
+						has_idea = partial_economic_mobilisation
+						}
+						NOT = {
+						has_idea = war_economy
+						}
+						NOT = {
+						has_idea = tot_economic_mobilisation
+						}
 					}
-					NOT = {
-					has_idea = tot_economic_mobilisation
-					}										
+					custom_effect_tooltip = generic_skip_one_line_tt
+					add_ideas = partial_economic_mobilisation
 				}
+
 				custom_effect_tooltip = generic_skip_one_line_tt
-				add_ideas = partial_economic_mobilisation
-			}
 
-			custom_effect_tooltip = generic_skip_one_line_tt
+				add_dynamic_modifier = { modifier = ROM_balkan_industry }
 
-			add_dynamic_modifier = { modifier = ROM_balkan_industry }
+				custom_effect_tooltip = generic_skip_one_line_tt
 
-			custom_effect_tooltip = generic_skip_one_line_tt
-
-			custom_effect_tooltip = ROM_arms_industry_dynamic_modifier_tt	
-			add_to_variable = {
-				ROM_arms_industry_production_speed_arms_factory_factor = 0.05
-				tooltip = production_speed_arms_factory_factor_tt
-			}
-			
-			custom_effect_tooltip = generic_skip_one_line_tt
-
-			random_owned_controlled_state = {
-				limit = {
-					is_controlled_by = ROOT
+				custom_effect_tooltip = ROM_arms_industry_dynamic_modifier_tt
+				add_to_variable = {
+					ROM_arms_industry_production_speed_arms_factory_factor = 0.05
+					tooltip = production_speed_arms_factory_factor_tt
 				}
-				add_extra_state_shared_building_slots = 2
-			}
 
-			custom_effect_tooltip = generic_skip_one_line_tt
-			
-			custom_effect_tooltip = ROM_unlock_new_diplo_cat_decisions_tt		
+				custom_effect_tooltip = generic_skip_one_line_tt
+
+				random_owned_controlled_state = {
+					limit = {
+						is_controlled_by = ROOT
+					}
+					add_extra_state_shared_building_slots = 2
+				}
+
+				custom_effect_tooltip = generic_skip_one_line_tt
+
+				custom_effect_tooltip = ROM_unlock_new_diplo_cat_decisions_tt
+			}
+			else = {
+				add_political_power = 100
+				if = {
+					limit = {
+						NOT = {
+						has_idea = partial_economic_mobilisation
+						}
+						NOT = {
+						has_idea = war_economy
+						}
+						NOT = {
+						has_idea = tot_economic_mobilisation
+						}
+					}
+					custom_effect_tooltip = generic_skip_one_line_tt
+					add_ideas = partial_economic_mobilisation
+				}
+
+				custom_effect_tooltip = generic_skip_one_line_tt
+
+				add_dynamic_modifier = { modifier = ROM_balkan_industry }
+
+				custom_effect_tooltip = generic_skip_one_line_tt
+
+				custom_effect_tooltip = ROM_arms_industry_dynamic_modifier_tt
+				add_to_variable = {
+					ROM_arms_industry_production_speed_arms_factory_factor = 0.05
+					tooltip = production_speed_arms_factory_factor_tt
+				}
+
+				custom_effect_tooltip = generic_skip_one_line_tt
+
+				random_owned_controlled_state = {
+					limit = {
+						is_controlled_by = ROOT
+					}
+					add_extra_state_shared_building_slots = 2
+				}
+
+				custom_effect_tooltip = generic_skip_one_line_tt
+
+				custom_effect_tooltip = ROM_unlock_new_diplo_cat_decisions_tt
+			}
 		}
 		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY } 
 	}

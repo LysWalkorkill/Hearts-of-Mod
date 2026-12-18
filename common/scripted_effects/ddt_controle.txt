@@ -1,0 +1,66 @@
+# Controle d'un pays : seules les equipes bleue et rouge sont permises, et on n'en sort pas
+ddt_controle_factions = {
+	set_rule = {
+		can_create_factions = no
+		can_join_factions = no
+	}
+	# Tout pays entre dans une equipe en devient membre definitif
+	if = {
+		limit = {
+			has_faction_template = ddt_faction_bleue
+			NOT = { has_country_flag = ddt_membre }
+		}
+		ddt_activer_nation = yes
+		set_country_flag = ddt_membre
+		set_country_flag = ddt_equipe_bleue
+	}
+	else_if = {
+		limit = {
+			has_faction_template = ddt_faction_rouge
+			NOT = { has_country_flag = ddt_membre }
+		}
+		ddt_activer_nation = yes
+		set_country_flag = ddt_membre
+		set_country_flag = ddt_equipe_rouge
+	}
+	# Un membre sorti de son equipe y est remis
+	if = {
+		limit = {
+			has_country_flag = ddt_membre
+			exists = yes
+			is_subject = no
+			has_capitulated = no
+		}
+		if = {
+			limit = { has_country_flag = ddt_equipe_bleue }
+			ddt_rejoindre_bleue = yes
+		}
+		else_if = {
+			limit = { has_country_flag = ddt_equipe_rouge }
+			ddt_rejoindre_rouge = yes
+		}
+	}
+	# Toute autre faction est dissoute
+	if = {
+		limit = {
+			is_in_faction = yes
+			NOT = { has_faction_template = ddt_faction_bleue }
+			NOT = { has_faction_template = ddt_faction_rouge }
+		}
+		if = {
+			limit = { is_faction_leader = yes }
+			dismantle_faction = yes
+		}
+		else = {
+			leave_faction = yes
+		}
+	}
+}
+
+# Une nation desactivee (game rule "Desactivation des nations") redevient active quand elle entre dans une equipe
+ddt_activer_nation = {
+	if = {
+		limit = { has_idea = MIN_AI_disabled }
+		remove_ideas = MIN_AI_disabled
+	}
+}

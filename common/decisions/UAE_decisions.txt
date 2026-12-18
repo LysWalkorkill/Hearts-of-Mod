@@ -1,0 +1,120 @@
+UAE_election_cat = {
+
+	UAE_decision_jeune_emir = {
+		icon = decision_generic_civil_support
+
+		allowed = {
+			original_tag = UAE
+		}
+
+		visible = {
+			has_country_flag = UAE_elections_reportees
+			NOT = {
+				has_country_leader = {
+					character = UAE_hamdan
+				}
+			}
+		}
+
+		available = {
+			NOT = { has_country_flag = UAE_representant_en_cours }
+		}
+
+		days_remove = 5
+
+		complete_effect = {
+			set_country_flag = UAE_representant_en_cours
+			set_country_flag = UAE_candidat_choisi
+			set_country_flag = { flag = UAE_ia_delai days = 60 }
+		}
+
+		remove_effect = {
+			clr_country_flag = UAE_representant_en_cours
+			recruit_character = UAE_hamdan
+			promote_character = UAE_hamdan
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+
+	UAE_decision_candidat_etranger = {
+		icon = decision_generic_civil_support
+
+		allowed = {
+			original_tag = UAE
+		}
+
+		visible = {
+			has_country_flag = UAE_elections_reportees
+			NOT = {
+				has_country_leader = {
+					character = UAE_guardiola
+				}
+			}
+		}
+
+		available = {
+			NOT = { has_country_flag = UAE_representant_en_cours }
+		}
+
+		days_remove = 5
+
+		complete_effect = {
+			set_country_flag = UAE_representant_en_cours
+			set_country_flag = UAE_candidat_choisi
+			set_country_flag = { flag = UAE_ia_delai days = 60 }
+		}
+
+		remove_effect = {
+			clr_country_flag = UAE_representant_en_cours
+			recruit_character = UAE_guardiola
+			promote_character = UAE_guardiola
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+
+	UAE_decision_candidate_influenceuse = {
+		icon = decision_generic_civil_support
+
+		allowed = {
+			original_tag = UAE
+		}
+
+		visible = {
+			has_country_flag = UAE_elections_reportees
+			NOT = {
+				has_country_leader = {
+					character = UAE_khalifa
+				}
+			}
+		}
+
+		available = {
+			NOT = { has_country_flag = UAE_representant_en_cours }
+		}
+
+		days_remove = 5
+
+		complete_effect = {
+			set_country_flag = UAE_representant_en_cours
+			set_country_flag = UAE_candidat_choisi
+			set_country_flag = { flag = UAE_ia_delai days = 60 }
+		}
+
+		remove_effect = {
+			clr_country_flag = UAE_representant_en_cours
+			recruit_character = UAE_khalifa
+			promote_character = UAE_khalifa
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+
+}

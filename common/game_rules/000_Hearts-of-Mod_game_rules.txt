@@ -134,6 +134,126 @@ hearts_of_mod_better_ai = {
 	}
 }
 
+# BETTER AI - PER COUNTRY
+hearts_of_mod_better_ai_eng = {
+	name = "RULE_HEARTS_OF_MOD_BETTER_AI_ENG"
+	group = "RULE_GROUP_HEARTS_OF_MOD"
+	option = {
+		name = ENABLED
+		text = "RULE_OPTION_ENABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_BETTER_AI_COUNTRY_ENABLED_DESC"
+		allow_achievements = yes
+	}
+	default = {
+		name = DISABLED
+		text = "RULE_OPTION_DISABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_BETTER_AI_COUNTRY_DISABLED_DESC"
+		allow_achievements = yes
+	}
+}
+
+hearts_of_mod_better_ai_ger = {
+	name = "RULE_HEARTS_OF_MOD_BETTER_AI_GER"
+	group = "RULE_GROUP_HEARTS_OF_MOD"
+	option = {
+		name = ENABLED
+		text = "RULE_OPTION_ENABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_BETTER_AI_COUNTRY_ENABLED_DESC"
+		allow_achievements = yes
+	}
+	default = {
+		name = DISABLED
+		text = "RULE_OPTION_DISABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_BETTER_AI_COUNTRY_DISABLED_DESC"
+		allow_achievements = yes
+	}
+}
+
+hearts_of_mod_better_ai_ita = {
+	name = "RULE_HEARTS_OF_MOD_BETTER_AI_ITA"
+	group = "RULE_GROUP_HEARTS_OF_MOD"
+	option = {
+		name = ENABLED
+		text = "RULE_OPTION_ENABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_BETTER_AI_COUNTRY_ENABLED_DESC"
+		allow_achievements = yes
+	}
+	default = {
+		name = DISABLED
+		text = "RULE_OPTION_DISABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_BETTER_AI_COUNTRY_DISABLED_DESC"
+		allow_achievements = yes
+	}
+}
+
+hearts_of_mod_better_ai_fra = {
+	name = "RULE_HEARTS_OF_MOD_BETTER_AI_FRA"
+	group = "RULE_GROUP_HEARTS_OF_MOD"
+	option = {
+		name = ENABLED
+		text = "RULE_OPTION_ENABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_BETTER_AI_COUNTRY_ENABLED_DESC"
+		allow_achievements = yes
+	}
+	default = {
+		name = DISABLED
+		text = "RULE_OPTION_DISABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_BETTER_AI_COUNTRY_DISABLED_DESC"
+		allow_achievements = yes
+	}
+}
+
+hearts_of_mod_better_ai_sov = {
+	name = "RULE_HEARTS_OF_MOD_BETTER_AI_SOV"
+	group = "RULE_GROUP_HEARTS_OF_MOD"
+	option = {
+		name = ENABLED
+		text = "RULE_OPTION_ENABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_BETTER_AI_COUNTRY_ENABLED_DESC"
+		allow_achievements = yes
+	}
+	default = {
+		name = DISABLED
+		text = "RULE_OPTION_DISABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_BETTER_AI_COUNTRY_DISABLED_DESC"
+		allow_achievements = yes
+	}
+}
+
+hearts_of_mod_better_ai_usa = {
+	name = "RULE_HEARTS_OF_MOD_BETTER_AI_USA"
+	group = "RULE_GROUP_HEARTS_OF_MOD"
+	option = {
+		name = ENABLED
+		text = "RULE_OPTION_ENABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_BETTER_AI_COUNTRY_ENABLED_DESC"
+		allow_achievements = yes
+	}
+	default = {
+		name = DISABLED
+		text = "RULE_OPTION_DISABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_BETTER_AI_COUNTRY_DISABLED_DESC"
+		allow_achievements = yes
+	}
+}
+
+hearts_of_mod_better_ai_jap = {
+	name = "RULE_HEARTS_OF_MOD_BETTER_AI_JAP"
+	group = "RULE_GROUP_HEARTS_OF_MOD"
+	option = {
+		name = ENABLED
+		text = "RULE_OPTION_ENABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_BETTER_AI_COUNTRY_ENABLED_DESC"
+		allow_achievements = yes
+	}
+	default = {
+		name = DISABLED
+		text = "RULE_OPTION_DISABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_BETTER_AI_COUNTRY_DISABLED_DESC"
+		allow_achievements = yes
+	}
+}
+
 RULE_ALLOW_AHISTORICAL = {
 	name = "RULE_ALLOW_AHISTORICAL"
 	group = "RULE_GROUP_HEARTS_OF_MOD"

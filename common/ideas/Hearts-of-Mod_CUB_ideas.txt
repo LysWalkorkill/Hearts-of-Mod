@@ -69,7 +69,7 @@ ideas = {
 
 			removal_cost = -1
 
-			picture = generic_goods_red_bonus
+			picture = generic_industrial_concern_1
 
 			modifier = {
 				consumer_goods_factor = -0.1
@@ -107,7 +107,7 @@ ideas = {
 
 			removal_cost = -1
 
-			picture = generic_manpower_bonus
+			picture = generic_communism_drift_bonus
 
 			modifier = {
 				conscription_factor = 0.03
@@ -126,7 +126,7 @@ ideas = {
 
 			removal_cost = -1
 
-			picture = generic_political_support
+			picture = generic_king_handled
 
 			modifier = {
 				stability_weekly = 0.0025
@@ -145,7 +145,7 @@ ideas = {
 
 			removal_cost = -1
 
-			picture = generic_morale_bonus
+			picture = generic_fascism_drift_bonus
 
 			modifier = {
 				war_support_weekly = 0.0025
@@ -165,7 +165,7 @@ ideas = {
 
 			removal_cost = -1
 
-			picture = generic_production_bonus
+			picture = generic_foreign_capital
 
 			modifier = {
 				industrial_capacity_factory = 0.1
@@ -186,7 +186,7 @@ ideas = {
 
 			removal_cost = -1
 
-			picture = generic_goods_red_bonus
+			picture = limited_exports
 
 			modifier = {
 				consumer_goods_factor = 0.15
@@ -205,14 +205,52 @@ ideas = {
 
 			removal_cost = -1
 
-			picture = generic_goods_red_bonus
+			picture = generic_license_production
 
 			modifier = {
 				consumer_goods_factor = -0.15
 			}
 		}
 	
-}
+
+		CUB_chantier_vitesse_idee = {
+			allowed = { always = yes }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_naval_manufacturer_3
+			modifier = {
+				industrial_capacity_dockyard = 0.15
+			}
+		}
+
+		CUB_convois_production_idee = {
+			allowed = { always = yes }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_navy_bonus
+			modifier = {
+				industrial_capacity_dockyard = 0.25
+			}
+		}
+
+		CUB_peuple_guerre_idee = {
+			allowed = {
+				always = yes
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_reserve_divisions
+
+			modifier = {
+				conscription = 0.01
+			}
+		}
+	}
 
 	# Esprits nationaux caches : actifs, mais absents de la liste des esprits
 	hidden_ideas = {

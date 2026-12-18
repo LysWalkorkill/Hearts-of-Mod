@@ -1,0 +1,6 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_focus_FRA_prosperity_and_glory"
+		texturefile = "gfx/interface/goals/FRA_prosperity_and_glory.dds"
+	}
+}

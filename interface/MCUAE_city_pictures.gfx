@@ -1,0 +1,22 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_report_event_MCUAE_city1"
+		texturefile = "gfx/event_pictures/MCUAE_city1.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_MCUAE_city2"
+		texturefile = "gfx/event_pictures/MCUAE_city2.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_MCUAE_city3"
+		texturefile = "gfx/event_pictures/MCUAE_city3.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_MCUAE_city4"
+		texturefile = "gfx/event_pictures/MCUAE_city4.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_MCUAE_city5"
+		texturefile = "gfx/event_pictures/MCUAE_city5.dds"
+	}
+}

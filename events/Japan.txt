@@ -39,10 +39,10 @@ country_event = {
 		
 		if = {
 			limit = {
-				has_game_rule = {
+				OR = { has_game_rule = {
 					rule = hearts_of_mod_auto_decisions_bonus
 					option = DISABLED
-				}
+				} has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
 			}
 			IF = {
 				limit = {

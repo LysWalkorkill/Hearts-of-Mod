@@ -1,0 +1,104 @@
+characters = {
+	JAP_general_uop = {
+		name = JAP_general_uop
+		portraits = {
+			army = {
+				large = "gfx/leaders/HOF/JAP_general_uop.dds"
+			}
+		}
+		corps_commander = {
+			traits = { hill_fighter cavalry_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	FRA_general_sarge = {
+		name = FRA_general_sarge
+		portraits = {
+			army = {
+				large = "gfx/leaders/HOF/FRA_general_sarge.dds"
+			}
+		}
+		corps_commander = {
+			traits = { organizer trait_reckless }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	FRA_general_serieux = {
+		name = FRA_general_serieux
+		portraits = {
+			army = {
+				large = "gfx/leaders/HOF/FRA_general_serieux.dds"
+			}
+		}
+		corps_commander = {
+			traits = { brilliant_strategist brave }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	YEM_general_camila = {
+		name = YEM_general_camila
+		portraits = {
+			army = {
+				large = "gfx/leaders/HOF/YEM_general_camila.dds"
+			}
+		}
+		corps_commander = {
+			traits = { adaptable hill_fighter desert_fox }
+			skill = 6
+			attack_skill = 6
+			defense_skill = 6
+			planning_skill = 6
+			logistics_skill = 6
+			legacy_id = -1
+		}
+	}
+	CAN_general_klovis = {
+		name = CAN_general_klovis
+		portraits = {
+			army = {
+				large = "gfx/leaders/HOF/CAN_general_klovis.dds"
+			}
+		}
+		corps_commander = {
+			traits = { hill_fighter brilliant_strategist }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	FRA_general_tanker = {
+		name = FRA_general_tanker
+		portraits = {
+			army = {
+				large = "gfx/leaders/HOF/FRA_general_tanker.dds"
+			}
+		}
+		corps_commander = {
+			traits = { armor_officer naval_invader }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+}

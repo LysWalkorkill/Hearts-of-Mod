@@ -1,0 +1,541 @@
+MCBRA_cat_mil = {
+	MCBRA_mil_1 = {
+		icon = GFX_decision_generic_military
+
+		allowed = {
+			original_tag = BRA
+		}
+
+		visible = {
+			original_tag = BRA
+			country_exists = PAR
+		}
+
+		available = {
+			always = yes
+		}
+
+		cost = 150
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+		complete_effect = {
+		}
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCBRA_mil.1 }
+		}
+	}
+
+	MCBRA_mil_2 = {
+		icon = GFX_decision_generic_military
+
+		allowed = {
+			original_tag = BRA
+		}
+
+		visible = {
+			original_tag = BRA
+			has_country_flag = MCBRA_mil_1_fait
+			country_exists = BOL
+		}
+
+		available = {
+			has_country_flag = MCBRA_mil_1_fait
+		}
+
+		cost = 200
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+		complete_effect = {
+		}
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCBRA_mil.2 }
+		}
+	}
+
+	MCBRA_mil_3 = {
+		icon = GFX_decision_generic_military
+
+		allowed = {
+			original_tag = BRA
+		}
+
+		visible = {
+			original_tag = BRA
+			has_country_flag = MCBRA_mil_2_fait
+			country_exists = URG
+		}
+
+		available = {
+			has_country_flag = MCBRA_mil_2_fait
+		}
+
+		cost = 250
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+		complete_effect = {
+		}
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCBRA_mil.3 }
+		}
+	}
+
+}
+
+MCBRA_cat_nat = {
+	MCBRA_nat_1 = {
+		icon = GFX_decision_generic_research
+
+		allowed = {
+			original_tag = BRA
+		}
+
+		visible = {
+			original_tag = BRA
+		}
+
+		available = {
+			has_air_experience > 149
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+		complete_effect = {
+			air_experience = -150
+		}
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCBRA_nat.1 }
+		}
+	}
+
+	MCBRA_nat_2 = {
+		icon = GFX_decision_generic_research
+
+		allowed = {
+			original_tag = BRA
+		}
+
+		visible = {
+			original_tag = BRA
+			has_country_flag = MCBRA_nat_1_fait
+		}
+
+		available = {
+			has_army_experience > 349
+			has_country_flag = MCBRA_nat_1_fait
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+		complete_effect = {
+			army_experience = -350
+		}
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCBRA_nat.2 }
+		}
+	}
+
+	MCBRA_nat_3 = {
+		icon = GFX_decision_generic_research
+
+		allowed = {
+			original_tag = BRA
+		}
+
+		visible = {
+			original_tag = BRA
+			has_country_flag = MCBRA_nat_2_fait
+		}
+
+		available = {
+			has_navy_experience > 499
+			has_country_flag = MCBRA_nat_2_fait
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+		complete_effect = {
+			navy_experience = -500
+		}
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCBRA_nat.3 }
+		}
+	}
+
+}
+
+MCBRA_cat_amaz = {
+	MCBRA_amaz_1 = {
+		icon = GFX_decision_generic_forestry
+
+		allowed = {
+			original_tag = BRA
+		}
+
+		visible = {
+			original_tag = BRA
+		}
+
+		available = {
+			always = yes
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+		complete_effect = {
+		}
+
+		days_remove = 45
+
+		remove_effect = {
+			country_event = { id = MCBRA_amaz.1 }
+		}
+	}
+
+	MCBRA_amaz_2 = {
+		icon = GFX_decision_generic_forestry
+
+		allowed = {
+			original_tag = BRA
+		}
+
+		visible = {
+			original_tag = BRA
+			has_country_flag = MCBRA_amaz_1_fait
+		}
+
+		available = {
+			has_country_flag = MCBRA_amaz_1_fait
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+		complete_effect = {
+		}
+
+		days_remove = 45
+
+		remove_effect = {
+			country_event = { id = MCBRA_amaz.2 }
+		}
+	}
+
+	MCBRA_amaz_3 = {
+		icon = GFX_decision_generic_forestry
+
+		allowed = {
+			original_tag = BRA
+		}
+
+		visible = {
+			original_tag = BRA
+			has_country_flag = MCBRA_amaz_2_fait
+		}
+
+		available = {
+			has_country_flag = MCBRA_amaz_2_fait
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+		complete_effect = {
+		}
+
+		days_remove = 45
+
+		remove_effect = {
+			country_event = { id = MCBRA_amaz.3 }
+		}
+	}
+
+	MCBRA_amaz_4 = {
+		icon = GFX_decision_generic_forestry
+
+		allowed = {
+			original_tag = BRA
+		}
+
+		visible = {
+			original_tag = BRA
+			has_country_flag = MCBRA_amaz_3_fait
+		}
+
+		available = {
+			has_country_flag = MCBRA_amaz_3_fait
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+		complete_effect = {
+		}
+
+		days_remove = 45
+
+		remove_effect = {
+			country_event = { id = MCBRA_amaz.4 }
+		}
+	}
+
+	MCBRA_amaz_5 = {
+		icon = GFX_decision_generic_forestry
+
+		allowed = {
+			original_tag = BRA
+		}
+
+		visible = {
+			original_tag = BRA
+			has_country_flag = MCBRA_amaz_4_fait
+		}
+
+		available = {
+			has_country_flag = MCBRA_amaz_4_fait
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+		complete_effect = {
+		}
+
+		days_remove = 45
+
+		remove_effect = {
+			country_event = { id = MCBRA_amaz.5 }
+		}
+	}
+
+	MCBRA_amaz_6 = {
+		icon = GFX_decision_generic_forestry
+
+		allowed = {
+			original_tag = BRA
+		}
+
+		visible = {
+			original_tag = BRA
+			has_country_flag = MCBRA_amaz_5_fait
+		}
+
+		available = {
+			has_country_flag = MCBRA_amaz_5_fait
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+		complete_effect = {
+		}
+
+		days_remove = 45
+
+		remove_effect = {
+			country_event = { id = MCBRA_amaz.6 }
+		}
+	}
+
+}
+
+MCBRA_cat_orange = {
+	MCBRA_or_1 = {
+		icon = GFX_decision_generic_consumer_goods
+
+		allowed = {
+			original_tag = BRA
+		}
+
+		visible = {
+			original_tag = BRA
+		}
+
+		available = {
+			command_power > 24
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+		complete_effect = {
+			add_command_power = -25
+		}
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCBRA_or.1 }
+		}
+	}
+
+	MCBRA_or_2 = {
+		icon = GFX_decision_generic_consumer_goods
+
+		allowed = {
+			original_tag = BRA
+		}
+
+		visible = {
+			original_tag = BRA
+			has_country_flag = MCBRA_or_1_fait
+		}
+
+		available = {
+			command_power > 34
+			has_country_flag = MCBRA_or_1_fait
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+		complete_effect = {
+			add_command_power = -35
+		}
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCBRA_or.2 }
+		}
+	}
+
+	MCBRA_or_3 = {
+		icon = GFX_decision_generic_consumer_goods
+
+		allowed = {
+			original_tag = BRA
+		}
+
+		visible = {
+			original_tag = BRA
+			has_country_flag = MCBRA_or_2_fait
+		}
+
+		available = {
+			command_power > 49
+			has_country_flag = MCBRA_or_2_fait
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+		complete_effect = {
+			add_command_power = -50
+		}
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCBRA_or.3 }
+		}
+	}
+
+	MCBRA_or_4 = {
+		icon = GFX_decision_generic_consumer_goods
+
+		allowed = {
+			original_tag = BRA
+		}
+
+		visible = {
+			original_tag = BRA
+			has_country_flag = MCBRA_or_3_fait
+		}
+
+		available = {
+			command_power > 69
+			has_country_flag = MCBRA_or_3_fait
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+		complete_effect = {
+			add_command_power = -70
+		}
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCBRA_or.4 }
+		}
+	}
+
+}
+

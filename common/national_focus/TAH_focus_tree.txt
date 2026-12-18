@@ -1,0 +1,1532 @@
+focus_tree = {
+	id = TAH_focus_tree
+
+	country = {
+		# Arbre charge par la regle de jeu (zzz_Hearts-of-Mod_new_focus_on_actions.txt)
+		factor = 0
+	}
+
+	default = no
+	reset_on_civilwar = no
+
+	initial_show_position = {
+		focus = TAH_rencontrer_superviseur
+	}
+
+	focus = {
+		id = TAH_rencontrer_superviseur
+		icon = GFX_goal_generic_political_pressure
+		x = 15
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.05
+			country_event = {
+				id = MCTAH.1
+				days = 5
+			}
+		}
+	}
+
+	focus = {
+		id = TAH_soutien_superviseur
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 15
+		y = 1
+		cost = 5
+		prerequisite = { focus = TAH_rencontrer_superviseur }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = TAH_soutien_tt
+				check_variable = { TAH_dem_ok > 4 }
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			remove_country_leader_trait = TAH_representant_trait
+			add_country_leader_trait = TAH_ami_tahitiens_trait
+		}
+	}
+
+	focus = {
+		id = TAH_demander_independance
+		icon = GFX_goal_generic_national_unity
+		x = 15
+		y = 2
+		cost = 5
+		prerequisite = { focus = TAH_soutien_superviseur }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			add_ideas = TAH_independance_idee
+			country_event = {
+				id = MCTAH.40
+				days = 5
+			}
+			country_event = {
+				id = MCTAH.91
+				days = 30
+			}
+		}
+	}
+
+	focus = {
+		id = TAH_14_juillet
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 15
+		y = 3
+		cost = 5
+		prerequisite = { focus = TAH_demander_independance }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		available = {
+			OR = {
+				custom_trigger_tooltip = {
+					tooltip = TAH_14_juillet_tt
+					divisions_in_state = {
+						state = 16
+						size > 4
+					}
+				}
+				is_ai = yes
+				custom_trigger_tooltip = {
+					tooltip = TAH_deja_independant_tt
+					NOT = { is_subject = yes }
+				}
+				custom_trigger_tooltip = {
+					tooltip = TAH_paris_perdue_tt
+					NOT = {
+						FRA = { controls_state = 16 }
+					}
+				}
+			}
+		}
+
+		bypass = {
+			NOT = { is_subject = yes }
+		}
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			if = {
+				limit = {
+					country_exists = FRA
+					is_subject_of = FRA
+				}
+				FRA = { end_puppet = TAH }
+			}
+			if = {
+				limit = { has_idea = TAH_independance_idee }
+				remove_ideas = TAH_independance_idee
+			}
+		}
+	}
+
+	focus = {
+		id = TAH_elections_libres
+		icon = GFX_goal_generic_propaganda
+		x = 15
+		y = 4
+		cost = 10
+		prerequisite = { focus = TAH_14_juillet }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			add_ideas = TAH_democratie_inspirante_idee
+			country_event = {
+				id = MCTAH.60
+				days = 10
+			}
+		}
+	}
+
+	focus = {
+		id = TAH_mandat_3mois
+		icon = GFX_goal_generic_intelligence_exchange
+		x = 13
+		y = 5
+		cost = 5
+		prerequisite = { focus = TAH_elections_libres }
+		mutually_exclusive = { focus = TAH_mandat_6mois focus = TAH_mandat_1an }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			add_ideas = TAH_democratie_rapide_idee
+			set_country_flag = TAH_mandat_3
+			country_event = {
+				id = MCTAH.50
+				days = 90
+			}
+		}
+	}
+
+	focus = {
+		id = TAH_mandat_6mois
+		icon = GFX_goal_generic_trade
+		x = 15
+		y = 5
+		cost = 5
+		prerequisite = { focus = TAH_elections_libres }
+		mutually_exclusive = { focus = TAH_mandat_3mois focus = TAH_mandat_1an }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			add_ideas = TAH_democratie_structuree_idee
+			set_country_flag = TAH_mandat_6
+			country_event = {
+				id = MCTAH.50
+				days = 180
+			}
+		}
+	}
+
+	focus = {
+		id = TAH_mandat_1an
+		icon = GFX_goal_generic_construct_civilian
+		x = 17
+		y = 5
+		cost = 5
+		prerequisite = { focus = TAH_elections_libres }
+		mutually_exclusive = { focus = TAH_mandat_3mois focus = TAH_mandat_6mois }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			add_ideas = TAH_democratie_stable_idee
+			set_country_flag = TAH_mandat_12
+			country_event = {
+				id = MCTAH.50
+				days = 365
+			}
+		}
+	}
+
+
+	focus = {
+		id = TAH_saisir_biens
+		icon = GFX_goal_generic_secret_weapon
+		x = 15
+		y = 6
+		cost = 10
+		prerequisite = { focus = TAH_mandat_3mois focus = TAH_mandat_6mois focus = TAH_mandat_1an }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			add_offsite_building = {
+				type = industrial_complex
+				level = 2
+			}
+			add_stability = 0.05
+			country_event = {
+				id = MCTAH.70
+				days = 10
+			}
+		}
+	}
+
+
+	focus = {
+		id = TAH_unification_pacifique
+		icon = GFX_goal_generic_military_sphere
+		x = 15
+		y = 8
+		cost = 10
+		prerequisite = { focus = TAH_saisir_biens }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			add_ideas = TAH_unification_idee
+			270 = { add_core_of = TAH }
+			726 = { add_core_of = TAH }
+			1072 = { add_core_of = TAH }
+			727 = { add_core_of = TAH }
+			642 = { add_core_of = TAH }
+		}
+	}
+
+	focus = {
+		id = TAH_annexer_pitcairn
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 11
+		y = 10
+		cost = 5
+		prerequisite = { focus = TAH_unification_pacifique }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			transfer_state = 270
+			hidden_effect = {
+				270 = {
+					add_extra_state_shared_building_slots = 4
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TAH_annexer_samoa
+		icon = GFX_goal_generic_propaganda
+		x = 13
+		y = 10
+		cost = 5
+		prerequisite = { focus = TAH_unification_pacifique }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			transfer_state = 726
+			hidden_effect = {
+				726 = {
+					add_extra_state_shared_building_slots = 4
+					set_demilitarized_zone = no
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TAH_annexer_samoa_am
+		icon = GFX_goal_generic_national_unity
+		x = 15
+		y = 10
+		cost = 5
+		prerequisite = { focus = TAH_unification_pacifique }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			transfer_state = 1072
+			hidden_effect = {
+				1072 = {
+					add_extra_state_shared_building_slots = 4
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TAH_annexer_ligne
+		icon = GFX_goal_generic_intelligence_exchange
+		x = 17
+		y = 10
+		cost = 5
+		prerequisite = { focus = TAH_unification_pacifique }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			transfer_state = 727
+			hidden_effect = {
+				727 = {
+					add_extra_state_shared_building_slots = 4
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TAH_annexer_phoenix
+		icon = GFX_goal_generic_trade
+		x = 19
+		y = 10
+		cost = 5
+		prerequisite = { focus = TAH_unification_pacifique }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			transfer_state = 642
+			hidden_effect = {
+				642 = {
+					add_extra_state_shared_building_slots = 4
+				}
+			}
+		}
+	}
+
+
+	focus = {
+		id = TAH_fidji_allies
+		icon = GFX_focus_eng_the_sun_never_sets
+		x = 15
+		y = 12
+		cost = 10
+		prerequisite = { focus = TAH_annexer_pitcairn focus = TAH_annexer_samoa focus = TAH_annexer_samoa_am focus = TAH_annexer_ligne focus = TAH_annexer_phoenix }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			636 = { add_core_of = TAH }
+			643 = { add_core_of = TAH }
+			transfer_state = 636
+			transfer_state = 643
+			if = {
+				limit = {
+					country_exists = ENG
+					ENG = { is_faction_leader = yes }
+				}
+				ENG = {
+					add_to_faction = TAH
+				}
+			}
+			hidden_effect = {
+				636 = {
+					add_extra_state_shared_building_slots = 4
+				}
+				643 = {
+					add_extra_state_shared_building_slots = 4
+				}
+			}
+		}
+	}
+
+
+	focus = {
+		id = TAH_meilleur_de_chacun
+		icon = GFX_goal_generic_construct_civilian
+		x = 15
+		y = 14
+		cost = 10
+		prerequisite = { focus = TAH_fidji_allies }
+		prerequisite = { focus = TAH_annexer_pitcairn }
+		prerequisite = { focus = TAH_annexer_samoa }
+		prerequisite = { focus = TAH_annexer_samoa_am }
+		prerequisite = { focus = TAH_annexer_ligne }
+		prerequisite = { focus = TAH_annexer_phoenix }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			add_resource = {
+				type = steel
+				amount = 16
+				state = 636
+			}
+			add_resource = {
+				type = aluminium
+				amount = 8
+				state = 642
+			}
+			add_resource = {
+				type = tungsten
+				amount = 14
+				state = 726
+			}
+			add_resource = {
+				type = tungsten
+				amount = 8
+				state = 1072
+			}
+			add_resource = {
+				type = steel
+				amount = 8
+				state = 270
+			}
+			add_resource = {
+				type = chromium
+				amount = 16
+				state = 727
+			}
+		}
+	}
+
+	focus = {
+		id = TAH_usine_fruits_moorea
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 3
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 100
+		}
+
+		completion_reward = {
+			641 = {
+				hidden_effect = {
+					add_extra_state_shared_building_slots = 2
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TAH_progres_industriel
+		icon = GFX_goal_generic_production2
+		x = 7
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 100
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = TAH_progres_industriel_bonus
+				bonus = 1.0
+				uses = 1
+				category = industry
+			}
+			641 = {
+				hidden_effect = {
+					add_extra_state_shared_building_slots = 1
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TAH_ressources_naturelles
+		icon = GFX_goal_generic_trade
+		x = 5
+		y = 1
+		cost = 5
+		prerequisite = { focus = TAH_usine_fruits_moorea focus = TAH_progres_industriel }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 100
+		}
+
+		completion_reward = {
+			add_resource = {
+				type = steel
+				amount = 7
+				state = 641
+			}
+			country_event = {
+				id = MCTAH.80
+				days = 5
+			}
+		}
+	}
+
+	focus = {
+		id = TAH_institution_recherche
+		icon = GFX_goal_generic_scientific_exchange
+		x = 5
+		y = 2
+		cost = 10
+		prerequisite = { focus = TAH_ressources_naturelles }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		ai_will_do = {
+			factor = 100
+		}
+
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
+
+	focus = {
+		id = TAH_mine_charbon
+		icon = GFX_goal_generic_construction2
+		x = 5
+		y = 3
+		cost = 10
+		prerequisite = { focus = TAH_institution_recherche }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 100
+		}
+
+		completion_reward = {
+			add_resource = {
+				type = coal
+				amount = 12
+				state = 641
+			}
+			641 = {
+				hidden_effect = {
+					add_extra_state_shared_building_slots = 1
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TAH_routes_accessibles
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 3
+		y = 4
+		cost = 5
+		prerequisite = { focus = TAH_mine_charbon }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		bypass = {
+			641 = {
+				NOT = {
+					free_building_slots = {
+						building = infrastructure
+						size > 0
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+
+		completion_reward = {
+			641 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TAH_continuer_industrialisation
+		icon = GFX_goal_generic_construct_civilian
+		x = 5
+		y = 4
+		cost = 5
+		prerequisite = { focus = TAH_mine_charbon }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 100
+		}
+
+		completion_reward = {
+			641 = {
+				hidden_effect = {
+					add_extra_state_shared_building_slots = 2
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TAH_science_industrielle
+		icon = GFX_goal_generic_radar
+		x = 7
+		y = 4
+		cost = 5
+		prerequisite = { focus = TAH_mine_charbon }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 100
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = TAH_science_industrielle_bonus
+				bonus = 0.5
+				uses = 2
+				category = industry
+			}
+		}
+	}
+
+	focus = {
+		id = TAH_moyens_ile
+		icon = GFX_goal_generic_production
+		x = 3
+		y = 5
+		cost = 5
+		prerequisite = { focus = TAH_routes_accessibles focus = TAH_continuer_industrialisation focus = TAH_science_industrielle }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 100
+		}
+
+		completion_reward = {
+			add_ideas = TAH_moyens_ile_idee
+			641 = {
+				hidden_effect = {
+					add_extra_state_shared_building_slots = 1
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TAH_optimiser_exploitations
+		icon = GFX_goal_generic_construction2
+		x = 7
+		y = 5
+		cost = 5
+		prerequisite = { focus = TAH_routes_accessibles focus = TAH_continuer_industrialisation focus = TAH_science_industrielle }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 100
+		}
+
+		completion_reward = {
+			add_ideas = TAH_exploitations_idee
+			641 = {
+				hidden_effect = {
+					add_extra_state_shared_building_slots = 1
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TAH_universites
+		icon = GFX_goal_generic_scientific_exchange
+		x = 5
+		y = 6
+		cost = 10
+		prerequisite = { focus = TAH_moyens_ile focus = TAH_optimiser_exploitations }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		ai_will_do = {
+			factor = 100
+		}
+
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
+
+	focus = {
+		id = TAH_militarisation_legere
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 26
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			641 = {
+				hidden_effect = {
+					add_extra_state_shared_building_slots = 1
+				}
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TAH_ressources_guerre
+		icon = GFX_goal_generic_production
+		x = 24
+		y = 1
+		cost = 5
+		prerequisite = { focus = TAH_militarisation_legere }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_resource = {
+				type = steel
+				amount = 6
+				state = 641
+			}
+		}
+	}
+
+	focus = {
+		id = TAH_technologie_guerre
+		icon = GFX_goal_generic_army_doctrines
+		x = 28
+		y = 1
+		cost = 5
+		prerequisite = { focus = TAH_militarisation_legere }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = TAH_technologie_guerre_bonus
+				bonus = 0.5
+				uses = 1
+				category = infantry_weapons
+				category = artillery
+				category = armor
+			}
+		}
+	}
+
+	focus = {
+		id = TAH_integration_natifs
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 26
+		y = 2
+		cost = 10
+		prerequisite = { focus = TAH_ressources_guerre }
+		prerequisite = { focus = TAH_technologie_guerre }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_ideas = TAH_integration_natifs_idee
+			set_variable = { TAH_natifs_left = 156 }
+			hidden_effect = {
+				country_event = {
+					id = MCTAH.90
+					days = 7
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TAH_continuer_militarisation
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 24
+		y = 3
+		cost = 5
+		prerequisite = { focus = TAH_integration_natifs }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			641 = {
+				hidden_effect = {
+					add_extra_state_shared_building_slots = 2
+				}
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TAH_progres_materiel
+		icon = GFX_goal_generic_small_arms
+		x = 26
+		y = 3
+		cost = 5
+		prerequisite = { focus = TAH_integration_natifs }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = TAH_progres_materiel_bonus
+				bonus = 0.5
+				uses = 1
+				category = infantry_weapons
+			}
+		}
+	}
+
+	focus = {
+		id = TAH_moderniser_equipement
+		icon = GFX_goal_generic_army_motorized
+		x = 28
+		y = 3
+		cost = 5
+		prerequisite = { focus = TAH_integration_natifs }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = TAH_moderniser_equipement_bonus
+				bonus = 0.5
+				uses = 2
+				category = support_tech
+			}
+		}
+	}
+
+	focus = {
+		id = TAH_medecine_traditionnelle
+		icon = GFX_goal_generic_scientific_exchange
+		x = 26
+		y = 4
+		cost = 10
+		prerequisite = { focus = TAH_continuer_militarisation focus = TAH_progres_materiel focus = TAH_moderniser_equipement }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			set_technology = {
+				tech_field_hospital = 1
+				tech_field_hospital2 = 1
+			}
+			add_ideas = TAH_shaman_idee
+		}
+	}
+
+	focus = {
+		id = TAH_terminer_militarisation
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 24
+		y = 5
+		cost = 10
+		prerequisite = { focus = TAH_medecine_traditionnelle }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			641 = {
+				hidden_effect = {
+					add_extra_state_shared_building_slots = 2
+				}
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TAH_qualite_excellence
+		icon = GFX_goal_generic_secret_weapon
+		x = 28
+		y = 5
+		cost = 10
+		prerequisite = { focus = TAH_medecine_traditionnelle }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = TAH_qualite_excellence_bonus_1
+				bonus = 1.0
+				uses = 1
+				category = infantry_weapons
+			}
+			add_tech_bonus = {
+				name = TAH_qualite_excellence_bonus_2
+				bonus = 1.0
+				uses = 1
+				category = support_tech
+			}
+		}
+	}
+
+	focus = {
+		id = TAH_recrutement_force
+		icon = GFX_goal_generic_demand_territory
+		x = 24
+		y = 6
+		cost = 10
+		prerequisite = { focus = TAH_terminer_militarisation focus = TAH_qualite_excellence }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		mutually_exclusive = { focus = TAH_armee_professionnelle }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_manpower = 125000
+			add_ideas = TAH_indigenes_forces_idee
+		}
+	}
+
+	focus = {
+		id = TAH_armee_professionnelle
+		icon = GFX_goal_generic_army_doctrines
+		x = 28
+		y = 6
+		cost = 10
+		prerequisite = { focus = TAH_terminer_militarisation focus = TAH_qualite_excellence }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		mutually_exclusive = { focus = TAH_recrutement_force }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_ideas = TAH_armee_pro_idee
+		}
+	}
+
+	focus = {
+		id = TAH_fraternite_action
+		icon = GFX_goal_generic_special_forces
+		x = 26
+		y = 7
+		cost = 10
+		prerequisite = { focus = TAH_recrutement_force focus = TAH_armee_professionnelle }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_ideas = TAH_fraternite_idee
+		}
+	}
+
+	focus = {
+		id = TAH_regroupement_transports
+		icon = GFX_goal_generic_trade
+		x = 36
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				type = convoy_1
+				amount = 75
+			}
+		}
+	}
+
+	focus = {
+		id = TAH_port_industriel_papeete
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 36
+		y = 1
+		cost = 10
+		prerequisite = { focus = TAH_regroupement_transports }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			641 = {
+				hidden_effect = {
+					add_extra_state_shared_building_slots = 3
+				}
+				add_building_construction = {
+					type = dockyard
+					level = 3
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TAH_marine_intervention
+		icon = GFX_goal_generic_navy_battleship
+		x = 33
+		y = 2
+		cost = 5
+		prerequisite = { focus = TAH_port_industriel_papeete }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		mutually_exclusive = { focus = TAH_marine_raid }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = TAH_marine_intervention_bonus_1
+				bonus = 0.5
+				uses = 1
+				category = bb_tech
+				category = bc_tech
+				category = shbb_tech
+			}
+			add_tech_bonus = {
+				name = TAH_marine_intervention_bonus_2
+				bonus = 0.5
+				uses = 1
+				category = ca_tech
+			}
+		}
+	}
+
+	focus = {
+		id = TAH_marine_raid
+		icon = GFX_goal_generic_navy_submarine
+		x = 39
+		y = 2
+		cost = 5
+		prerequisite = { focus = TAH_port_industriel_papeete }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		mutually_exclusive = { focus = TAH_marine_intervention }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = TAH_marine_raid_bonus_1
+				bonus = 1.0
+				uses = 1
+				category = ss_tech
+			}
+			add_tech_bonus = {
+				name = TAH_marine_raid_bonus_2
+				bonus = 1.0
+				uses = 1
+				category = cat_torpedoes
+			}
+		}
+	}
+
+	focus = {
+		id = TAH_flotte_lourde
+		icon = GFX_goal_generic_build_navy
+		x = 31
+		y = 3
+		cost = 10
+		prerequisite = { focus = TAH_marine_intervention }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			641 = {
+				hidden_effect = {
+					add_extra_state_shared_building_slots = 3
+				}
+				add_building_construction = {
+					type = dockyard
+					level = 3
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TAH_ressources_intervention
+		icon = GFX_goal_generic_production
+		x = 35
+		y = 3
+		cost = 10
+		prerequisite = { focus = TAH_marine_intervention }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_resource = {
+				type = steel
+				amount = 5
+				state = 641
+			}
+			add_resource = {
+				type = chromium
+				amount = 4
+				state = 641
+			}
+		}
+	}
+
+	focus = {
+		id = TAH_navigation_rapide
+		icon = GFX_goal_generic_navy_cruiser
+		x = 37
+		y = 3
+		cost = 10
+		prerequisite = { focus = TAH_marine_raid }
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_ideas = TAH_navigation_rapide_idee
+		}
+	}
+
+	focus = {
+		id = TAH_perfectionnement_raids
+		icon = GFX_goal_generic_navy_anti_submarine
+		x = 41
+		y = 3
+		cost = 10
+		prerequisite = { focus = TAH_marine_raid }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = TAH_perfectionnement_raids_bonus_1
+				bonus = 1.0
+				uses = 1
+				category = ss_tech
+			}
+			add_tech_bonus = {
+				name = TAH_perfectionnement_raids_bonus_2
+				bonus = 1.0
+				uses = 1
+				category = cat_torpedoes
+			}
+		}
+	}
+
+	focus = {
+		id = TAH_naviguer_etoiles
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		x = 36
+		y = 4
+		cost = 10
+		prerequisite = { focus = TAH_flotte_lourde focus = TAH_ressources_intervention focus = TAH_navigation_rapide focus = TAH_perfectionnement_raids }
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_ideas = TAH_etoiles_idee
+		}
+	}
+
+	focus = {
+		id = TAH_force_debarquement
+		icon = GFX_goal_generic_amphibious_assault
+		x = 33
+		y = 5
+		cost = 10
+		prerequisite = { focus = TAH_naviguer_etoiles }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			set_technology = { marines = 1 }
+			add_tech_bonus = {
+				name = TAH_debarquement_bonus
+				bonus = 1.0
+				uses = 1
+				technology = landing_craft
+			}
+		}
+	}
+
+	focus = {
+		id = TAH_excellence_navale
+		icon = GFX_goal_generic_special_forces
+		x = 39
+		y = 5
+		cost = 10
+		prerequisite = { focus = TAH_naviguer_etoiles }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_ideas = TAH_excellence_navale_idee
+		}
+	}
+
+	focus = {
+		id = TAH_suprematie_pacifique
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 36
+		y = 6
+		cost = 10
+		prerequisite = { focus = TAH_force_debarquement }
+		prerequisite = { focus = TAH_excellence_navale }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			641 = {
+				hidden_effect = {
+					add_extra_state_shared_building_slots = 5
+				}
+				add_building_construction = {
+					type = dockyard
+					level = 5
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TAH_air_tahiti_nui
+		icon = GFX_goal_generic_build_airforce
+		x = 47
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			set_technology = {
+				early_transport_plane = 1
+				bba_early_transport_plane = 1
+			}
+			add_equipment_to_stockpile = {
+				type = transport_plane_equipment_1
+				amount = 50
+			}
+		}
+	}
+
+	focus = {
+		id = TAH_recherche_aviation_legere
+		icon = GFX_goal_generic_air_fighter
+		x = 45
+		y = 1
+		cost = 5
+		prerequisite = { focus = TAH_air_tahiti_nui }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = TAH_aviation_legere_bonus
+				bonus = 0.5
+				uses = 1
+				category = light_air
+			}
+		}
+	}
+
+	focus = {
+		id = TAH_recherche_avion_intermediaire
+		icon = GFX_goal_generic_air_fighter2
+		x = 49
+		y = 1
+		cost = 5
+		prerequisite = { focus = TAH_air_tahiti_nui }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = TAH_avion_intermediaire_bonus
+				bonus = 0.5
+				uses = 1
+				category = medium_air
+			}
+		}
+	}
+
+	focus = {
+		id = TAH_aviation_intervention_navale
+		icon = GFX_goal_generic_air_naval_bomber
+		x = 47
+		y = 2
+		cost = 10
+		prerequisite = { focus = TAH_recherche_aviation_legere focus = TAH_recherche_avion_intermediaire }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			set_technology = {
+				air_torpedoe_1 = 1
+				air_torpedoe_2 = 1
+			}
+		}
+	}
+
+	focus = {
+		id = TAH_perfectionnement_intercepteurs
+		icon = GFX_goal_generic_air_fighter
+		x = 47
+		y = 3
+		cost = 10
+		prerequisite = { focus = TAH_aviation_intervention_navale }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = TAH_intercepteurs_bonus
+				bonus = 1.0
+				uses = 1
+				category = light_air
+			}
+		}
+	}
+
+	focus = {
+		id = TAH_aeroport_faaa
+		icon = GFX_goal_generic_air_production
+		x = 47
+		y = 4
+		cost = 10
+		prerequisite = { focus = TAH_perfectionnement_intercepteurs }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			641 = {
+				add_building_construction = {
+					type = air_base
+					level = 9
+					instant_build = yes
+				}
+			}
+		}
+	}
+}

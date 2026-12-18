@@ -1,0 +1,16 @@
+characters = {
+	UAE_dirigeant_democratique = {
+		name = "Mohammed ben Zayed"
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/UAE/UAE_dirigeant_democratique.dds"
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			traits = { UAE_dirigeant_consommation_trait UAE_dirigeant_reticent_trait }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+}

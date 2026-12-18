@@ -1,0 +1,44 @@
+characters = {
+	UAE_hamdan = {
+		name = "Sheikh Hamdan"
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/UAE/UAE_hamdan.dds"
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			traits = { UAE_hamdan_trait }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	UAE_guardiola = {
+		name = "Pep Guardiola"
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/UAE/UAE_guardiola.dds"
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			traits = { UAE_guardiola_trait }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	UAE_khalifa = {
+		name = "La Khalifa Qualifiée"
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/UAE/UAE_khalifa.dds"
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			traits = { UAE_khalifa_trait }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+}

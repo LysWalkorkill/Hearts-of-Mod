@@ -5662,7 +5662,7 @@ JAP_kwantung_army_decisions = {
 			has_game_rule = {
 				rule = hearts_of_mod_auto_decisions_bonus
 				option = ENABLED
-			}
+			} NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
 		}
 		
 		available = {
@@ -5718,7 +5718,7 @@ JAP_kwantung_army_decisions = {
 			has_game_rule = {
 				rule = hearts_of_mod_auto_decisions_bonus
 				option = ENABLED
-			}
+			} NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
 		}
 		
 		available = {
@@ -5887,7 +5887,7 @@ JAP_kwantung_army_decisions = {
 			has_game_rule = {
 				rule = hearts_of_mod_auto_decisions_bonus
 				option = ENABLED
-			}
+			} NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
 		}
 		
 		available = {
@@ -5960,7 +5960,7 @@ JAP_kwantung_army_decisions = {
 			has_game_rule = {
 				rule = hearts_of_mod_auto_decisions_bonus
 				option = ENABLED
-			}
+			} NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
 		}
 		
 		available = {
@@ -6060,10 +6060,10 @@ JAP_kwantung_army_decisions = {
 		fire_only_once = yes
 		
 		activation = {
-			has_game_rule = {
+			OR = { has_game_rule = {
 				rule = hearts_of_mod_auto_decisions_bonus
 				option = DISABLED
-			}
+			} has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
 		}
 		
 		visible = {
@@ -6153,10 +6153,10 @@ JAP_kwantung_army_decisions = {
 		fire_only_once = yes
 		
 		activation = {
-			has_game_rule = {
+			OR = { has_game_rule = {
 				rule = hearts_of_mod_auto_decisions_bonus
 				option = DISABLED
-			}
+			} has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
 		}
 		
 		visible = {
@@ -6198,10 +6198,10 @@ JAP_kwantung_army_decisions = {
 		icon = GFX_decision_jap_conquer_china #GFX_decision_generic_ignite_civil_war
 		
 		available = {
-			has_game_rule = {
+			OR = { has_game_rule = {
 				rule = hearts_of_mod_auto_decisions_bonus
 				option = DISABLED
-			}
+			} has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
 		}
 		
 		days_mission_timeout = 365

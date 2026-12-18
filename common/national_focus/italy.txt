@@ -34,7 +34,7 @@ focus_tree = {
 	
 	default = no
 
-	continuous_focus_position = { x = 3500 y = 900 }
+	continuous_focus_position = { x = 1500 y = 1500 }
 
 	initial_show_position = {
 		x = 0
@@ -67,7 +67,14 @@ focus_tree = {
 
 		x = 2
 		y = 0
-	
+		offset = {
+			x = 6
+			y = 0
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				ITA_cw_branches_are_visible = yes
+			}
+		}
 		cost = 5
 
 		bypass = {
@@ -937,11 +944,10 @@ focus_tree = {
 			if = {
 				limit = {
 					844 = { #JUBALAND
-						OR = {
-							is_fully_controlled_by = ROOT
-							any_other_country = {
+						controller = {
+							OR = {
+								tag = ROOT
 								is_subject_of = ROOT
-								has_full_control_of_state = 559
 							}
 						}
 					}
@@ -2730,10 +2736,11 @@ focus_tree = {
 		id = ITA_steel_industry_in_terni
 		icon = GFX_focus_generic_steel
 		prerequisite = { focus = ITA_italian_highways_bba }
+		mutually_exclusive = { focus = ITA_power_plants_in_terni }
 		x = -1
 		y = 1
 		relative_position_id = ITA_italian_highways_bba
-		cost = 5
+		cost = 10
 		available = {
 			has_full_control_of_state = 2
 		}
@@ -2762,10 +2769,11 @@ focus_tree = {
 		id = ITA_power_plants_in_terni
 		icon = GFX_goal_generic_construct_civ_factory
 		prerequisite = { focus = ITA_italian_highways_bba }
+		mutually_exclusive = { focus = ITA_steel_industry_in_terni }
 		x = 1
 		y = 1
 		relative_position_id = ITA_italian_highways_bba
-		cost = 5
+		cost = 10
 		available = {
 			has_full_control_of_state = 2
 		}
@@ -2775,6 +2783,7 @@ focus_tree = {
 		completion_reward = {
 			add_to_variable = { ITA_iri_production_speed_industrial_complex_factor = 0.05 }
 			custom_effect_tooltip = ITA_power_plants_in_terni_ricostruzione_industriale_tt
+
 			2 = {
 				add_extra_state_shared_building_slots = 1
 				add_building_construction = {
@@ -2796,7 +2805,7 @@ focus_tree = {
 		relative_position_id = ITA_steel_industry_in_terni
 		cost = 5
 		available = {
-			
+			has_tech = synth_oil_experiments
 		}
 
 		search_filters = {FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH}
@@ -2855,10 +2864,11 @@ focus_tree = {
 		id = ITA_strengthen_northern_industry
 		icon = GFX_focus_ITA_northern_industry
 		prerequisite = { focus = ITA_industria_della_gomma_sintetica }
+		mutually_exclusive = { focus = ITA_modernize_the_mezzogiorno }
 		x = -1
 		y = 1
 		relative_position_id = ITA_industria_della_gomma_sintetica
-		cost = 5
+		cost = 10
 		available = {
 		}
 
@@ -3031,10 +3041,11 @@ focus_tree = {
 		id = ITA_modernize_the_mezzogiorno
 		icon = GFX_focus_ITA_southern_industry
 		prerequisite = { focus = ITA_industria_della_gomma_sintetica }
+		mutually_exclusive = { focus = ITA_strengthen_northern_industry }
 		x = 1
 		y = 1
 		relative_position_id = ITA_industria_della_gomma_sintetica
-		cost = 5
+		cost = 10
 		available = {
 		}
 
@@ -3267,7 +3278,7 @@ focus_tree = {
 		x = 3
 		y = 1
 		relative_position_id = ITA_italian_highways_bba
-		cost = 5
+		cost = 10
 		available = {
 			controls_state = 2
 			controls_state = 161
@@ -3412,7 +3423,7 @@ focus_tree = {
 		}
 
 		search_filters = {FOCUS_FILTER_RESEARCH}
-		
+
 		completion_reward = {
 			add_research_slot = 1
 		}
@@ -4159,14 +4170,13 @@ focus_tree = {
 
 			add_mastery_bonus = {
 				name = ITA_a_bandits_war
-				bonus = 0.2
-				days = 180
+				bonus = 0.25
+				days = 240
 				grand_doctrine = new_mobile_warfare
-				track = infantry
 			}
 			add_doctrine_cost_reduction = {
 				name = ITA_a_bandits_war
-				cost_reduction = 0.25
+				cost_reduction = 0.5
 				uses = 1
 				category = land_doctrine
 			}
@@ -4301,6 +4311,9 @@ focus_tree = {
 		relative_position_id = ITA_preserve_army_traditions
 		cost = 5
 		available = {
+			any_enemy_country = {
+				is_major_not_original_tag_root = yes
+			}
 		}
 
 		search_filters = {FOCUS_FILTER_ARMY_XP}
@@ -5197,7 +5210,9 @@ focus_tree = {
 		relative_position_id = ITA_citta_dell_aria
 		cost = 5
 		available = {
-
+			any_enemy_country = {
+				is_major_not_original_tag_root = yes
+			}
 		}
 
 		search_filters = {FOCUS_FILTER_AIR_XP}
@@ -5632,10 +5647,6 @@ focus_tree = {
 		search_filters = {FOCUS_FILTER_INDUSTRY FOCUS_FILTER_NAVY_XP}
 
 		completion_reward = {
-			add_timed_idea = { 
-				idea = ITA_the_great_italian_navy 
-				days = 365
-			}
 			navy_experience = 25
 			random_owned_controlled_state = {
 				limit = {
@@ -5756,8 +5767,6 @@ focus_tree = {
 				}
 			}
 			else = {
-
-
 
 				add_mastery_bonus = {
 					name = ITA_intensify_torpedo_manufacturing
@@ -5986,7 +5995,6 @@ focus_tree = {
 					name = ITA_oto_naval_guns
 					bonus = 1.0
 					uses = 2
-					category = cat_ship_medium_battery
 					category = cat_ship_heavy_battery
 				}
 			}
@@ -6256,7 +6264,9 @@ focus_tree = {
 		relative_position_id = ITA_expand_naval_facilities
 		cost = 5
 		available = {
-
+			any_enemy_country = {
+				is_major_not_original_tag_root = yes
+			}
 		}
 
 		search_filters = {FOCUS_FILTER_NAVY_XP}
@@ -6704,7 +6714,6 @@ focus_tree = {
 				name = ITA_incrociatori_leggeri
 				bonus = 0.2
 				days = 180
-				grand_doctrine = new_convoy_raiding
 				track = screens
 			}
 
@@ -6758,7 +6767,6 @@ focus_tree = {
 				name = ITA_incrociatori_pesanti
 				bonus = 0.2
 				days = 180
-				grand_doctrine = new_fleet_in_being
 				track = capital_ships
 			}
 
@@ -6860,9 +6868,8 @@ focus_tree = {
 
 			add_mastery_bonus = {
 				name = ITA_cruiser_submarines
-				bonus = 0.2
+				bonus = 0.1
 				days = 180
-				grand_doctrine = new_convoy_raiding
 				track = submarines
 			}
 			
@@ -6919,9 +6926,8 @@ focus_tree = {
 
 			add_mastery_bonus = {
 				name = ITA_midget_submarines
-				bonus = 0.2
+				bonus = 0.1
 				days = 180
-				grand_doctrine = new_convoy_raiding
 				track = submarines
 			}
 			
@@ -7004,7 +7010,6 @@ focus_tree = {
 				bonus = 0.2
 				days = 180
 				grand_doctrine = new_base_strike
-				track = screens
 			}
 
 			add_doctrine_cost_reduction = {
@@ -7313,7 +7318,6 @@ focus_tree = {
 				bonus = 0.2
 				days = 180
 				grand_doctrine = new_fleet_in_being
-				track = capital_ships
 			}
 			add_doctrine_cost_reduction = {
 				name = ITA_navi_da_battaglia
@@ -8233,25 +8237,14 @@ focus_tree = {
 	focus = {
 		id = ITA_the_abyssinian_fiasco
 		icon = GFX_focus_generic_anti_fascist_diplomacy
-
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
-
+		mutually_exclusive = { focus = ITA_solid_progress focus = ITA_struggle_in_ethiopia }
 		x = 29
 		y = 0
 		relative_position_id = ITA_naval_power_projection
 		cost = 5
 
 		allow_branch = {
+			has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # Hearts of Francophone : regle non historique
 			has_dlc = "By Blood Alone"
 			if = {
 				limit = {
@@ -8262,6 +8255,19 @@ focus_tree = {
 				}
 				NOT = { has_completed_focus = ITA_culto_del_duce }
 				NOT = { has_completed_focus = ITA_convene_the_grand_council }
+			}
+		}
+
+		offset = {
+			x = -14
+			y = 0
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = ITA_defy_the_duce
 			}
 		}
 
@@ -8285,14 +8291,37 @@ focus_tree = {
 
 	focus = {
 		id = ITA_solid_progress
+		offset = { x = -20 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_focus_generic_attack_ethiopia
-		x = 50
+		mutually_exclusive = { focus = ITA_the_abyssinian_fiasco focus = ITA_struggle_in_ethiopia }
+		x = 2
 		y = 0
+		offset = {
+			x = -20
+			y = 0
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				OR = {
+					NOT = { has_dlc = "By Blood Alone" }
+					AND = {
+						has_game_rule = {
+							rule = obsolete_focus_branches_visibility
+							option = HIDE
+						}
+						OR = {
+							has_completed_focus = ITA_culto_del_duce
+							has_completed_focus = ITA_convene_the_grand_council
+						}
+					}
+				}
+			}
+		}
 
+		relative_position_id = ITA_the_abyssinian_fiasco
 		cost = 5
 
 		bypass = {
-			has_war = no
+			ITA_has_peaced_out_eth_on_startup = yes
 		}
 
 		available = {
@@ -8317,18 +8346,9 @@ focus_tree = {
 
 	focus = {
 		id = ITA_struggle_in_ethiopia
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_goal_generic_major_war
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
+		mutually_exclusive = { focus = ITA_the_abyssinian_fiasco focus = ITA_solid_progress }
 		x = 2
 		y = 0
 		relative_position_id = ITA_solid_progress
@@ -8364,18 +8384,7 @@ focus_tree = {
 		}
 
 		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
-
-		allow_branch = {
+			has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # Hearts of Francophone : regle non historique
 			has_dlc = "By Blood Alone"
 			if = {
 				limit = {
@@ -8435,11 +8444,31 @@ focus_tree = {
 	focus = {
 		id = ITA_servizio_informazione_militare
 		icon = GFX_focus_generic_secret_service_agency
-		prerequisite = { focus = ITA_solid_progress }
+		prerequisite = { focus = ITA_solid_progress focus = ITA_the_abyssinian_fiasco focus = ITA_struggle_in_ethiopia }
 
 		x = 0
 		y = 1
-
+		offset = {
+			x = 1
+			y = 0
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				OR = {
+					NOT = { has_dlc = "By Blood Alone" }
+					AND = {
+						has_dlc = "By Blood Alone"
+						has_game_rule = {
+							rule = obsolete_focus_branches_visibility
+							option = HIDE
+						}
+						OR = {
+							has_completed_focus = ITA_culto_del_duce
+							has_completed_focus = ITA_convene_the_grand_council
+						}
+					}
+				}
+			}
+		}
 		relative_position_id = ITA_solid_progress
 		cost = 10
 		available = {
@@ -8593,19 +8622,10 @@ focus_tree = {
 		icon = GFX_focus_generic_military_dictatorship
 		prerequisite = { focus = ITA_triumph_in_africa_bba focus = ITA_conspiracies_in_the_shadows }
 
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
+		mutually_exclusive = { focus = ITA_culto_del_duce focus = ITA_defy_the_duce }
 
 		allow_branch = {
+			has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # Hearts of Francophone : regle non historique
 			has_dlc = "By Blood Alone"
 			if = {
 				limit = {
@@ -8621,6 +8641,32 @@ focus_tree = {
 		x = 20
 		y = 2
 		relative_position_id = ITA_triumph_in_africa_bba
+
+		offset = {
+			x = -12
+			y = 0
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = ITA_culto_del_duce
+			}
+		}
+
+		offset = {
+			x = -12
+			y = 0
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = ITA_convene_the_grand_council
+			}
+		}
 
 		cost = 5
 		available = {
@@ -8657,10 +8703,11 @@ focus_tree = {
 
 	focus = {
 		id = ITA_devaluate_the_lire
+		offset = { x = 2 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_focus_ITA_devaluate_the_lire
 		prerequisite = { focus = ITA_triumph_in_africa_bba }
 
-		x = -1
+		x = -3
 		y = 1
 		relative_position_id = ITA_triumph_in_africa_bba
 		cost = 5
@@ -8677,6 +8724,7 @@ focus_tree = {
 
 	focus = {
 		id = ITA_anglo_italian_agreements
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_focus_chi_british_cooperation
 		prerequisite = { focus = ITA_triumph_in_africa_bba }
 
@@ -8685,17 +8733,13 @@ focus_tree = {
 		relative_position_id = ITA_triumph_in_africa_bba
 		cost = 5
 
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
+		bypass = {
+			NOT = { has_country_flag = SUEZ_SANCTIONS_FLAG }
+			OR = {
+				NOT = { country_exists = ETH }
+				has_subject = ETH
+			}
+		} 
 
 		available = {
 			custom_trigger_tooltip = {
@@ -8726,7 +8770,7 @@ focus_tree = {
 
 			#Deescalation
 			add_to_variable = { ETH.ETH_war_escalation_level = -1 }
-			custom_effect_tooltip = ETH_war_deescalation_inc_tt
+			custom_effect_tooltip = ITA_war_deescalation_inc_tt
 		}
 	}
 
@@ -8955,6 +8999,8 @@ focus_tree = {
 		id = ITA_culto_del_duce
 		icon = GFX_focus_ITA_culto_del_duce
 		prerequisite = { focus = ITA_triumph_in_africa_bba }
+
+		mutually_exclusive = { focus = ITA_convene_the_grand_council focus = ITA_defy_the_duce }
 
 		allow_branch = {
 			if = {
@@ -9225,11 +9271,12 @@ focus_tree = {
 
 	focus = {
 		id = ITA_la_battaglia_per_le_nascite
+		offset = { x = 0 y = -1 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_focus_generic_population_growth
 		prerequisite = { focus = ITA_la_battaglia_del_grano focus = ITA_la_battaglia_per_la_terra }
 
 		x = 1
-		y = 1
+		y = 2
 		relative_position_id = ITA_la_battaglia_del_grano
 		cost = 5
 		available = {
@@ -9245,11 +9292,12 @@ focus_tree = {
 
 	focus = {
 		id = ITA_strengthen_the_regime
+		offset = { x = 0 y = -2 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_goal_generic_political_pressure
 		prerequisite = { focus = ITA_la_battaglia_per_le_nascite }
 
 		x = 0
-		y = 3
+		y = 5
 		relative_position_id = ITA_la_battaglia_per_le_nascite
 		cost = 10
 		available = {
@@ -9327,6 +9375,19 @@ focus_tree = {
 		x = 3
 		y = 1
 		relative_position_id = ITA_culto_del_duce
+
+		offset = {
+			x = -10
+			y = 0
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = ITA_convene_the_grand_council
+			}
+		}
 
 		cost = 5
 		available = {
@@ -9454,11 +9515,12 @@ focus_tree = {
 
 	focus = {
 		id = ITA_banda_koch
+		offset = { x = 0 y = -1 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_focus_generic_national_security
 		prerequisite = { focus = ITA_banda_carita }
 
 		x = 0
-		y = 1
+		y = 2
 		relative_position_id = ITA_banda_carita
 		cost = 10
 
@@ -9494,12 +9556,26 @@ focus_tree = {
 
 	focus = {
 		id = ITA_security_militias
+		offset = { x = -1 y = -1 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_goal_generic_military_sphere
-		prerequisite = { focus = ITA_culto_del_duce }
+		prerequisite = { focus = ITA_culto_del_duce focus = ITA_convene_the_grand_council }
 
-		x = 5
-		y = 1
+		x = 6
+		y = 2
 		relative_position_id = ITA_culto_del_duce
+
+		offset = {
+			x = -11
+			y = 0
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = ITA_convene_the_grand_council
+			}
+		}
 
 		cost = 5
 		available = {
@@ -9535,6 +9611,19 @@ focus_tree = {
 		x = -1
 		y = 2
 		relative_position_id = ITA_security_militias
+
+		offset = {
+			x = 0
+			y = -1
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = ITA_convene_the_grand_council
+			}
+		}
 
 		cost = 10
 		available = {
@@ -9658,6 +9747,19 @@ focus_tree = {
 		y = 1
 		relative_position_id = ITA_strengthen_the_regime
 		cost = 5
+
+		offset = {
+			x = 8
+			y = 0
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = ITA_convene_the_grand_council
+			}
+		}
 
 		bypass = {
 			458 = { is_claimed_by = ROOT }
@@ -10566,18 +10668,7 @@ focus_tree = {
 		relative_position_id = ITA_convene_the_grand_council
 
 		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
-
-		allow_branch = {
+			has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # Hearts of Francophone : regle non historique
 			has_dlc = "By Blood Alone"
 			if = {
 				limit = {
@@ -12562,24 +12653,13 @@ focus_tree = {
 		icon = GFX_focus_generic_railway_gun
 		prerequisite = { focus = ITA_prepare_for_the_coming_wars }
 
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
-
 		x = -1
 		y = 1
 		relative_position_id = ITA_prepare_for_the_coming_wars
 		cost = 5
 
 		allow_branch = {
+			has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # Hearts of Francophone : regle non historique
 			has_dlc = "By Blood Alone"
 			has_dlc = "No Step Back"
 			if = {
@@ -13662,12 +13742,33 @@ focus_tree = {
 
 	focus = {
 		id = ITA_mare_nostrum_bba
+		offset = { x = -25 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_focus_ITA_mare_nostrum
-		prerequisite = {  focus = ITA_strengthen_the_regime }
+		prerequisite = { focus = ITA_setting_course focus = ITA_strengthen_the_regime focus = ITA_blackshirt_loyalty }
 		mutually_exclusive = { focus = ITA_towards_a_greater_italy }
-		x = 6
+		x = 31
 		y = 0
-
+		offset = {
+			x = -25
+			y = 0
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				OR = {
+					NOT = { has_dlc = "By Blood Alone" }
+					AND = {
+						has_dlc = "By Blood Alone"
+						has_game_rule = {
+							rule = obsolete_focus_branches_visibility
+							option = HIDE
+						}
+						OR = {
+							has_completed_focus = ITA_convene_the_grand_council
+							has_completed_focus = ITA_culto_del_duce
+						}
+					}
+				}
+			}
+		}
 		#relative_position_id = ITA_setting_course #Better to use the other one for hiding branches
 		relative_position_id = ITA_towards_a_greater_italy
 		cost = 5
@@ -13852,6 +13953,10 @@ focus_tree = {
 		relative_position_id = ITA_mare_nostrum_bba
 		cost = 5
 		available = {
+			any_controlled_state = {
+				resistance > 0
+				is_fully_controlled_by = ROOT
+			}
 		}
 
 		search_filters = {}
@@ -14003,7 +14108,7 @@ focus_tree = {
 				custom_effect_tooltip = ITA_modify_regia_aeronautica_dynamic_modifier_ns_intro
 				if = {
 					limit = {
-						NOT = { is_special_project_completed = sp_air_intercontinental_bomber }
+						NOT = { is_special_project_completed = sp:sp_air_intercontinental_bomber }
 					}
 					add_to_variable = { 
 						ITA_ra_sp_air_intercontinental_bomber_speed_factor = 0.2
@@ -14012,7 +14117,7 @@ focus_tree = {
 				}
 				if = {
 					limit = {
-						NOT = { is_special_project_completed = sp_air_mothership_aircraft }
+						NOT = { is_special_project_completed = sp:sp_air_mothership_aircraft }
 					}
 					add_to_variable = { 
 						ITA_ra_sp_air_mothership_aircraft_speed_factor = 0.2
@@ -14065,12 +14170,31 @@ focus_tree = {
 				limit = {
 					has_dlc = "No Step Back"
 				}
-				custom_effect_tooltip = ITA_modern_musculus_military_industry_dm_tt
-				hidden_effect = {
-					add_ideas = ITA_hidden_super_heavy_tank_ns
+				if = {
+					limit = {
+						NOT = {
+							has_idea = ITA_hidden_super_heavy_tank_ns
+						}
+					}
+					custom_effect_tooltip = ITA_modern_musculus_military_industry_dm_tt
+					hidden_effect = {
+						add_ideas = ITA_hidden_super_heavy_tank_ns
+					}
 				}
-				
-				ITA_add_modern_musculus_sh_tank_template_and_production = yes
+
+				if = {
+					limit = {
+						has_tech = super_heavy_tank_chassis
+					}
+					#SH template
+					ITA_add_modern_musculus_sh_tank_template_and_production = yes
+				}
+				else = {
+					custom_effect_tooltip = ITA_focus_sh_tank_template_tt
+					effect_tooltip = {
+						ITA_add_modern_musculus_sh_tank_template_and_production = yes
+					}
+				}
 			}
 			else = {
 				add_tech_bonus = {
@@ -14097,7 +14221,7 @@ focus_tree = {
 				}
 				if = {
 					limit = {
-						NOT = { is_special_project_completed = sp_land_land_cruiser }
+						NOT = { is_special_project_completed = sp:sp_land_land_cruiser }
 					}
 					custom_effect_tooltip = ITA_modify_regio_esercito_dynamic_modifier_ns_intro
 					add_to_variable = { 
@@ -14258,7 +14382,7 @@ focus_tree = {
 				}
 				if = {
 					limit = {
-						NOT = { is_special_project_completed = sp_naval_ice_carrier }
+						NOT = { is_special_project_completed = sp:sp_naval_ice_carrier }
 					}
 					custom_effect_tooltip = ITA_modify_regia_marina_dynamic_modifier_ns_intro
 					add_to_variable = { 
@@ -14272,31 +14396,18 @@ focus_tree = {
 
 	focus = {
 		id = ITA_iberian_protection
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_focus_generic_free_iberia
 		prerequisite = { focus = ITA_mare_nostrum_bba focus = ITA_deus_vult }
-
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
 
 		x = 4
 		y = 2
 		relative_position_id = ITA_mare_nostrum_bba
 		cost = 5
 		available = {
-			any_country = {
-				OR = {
-					original_tag = POR
-					original_tag = SPR
-				}
+			any_country_with_original_tag_of = {
+				target = {POR SPR}
+				
 				exists = yes
 				has_civil_war = no
 				is_in_faction = no
@@ -14363,7 +14474,7 @@ focus_tree = {
 		relative_position_id = ITA_iberian_protection
 		cost = 10
 		available = {
-			#NOT adding requirements here since it's a final focus and it would really overrcrowd tt
+			is_faction_leader = yes
 		}
 
 		search_filters = {}
@@ -14623,9 +14734,16 @@ focus_tree = {
 					has_dlc = "No Step Back"
 				}
 				
-				custom_effect_tooltip = ITA_modern_musculus_military_industry_dm_tt
-				hidden_effect = {
-					add_ideas = ITA_hidden_super_heavy_tank_ns
+				if = {
+					limit = {
+						NOT = {
+							has_idea = ITA_hidden_super_heavy_tank_ns
+						}
+					}
+					custom_effect_tooltip = ITA_modern_musculus_military_industry_dm_tt
+					hidden_effect = {
+						add_ideas = ITA_hidden_super_heavy_tank_ns
+					}
 				}
 
 				if = {
@@ -14825,8 +14943,9 @@ focus_tree = {
 
 	focus = {
 		id = ITA_foreign_affairs
+		offset = { x = -38 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_goal_generic_dangerous_deal
-		prerequisite = { focus = ITA_triumph_in_africa_bba }
+		prerequisite = { focus = ITA_triumph_in_africa_bba focus = ITA_conspiracies_in_the_shadows }
 
 		allow_branch = {
 			if = {
@@ -14841,9 +14960,37 @@ focus_tree = {
 			}
 		}
 
-		x = 12
+		x = 50
 		y = 1
-
+		offset = {
+			x = -29
+			y = 0
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				OR = {
+					NOT = { has_dlc = "By Blood Alone" }
+					AND = {
+						has_game_rule = {
+							rule = obsolete_focus_branches_visibility
+							option = HIDE
+						}
+						has_completed_focus = ITA_culto_del_duce
+					}
+				}
+			}
+		}
+		offset = {
+			x = -12
+			y = 0
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = ITA_convene_the_grand_council
+			}
+		}
 		relative_position_id = ITA_triumph_in_africa_bba
 		cost = 5
 		available = {
@@ -14871,10 +15018,12 @@ focus_tree = {
 
 	focus = {
 		id = ITA_balkan_ambition
+		offset = { x = 1 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_focus_generic_balkans_focus
 		prerequisite = { focus = ITA_foreign_affairs }
+		mutually_exclusive = { focus = ITA_potential_allies_in_the_balkans }
 
-		x = 0
+		x = -1
 		y = 1
 		relative_position_id = ITA_foreign_affairs
 		cost = 5
@@ -14924,20 +15073,10 @@ focus_tree = {
 
 	focus = {
 		id = ITA_potential_allies_in_the_balkans
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_focus_generic_balkan_diplomacy
 		prerequisite = { focus = ITA_foreign_affairs }
-
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
+		mutually_exclusive = { focus = ITA_balkan_ambition }
 
 		x = 1
 		y = 1
@@ -15022,10 +15161,11 @@ focus_tree = {
 
 	focus = {
 		id = ITA_albanian_occupation
+		offset = { x = 8 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_goal_generic_more_territorial_claims
-		prerequisite = { focus = ITA_balkan_ambition }
+		prerequisite = { focus = ITA_potential_allies_in_the_balkans focus = ITA_balkan_ambition }
 
-		x = -4
+		x = -12
 		y = 1
 		relative_position_id = ITA_potential_allies_in_the_balkans
 		cost = 5
@@ -15279,19 +15419,10 @@ focus_tree = {
 
 	focus = {
 		id = ITA_guarantee_austrian_independence
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_goal_generic_territory_or_war
 		prerequisite = { focus = ITA_potential_allies_in_the_balkans focus = ITA_balkan_ambition }
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
+		mutually_exclusive = { focus = ITA_pact_of_steel focus = ITA_italy_first }
 		x = -10
 		y = 1
 		relative_position_id = ITA_potential_allies_in_the_balkans
@@ -15474,6 +15605,7 @@ focus_tree = {
 		relative_position_id = ITA_negotiate_italian_claims
 		cost = 10
 		available = {
+			is_subject = no 
 			OR = {
 				AND = {
 					NOT = {
@@ -15656,8 +15788,8 @@ focus_tree = {
 		relative_position_id = ITA_italys_destiny
 		cost = 10
 		available = {
-			any_country = {
-				original_tag = SOV
+			any_country_with_original_tag = {
+				original_tag_to_check = SOV
 				exists = yes
 				NOT = { is_in_faction_with = ROOT }
 				NOT = { has_non_aggression_pact_with = ROOT }
@@ -15688,9 +15820,11 @@ focus_tree = {
 
 	focus = {
 		id = ITA_pact_of_steel
+		offset = { x = 6 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_goal_support_fascism
-		prerequisite = { focus = ITA_balkan_ambition }
-		x = 2
+		prerequisite = { focus = ITA_potential_allies_in_the_balkans focus = ITA_balkan_ambition }
+		mutually_exclusive = { focus = ITA_guarantee_austrian_independence focus = ITA_italy_first }
+		x = -4
 		y = 1
 		relative_position_id = ITA_potential_allies_in_the_balkans
 		cost = 5
@@ -15783,7 +15917,6 @@ focus_tree = {
 				name = ITA_sea_wolves_bba
 				bonus = 0.2
 				days = 240
-				grand_doctrine = new_convoy_raiding
 				track = submarines
 			}
 
@@ -15880,6 +16013,7 @@ focus_tree = {
 		icon = GFX_goal_generic_territory_or_war
 		prerequisite = { focus = ITA_pact_of_steel }
 		prerequisite = { focus = ITA_italian_irredentism }
+		mutually_exclusive = { focus = ITA_war_with_france }
 		x = 0
 		y = 2
 		relative_position_id = ITA_pact_of_steel
@@ -15894,8 +16028,9 @@ focus_tree = {
 			}
 			custom_trigger_tooltip = {
 			 tooltip = ITA_claims_on_france_tt
-				any_other_country = {
-					original_tag = FRA
+				any_country_with_original_tag = {
+					exists = yes
+					original_tag_to_check = FRA
 					has_government = fascism
 					owns_state = 735
 					controls_state = 735
@@ -15920,8 +16055,9 @@ focus_tree = {
 			}
 			if = {
 				limit = { 
-					any_other_country = {
-						original_tag = FRA
+					any_country_with_original_tag = {
+						exists = yes
+						original_tag_to_check = FRA
 						has_government = fascism
 						owns_state = 1
 					}
@@ -15936,19 +16072,10 @@ focus_tree = {
 
 	focus = {
 		id = ITA_italy_first
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_focus_generic_italy_first
 		prerequisite = { focus = ITA_potential_allies_in_the_balkans focus = ITA_balkan_ambition }
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
+		mutually_exclusive = { focus = ITA_guarantee_austrian_independence focus = ITA_pact_of_steel }
 		x = 0
 		y = 1
 		relative_position_id = ITA_potential_allies_in_the_balkans
@@ -16047,7 +16174,7 @@ focus_tree = {
 	focus = {
 		id = ITA_befriend_japan
 		icon = GFX_focus_chi_collaboration_with_the_japanese
-		prerequisite = { focus = ITA_pact_of_steel }
+		prerequisite = { focus = ITA_pact_of_steel focus = ITA_italy_first }
 
 		x = 1
 		y = 1
@@ -16083,7 +16210,7 @@ focus_tree = {
 	focus = {
 		id = ITA_italian_irredentism
 		icon = GFX_focus_ITA_italian_irredentism
-		prerequisite = { focus = ITA_pact_of_steel }
+		prerequisite = { focus = ITA_pact_of_steel focus = ITA_italy_first }
 
 		x = 3
 		y = 1
@@ -16187,17 +16314,7 @@ focus_tree = {
 		icon = GFX_focus_attack_france
 		prerequisite = { focus = ITA_italian_irredentism }
 
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
+		mutually_exclusive = { focus = ITA_request_control_of_french_territories }
 
 		x = -1
 		y = 1
@@ -16268,9 +16385,10 @@ focus_tree = {
 		icon = GFX_focus_attack_switzerland
 		prerequisite = { 
 			focus = ITA_war_with_france
+			focus = ITA_request_control_of_french_territories 
 		}
 
-		x = 0
+		x = -1
 		y = 1
 		relative_position_id = ITA_war_with_france
 		cost = 10
@@ -16374,18 +16492,6 @@ focus_tree = {
 		y = 2
 		relative_position_id = ITA_italian_irredentism
 		cost = 5
-
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
 
 		select_effect = {
 			every_country = {
@@ -16585,6 +16691,7 @@ focus_tree = {
 
 	focus = {
 		id = ITA_corpo_di_truppe_volontarie
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_goal_generic_military_deal
 		prerequisite = { focus = ITA_foreign_affairs }
 
@@ -16592,18 +16699,6 @@ focus_tree = {
 		y = 1
 		relative_position_id = ITA_foreign_affairs
 		cost = 5
-
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
 
 		bypass = {
 			if = {
@@ -16621,8 +16716,9 @@ focus_tree = {
 			else = {
 				has_global_flag = spanish_civil_war
 				NOT = {
-					any_country = {
-						original_tag = SPR
+					any_country_with_original_tag = {
+						exists = yes
+						original_tag_to_check = SPR
 						OR = {
 							has_government = fascism
 							has_civil_war = yes
@@ -16637,8 +16733,9 @@ focus_tree = {
 				limit = {
 					NOT = { has_dlc = "La Resistance" }
 				}
-				any_other_country = {
-					original_tag = SPR
+				any_country_with_original_tag = {
+					exists = yes
+					original_tag_to_check = SPR
 					has_government = fascism
 					has_volunteers_amount_from = {
 						tag = ITA
@@ -16743,7 +16840,9 @@ focus_tree = {
 				limit = {
 					has_dlc = "La Resistance"
 				}
-				any_other_country = {
+				any_other_country_with_original_tag_of = {
+					exists = yes
+					target = {SPR }
 					OR = {
 						tag = SPA
 						tag = SPB
@@ -16752,8 +16851,9 @@ focus_tree = {
 				}
 			}
 			else = {
-				any_country = {
-					original_tag = SPR
+				any_country_with_original_tag = {
+					exists = yes
+					original_tag_to_check = SPR
 					OR = {
 						has_government = fascism
 						has_government = neutrality
@@ -16769,7 +16869,9 @@ focus_tree = {
 				limit = {
 					has_dlc = "La Resistance"
 				}
-				any_other_country = {
+				any_country_with_original_tag = {
+					exists = yes
+					original_tag_to_check = SPR # Add other triggers as needed
 					OR = {
 						tag = SPA
 						tag = SPB
@@ -16780,8 +16882,9 @@ focus_tree = {
 				}
 			}
 			else = {
-				any_country = {
-					original_tag = SPR
+				any_country_with_original_tag = {
+					exists = yes
+					original_tag_to_check = SPR
 					OR = {
 						has_government = fascism
 						has_government = neutrality
@@ -16830,8 +16933,9 @@ focus_tree = {
 				limit = {
 					NOT = { has_dlc = "La Resistance" }
 				}
-				any_other_country = {
-					original_tag = SPR
+				any_country_with_original_tag = {
+					exists = yes
+					original_tag_to_check = SPR
 					has_government = fascism
 					has_war = no
 					owns_state = 177
@@ -16853,8 +16957,9 @@ focus_tree = {
 				limit = {
 					NOT = { has_dlc = "La Resistance" }
 				}
-				any_other_country = {
-					original_tag = SPR
+				any_country_with_original_tag = {
+					exists = yes
+					original_tag_to_check = SPR
 					has_government = fascism
 					has_war_with = ROOT
 					owns_state = 177
@@ -17005,8 +17110,9 @@ focus_tree = {
 				#Puppet
 				if = {
 					limit = {
-						any_other_country = {
-							original_tag = ITA
+						any_country_with_original_tag = {
+							exists = yes
+							original_tag_to_check = ITA
 							has_war_with = ROOT
 							any_enemy_country = {
 								is_major = yes
@@ -18581,18 +18687,7 @@ focus_tree = {
 		cost = 5
 
 		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
-
-		allow_branch = {
+			has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # Hearts of Francophone : regle non historique
 			has_dlc = "By Blood Alone"
 			if = {
 				limit = {
@@ -18603,6 +18698,19 @@ focus_tree = {
 				}
 				NOT = { has_completed_focus = ITA_culto_del_duce }
 				NOT = { has_completed_focus = ITA_convene_the_grand_council }
+			}
+		}
+
+		offset = {
+			x = 14
+			y = 0
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = ITA_defy_the_duce
 			}
 		}
 
@@ -18651,18 +18759,7 @@ focus_tree = {
 		cost = 5
 
 		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
-
-		allow_branch = {
+			has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # Hearts of Francophone : regle non historique
 			has_dlc = "By Blood Alone"
 			if = {
 				limit = {
@@ -18773,25 +18870,14 @@ focus_tree = {
 		id = ITA_defy_the_duce
 		icon = GFX_focus_ITA_liberation_or_death
 		prerequisite = { focus = ITA_organize_strikes_in_the_north focus = ITA_the_southern_farmlands focus = ITA_triumph_in_africa_bba }
+		mutually_exclusive = { focus = ITA_culto_del_duce focus = ITA_convene_the_grand_council }
 		x = 1
 		y = 2
 		relative_position_id = ITA_organize_strikes_in_the_north
-
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
-
 		cost = 5
 
 		allow_branch = {
+			has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # Hearts of Francophone : regle non historique
 			has_dlc = "By Blood Alone"
 			if = {
 				limit = {
@@ -19145,8 +19231,10 @@ focus_tree = {
 				}
 			}
 			else = {
-				any_other_country = {
-					original_tag = SPR
+				any_other_country_with_original_tag_of = {
+					exists = yes
+					target = {SPR}
+
 					has_civil_war = yes
 					NOT = { has_war_with = ROOT }
 					OR = {
@@ -20170,8 +20258,7 @@ focus_tree = {
 		cost = 5
 		bypass = {
 			NOT = {
-				any_other_country = {
-					is_in_faction_with = ROOT
+				any_allied_country = {
 					is_government_in_exile = no
 				}
 			}
@@ -20179,8 +20266,7 @@ focus_tree = {
 
 		available = {
 			has_government = communism
-			any_other_country = {
-				is_in_faction_with = ROOT
+			any_allied_country = {
 				is_government_in_exile = no
 			}
 		}
@@ -20933,8 +21019,9 @@ focus_tree = {
 				}
 			}
 			else = {
-				any_other_country = {
-					original_tag = SPR
+				any_other_country_with_original_tag_of = {
+					exists = yes
+					target = {SPR}
 					has_civil_war = yes
 					NOT = { has_war_with = ROOT }
 					OR = {
@@ -21171,9 +21258,7 @@ focus_tree = {
 					has_government = democratic
 					is_subject = no
 				}
-				any_other_country = {
-					is_in_faction_with = ROOT
-				}
+				num_faction_members > 1
 			}
 		}
 
@@ -21261,9 +21346,7 @@ focus_tree = {
 				add_to_tech_sharing_group = ITA_program_for_scientific_cooperation
 				if = {
 					limit = {
-						any_other_country = {
-							is_in_faction_with = ROOT
-						}
+						num_faction_members > 1
 					}
 					every_other_country = {
 						limit = {
@@ -21280,9 +21363,7 @@ focus_tree = {
 			custom_effect_tooltip = ITA_scientific_cooperation_allies_ns_tt
 			if = {	
 				limit = {
-					any_other_country = {
-						is_in_faction_with = ROOT
-					}
+					num_faction_members > 1
 				}
 				custom_effect_tooltip = generic_current_effects
 				add_ideas = ITA_scientific_cooperation_ns
@@ -21428,11 +21509,10 @@ focus_tree = {
 		available = {
 			is_in_faction = no
 			is_subject = no
-			any_other_country = {
-				OR = {
-					tag = FRA
-					tag = ENG
-				}
+			any_other_country_of = {
+				exists = yes
+				target = {FRA ENG}
+				
 				NOT = { has_government = fascism }
 				is_faction_leader = yes
 				is_subject = no
@@ -21445,11 +21525,10 @@ focus_tree = {
 					}
 				}
 			}
-			any_other_country = { #Split for easier visualization in the tooltip
-				OR = {
-					tag = FRA
-					tag = ENG
-				}
+			any_other_country_of = {
+				exists = yes
+				target = {FRA ENG}
+				
 				has_opinion	= {
 					target = ROOT
 					value > 50
@@ -21608,8 +21687,8 @@ focus_tree = {
 		relative_position_id = ITA_military_agreements
 		cost = 10
 		available = {
-			any_country = {
-				original_tag = SOV
+			any_country_with_original_tag = {
+				original_tag_to_check = SOV
 				exists = yes
 				NOT = { is_in_faction_with = ROOT }
 				NOT = { has_non_aggression_pact_with = ROOT }
@@ -21916,9 +21995,8 @@ focus_tree = {
 		}
 
 		available = {
-			OR = {
-				has_government = communism
-				has_government = neutrality
+			NOT = {
+				has_government = democratic
 			}
 		}
 

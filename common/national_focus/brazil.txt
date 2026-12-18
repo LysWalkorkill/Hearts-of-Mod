@@ -20,7 +20,7 @@ focus_tree = {
 	
 	default = no
 
-	continuous_focus_position = { x = 1050 y = 1050 }
+	continuous_focus_position = { x = 0 y = 2500 }
 
 	initial_show_position = {
 		x = 27
@@ -44,19 +44,7 @@ focus_tree = {
 		x = 0
 		y = 0
 		#relative_position_id =
-
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
-
+		mutually_exclusive = { focus = BRA_end_the_state_of_emergency focus = BRA_prepare_for_second_intentona }
 		cost = 5
 		ai_will_do = {
 			factor = 10
@@ -64,6 +52,7 @@ focus_tree = {
 		available = {
 		}
 		allow_branch = {
+			has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # Hearts of Francophone : regle non historique
 			IF = {
 				limit = {
 					has_game_rule = {
@@ -475,35 +464,71 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
 
 		completion_reward = {
-			IF = {
-				limit = { has_dynamic_modifier = { modifier = BRA_estado_novo_modifier } }
-				custom_effect_tooltip = BRA_modify_estado_novo_ns_intro
-				add_to_variable = {
-					BRA_estado_novo_production_factory_max_efficiency_factor = 0.05
-					tooltip = production_factory_max_efficiency_factor_tt
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				IF = {
+					limit = { has_dynamic_modifier = { modifier = BRA_estado_novo_modifier } }
+					custom_effect_tooltip = BRA_modify_estado_novo_ns_intro
+					add_to_variable = {
+						BRA_estado_novo_production_factory_max_efficiency_factor = 0.05
+						tooltip = production_factory_max_efficiency_factor_tt
+					}
+					add_to_variable = {
+						BRA_estado_novo_consumer_goods_factor = -0.05
+						tooltip = consumer_goods_factor_tt
+					}
+					add_to_variable = {
+						BRA_estado_novo_industrial_capacity_dockyard = 0.05
+						tooltip = industrial_capacity_dockyard_tt
+					}
 				}
-				add_to_variable = {
-					BRA_estado_novo_consumer_goods_factor = -0.05
-					tooltip = consumer_goods_factor_tt
-				}
-				add_to_variable = {
-					BRA_estado_novo_industrial_capacity_dockyard = 0.05
-					tooltip = industrial_capacity_dockyard_tt
+				ELSE = {
+					custom_effect_tooltip = BRA_modify_estado_moderno_ns_intro
+					add_to_variable = {
+						BRA_estado_moderno_production_factory_max_efficiency_factor = 0.05
+						tooltip = production_factory_max_efficiency_factor_tt
+					}
+					add_to_variable = {
+						BRA_estado_moderno_consumer_goods_factor = -0.05
+						tooltip = consumer_goods_factor_tt
+					}
+					add_to_variable = {
+						BRA_estado_moderno_industrial_capacity_dockyard = 0.05
+						tooltip = industrial_capacity_dockyard_tt
+					}
 				}
 			}
-			ELSE = {
-				custom_effect_tooltip = BRA_modify_estado_moderno_ns_intro
-				add_to_variable = {
-					BRA_estado_moderno_production_factory_max_efficiency_factor = 0.05
-					tooltip = industrial_capacity_factory_tt
+			else = {
+				IF = {
+					limit = { has_dynamic_modifier = { modifier = BRA_estado_novo_modifier } }
+					custom_effect_tooltip = BRA_modify_estado_novo_ns_intro
+					add_to_variable = {
+						BRA_estado_novo_production_factory_max_efficiency_factor = 0.05
+						tooltip = production_factory_max_efficiency_factor_tt
+					}
+					add_to_variable = {
+						BRA_estado_novo_consumer_goods_factor = -0.05
+						tooltip = consumer_goods_factor_tt
+					}
+					add_to_variable = {
+						BRA_estado_novo_industrial_capacity_dockyard = 0.05
+						tooltip = industrial_capacity_dockyard_tt
+					}
 				}
-				add_to_variable = {
-					BRA_estado_moderno_consumer_goods_factor = -0.05
-					tooltip = consumer_goods_factor_tt
-				}
-				add_to_variable = {
-					BRA_estado_moderno_industrial_capacity_dockyard = 0.05
-					tooltip = industrial_capacity_dockyard_tt
+				ELSE = {
+					custom_effect_tooltip = BRA_modify_estado_moderno_ns_intro
+					add_to_variable = {
+						BRA_estado_moderno_production_factory_max_efficiency_factor = 0.05
+						tooltip = industrial_capacity_factory_tt
+					}
+					add_to_variable = {
+						BRA_estado_moderno_consumer_goods_factor = -0.05
+						tooltip = consumer_goods_factor_tt
+					}
+					add_to_variable = {
+						BRA_estado_moderno_industrial_capacity_dockyard = 0.05
+						tooltip = industrial_capacity_dockyard_tt
+					}
 				}
 			}
 		}
@@ -1071,16 +1096,42 @@ focus_tree = {
 
 	focus = {
 		id = BRA_coffee_crisis_aftermath
+		offset = { x = -18 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_focus_BRA_coffee_crisis
 		#prerequisite = { focus =  }
-		x = -6
+		x = 12
 		y = 0
 		relative_position_id = BRA_tribunal_de_seguranca_nacional
 		cost = 5
 		ai_will_do = {
 			factor = 15
 		}
-		
+
+		offset = {
+			x = -33
+			y = 0
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = BRA_prepare_for_second_intentona 
+			}
+		}
+
+		offset = {
+			x = -15
+			y = 0
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = BRA_end_the_state_of_emergency 
+			}
+		}
 		available = {
 		}
 
@@ -2034,19 +2085,9 @@ focus_tree = {
 
 	focus = {
 		id = BRA_cooperation_in_the_americas
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_focus_BRA_good_neighbor_policy
 		mutually_exclusive = { focus = BRA_domination_of_the_americas }
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
 		prerequisite = { 
 			focus = BRA_secure_our_borders 
 			focus = BRA_the_international_crisis
@@ -2484,17 +2525,34 @@ focus_tree = {
 		ai_will_do = {
 			factor = 20
 		}
-		available = {	
-			any_other_country = {
-				original_tag = USA
-				has_war_with_major = yes
-				has_government = democratic
+		available = {
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				any_country_with_original_tag = {
+					exists = yes
+					original_tag_to_check = USA
+					has_war_with_major = yes
+					has_government = democratic
+					NOT = {
+						has_war_with = ROOT
+					}
+				}
 				NOT = {
-					has_war_with = ROOT
+					is_in_faction = yes
 				}
 			}
-			NOT = {
-				is_in_faction = yes
+			else = {
+				any_other_country = {
+					original_tag = USA
+					has_war_with_major = yes
+					has_government = democratic
+					NOT = {
+						has_war_with = ROOT
+					}
+				}
+				NOT = {
+					is_in_faction = yes
+				}
 			}
 		}
 
@@ -2534,13 +2592,26 @@ focus_tree = {
 		
 		cost = 10
 		available = {
-			any_country = {
-				original_tag = GER
-				NOT = {
-					has_government = BRA
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				any_country_with_original_tag = {
+					exists = yes
+					original_tag_to_check = GER
+					NOT = {
+						has_government = BRA
+					}
 				}
+				has_intelligence_agency = yes
 			}
-			has_intelligence_agency = yes
+			else = {
+				any_country = {
+					original_tag = GER
+					NOT = {
+						has_government = BRA
+					}
+				}
+				has_intelligence_agency = yes
+			}
 		}
 
 		search_filters = { }
@@ -3034,23 +3105,13 @@ focus_tree = {
 
 	focus = {
 		id = BRA_domination_of_the_americas
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_focus_por_recover_latin_america
 		mutually_exclusive = { focus = BRA_cooperation_in_the_americas }
 		prerequisite = { 
 			focus = BRA_secure_our_borders 
 			focus = BRA_ethical_internationalism
 		}
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
 		x = 5
 		y = 1
 		relative_position_id = BRA_secure_our_borders
@@ -3354,55 +3415,114 @@ focus_tree = {
 		search_filters = { }
 
 		completion_reward = {
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				navy_experience = 15
 
-			navy_experience = 15
-
-			add_tech_bonus = {
-				name = BRA_german_sub_initiative
-				bonus = 0.75
-				uses = 1
-				category = submarine_doctrine
-			}
-
-			add_tech_bonus = {
-				name = BRA_german_sub_initiative
-				bonus = 0.5
-				uses = 1
-				category = ss_tech
-			}
-
-			random_core_state = {
-				limit = {
-					is_coastal = yes
-					free_building_slots = {
-						building = dockyard
-						size > 0
-						include_locked = yes
-					}
-
-					NOT = {
-						has_dynamic_modifier = { modifier = BRA_neglected_state_dynamic_modifier }
-					}
-
-					is_owned_and_controlled_by = ROOT
+				add_mastery_bonus = {
+					name = BRA_german_sub_initiative
+					bonus = 0.1
+					days = 180
+					track = submarines
 				}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = naval_base
-					level = 2
-					instant_build = yes
-					province = {
-						all_provinces = yes
-						limit_to_naval_base = yes
-				    }
+				add_doctrine_cost_reduction = {
+					name = BRA_german_sub_initiative
+					cost_reduction = 0.5
+					uses = 1
+					category = naval_doctrine
+				}
+
+				add_tech_bonus = {
+					name = BRA_german_sub_initiative
+					bonus = 0.5
+					uses = 1
+					category = ss_tech
+				}
+
+				random_core_state = {
+					limit = {
+						is_coastal = yes
+						free_building_slots = {
+							building = dockyard
+							size > 0
+							include_locked = yes
+						}
+
+						NOT = {
+							has_dynamic_modifier = { modifier = BRA_neglected_state_dynamic_modifier }
+						}
+
+						is_owned_and_controlled_by = ROOT
+					}
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = naval_base
+						level = 2
+						instant_build = yes
+						province = {
+							all_provinces = yes
+							limit_to_naval_base = yes
+						}
+					}
+				}
+
+				custom_effect_tooltip = generic_skip_one_line_tt
+
+				add_breakthrough_progress = {
+					specialization = specialization_naval
+					value = 0.5
 				}
 			}
+			else = {
+				navy_experience = 15
 
-			custom_effect_tooltip = generic_skip_one_line_tt
+				add_tech_bonus = {
+					name = BRA_german_sub_initiative
+					bonus = 0.75
+					uses = 1
+					category = submarine_doctrine
+				}
 
-			add_breakthrough_progress = {
-				specialization = specialization_naval
-				value = 0.5
+				add_tech_bonus = {
+					name = BRA_german_sub_initiative
+					bonus = 0.5
+					uses = 1
+					category = ss_tech
+				}
+
+				random_core_state = {
+					limit = {
+						is_coastal = yes
+						free_building_slots = {
+							building = dockyard
+							size > 0
+							include_locked = yes
+						}
+
+						NOT = {
+							has_dynamic_modifier = { modifier = BRA_neglected_state_dynamic_modifier }
+						}
+
+						is_owned_and_controlled_by = ROOT
+					}
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = naval_base
+						level = 2
+						instant_build = yes
+						province = {
+							all_provinces = yes
+							limit_to_naval_base = yes
+						}
+					}
+				}
+
+				custom_effect_tooltip = generic_skip_one_line_tt
+
+				add_breakthrough_progress = {
+					specialization = specialization_naval
+					value = 0.5
+				}
 			}
 		}
 
@@ -4604,6 +4724,7 @@ focus_tree = {
 		x = -15
 		y = 0
 		relative_position_id = BRA_tribunal_de_seguranca_nacional
+		mutually_exclusive = { focus = BRA_tribunal_de_seguranca_nacional focus = BRA_prepare_for_second_intentona }
 		cost = 5
 		ai_will_do = {
 			factor = 5
@@ -4642,11 +4763,13 @@ focus_tree = {
 
 	focus = {
 		id = BRA_repeal_the_national_security_law
+		offset = { x = 4 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_focus_BRA_repeale_national_security_law
-		x = 0
+		x = -4
 		y = 1
 		relative_position_id = BRA_end_the_state_of_emergency
 		prerequisite = { focus = BRA_end_the_state_of_emergency }
+		mutually_exclusive = { focus = BRA_romanticize_the_old_empire }
 		cost = 5
 		ai_will_do = {
 			factor = 20
@@ -5377,17 +5500,7 @@ focus_tree = {
 		x = -15
 		y = 0
 		relative_position_id = BRA_end_the_state_of_emergency
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
+		mutually_exclusive = { focus = BRA_tribunal_de_seguranca_nacional focus = BRA_end_the_state_of_emergency }
 		cost = 5
 		available = {
 		}
@@ -5396,6 +5509,7 @@ focus_tree = {
 		}
 		search_filters = { }
 		allow_branch = {
+			has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # Hearts of Francophone : regle non historique
 			IF = {
 				limit = {
 					has_game_rule = {
@@ -6872,23 +6986,14 @@ focus_tree = {
 
 	focus = {
 		id = BRA_romanticize_the_old_empire
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_focus_por_reclaim_crown_jewel
 		x = 4
 		y = 1
 		relative_position_id = BRA_end_the_state_of_emergency
 		prerequisite = { focus = BRA_end_the_state_of_emergency }
+		mutually_exclusive = { focus = BRA_repeal_the_national_security_law }
 		cost = 10
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
 		ai_will_do = {
 			factor = 5
 		}
@@ -7325,10 +7430,20 @@ focus_tree = {
 			}
 		}
 		available = {
-			any_other_country = {
-				original_tag = POR
-				exists = yes
-				is_subject = no
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				any_country_with_original_tag = {
+					original_tag_to_check = POR
+					exists = yes
+					is_subject = no
+				}
+			}
+			else = {
+				any_other_country = {
+					original_tag = POR
+					exists = yes
+					is_subject = no
+				}
 			}
 		}
 
@@ -7592,9 +7707,18 @@ focus_tree = {
 			}
 		}
 		available = {
-			any_other_country = {
-				original_tag = BOL
-				exists = yes
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				any_country_with_original_tag = {
+					original_tag_to_check = BOL
+					exists = yes
+				}
+			}
+			else = {
+				any_other_country = {
+					original_tag = BOL
+					exists = yes
+				}
 			}
 		}
 
@@ -7637,9 +7761,18 @@ focus_tree = {
 		}
 		will_lead_to_war_with = POR
 		available = {
-			any_other_country = {
-				original_tag = POR
-				exists = yes
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				any_country_with_original_tag = {
+					original_tag_to_check = POR
+					exists = yes
+				}
+			}
+			else = {
+				any_other_country = {
+					original_tag = POR
+					exists = yes
+				}
 			}
 		}
 
@@ -7684,13 +7817,26 @@ focus_tree = {
 		}
 		will_lead_to_war_with = POR
 		available = {
-			any_other_country = {
-				original_tag = POR
-				exists = yes
-				OR = {
-					is_subject = no
-					is_subject_of = ROOT
-				}				
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				any_country_with_original_tag = {
+					original_tag_to_check = POR # Add other triggers as needed
+					exists = yes
+					OR = {
+						is_subject = no
+						is_subject_of = ROOT
+					}
+				}
+			}
+			else = {
+				any_other_country = {
+					original_tag = POR
+					exists = yes
+					OR = {
+						is_subject = no
+						is_subject_of = ROOT
+					}
+				}
 			}
 		}
 

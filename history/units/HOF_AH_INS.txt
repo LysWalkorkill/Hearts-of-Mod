@@ -1,0 +1,238 @@
+# Divisions de depart du jeu de base, chargees uniquement en mode non historique (zzz_HOF_on_actions.txt)
+units = {
+	######## LAND OOB ########
+	##### Indonesian High Command #####
+    division= {
+        division_name = { 
+            is_name_ordered = yes
+            name_order = 1
+        }
+        location = 7381
+        division_template = "KNIL Field Division"
+        start_experience_factor = 0.25
+        start_equipment_factor = 1.0
+    }
+    division= {
+        division_name = { 
+            is_name_ordered = yes
+            name_order = 2
+        }
+        location = 13404
+        division_template = "KNIL Field Division"
+        start_experience_factor = 0.25
+        start_equipment_factor = 1.0
+    }
+
+    division= {
+        division_name = { 
+            is_name_ordered = yes
+            name_order = 3
+        }
+        location = 13403
+        division_template = "KNIL Field Division"
+        start_experience_factor = 0.25
+        start_equipment_factor = 1.0
+    }
+
+    division= {
+        division_name = { 
+            is_name_ordered = yes
+            name_order = 4
+        }
+        location = 10382
+        division_template = "KNIL Field Division"
+        start_experience_factor = 0.25
+        start_equipment_factor = 1.0
+    }
+
+    division= {
+        division_name = { 
+            is_name_ordered = yes
+            name_order = 5
+        }
+        location = 10263
+        division_template = "KNIL Field Division"
+        start_experience_factor = 0.25
+        start_equipment_factor = 1.0
+    }
+
+
+
+
+    division= {
+        division_name = { 
+            is_name_ordered = yes
+            name_order = 1
+        }
+        location = 7381
+        division_template = "KNIL Garrison Division"
+        start_experience_factor = 0.05
+        start_equipment_factor = 0.85
+    }
+    
+    division= {
+        division_name = { 
+            is_name_ordered = yes
+            name_order = 2
+        }
+        location = 7421
+        division_template = "KNIL Garrison Division"
+        start_experience_factor = 0.05
+        start_equipment_factor = 0.85
+    }
+    
+    division= {
+        division_name = { 
+            is_name_ordered = yes
+            name_order = 3
+        }
+        location = 13406
+        division_template = "KNIL Garrison Division"
+        start_experience_factor = 0.05
+        start_equipment_factor = 0.85
+    }
+    
+    division= {
+        division_name = { 
+            is_name_ordered = yes
+            name_order = 4
+        }
+        location = 13405
+        division_template = "KNIL Garrison Division"
+        start_experience_factor = 0.05
+        start_equipment_factor = 0.85
+    }
+    
+    division= {
+        division_name = { 
+            is_name_ordered = yes
+            name_order = 5
+        }
+        location = 10354
+        division_template = "KNIL Garrison Division"
+        start_experience_factor = 0.05
+        start_equipment_factor = 0.85
+    }
+    
+    division= {
+        division_name = { 
+            is_name_ordered = yes
+            name_order = 6
+        }
+        location = 7384
+        division_template = "KNIL Garrison Division"
+        start_experience_factor = 0.05
+        start_equipment_factor = 0.85
+    }
+    
+    division= {
+        division_name = { 
+            is_name_ordered = yes
+            name_order = 7
+        }
+        location = 10322
+        division_template = "KNIL Garrison Division"
+        start_experience_factor = 0.05
+        start_equipment_factor = 0.85
+    }
+    
+    division= {
+        division_name = { 
+            is_name_ordered = yes
+            name_order = 8
+        }
+        location = 13398
+        division_template = "KNIL Garrison Division"
+        start_experience_factor = 0.05
+        start_equipment_factor = 0.85
+    }
+    
+    division= {
+        division_name = { 
+            is_name_ordered = yes
+            name_order = 9
+        }
+        location = 4279
+        division_template = "KNIL Garrison Division"
+        start_experience_factor = 0.05
+        start_equipment_factor = 0.85
+    }
+    
+    division= {
+        division_name = { 
+            is_name_ordered = yes
+            name_order = 10
+        }
+        location = 12110
+        division_template = "KNIL Garrison Division"
+        start_experience_factor = 0.05
+        start_equipment_factor = 0.85
+    }
+    
+    division= {
+        division_name = { 
+            is_name_ordered = yes
+            name_order = 11
+        }
+        location = 12225
+        division_template = "KNIL Garrison Division"
+        start_experience_factor = 0.05
+        start_equipment_factor = 0.85
+    }
+    
+    division= {
+        division_name = { 
+            is_name_ordered = yes
+            name_order = 12
+        }
+        location = 7415
+        division_template = "KNIL Garrison Division"
+        start_experience_factor = 0.05
+        start_equipment_factor = 0.85
+    }
+    
+    division= {
+        division_name = { 
+            is_name_ordered = yes
+            name_order = 13
+        }
+        location = 10263
+        division_template = "KNIL Garrison Division"
+        start_experience_factor = 0.05
+        start_equipment_factor = 0.85
+    }
+    
+    division= {
+        division_name = { 
+            is_name_ordered = yes
+            name_order = 14
+        }
+        location = 10153
+        division_template = "KNIL Garrison Division"
+        start_experience_factor = 0.05
+        start_equipment_factor = 0.85
+    }
+    
+    division= {
+        division_name = { 
+            is_name_ordered = yes
+            name_order = 15
+        }
+        location = 1574
+        division_template = "KNIL Garrison Division"
+        start_experience_factor = 0.05
+        start_equipment_factor = 0.85
+    }
+    
+    division= {
+        division_name = { 
+            is_name_ordered = yes
+            name_order = 16
+        }
+        location = 1355
+        division_template = "KNIL Garrison Division"
+        start_experience_factor = 0.05
+        start_equipment_factor = 0.85
+    }
+
+}

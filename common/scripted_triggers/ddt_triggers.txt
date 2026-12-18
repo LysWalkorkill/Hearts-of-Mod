@@ -1,0 +1,84 @@
+ddt_dans_une_equipe = {
+	OR = {
+		has_faction_template = ddt_faction_bleue
+		has_faction_template = ddt_faction_rouge
+	}
+}
+
+# Un joueur humain est dans l'equipe adverse (il a alors sa propre roue)
+ddt_humain_en_face = {
+	OR = {
+		AND = {
+			has_country_flag = ddt_equipe_bleue
+			any_other_country = {
+				is_ai = no
+				has_country_flag = ddt_joueur
+				has_country_flag = ddt_equipe_rouge
+			}
+		}
+		AND = {
+			has_country_flag = ddt_equipe_rouge
+			any_other_country = {
+				is_ai = no
+				has_country_flag = ddt_joueur
+				has_country_flag = ddt_equipe_bleue
+			}
+		}
+	}
+}
+
+# Pays "majeurs" de la roue : une seule des 3 cases en contient un
+ddt_pays_majeur = {
+	OR = {
+		tag = SOV
+		tag = GER
+		tag = ITA
+		tag = FRA
+		tag = JAP
+		tag = CHI
+		tag = POL
+		tag = ROM
+		tag = HUN
+		tag = USA
+		tag = CAN
+		tag = RAJ
+		tag = AST
+	}
+}
+
+# Pays pouvant etre tire par l'equipe bleue
+ddt_eligible_bleue = {
+	exists = yes
+	is_ai = yes
+	# Pays techniques de Hearts of Francophone
+	NOT = { tag = ZZZ }
+	NOT = { tag = FFL }
+	is_subject = no
+	has_capitulated = no
+	has_civil_war = no
+	num_of_controlled_states > 0
+	NOT = { has_country_flag = ddt_joueur }
+	NOT = { has_country_flag = ddt_membre }
+	NOT = { has_country_flag = ddt_sur_roue }
+	# Pas un pays deja en guerre contre un membre de cette equipe
+	NOT = { any_enemy_country = { has_faction_template = ddt_faction_bleue } }
+}
+
+# Pays pouvant etre tire par l'equipe rouge
+ddt_eligible_rouge = {
+	exists = yes
+	is_ai = yes
+	# Pays techniques de Hearts of Francophone
+	NOT = { tag = ZZZ }
+	NOT = { tag = FFL }
+	is_subject = no
+	has_capitulated = no
+	has_civil_war = no
+	num_of_controlled_states > 0
+	NOT = { has_country_flag = ddt_joueur }
+	NOT = { has_country_flag = ddt_membre }
+	NOT = { has_country_flag = ddt_sur_roue }
+	# Pas un pays deja en guerre contre un membre de cette equipe
+	NOT = { any_enemy_country = { has_faction_template = ddt_faction_rouge } }
+}
+

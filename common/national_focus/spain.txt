@@ -28,7 +28,31 @@ focus_tree = {
 
 	initial_show_position = {
 		x = 33
-		y = 0		
+		y = 0
+		offset = {
+			x = -16
+			y = 0
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+				has_global_flag = spanish_civil_war
+				has_completed_focus = SPA_a_great_spain
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+			}
+		}
+		offset = {
+			x = -19
+			y = 0
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+				has_global_flag = spanish_civil_war
+				has_completed_focus = SPR_the_popular_front
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+			}
+		}
 	}
 
 #  #  ##  ### ###  ##  #  #  ##  #   ###  ## ###     ###  #  # ### #   ###     #  # ###  
@@ -40,13 +64,27 @@ focus_tree = {
 
 	focus = {
 		id = SPA_a_great_spain
+		offset = { x = -31 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 
 		available = {
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				NOT = {
+					has_country_flag = SPR_spanish_elections_flag
+				}
+			}
 		}
 		cancel_if_invalid = yes
 		
 		bypass = {
+			OR = {
+				AND = {
+					has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_global_flag = spanish_civil_war
+				}
+			}
 		}
+		mutually_exclusive = { focus = SPR_the_popular_front }
 
 		allow_branch = {
 			if = {
@@ -70,8 +108,21 @@ focus_tree = {
 		
 		
 		icon = GFX_goal_generic_demand_territory
-		x = 0
+		x = 31
 		y = 0
+		offset = {
+			x = -14
+			y = 0
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_completed_focus = SPA_a_great_spain
+				has_global_flag = spanish_civil_war
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+			}
+		}
 		cost = 5
 
 		available_if_capitulated = yes
@@ -104,15 +155,35 @@ focus_tree = {
 
 	focus = {
 		id = SPA_hand_over_the_ceda_campaign_chest
+		offset = { x = 15 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		available = {
 		}
 		bypass = {
+			OR = {
+				AND = {
+					has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_global_flag = spanish_civil_war
+				}
+			}
 		}
 		prerequisite = { focus = SPA_a_great_spain }
 		
 		icon = GFX_focus_generic_concessions
-		x = 0
+		x = -15
 		y = 1
+		offset = {
+			x = 15
+			y = 0
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_completed_focus = SPA_a_great_spain
+				has_global_flag = spanish_civil_war
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+			}
+		}
 		relative_position_id = SPA_a_great_spain
 		cost = 5
 
@@ -128,7 +199,12 @@ focus_tree = {
 		available = {
 		}
 		bypass = {
-
+			OR = {
+				AND = {
+					has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_global_flag = spanish_civil_war
+				}
+			}
 		}
 		prerequisite = { focus = SPA_hand_over_the_ceda_campaign_chest }
 		
@@ -141,9 +217,22 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_SPA_CIVIL_WAR}
 		completion_reward = {
-			add_popularity = {
-			    ideology = neutrality
-			    popularity = 0.15
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				set_country_flag = SPA_negotiate_carlist_support_flag
+				add_popularity = {
+					ideology = neutrality
+					popularity = 0.15
+				}
+				add_to_variable = { var = spa_civil_war_divisions_counter_var value = 5 }
+				custom_effect_tooltip = SPA_negotiate_carlist_support_tt
+				custom_effect_tooltip = SPA_negotiate_carlist_support_tt_2
+			}
+			else = {
+				add_popularity = {
+					ideology = neutrality
+					popularity = 0.15
+				}
 			}
 		}
 	}
@@ -153,6 +242,12 @@ focus_tree = {
 		available = {
 		}
 		bypass = {
+			OR = {
+				AND = {
+					has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_global_flag = spanish_civil_war
+				}
+			}
 		}
 		prerequisite = { focus = SPA_negotiate_carlist_support }
 		
@@ -165,15 +260,31 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_SPA_CIVIL_WAR}
 		completion_reward = {
-			army_experience = 50
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				army_experience = 10
+				add_to_variable = { var = spa_civil_war_divisions_counter_var value = 5 }
+				custom_effect_tooltip = SPA_the_army_of_africa_tt
+			}
+			else = {
+				army_experience = 50
+			}
 		}
 	}
 
 	focus = {
 		id = SPA_secure_the_northern_garrisons
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		available = {
 		}
-		
+		bypass = {
+			OR = {
+				AND = {
+					has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_global_flag = spanish_civil_war
+				}
+			}
+		}
 		prerequisite = { focus = SPA_the_army_of_africa }
 		
 		icon = GFX_goal_generic_position_armies
@@ -181,18 +292,6 @@ focus_tree = {
 		y = 1
 		relative_position_id = SPA_the_army_of_africa
 		cost = 5
-
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_SPA_CIVIL_WAR}
@@ -262,23 +361,13 @@ focus_tree = {
 
 	focus = {
 		id = SPA_sin_paquito
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		available = {
 		}
 		bypass = {
 		}
 		prerequisite = { focus = SPA_secure_the_northern_garrisons }
-
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
+		mutually_exclusive = { focus = SPA_con_paquito }
 		
 		icon = GFX_goal_generic_forceful_treaty
 		x = -1
@@ -296,14 +385,27 @@ focus_tree = {
 
 	focus = {
 		id = SPA_con_paquito
+		prerequisite = { focus = SPA_secure_the_northern_garrisons focus = SPA_the_army_of_africa }
+		offset = { x = -1 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		available = {
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				has_completed_focus = SPA_secure_the_northern_garrisons
+			}
 		}
 		bypass = {
+			OR = {
+				AND = {
+					has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_global_flag = spanish_civil_war
+				}
+			}
 		}
-		prerequisite = { focus = SPA_the_army_of_africa }
+		
+		mutually_exclusive = { focus = SPA_sin_paquito }
 		
 		icon = GFX_goal_generic_dangerous_deal
-		x = 0
+		x = 1
 		y = 1
 		relative_position_id = SPA_secure_the_northern_garrisons
 		cost = 4
@@ -311,11 +413,23 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_SPA_CIVIL_WAR}
 		completion_reward = {
-			random_unit_leader = {
-				limit = {
-					has_id = 1108
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				custom_effect_tooltip = SPA_con_paquito_tt
+				random_unit_leader = {
+					limit = {
+						has_id = 1108
+					}
+					add_unit_leader_trait = trait_SPA_nationalist_sympathies
 				}
-				add_unit_leader_trait = trait_SPA_nationalist_sympathies
+			}
+			else = {
+				random_unit_leader = {
+					limit = {
+						has_id = 1108
+					}
+					add_unit_leader_trait = trait_SPA_nationalist_sympathies
+				}
 			}
 		}
 	}
@@ -337,19 +451,10 @@ focus_tree = {
 		bypass = {
 			has_global_flag = spanish_civil_war
 		}
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
+		mutually_exclusive = { focus = SPA_a_great_spain }
 		cancel_if_invalid = yes
 		allow_branch = {
+			has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # Hearts of Francophone : regle non historique
 			if = {
 				limit = {
 					has_game_rule = {
@@ -372,6 +477,19 @@ focus_tree = {
 		icon = GFX_goal_generic_national_unity
 		x = 33
 		y = 0
+		offset = {
+			x = -19
+			y = 0
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_completed_focus = SPR_the_popular_front
+				has_global_flag = spanish_civil_war
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+			}
+		}
 		cost = 5
 
 		available_if_capitulated = yes
@@ -403,6 +521,7 @@ focus_tree = {
 
 	focus = {
 		id = SPR_secure_the_guardia_de_asalto
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -414,8 +533,21 @@ focus_tree = {
 		icon = GFX_goal_generic_political_pressure
 		x = 13
 		y = 1
+		offset = {
+			x = -14
+			y = 0
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_completed_focus = SPR_the_popular_front
+				has_global_flag = spanish_civil_war
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+			}
+		}
 		relative_position_id = SPR_the_popular_front
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_SPA_CIVIL_WAR}
@@ -443,6 +575,7 @@ focus_tree = {
 
 	focus = {
 		id = SPR_secure_the_guardia_civil
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -453,8 +586,21 @@ focus_tree = {
 		icon = GFX_focus_generic_support_the_left_right
 		x = 15
 		y = 1
+		offset = {
+			x = -14
+			y = 0
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_completed_focus = SPR_the_popular_front
+				has_global_flag = spanish_civil_war
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+			}
+		}
 		relative_position_id = SPR_the_popular_front
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_STABILITY FOCUS_FILTER_SPA_CIVIL_WAR}
@@ -482,6 +628,7 @@ focus_tree = {
 
 	focus = {
 		id = SPR_train_the_union_youth
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -493,7 +640,7 @@ focus_tree = {
 		x = 1
 		y = 1
 		relative_position_id = SPR_secure_the_guardia_de_asalto
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_SPA_CIVIL_WAR}
@@ -510,6 +657,7 @@ focus_tree = {
 
 	focus = {
 		id = SPR_enlarge_the_weapon_caches
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -521,7 +669,7 @@ focus_tree = {
 		x = 0
 		y = 1
 		relative_position_id = SPR_train_the_union_youth
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_SPA_CIVIL_WAR}
@@ -534,6 +682,7 @@ focus_tree = {
 
 	focus = {
 		id = SPR_distribute_arms_to_the_people
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -545,7 +694,7 @@ focus_tree = {
 		x = 0
 		y = 1
 		relative_position_id = SPR_enlarge_the_weapon_caches
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_SPA_CIVIL_WAR}
@@ -563,6 +712,7 @@ focus_tree = {
 
 	focus = {
 		id = SPR_disband_the_army
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -574,7 +724,7 @@ focus_tree = {
 		x = 0
 		y = 1
 		relative_position_id = SPR_distribute_arms_to_the_people
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_SPA_CIVIL_WAR}
@@ -601,6 +751,7 @@ focus_tree = {
 		bypass = {
 		}
 		prerequisite = { focus = SPA_sin_paquito }
+		mutually_exclusive = { focus = SPA_unify_the_nationalist_front focus = SPA_supremacy_of_the_communion }
 		
 		icon = GFX_focus_spa_the_phalanx_ascendant
 		x = -10
@@ -621,6 +772,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_bolster_offensive_infrastructure
+		cost = 5
 		available = {
 			NOT = { has_global_flag = scw_over }
 		}
@@ -632,7 +784,7 @@ focus_tree = {
 		x = -3
 		y = 1
 		relative_position_id = SPA_the_phalanx_ascendant
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -756,6 +908,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_emergency_munitions_corporations
+		cost = 5
 		available = {
 			NOT = { has_global_flag = scw_over }
 		}
@@ -768,7 +921,7 @@ focus_tree = {
 		x = 1
 		y = 1
 		relative_position_id = SPA_bolster_offensive_infrastructure
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -841,10 +994,18 @@ focus_tree = {
 	focus = {
 		id = SPA_the_corpo_truppe_volontarie
 		available = {
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				NOT = { has_global_flag = scw_over }
+				has_volunteers_amount_from = {
+					tag = ITA
+					count > 0
+				}
+			}
 		}
 		bypass = {
 		}
-		prerequisite = { focus = SPA_unify_the_nationalist_front }
+		prerequisite = { focus = SPA_the_phalanx_ascendant focus = SPA_unify_the_nationalist_front }
 		
 		icon = GFX_focus_befriend_italy
 		x = 4
@@ -855,17 +1016,38 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
 		completion_reward = {
-			add_tech_bonus = {
-				name = SPA_the_corpo_truppe_volontarie
-				bonus = 1.0
-				uses = 1
-				category = infantry_weapons
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				ITA = {
+					add_timed_idea = { idea = SPA_spanish_civil_war_commitments days = 730 }
+					add_opinion_modifier = { target = ROOT modifier = SPA_spanish_civil_war_commitments }
+				}
+				add_tech_bonus = {
+					name = SPA_the_corpo_truppe_volontarie
+					bonus = 1.0
+					uses = 1
+					category = infantry_weapons
+				}
+				add_tech_bonus = {
+					name = SPA_the_corpo_truppe_volontarie
+					bonus = 1.0
+					uses = 1
+					category = artillery
+				}
 			}
-			add_tech_bonus = {
-				name = SPA_the_corpo_truppe_volontarie
-				bonus = 1.0
-				uses = 1
-				category = support_tech
+			else = {
+				add_tech_bonus = {
+					name = SPA_the_corpo_truppe_volontarie
+					bonus = 1.0
+					uses = 1
+					category = infantry_weapons
+				}
+				add_tech_bonus = {
+					name = SPA_the_corpo_truppe_volontarie
+					bonus = 1.0
+					uses = 1
+					category = support_tech
+				}
 			}
 		}
 	}
@@ -873,11 +1055,18 @@ focus_tree = {
 	focus = {
 		id = SPA_the_condor_legion
 		available = {
-			
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				NOT = { has_global_flag = scw_over }
+				has_volunteers_amount_from = {
+					tag = GER
+					count > 0
+				}
+			}
 		}
 		bypass = {
 		}
-		prerequisite = { focus = SPA_unify_the_nationalist_front }
+		prerequisite = { focus = SPA_the_phalanx_ascendant focus = SPA_unify_the_nationalist_front }
 		
 		icon = GFX_focus_chi_mission_to_germany
 		x = 6
@@ -888,32 +1077,69 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
 		completion_reward = {
-			add_tech_bonus = {
-				name = SPA_the_condor_legion
-				bonus = 1.0
-				uses = 1
-				category = light_fighter
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				GER = {
+					add_timed_idea = { idea = SPA_spanish_civil_war_commitments days = 730 }
+					add_opinion_modifier = { target = ROOT modifier = SPA_spanish_civil_war_commitments }
+				}
+				add_tech_bonus = {
+					name = SPA_the_condor_legion
+					bonus = 1.0
+					uses = 1
+					category = light_fighter
+				}
+				add_tech_bonus = {
+					name = SPA_the_condor_legion
+					bonus = 1.0
+					uses = 1
+					category = cas_bomber
+				}
+				custom_effect_tooltip = available_military_high_command
+				show_ideas_tooltip = SPA_wilhelm_ritter_von_thoma
 			}
-			add_tech_bonus = {
-				name = SPA_the_condor_legion
-				bonus = 1.0
-				uses = 1
-				category = cas_bomber
+			else = {
+				add_tech_bonus = {
+					name = SPA_the_condor_legion
+					bonus = 1.0
+					uses = 1
+					category = light_fighter
+				}
+				add_tech_bonus = {
+					name = SPA_the_condor_legion
+					bonus = 1.0
+					uses = 1
+					category = cas_bomber
+				}
+				add_tech_bonus = {
+					name = SPA_the_condor_legion
+					bonus = 1.0
+					uses = 1
+					category = armor
+				}
+				custom_effect_tooltip = available_military_high_command
+				show_ideas_tooltip = SPA_wilhelm_ritter_von_thoma
 			}
-			add_tech_bonus = {
-				name = SPA_the_condor_legion
-				bonus = 1.0
-				uses = 1
-				category = armor
-			}
-			custom_effect_tooltip = available_military_high_command
-			show_ideas_tooltip = SPA_wilhelm_ritter_von_thoma
 		}
 	}
 
 	focus = {
 		id = SPA_equipment_shipments
 		available = {
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				NOT = { has_global_flag = scw_over }
+				OR = {
+					has_volunteers_amount_from = {
+						tag = ITA
+						count > 0
+					}
+					has_volunteers_amount_from = {
+						tag = GER
+						count > 0
+					}
+				}
+			}
 		}
 		bypass = {
 		}
@@ -929,13 +1155,41 @@ focus_tree = {
 		available_if_capitulated = yes
 
 		completion_reward = {
-			add_timed_idea = { idea = SPR_equipment_shipments_spain days = 730 }
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				GER = {
+					add_timed_idea = { idea = SPR_equipment_shipments days = 730 }
+					add_ai_strategy = { type = send_lend_lease_desire id = SPA value = 200 }
+				}
+				ITA = {
+					add_timed_idea = { idea = SPR_equipment_shipments days = 730 }
+					add_ai_strategy = { type = send_lend_lease_desire id = SPA value = 200 }
+				}
+				add_timed_idea = { idea = SPR_equipment_shipments_spain days = 730 }
+			}
+			else = {
+				add_timed_idea = { idea = SPR_equipment_shipments_spain days = 730 }
+			}
 		}
 	}
 
 	focus = {
 		id = SPA_obtain_training_staff
 		available = {
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				NOT = { has_global_flag = scw_over }
+				OR = {
+					has_volunteers_amount_from = {
+						tag = ITA
+						count > 0
+					}
+					has_volunteers_amount_from = {
+						tag = GER
+						count > 0
+					}
+				}
+			}
 		}
 		bypass = {
 		}
@@ -958,6 +1212,20 @@ focus_tree = {
 	focus = {
 		id = SPA_doctrinal_advancements
 		available = {
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				NOT = { has_global_flag = scw_over }
+				OR = {
+					has_volunteers_amount_from = {
+						tag = ITA
+						count > 0
+					}
+					has_volunteers_amount_from = {
+						tag = GER
+						count > 0
+					}
+				}
+			}
 		}
 		bypass = {
 		}
@@ -989,6 +1257,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_secure_the_national_defense_council
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -1000,7 +1269,7 @@ focus_tree = {
 		x = 0
 		y = 1
 		relative_position_id = SPA_the_phalanx_ascendant
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_STABILITY}
@@ -1011,6 +1280,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_suspend_the_constitution
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -1022,7 +1292,7 @@ focus_tree = {
 		x = 0
 		y = 1
 		relative_position_id = SPA_secure_the_national_defense_council
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_POLITICAL}
@@ -1106,6 +1376,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_absorb_carlist_remnants
+		cost = 5
 		available = {
 			NOT = { country_exists = SPB }
 		}
@@ -1117,7 +1388,7 @@ focus_tree = {
 		x = -1
 		y = 1
 		relative_position_id = SPA_eliminate_the_carlists
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_MANPOWER}
@@ -1228,6 +1499,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_a_one_party_state
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -1239,7 +1511,7 @@ focus_tree = {
 		x = -1
 		y = 1
 		relative_position_id = SPA_establish_the_directory
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_POLITICAL}
@@ -1277,6 +1549,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_expand_conscription
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -1287,7 +1560,7 @@ focus_tree = {
 		x = 3
 		y = 1
 		relative_position_id = SPA_establish_the_directory
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_MANPOWER}
@@ -1298,6 +1571,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_safeguard_the_freedom_of_worship
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -1308,7 +1582,7 @@ focus_tree = {
 		x = 5
 		y = 1
 		relative_position_id = SPA_establish_the_directory
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL}
@@ -1324,6 +1598,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_prepare_the_pyrenees_defenses
+		cost = 5
 		available = {
 			has_full_control_of_state = 792
 			has_full_control_of_state = 172
@@ -1339,7 +1614,7 @@ focus_tree = {
 		x = 4
 		y = 2
 		relative_position_id = SPA_establish_the_directory
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -1407,6 +1682,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_develop_all_talent
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -1417,7 +1693,7 @@ focus_tree = {
 		x = -3
 		y = 1
 		relative_position_id = SPA_a_one_party_state
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
@@ -1428,6 +1704,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_regional_agrarian_commissions
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -1438,7 +1715,7 @@ focus_tree = {
 		x = -1
 		y = 1
 		relative_position_id = SPA_a_one_party_state
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		complete_tooltip = {
@@ -1494,6 +1771,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_the_national_syndicalist_state
+		cost = 5
 		available = {
 			has_global_flag = scw_over
 		}
@@ -1505,7 +1783,7 @@ focus_tree = {
 		x = 1
 		y = 1
 		relative_position_id = SPA_a_one_party_state
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_POLITICAL}
@@ -1529,6 +1807,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_syndicalize_production
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -1539,7 +1818,7 @@ focus_tree = {
 		x = -1
 		y = 1
 		relative_position_id = SPA_the_national_syndicalist_state
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -1609,6 +1888,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_strengthen_the_supreme_reality_of_spain
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -1619,7 +1899,7 @@ focus_tree = {
 		x = -3
 		y = 1
 		relative_position_id = SPA_the_national_syndicalist_state
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_STABILITY}
@@ -1641,6 +1921,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_glory_and_wealth_on_the_sea_lanes
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -1651,7 +1932,7 @@ focus_tree = {
 		x = -2
 		y = 1
 		relative_position_id = SPA_strengthen_the_supreme_reality_of_spain
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
@@ -1680,6 +1961,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_improve_domestic_naval_facilities
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -1690,7 +1972,7 @@ focus_tree = {
 		x = -2
 		y = 1
 		relative_position_id = SPA_glory_and_wealth_on_the_sea_lanes
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -1730,6 +2012,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_a_great_maritime_power
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -1740,7 +2023,7 @@ focus_tree = {
 		x = 0
 		y = 1
 		relative_position_id = SPA_improve_domestic_naval_facilities
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -1792,6 +2075,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_commerce_protection
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -1802,7 +2086,7 @@ focus_tree = {
 		x = 0
 		y = 1
 		relative_position_id = SPA_glory_and_wealth_on_the_sea_lanes
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
@@ -1826,6 +2110,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_exemplify_the_art_and_science_of_warfare
+		cost = 5
 		available = {
 			num_of_factories > 50
 		}
@@ -1837,7 +2122,7 @@ focus_tree = {
 		x = 1
 		y = 1
 		relative_position_id = SPA_strengthen_the_supreme_reality_of_spain
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
@@ -1848,6 +2133,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_the_will_to_empire
+		cost = 5
 		available = {
 			has_full_control_of_state = 290
 			has_country_leader = {
@@ -1863,7 +2149,7 @@ focus_tree = {
 		x = 0
 		y = 2
 		relative_position_id = SPA_strengthen_the_supreme_reality_of_spain
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY FOCUS_FILTER_WAR_SUPPORT}
@@ -1894,6 +2180,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_unite_iberia
+		cost = 5
 		available = {
 			OR = {
 				AND = {
@@ -1925,7 +2212,7 @@ focus_tree = {
 		x = -2
 		y = 1
 		relative_position_id = SPA_the_will_to_empire
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -1977,6 +2264,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_absorb_the_portuguese_empire
+		cost = 5
 		available = {
 			
 		}
@@ -1988,7 +2276,7 @@ focus_tree = {
 		x = 1
 		y = 1
 		relative_position_id = SPA_unite_iberia
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -2080,6 +2368,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_claim_the_aragonese_possessions
+		cost = 5
 		available = {
 			NOT = {
 				is_in_faction_with = ITA
@@ -2093,7 +2382,7 @@ focus_tree = {
 		x = 0
 		y = 2
 		relative_position_id = SPA_unite_iberia
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -2125,6 +2414,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_reclaim_spanish_africa
+		cost = 5
 		available = {
 			NOT = {
 				is_in_faction_with = FRA
@@ -2138,7 +2428,7 @@ focus_tree = {
 		x = 0
 		y = 1
 		relative_position_id = SPA_the_will_to_empire
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -2161,6 +2451,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_reassert_american_dominance
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -2171,7 +2462,7 @@ focus_tree = {
 		x = 1
 		y = 2
 		relative_position_id = SPA_the_will_to_empire
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -2182,6 +2473,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_retake_the_americas
+		cost = 5
 		available = {
 			OR = {
 				NOT = { is_in_faction_with = ARG }
@@ -2202,7 +2494,7 @@ focus_tree = {
 		x = 0
 		y = 1
 		relative_position_id = SPA_reassert_american_dominance
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -2293,13 +2585,14 @@ focus_tree = {
 
 	focus = {
 		id = SPA_embrace_pan_hispanism
+		cost = 5
 
 		icon = GFX_focus_CHL_promote_pan_hispanic_rhetoric
 
 		relative_position_id = SPA_retake_the_americas
 		x = 0
 		y = 1
-		cost = 5
+		
 
 		prerequisite = {
 			focus = SPA_retake_the_americas
@@ -2483,6 +2776,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_embrace_the_spanish_destiny
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -2493,7 +2787,7 @@ focus_tree = {
 		x = 2
 		y = 1
 		relative_position_id = SPA_the_will_to_empire
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -2504,17 +2798,22 @@ focus_tree = {
 
 	focus = {
 		id = SPA_the_national_and_popular_army_of_spain
+		cost = 5
 		available = {
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				has_global_flag = scw_over
+			}
 		}
 		bypass = {
 		}
-		prerequisite = { focus = SPA_fuse_the_parties }
+		prerequisite = { focus = SPA_the_national_syndicalist_state focus = SPA_fuse_the_parties }
 		
 		icon = GFX_goal_generic_army_doctrines
 		x = 2
 		y = 1
 		relative_position_id = SPA_the_national_syndicalist_state
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		complete_tooltip = {
@@ -2552,6 +2851,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_mandatory_pre_military_training
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -2563,7 +2863,7 @@ focus_tree = {
 		x = 0
 		y = 2
 		relative_position_id = SPA_the_national_syndicalist_state
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -2574,6 +2874,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_all_shall_serve
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -2584,7 +2885,7 @@ focus_tree = {
 		x = 0
 		y = 1
 		relative_position_id = SPA_mandatory_pre_military_training
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_MANPOWER}
@@ -2599,6 +2900,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_the_army_of_africa_model
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -2609,29 +2911,42 @@ focus_tree = {
 		x = 1
 		y = 1
 		relative_position_id = SPA_the_national_and_popular_army_of_spain
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
 		completion_reward = {
-			army_experience = 25
-			add_tech_bonus = {
-				name = SPR_army
-				bonus = 2.0
-				uses = 1
-				category = infantry_weapons
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				army_experience = 25
+				add_doctrine_cost_reduction = {
+					name = SPA_the_army_of_africa_model
+					cost_reduction = 0.5
+					uses = 2
+					category = land_doctrine
+				}
 			}
-			add_tech_bonus = {
-				name = SPR_army
-				bonus = 2.0
-				uses = 1
-				category = artillery
+			else = {
+				army_experience = 25
+				add_tech_bonus = {
+					name = SPR_army
+					bonus = 2.0
+					uses = 1
+					category = infantry_weapons
+				}
+				add_tech_bonus = {
+					name = SPR_army
+					bonus = 2.0
+					uses = 1
+					category = artillery
+				}
 			}
 		}
 	}
 
 	focus = {
 		id = SPA_equipment_modernization
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -2642,28 +2957,40 @@ focus_tree = {
 		x = -1
 		y = 2
 		relative_position_id = SPA_the_army_of_africa_model
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
 		completion_reward = {
-			add_tech_bonus = {
-				name = SPA_equipment_modernization
-				bonus = 1.0
-				uses = 2
-				category = infantry_weapons
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				add_tech_bonus = {
+					name = SPA_equipment_modernization
+					bonus = 1.0
+					uses = 2
+					category = infantry_weapons
+				}
 			}
-			add_tech_bonus = {
-				name = SPA_the_corpo_truppe_volontarie
-				bonus = 1.0
-				uses = 1
-				category = support_tech
+			else = {
+				add_tech_bonus = {
+					name = SPA_equipment_modernization
+					bonus = 1.0
+					uses = 2
+					category = infantry_weapons
+				}
+				add_tech_bonus = {
+					name = SPA_the_corpo_truppe_volontarie
+					bonus = 1.0
+					uses = 1
+					category = support_tech
+				}
 			}
 		}
 	}
 
 	focus = {
 		id = SPA_artillery_modernization
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -2674,7 +3001,7 @@ focus_tree = {
 		x = -1
 		y = 1
 		relative_position_id = SPA_equipment_modernization
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
@@ -2690,6 +3017,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_expand_the_air_branch
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -2700,7 +3028,7 @@ focus_tree = {
 		x = 0
 		y = 2
 		relative_position_id = SPA_equipment_modernization
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
@@ -2724,6 +3052,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_expand_the_special_forces
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -2734,7 +3063,7 @@ focus_tree = {
 		x = 1
 		y = 1
 		relative_position_id = SPA_equipment_modernization
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
@@ -2756,6 +3085,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_motorization
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -2766,7 +3096,7 @@ focus_tree = {
 		x = 0
 		y = 1
 		relative_position_id = SPA_the_army_of_africa_model
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
@@ -2782,6 +3112,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_an_armored_corps
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -2793,16 +3124,27 @@ focus_tree = {
 		x = 1
 		y = 1
 		relative_position_id = SPA_motorization
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
 		completion_reward = {
-			add_tech_bonus = {
-				name = SPA_an_armored_corps
-				bonus = 2.0
-				uses = 1
-				category = armor
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				add_tech_bonus = {
+					name = SPA_an_armored_corps
+					bonus = 1.0
+					uses = 1
+					category = armor
+				}
+			}
+			else = {
+				add_tech_bonus = {
+					name = SPA_an_armored_corps
+					bonus = 2.0
+					uses = 1
+					category = armor
+				}
 			}
 		}
 	}
@@ -2810,7 +3152,27 @@ focus_tree = {
 	focus = {
 		id = SPA_join_the_axis
 		available = {
-			
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				has_global_flag = scw_over
+				is_in_faction = no
+				OR = {
+					AND = {
+						GER = {
+							has_government = fascism
+							is_faction_leader = yes
+						}
+					}
+					AND = {
+						ITA = {
+							has_government = fascism
+							is_faction_leader = yes
+						}
+					}
+				}
+				NOT = { has_completed_focus = SPA_the_latin_bloc }
+				NOT = { has_global_flag = POR_iberian_summit_in_progress_flag }
+			}
 		}
 		bypass = {
 			OR = {
@@ -2822,7 +3184,7 @@ focus_tree = {
 				is_in_faction_with = ITA
 			}
 		}
-		prerequisite = { focus = SPA_fuse_the_parties }
+		prerequisite = { focus = SPA_the_national_syndicalist_state focus = SPA_fuse_the_parties }
 
 		ai_will_do = {
 			factor = 1
@@ -2864,11 +3226,22 @@ focus_tree = {
 
 	focus = {
 		id = SPA_fascist_economic_aid
+		cost = 5
 		available = {
-			any_country = {
-				is_in_faction_with = ROOT
-				has_government = fascism
-				is_major = yes
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				any_collection_element = {
+					collection = game:all_majors
+					is_in_faction_with = ROOT
+					has_government = fascism
+				}
+			}
+			else = {
+				any_country = {
+					is_in_faction_with = ROOT
+					has_government = fascism
+					is_major = yes
+				}
 			}
 		}
 		bypass = {
@@ -2881,7 +3254,7 @@ focus_tree = {
 		x = 1
 		y = 1
 		relative_position_id = SPA_join_the_axis
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH}
@@ -2902,6 +3275,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_facilitate_pyrenees_freight_transports
+		cost = 5
 		available = {
 			has_full_control_of_state = 793
 			has_full_control_of_state = 794
@@ -2922,7 +3296,7 @@ focus_tree = {
 		x = 0
 		y = 1
 		relative_position_id = SPA_fascist_economic_aid
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_INDUSTRY}
@@ -2992,17 +3366,35 @@ focus_tree = {
 
 	focus = {
 		id = SPA_improve_cross_country_railways
+		cost = 5
 		available = {
-			any_allied_country = {
-				is_major = yes
-				has_government = fascism
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				any_collection_element = {
+					collection = game:all_majors
+					NOT = { tag = ROOT }
+					is_in_faction_with = ROOT
+					has_government = fascism
+				}
+				has_full_control_of_state = 169
+				has_full_control_of_state = 789
+				has_full_control_of_state = 175
+				has_full_control_of_state = 170
+				has_full_control_of_state = 173
+				has_full_control_of_state = 168
 			}
-			has_full_control_of_state = 169
-			has_full_control_of_state = 789
-			has_full_control_of_state = 175
-			has_full_control_of_state = 170
-			has_full_control_of_state = 173
-			has_full_control_of_state = 168
+			else = {
+				any_allied_country = {
+					is_major = yes
+					has_government = fascism
+				}
+				has_full_control_of_state = 169
+				has_full_control_of_state = 789
+				has_full_control_of_state = 175
+				has_full_control_of_state = 170
+				has_full_control_of_state = 173
+				has_full_control_of_state = 168
+			}
 		}
 		bypass = {
 		}
@@ -3012,7 +3404,7 @@ focus_tree = {
 		x = 1
 		y = 2
 		relative_position_id = SPA_fascist_economic_aid
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_INDUSTRY}
@@ -3037,11 +3429,22 @@ focus_tree = {
 
 	focus = {
 		id = SPA_support_the_war_industry
+		cost = 5
 		available = {
-			any_country = {
-				is_in_faction_with = ROOT
-				has_government = fascism
-				is_major = yes
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				any_collection_element = {
+					collection = game:all_majors
+					is_in_faction_with = ROOT
+					has_government = fascism
+				}
+			}
+			else = {
+				any_country = {
+					is_in_faction_with = ROOT
+					has_government = fascism
+					is_major = yes
+				}
 			}
 		}
 		bypass = {
@@ -3053,7 +3456,7 @@ focus_tree = {
 		x = 0
 		y = 2
 		relative_position_id = SPA_facilitate_pyrenees_freight_transports
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -3130,6 +3533,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_italian_shipbuilding_expertise
+		cost = 5
 		available = {
 			is_in_faction_with = ITA
 		}
@@ -3141,7 +3545,7 @@ focus_tree = {
 		x = -1
 		y = 1
 		relative_position_id = SPA_support_the_war_industry
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
@@ -3158,11 +3562,22 @@ focus_tree = {
 
 	focus = {
 		id = SPA_the_duty_to_work
+		cost = 5
 		available = {
-			any_country = {
-				is_in_faction_with = ROOT
-				has_government = fascism
-				is_major = yes
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				any_collection_element = {
+					collection = game:all_majors
+					is_in_faction_with = ROOT
+					has_government = fascism
+				}
+			}
+			else = {
+				any_country = {
+					is_in_faction_with = ROOT
+					has_government = fascism
+					is_major = yes
+				}
 			}
 		}
 		bypass = {
@@ -3173,7 +3588,7 @@ focus_tree = {
 		x = 0
 		y = 2
 		relative_position_id = SPA_support_the_war_industry
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_INDUSTRY}
@@ -3184,11 +3599,22 @@ focus_tree = {
 
 	focus = {
 		id = SPA_expand_the_war_industry
+		cost = 5
 		available = {
-			any_country = {
-				is_in_faction_with = ROOT
-				has_government = fascism
-				is_major = yes
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				any_collection_element = {
+					collection = game:all_majors
+					is_in_faction_with = ROOT
+					has_government = fascism
+				}
+			}
+			else = {
+				any_country = {
+					is_in_faction_with = ROOT
+					has_government = fascism
+					is_major = yes
+				}
 			}
 		}
 		bypass = {
@@ -3199,7 +3625,7 @@ focus_tree = {
 		x = 1
 		y = 1
 		relative_position_id = SPA_support_the_war_industry
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -3254,18 +3680,22 @@ focus_tree = {
 
 	focus = {
 		id = SPA_national_recovery
+		cost = 5
 		available = {
-			
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				has_global_flag = scw_over
+			}
 		}
 		bypass = {
 		}
-		prerequisite = { focus = SPA_fuse_the_parties }
+		prerequisite = { focus = SPA_the_national_syndicalist_state focus = SPA_fuse_the_parties }
 		
 		icon = GFX_goal_generic_consumer_goods
 		x = 6
 		y = 1
 		relative_position_id = SPA_the_national_syndicalist_state
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_INDUSTRY}
@@ -3281,22 +3711,44 @@ focus_tree = {
 			}
 		}
 		completion_reward = {
-			add_timed_idea = { idea = SPA_national_recovery_1 days = 1825 }
-			remove_ideas = SPR_national_strikes_3
-			random_owned_controlled_state = {
-				limit = {
-					free_building_slots = {
-						building = industrial_complex
-						size > 1
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				add_timed_idea = { idea = SPA_national_recovery_1 days = 1825 }
+				random_owned_controlled_state = {
+					limit = {
+						free_building_slots = {
+							building = industrial_complex
+							size > 1
+						}
+						is_core_of = ROOT
 					}
-					is_core_of = ROOT
+					set_state_flag = SPA_national_recovery_2civ
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
 				}
-				set_state_flag = SPA_national_recovery_2civ
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = industrial_complex
-					level = 2
-					instant_build = yes
+			}
+			else = {
+				add_timed_idea = { idea = SPA_national_recovery_1 days = 1825 }
+				remove_ideas = SPR_national_strikes_3
+				random_owned_controlled_state = {
+					limit = {
+						free_building_slots = {
+							building = industrial_complex
+							size > 1
+						}
+						is_core_of = ROOT
+					}
+					set_state_flag = SPA_national_recovery_2civ
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
 				}
 			}
 		}
@@ -3304,6 +3756,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_autarky
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -3315,32 +3768,60 @@ focus_tree = {
 		x = 1
 		y = 1
 		relative_position_id = SPA_national_recovery
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
 		completion_reward = {
-			swap_ideas = {
-				remove_idea = SPA_national_recovery_1
-				add_idea = SPA_national_recovery_2
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				if = {
+					limit = {
+						NOT = { has_idea = closed_economy }
+					}
+					add_ideas = closed_economy
+				}
+				swap_ideas = {
+					remove_idea = SPA_national_recovery_1
+					add_idea = SPA_national_recovery_2
+				}
+				add_tech_bonus = {
+					name = HOL_make_use_of_our_riches
+					bonus = 1.0
+					uses = 2
+					category = excavation_tech
+				}
+				add_tech_bonus = {
+					name = HOL_expand_curacao_oil_refineries
+					bonus = 1.0
+					uses = 1
+					category = synth_resources
+				}
 			}
-			add_tech_bonus = {
-				name = HOL_make_use_of_our_riches
-				bonus = 1.0
-				uses = 2
-				category = excavation_tech
-			}
-			add_tech_bonus = {
-				name = HOL_expand_curacao_oil_refineries
-				bonus = 1.0
-				uses = 1
-				category = synth_resources
+			else = {
+				swap_ideas = {
+					remove_idea = SPA_national_recovery_1
+					add_idea = SPA_national_recovery_2
+				}
+				add_tech_bonus = {
+					name = HOL_make_use_of_our_riches
+					bonus = 1.0
+					uses = 2
+					category = excavation_tech
+				}
+				add_tech_bonus = {
+					name = HOL_expand_curacao_oil_refineries
+					bonus = 1.0
+					uses = 1
+					category = synth_resources
+				}
 			}
 		}
 	}
 
 	focus = {
 		id = SPA_spanish_austerity
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -3359,7 +3840,7 @@ focus_tree = {
 		x = 0
 		y = 1
 		relative_position_id = SPA_autarky
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_INDUSTRY}
@@ -3405,6 +3886,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_reduce_reliance_on_foreign_resources
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -3415,7 +3897,7 @@ focus_tree = {
 		x = 1
 		y = 1
 		relative_position_id = SPA_spanish_austerity
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
@@ -3432,6 +3914,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_expand_the_axis_gold_trade
+		cost = 5
 		available = {
 			NOT = { has_completed_focus = SPA_the_stabilization_plan }
 		}
@@ -3444,7 +3927,7 @@ focus_tree = {
 		x = 0
 		y = 2
 		relative_position_id = SPA_spanish_austerity
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -3455,6 +3938,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_ensure_agricultural_self_sufficiency
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -3465,7 +3949,7 @@ focus_tree = {
 		x = 0
 		y = 2
 		relative_position_id = SPA_expand_the_axis_gold_trade
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -3545,14 +4029,21 @@ focus_tree = {
 
 	focus = {
 		id = SPA_unify_the_nationalist_front
+		offset = { x = 1 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		available = {
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				has_global_flag = spanish_civil_war
+				hidden_trigger = { always = no }
+			}
 		}
 		bypass = {
 		}
 		prerequisite = { focus = SPA_con_paquito }
+		mutually_exclusive = { focus = SPA_the_phalanx_ascendant focus = SPA_supremacy_of_the_communion }
 		
 		icon = GFX_focus_spa_unify_the_nationalist_front
-		x = 0
+		x = -1
 		y = 1
 		relative_position_id = SPA_con_paquito
 		cost = 5
@@ -3560,7 +4051,14 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_STABILITY}
 		completion_reward = {
-			add_stability = 0.1
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				add_stability = 0.1
+				activate_mission = SPA_carlist_uprising_mission
+			}
+			else = {
+				add_stability = 0.1
+			}
 		}
 	}
 
@@ -3569,6 +4067,15 @@ focus_tree = {
 		available = {
 		}
 		bypass = {
+			OR = {
+				AND = {
+					has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					OR = {
+						controls_province = 858
+						has_global_flag = scw_over
+					}
+				}
+			}
 		}
 		prerequisite = { focus = SPA_unify_the_nationalist_front }
 		
@@ -3581,15 +4088,25 @@ focus_tree = {
 		available_if_capitulated = yes
 
 		completion_reward = {
-			#activate_mission = SPA_save_the_alcazar_mission
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				activate_mission = SPA_save_the_alcazar_mission
+			}
 		}
 	}
 
 	focus = {
 		id = SPA_martyrdom_for_primo_de_rivera
+		cost = 5
 		available = {
 		}
 		bypass = {
+			OR = {
+				AND = {
+					has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_global_flag = scw_over
+				}
+			}
 		}
 		prerequisite = { focus = SPA_save_the_alcazar }
 		
@@ -3597,7 +4114,7 @@ focus_tree = {
 		x = -1
 		y = 1
 		relative_position_id = SPA_save_the_alcazar
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_POLITICAL}
@@ -3612,6 +4129,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_caudillo_of_spain
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -3622,7 +4140,7 @@ focus_tree = {
 		x = 1
 		y = 1
 		relative_position_id = SPA_save_the_alcazar
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_STABILITY}
@@ -3651,6 +4169,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_extol_the_martyrs_of_the_war
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -3662,7 +4181,7 @@ focus_tree = {
 		x = 1
 		y = 1
 		relative_position_id = SPA_martyrdom_for_primo_de_rivera
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_SPA_CARLIST_UPRISING}
@@ -3673,6 +4192,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_consolidate_the_north
+		cost = 5
 		available = {
 			controls_state = 166
 			controls_state = 172
@@ -3681,7 +4201,12 @@ focus_tree = {
 			controls_state = 790
 		}
 		bypass = {
-			
+			OR = {
+				AND = {
+					has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_global_flag = scw_over
+				}
+			}
 		}
 		prerequisite = { focus = SPA_unify_the_nationalist_front }
 		
@@ -3689,103 +4214,207 @@ focus_tree = {
 		x = 0
 		y = 1
 		relative_position_id = SPA_unify_the_nationalist_front
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_INDUSTRY}
 		completion_reward = {
-			166 = {
-				if = {
-					limit = {
-						166 = {
-							free_building_slots = {
-								building = arms_factory
-								size > 0
-								include_locked = yes
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				166 = {
+					if = {
+						limit = {
+							166 = {
+								free_building_slots = {
+									building = arms_factory
+									size > 0
+									include_locked = yes
+								}
 							}
 						}
-					}
-					add_extra_state_shared_building_slots = 1
-					add_building_construction = {
-						type = arms_factory
-						level = 1
-						instant_build = yes
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = {
+							type = arms_factory
+							level = 1
+							instant_build = yes
+						}
 					}
 				}
-			}
-			172 = {
-				if = {
-					limit = {
-						172 = {
-							free_building_slots = {
-								building = arms_factory
-								size > 0
-								include_locked = yes
+				172 = {
+					if = {
+						limit = {
+							172 = {
+								free_building_slots = {
+									building = arms_factory
+									size > 0
+									include_locked = yes
+								}
 							}
 						}
-					}
-					add_extra_state_shared_building_slots = 1
-					add_building_construction = {
-						type = arms_factory
-						level = 1
-						instant_build = yes
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = {
+							type = arms_factory
+							level = 1
+							instant_build = yes
+						}
 					}
 				}
-			}
-			176 = {
-				if = {
-					limit = {
-						176 = {
-							free_building_slots = {
-								building = arms_factory
-								size > 0
-								include_locked = yes
+				176 = {
+					if = {
+						limit = {
+							176 = {
+								free_building_slots = {
+									building = arms_factory
+									size > 0
+									include_locked = yes
+								}
 							}
 						}
-					}
-					add_extra_state_shared_building_slots = 1
-					add_building_construction = {
-						type = arms_factory
-						level = 1
-						instant_build = yes
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = {
+							type = arms_factory
+							level = 1
+							instant_build = yes
+						}
 					}
 				}
-			}
-			792 = {
-				if = {
-					limit = {
-						792 = {
-							free_building_slots = {
-								building = arms_factory
-								size > 0
-								include_locked = yes
+				792 = {
+					if = {
+						limit = {
+							792 = {
+								free_building_slots = {
+									building = arms_factory
+									size > 0
+									include_locked = yes
+								}
 							}
 						}
-					}
-					add_extra_state_shared_building_slots = 1
-					add_building_construction = {
-						type = arms_factory
-						level = 1
-						instant_build = yes
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = {
+							type = arms_factory
+							level = 1
+							instant_build = yes
+						}
 					}
 				}
-			}
-			790 = {
-				if = {
-					limit = {
-						790 = {
-							free_building_slots = {
-								building = arms_factory
-								size > 0
-								include_locked = yes
+				790 = {
+					if = {
+						limit = {
+							790 = {
+								free_building_slots = {
+									building = arms_factory
+									size > 0
+									include_locked = yes
+								}
 							}
 						}
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = {
+							type = arms_factory
+							level = 1
+							instant_build = yes
+						}
 					}
-					add_extra_state_shared_building_slots = 1
-					add_building_construction = {
-						type = arms_factory
-						level = 1
-						instant_build = yes
+				}
+				add_days_mission_timeout = {
+					mission = SPA_carlist_uprising_mission
+					days = 70
+				}
+			}
+			else = {
+				166 = {
+					if = {
+						limit = {
+							166 = {
+								free_building_slots = {
+									building = arms_factory
+									size > 0
+									include_locked = yes
+								}
+							}
+						}
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = {
+							type = arms_factory
+							level = 1
+							instant_build = yes
+						}
+					}
+				}
+				172 = {
+					if = {
+						limit = {
+							172 = {
+								free_building_slots = {
+									building = arms_factory
+									size > 0
+									include_locked = yes
+								}
+							}
+						}
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = {
+							type = arms_factory
+							level = 1
+							instant_build = yes
+						}
+					}
+				}
+				176 = {
+					if = {
+						limit = {
+							176 = {
+								free_building_slots = {
+									building = arms_factory
+									size > 0
+									include_locked = yes
+								}
+							}
+						}
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = {
+							type = arms_factory
+							level = 1
+							instant_build = yes
+						}
+					}
+				}
+				792 = {
+					if = {
+						limit = {
+							792 = {
+								free_building_slots = {
+									building = arms_factory
+									size > 0
+									include_locked = yes
+								}
+							}
+						}
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = {
+							type = arms_factory
+							level = 1
+							instant_build = yes
+						}
+					}
+				}
+				790 = {
+					if = {
+						limit = {
+							790 = {
+								free_building_slots = {
+									building = arms_factory
+									size > 0
+									include_locked = yes
+								}
+							}
+						}
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = {
+							type = arms_factory
+							level = 1
+							instant_build = yes
+						}
 					}
 				}
 			}
@@ -3794,6 +4423,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_foment_a_carlist_split
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -3805,14 +4435,27 @@ focus_tree = {
 		x = 0
 		y = 2
 		relative_position_id = SPA_consolidate_the_north
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_STABILITY FOCUS_FILTER_SPA_CARLIST_UPRISING}
 		completion_reward = {
-			swap_ideas = {
-				remove_idea = SPA_carlism_1
-				add_idea = SPA_carlism_2
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				swap_ideas = {
+					remove_idea = SPA_carlism_1
+					add_idea = SPA_carlism_2
+				}
+				add_days_mission_timeout = {
+					mission = SPA_carlist_uprising_mission
+					days = 140
+				}
+			}
+			else = {
+				swap_ideas = {
+					remove_idea = SPA_carlism_1
+					add_idea = SPA_carlism_2
+				}
 			}
 		}
 	}
@@ -3822,6 +4465,12 @@ focus_tree = {
 		available = {
 		}
 		bypass = {
+			OR = {
+				AND = {
+					has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_global_flag = scw_over
+				}
+			}
 		}
 		prerequisite = { focus = SPA_unify_the_nationalist_front }
 		
@@ -3834,28 +4483,25 @@ focus_tree = {
 		available_if_capitulated = yes
 
 		completion_reward = {
-			add_ideas = SPA_a_methodical_approach
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				add_ideas = SPA_a_methodical_approach
+				custom_effect_tooltip = SPR_seize_public_transport_tt
+			}
+			else = {
+				add_ideas = SPA_a_methodical_approach
+			}
 		}
 	}
 
 	focus = {
 		id = SPA_tackle_the_vulnerable_fronts
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		available = {
 		}
 		bypass = {
 			has_global_flag = scw_over
 		}
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
 		prerequisite = { focus = SPA_a_methodical_approach }
 		
 		icon = GFX_goal_generic_major_war
@@ -3873,6 +4519,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_integrate_the_requetes
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -3885,7 +4532,7 @@ focus_tree = {
 		x = 0
 		y = 2
 		relative_position_id = SPA_tackle_the_vulnerable_fronts
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_MANPOWER}
@@ -3931,6 +4578,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_portuguese_aid
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		available = {
 			NOT = { has_war_with = POR }
 			any_enemy_country = {
@@ -3945,17 +4593,6 @@ focus_tree = {
 		bypass = {
 			has_global_flag = scw_over
 		}
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
 		prerequisite = { focus = SPA_a_methodical_approach }
 		
 		icon = GFX_focus_generic_befriend_portugal
@@ -3981,6 +4618,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_the_iberian_pact
+		cost = 5
 		available = {
 			has_global_flag = scw_over
 			has_war = no
@@ -4000,7 +4638,7 @@ focus_tree = {
 		x = 0
 		y = 1
 		relative_position_id = SPA_portuguese_aid
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -4013,6 +4651,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_the_latin_bloc
+		cost = 5
 		available = {
 			has_global_flag = scw_over
 			NOT = { has_completed_focus = SPA_join_the_axis }
@@ -4025,7 +4664,7 @@ focus_tree = {
 		x = 0
 		y = 1
 		relative_position_id = SPA_the_iberian_pact
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -4068,6 +4707,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_utilize_the_intellectuals
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -4078,7 +4718,7 @@ focus_tree = {
 		x = 3
 		y = 1
 		relative_position_id = SPA_integrate_the_requetes
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
@@ -4089,9 +4729,16 @@ focus_tree = {
 
 	focus = {
 		id = SPA_banish_the_party_leaders
+		cost = 5
 		available = {
 		}
 		bypass = {
+			OR = {
+				AND = {
+					has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_global_flag = SPR_carlist_uprising_flag
+				}
+			}
 		}
 		prerequisite = { focus = SPA_extol_the_martyrs_of_the_war }
 		prerequisite = { focus = SPA_foment_a_carlist_split }
@@ -4100,25 +4747,45 @@ focus_tree = {
 		x = 1
 		y = 1
 		relative_position_id = SPA_extol_the_martyrs_of_the_war
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_SPA_CARLIST_UPRISING}
 		completion_reward = {
-			add_political_power = 200
-			custom_effect_tooltip = remove_political_advisor
-			show_ideas_tooltip = SPA_manuel_hedilla
-			custom_effect_tooltip = available_political_advisor
-			show_ideas_tooltip = SPA_raimundo_fernandez_cuesta
-
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				add_political_power = 200
+				custom_effect_tooltip = remove_political_advisor
+				show_ideas_tooltip = SPA_manuel_hedilla
+				custom_effect_tooltip = available_political_advisor
+				show_ideas_tooltip = SPA_raimundo_fernandez_cuesta
+				add_days_mission_timeout = {
+					mission = SPA_carlist_uprising_mission
+					days = 140
+				}
+			}
+			else = {
+				add_political_power = 200
+				custom_effect_tooltip = remove_political_advisor
+				show_ideas_tooltip = SPA_manuel_hedilla
+				custom_effect_tooltip = available_political_advisor
+				show_ideas_tooltip = SPA_raimundo_fernandez_cuesta
+			}
 		}
 	}
 
 	focus = {
 		id = SPA_fuse_the_parties
+		cost = 5
 		available = {
 		}
 		bypass = {
+			OR = {
+				AND = {
+					has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_global_flag = SPR_carlist_uprising_flag
+				}
+			}
 		}
 		prerequisite = { focus = SPA_banish_the_party_leaders }
 		prerequisite = { focus = SPA_safeguard_the_freedom_of_worship }
@@ -4127,7 +4794,7 @@ focus_tree = {
 		x = -1
 		y = 1
 		relative_position_id = SPA_banish_the_party_leaders
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_MANPOWER}
@@ -4180,6 +4847,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_join_the_allies
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		available = {
 			has_global_flag = scw_over
 			is_in_faction = no
@@ -4213,17 +4881,6 @@ focus_tree = {
 			}
 		}
 		prerequisite = { focus = SPA_fuse_the_parties }
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
 
 		ai_will_do = {
 			factor = 1
@@ -4266,6 +4923,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_the_stabilization_plan
+		cost = 5
 		available = {
 			NOT = { has_completed_focus = SPA_expand_the_axis_gold_trade }
 			OR = {
@@ -4282,7 +4940,7 @@ focus_tree = {
 		x = 2
 		y = 1
 		relative_position_id = SPA_join_the_allies
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_INDUSTRY}
@@ -4324,6 +4982,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_expand_spanish_bases
+		cost = 5
 		available = {
 			OR = {
 				is_in_faction_with = ENG
@@ -4338,7 +4997,7 @@ focus_tree = {
 		x = 0
 		y = 1
 		relative_position_id = SPA_the_stabilization_plan
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -4488,6 +5147,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_capitalist_economic_aid
+		cost = 5
 		available = {
 			OR = {
 				is_in_faction_with = ENG
@@ -4504,7 +5164,7 @@ focus_tree = {
 		x = 0
 		y = 2
 		relative_position_id = SPA_expand_spanish_bases
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		complete_tooltip = {
@@ -4552,6 +5212,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_improve_living_standards
+		cost = 5
 		available = {
 			OR = {
 				is_in_faction_with = ENG
@@ -4566,7 +5227,7 @@ focus_tree = {
 		x = -1
 		y = 1
 		relative_position_id = SPA_capitalist_economic_aid
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
@@ -4610,6 +5271,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_domestic_industrial_developments
+		cost = 5
 		available = {
 			OR = {
 				is_in_faction_with = ENG
@@ -4624,7 +5286,7 @@ focus_tree = {
 		x = 1
 		y = 1
 		relative_position_id = SPA_capitalist_economic_aid
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_INDUSTRY}
@@ -4666,6 +5328,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_the_spanish_miracle
+		cost = 5
 		available = {
 			OR = {
 				is_in_faction_with = ENG
@@ -4681,7 +5344,7 @@ focus_tree = {
 		x = 1
 		y = 1
 		relative_position_id = SPA_improve_living_standards
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -4795,78 +5458,125 @@ focus_tree = {
 
 	focus = {
 		id = SPA_adopt_the_26_points
+		cost = 5
+		offset = { x = -3 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		available = {
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				has_global_flag = scw_over
+			}
 		}
 		bypass = {
 		}
 		prerequisite = { focus = SPA_fuse_the_parties }
 		
 		icon = GFX_focus_generic_treaty
-		x = 3
+		x = 6
 		y = 1
 		relative_position_id = SPA_fuse_the_parties
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_POLITICAL}
 		completion_reward = {
-			add_popularity = {
-			    ideology = fascism
-			    popularity = 0.1
-			}
 			if = {
-				limit = {
-					NOT = {
-						has_idea = war_economy
-						has_idea = tot_economic_mobilisation
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				add_popularity = {
+					ideology = fascism
+					popularity = 0.1
+				}
+				if = {
+					limit = {
+						NOT = {
+							has_idea = war_economy
+							has_idea = tot_economic_mobilisation
+						}
 					}
+					add_ideas = war_economy
 				}
-				add_ideas = war_economy
-			}
-			if = {
-				limit = {
-					has_idea = limited_conscription
-				}
-				add_ideas = extensive_conscription
-			}
-			if = {
-				limit = {
-					has_idea = volunteer_only
-				}
-				add_ideas = limited_conscription
-			}
-			every_owned_state = {
-				limit = {
-					OR = {
-						state = 171
-						state = 790
-						state = 174
-						state = 791
-						state = 169 
-						state = 176
-						state = 792
-						state = 172
-						state = 166
-						state = 794
-						state = 165
-						state = 167
-						state = 788
-						state = 41
-						state = 793
-						state = 168
-						state = 170
-						state = 175
-						state = 173
-						state = 789
+				if = {
+					limit = {
+						has_idea = limited_conscription
 					}
+					add_ideas = extensive_conscription
 				}
-				remove_dynamic_modifier = { modifier = autonomous_state }
+				if = {
+					limit = {
+						has_idea = volunteer_only
+					}
+					add_ideas = limited_conscription
+				}
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 165
+							state = 171
+							state = 792
+						}
+					}
+					remove_dynamic_modifier = { modifier = autonomous_state }
+				}
+			}
+			else = {
+				add_popularity = {
+					ideology = fascism
+					popularity = 0.1
+				}
+				if = {
+					limit = {
+						NOT = {
+							has_idea = war_economy
+							has_idea = tot_economic_mobilisation
+						}
+					}
+					add_ideas = war_economy
+				}
+				if = {
+					limit = {
+						has_idea = limited_conscription
+					}
+					add_ideas = extensive_conscription
+				}
+				if = {
+					limit = {
+						has_idea = volunteer_only
+					}
+					add_ideas = limited_conscription
+				}
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 171
+							state = 790
+							state = 174
+							state = 791
+							state = 169
+							state = 176
+							state = 792
+							state = 172
+							state = 166
+							state = 794
+							state = 165
+							state = 167
+							state = 788
+							state = 41
+							state = 793
+							state = 168
+							state = 170
+							state = 175
+							state = 173
+							state = 789
+						}
+					}
+					remove_dynamic_modifier = { modifier = autonomous_state }
+				}
 			}
 		}
 	}
 
 	focus = {
 		id = SPA_direct_the_universities
+		cost = 5
 		available = {
 			num_of_factories > 50
 		}
@@ -4878,7 +5588,7 @@ focus_tree = {
 		x = -1
 		y = 1
 		relative_position_id = SPA_adopt_the_26_points
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
@@ -4889,6 +5599,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_dictator_for_life
+		cost = 5
 
 		available = {
 			has_country_leader = {
@@ -4901,12 +5612,13 @@ focus_tree = {
 		}
 
 		prerequisite = { focus = SPA_adopt_the_26_points }
+		mutually_exclusive = { focus = SPA_restore_the_monarchy }
 		
 		icon = GFX_goal_generic_political_pressure
 		x = 1
 		y = 1
 		relative_position_id = SPA_adopt_the_26_points
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_STABILITY}
@@ -4950,18 +5662,20 @@ focus_tree = {
 
 	focus = {
 		id = SPA_invest_in_naval_infrastructure
+		cost = 5
+		offset = { x = 1 y = -1 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		available = {
 			has_completed_focus = SPA_unify_the_nationalist_front
 		}
 		bypass = {
 		}
-		prerequisite = { focus = SPA_dictator_for_life }
+		prerequisite = { focus = SPA_expand_spanish_bases focus = SPA_dictator_for_life focus = SPA_restore_the_monarchy }
 		
 		icon = GFX_goal_generic_navy_doctrines_tactics
-		x = -2
-		y = 1
+		x = -3
+		y = 2
 		relative_position_id = SPA_dictator_for_life
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -5001,6 +5715,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_expand_the_slipways
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -5011,7 +5726,7 @@ focus_tree = {
 		x = 0
 		y = 1
 		relative_position_id = SPA_invest_in_naval_infrastructure
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -5068,6 +5783,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_the_plan_imperial
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -5078,7 +5794,7 @@ focus_tree = {
 		x = 0
 		y = 2
 		relative_position_id = SPA_expand_the_slipways
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
@@ -5102,6 +5818,7 @@ focus_tree = {
 
 	focus = {
 		id = SPA_restart_small_scale_shipbuilding
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -5112,7 +5829,7 @@ focus_tree = {
 		x = 1
 		y = 2
 		relative_position_id = SPA_invest_in_naval_infrastructure
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
@@ -5141,30 +5858,20 @@ focus_tree = {
 
 	focus = {
 		id = SPA_la_division_azul
+		cost = 5
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		available = {
 			has_completed_focus = SPA_adopt_the_26_points
 		}
 		bypass = {
 		}
 		prerequisite = { focus = SPA_dictator_for_life focus = SPA_restore_the_monarchy }
-
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
 		
 		icon = GFX_goal_rhineland
 		x = 0
 		y = 1
 		relative_position_id = SPA_dictator_for_life
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -5183,22 +5890,13 @@ focus_tree = {
 
 	focus = {
 		id = SPA_the_tangiers_enclave
+		cost = 5
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		available = {
 			has_full_control_of_state = 290
 		}
 		bypass = {
 		}
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
 		prerequisite = { focus = SPA_la_division_azul }
 		prerequisite = { focus = SPA_stamp_out_the_maquis }
 		
@@ -5206,7 +5904,7 @@ focus_tree = {
 		x = 0
 		y = 1
 		relative_position_id = SPA_la_division_azul
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_INDUSTRY}
@@ -5243,18 +5941,38 @@ focus_tree = {
 
 	focus = {
 		id = SPA_demand_french_north_africa
+		cost = 5
 		available = {
-			any_country = {
-				original_tag = FRA
-				has_focus_tree = vichy_french_focus
-				owns_state = 461
-				owns_state = 462
-				owns_state = 459
-				owns_state = 460
-				owns_state = 513
-				owns_state = 514
-				owns_state = 458
-				owns_state = 665
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				any_country_with_original_tag = {
+					exists = yes
+					original_tag_to_check = FRA
+
+					has_focus_tree = vichy_french_focus
+					owns_state = 461
+					owns_state = 462
+					owns_state = 459
+					owns_state = 460
+					owns_state = 513
+					owns_state = 514
+					owns_state = 458
+					owns_state = 665
+				}
+			}
+			else = {
+				any_country = {
+					original_tag = FRA
+					has_focus_tree = vichy_french_focus
+					owns_state = 461
+					owns_state = 462
+					owns_state = 459
+					owns_state = 460
+					owns_state = 513
+					owns_state = 514
+					owns_state = 458
+					owns_state = 665
+				}
 			}
 		}
 		bypass = {
@@ -5273,7 +5991,7 @@ focus_tree = {
 		x = 0
 		y = 1
 		relative_position_id = SPA_the_tangiers_enclave
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -5298,6 +6016,8 @@ focus_tree = {
 
 	focus = {
 		id = SPA_restore_the_monarchy
+		cost = 5
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 
 		available = {
 			OR = {
@@ -5307,22 +6027,13 @@ focus_tree = {
 		}
 
 		prerequisite = { focus = SPA_adopt_the_26_points focus = SPA_settle_the_succession_question }
-allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }		
+		mutually_exclusive = { focus = SPA_dictator_for_life }
+		
 		icon = GFX_goal_tfv_strengthen_commonwealth_ties
 		x = 3
 		y = 1
 		relative_position_id = SPA_adopt_the_26_points
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -5356,17 +6067,19 @@ allow_branch = {
 
 	focus = {
 		id = SPA_stamp_out_the_maquis
+		cost = 5
+		offset = { x = -2 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		available = {
 		}
 		bypass = {
 		}
-		prerequisite = { focus = SPA_dictator_for_life }
+		prerequisite = { focus = SPA_dictator_for_life focus = SPA_restore_the_monarchy }
 		
 		icon = GFX_goal_generic_more_territorial_claims
-		x = 0
+		x = 2
 		y = 1
 		relative_position_id = SPA_dictator_for_life
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -5377,28 +6090,19 @@ allow_branch = {
 
 	focus = {
 		id = SPA_defenses_against_strategic_bombing
+		cost = 5
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		available = {
 		}
 		bypass = {
 		}
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
 		prerequisite = { focus = SPA_stamp_out_the_maquis }
 		
 		icon = GFX_focus_generic_air_defense
 		x = 0
 		y = 1
 		relative_position_id = SPA_stamp_out_the_maquis
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -5441,6 +6145,7 @@ allow_branch = {
 
 	focus = {
 		id = SPA_defenses_against_invasion
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -5451,7 +6156,7 @@ allow_branch = {
 		x = 0
 		y = 1
 		relative_position_id = SPA_defenses_against_strategic_bombing
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -5487,6 +6192,7 @@ allow_branch = {
 
 	focus = {
 		id = SPA_retake_gibraltar
+		cost = 5
 		available = {
 			NOT = {
 				is_in_faction_with = ENG
@@ -5503,7 +6209,7 @@ allow_branch = {
 		x = 1
 		y = 1
 		relative_position_id = SPA_demand_french_north_africa
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -5519,6 +6225,7 @@ allow_branch = {
 
 	focus = {
 		id = SPA_claim_west_africa
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -5529,77 +6236,150 @@ allow_branch = {
 		x = 0
 		y = 1
 		relative_position_id = SPA_retake_gibraltar
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
 		completion_reward = {
-			add_state_claim = 557
-			add_state_claim = 272
-			add_state_claim = 780
-			add_state_claim = 556
-			add_state_claim = 779
-			add_state_claim = 778
-			add_state_claim = 781
-			add_state_claim = 777
-			add_state_claim = 776
-			add_state_claim = 773
-			add_state_claim = 774
-			add_state_claim = 660
-			add_state_claim = 539
-			add_state_claim = 772
-			IF = {
-				limit = {
-					any_country = {
-						original_tag = FRA
-						OR = {
-							owns_state = 557
-							owns_state = 272
-							owns_state = 780
-							owns_state = 556
-							owns_state = 779
-							owns_state = 778
-							owns_state = 781
-							owns_state = 777
-							owns_state = 776
-							owns_state = 773
-							owns_state = 774
-							owns_state = 660
-							owns_state = 539
-							owns_state = 772
-						}
-					}
-				}
-				every_country = {
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				add_state_claim = 557
+				add_state_claim = 272
+				add_state_claim = 780
+				add_state_claim = 556
+				add_state_claim = 779
+				add_state_claim = 778
+				add_state_claim = 781
+				add_state_claim = 777
+				add_state_claim = 776
+				add_state_claim = 773
+				add_state_claim = 774
+				add_state_claim = 660
+				add_state_claim = 539
+				add_state_claim = 772
+				IF = {
 					limit = {
-						original_tag = FRA
-						OR = {
-							owns_state = 557
-							owns_state = 272
-							owns_state = 780
-							owns_state = 556
-							owns_state = 779
-							owns_state = 778
-							owns_state = 781
-							owns_state = 777
-							owns_state = 776
-							owns_state = 773
-							owns_state = 774
-							owns_state = 660
-							owns_state = 539
-							owns_state = 772
+						any_country_with_original_tag = {
+							exists = yes
+							original_tag_to_check = FRA
+							OR = {
+								owns_state = 557
+								owns_state = 272
+								owns_state = 780
+								owns_state = 556
+								owns_state = 779
+								owns_state = 778
+								owns_state = 781
+								owns_state = 777
+								owns_state = 776
+								owns_state = 773
+								owns_state = 774
+								owns_state = 660
+								owns_state = 539
+								owns_state = 772
+							}
 						}
 					}
-					ROOT = {
-						create_wargoal = {
-							type = take_state_focus
-							target = PREV
-							generator = { 557 272 780 556 779 778 781 777 776 773 774 660 539 772 }
-							expire = 0
+					every_country = {
+						limit = {
+							original_tag = FRA
+							OR = {
+								owns_state = 557
+								owns_state = 272
+								owns_state = 780
+								owns_state = 556
+								owns_state = 779
+								owns_state = 778
+								owns_state = 781
+								owns_state = 777
+								owns_state = 776
+								owns_state = 773
+								owns_state = 774
+								owns_state = 660
+								owns_state = 539
+								owns_state = 772
+							}
+						}
+						ROOT = {
+							create_wargoal = {
+								type = take_state_focus
+								target = PREV
+								generator = { 557 272 780 556 779 778 781 777 776 773 774 660 539 772 }
+								expire = 0
+							}
 						}
 					}
+
 				}
-				
+			}
+			else = {
+				add_state_claim = 557
+				add_state_claim = 272
+				add_state_claim = 780
+				add_state_claim = 556
+				add_state_claim = 779
+				add_state_claim = 778
+				add_state_claim = 781
+				add_state_claim = 777
+				add_state_claim = 776
+				add_state_claim = 773
+				add_state_claim = 774
+				add_state_claim = 660
+				add_state_claim = 539
+				add_state_claim = 772
+				IF = {
+					limit = {
+						any_country = {
+							original_tag = FRA
+							OR = {
+								owns_state = 557
+								owns_state = 272
+								owns_state = 780
+								owns_state = 556
+								owns_state = 779
+								owns_state = 778
+								owns_state = 781
+								owns_state = 777
+								owns_state = 776
+								owns_state = 773
+								owns_state = 774
+								owns_state = 660
+								owns_state = 539
+								owns_state = 772
+							}
+						}
+					}
+					every_country = {
+						limit = {
+							original_tag = FRA
+							OR = {
+								owns_state = 557
+								owns_state = 272
+								owns_state = 780
+								owns_state = 556
+								owns_state = 779
+								owns_state = 778
+								owns_state = 781
+								owns_state = 777
+								owns_state = 776
+								owns_state = 773
+								owns_state = 774
+								owns_state = 660
+								owns_state = 539
+								owns_state = 772
+							}
+						}
+						ROOT = {
+							create_wargoal = {
+								type = take_state_focus
+								target = PREV
+								generator = { 557 272 780 556 779 778 781 777 776 773 774 660 539 772 }
+								expire = 0
+							}
+						}
+					}
+
+				}
 			}
 		}
 	}
@@ -5612,6 +6392,7 @@ allow_branch = {
 
 	focus = {
 		id = SPA_supremacy_of_the_communion
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		available = {
 			has_global_flag = spanish_civil_war
 			hidden_trigger = { always = no }
@@ -5619,18 +6400,7 @@ allow_branch = {
 		bypass = {
 		}
 		prerequisite = { focus = SPA_negotiate_carlist_support }
-
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
+		mutually_exclusive = { focus = SPA_the_phalanx_ascendant focus = SPA_unify_the_nationalist_front }
 		
 		icon = GFX_focus_spa_supremacy_of_the_communion
 		x = 9
@@ -5741,6 +6511,7 @@ allow_branch = {
 
 	focus = {
 		id = SPA_head_the_junta_nacional
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -5752,7 +6523,7 @@ allow_branch = {
 		x = -1
 		y = 1
 		relative_position_id = SPA_supremacy_of_the_communion
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_STABILITY FOCUS_FILTER_WAR_SUPPORT}
@@ -5773,6 +6544,7 @@ allow_branch = {
 
 	focus = {
 		id = SPA_unite_the_requetes
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -5784,7 +6556,7 @@ allow_branch = {
 		x = 0
 		y = 1
 		relative_position_id = SPA_head_the_junta_nacional
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -5795,6 +6567,7 @@ allow_branch = {
 
 	focus = {
 		id = SPA_the_war_in_the_north
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -5806,7 +6579,7 @@ allow_branch = {
 		x = 1
 		y = 1
 		relative_position_id = SPA_supremacy_of_the_communion
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
@@ -5862,6 +6635,7 @@ allow_branch = {
 
 	focus = {
 		id = SPA_revive_the_spirit_of_the_carlist_wars
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -5873,7 +6647,7 @@ allow_branch = {
 		x = 0
 		y = 1
 		relative_position_id = SPA_the_war_in_the_north
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_WAR_SUPPORT}
@@ -5884,6 +6658,7 @@ allow_branch = {
 
 	focus = {
 		id = SPA_arms_modernization
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -5894,7 +6669,7 @@ allow_branch = {
 		x = 2
 		y = 1
 		relative_position_id = SPA_revive_the_spirit_of_the_carlist_wars
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_WAR_SUPPORT}
@@ -5952,6 +6727,7 @@ allow_branch = {
 
 	focus = {
 		id = SPA_the_crusade_against_democracy
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -5963,7 +6739,7 @@ allow_branch = {
 		x = 1
 		y = 1
 		relative_position_id = SPA_unite_the_requetes
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
@@ -5981,6 +6757,7 @@ allow_branch = {
 
 	focus = {
 		id = SPA_expand_the_requetes
+		cost = 5
 		available = {
 			custom_trigger_tooltip = {
 			    tooltip = SPA_the_crusade_against_democracy_timer_tt
@@ -5996,7 +6773,7 @@ allow_branch = {
 		x = -1
 		y = 1
 		relative_position_id = SPA_the_crusade_against_democracy
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_MANPOWER}
@@ -6049,6 +6826,7 @@ allow_branch = {
 
 	focus = {
 		id = SPA_militarize_the_masses
+		cost = 5
 		available = {
 			custom_trigger_tooltip = {
 			    tooltip = SPA_the_crusade_against_democracy_timer_tt
@@ -6063,7 +6841,7 @@ allow_branch = {
 		x = 0
 		y = 1
 		relative_position_id = SPA_expand_the_requetes
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_MANPOWER}
@@ -6116,6 +6894,7 @@ allow_branch = {
 
 	focus = {
 		id = SPA_defenders_of_catholicism
+		cost = 5
 		available = {
 			custom_trigger_tooltip = {
 			    tooltip = SPA_the_crusade_against_democracy_timer_tt
@@ -6130,7 +6909,7 @@ allow_branch = {
 		x = 1
 		y = 1
 		relative_position_id = SPA_the_crusade_against_democracy
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_POLITICAL}
@@ -6183,6 +6962,7 @@ allow_branch = {
 
 	focus = {
 		id = SPA_battle_rites
+		cost = 5
 		available = {
 			custom_trigger_tooltip = {
 			    tooltip = SPA_the_crusade_against_democracy_timer_tt
@@ -6198,7 +6978,7 @@ allow_branch = {
 		x = 0
 		y = 1
 		relative_position_id = SPA_defenders_of_catholicism
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -6251,6 +7031,7 @@ allow_branch = {
 
 	focus = {
 		id = SPA_cultivate_fanaticism
+		cost = 5
 		available = {
 			custom_trigger_tooltip = {
 			    tooltip = SPA_the_crusade_against_democracy_timer_tt
@@ -6266,7 +7047,7 @@ allow_branch = {
 		x = 1
 		y = 1
 		relative_position_id = SPA_militarize_the_masses
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_MANPOWER}
@@ -6286,6 +7067,7 @@ allow_branch = {
 
 	focus = {
 		id = SPA_the_third_dimension_of_warfare
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -6297,7 +7079,7 @@ allow_branch = {
 		x = 3
 		y = 1
 		relative_position_id = SPA_the_crusade_against_democracy
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
@@ -6314,6 +7096,7 @@ allow_branch = {
 
 	focus = {
 		id = SPA_a_modern_fighter_fleet
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -6324,7 +7107,7 @@ allow_branch = {
 		x = 0
 		y = 1
 		relative_position_id = SPA_the_third_dimension_of_warfare
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
@@ -6342,6 +7125,7 @@ allow_branch = {
 
 	focus = {
 		id = SPA_confirm_the_fueros
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -6352,7 +7136,7 @@ allow_branch = {
 		x = -1
 		y = 1
 		relative_position_id = SPA_no_compromise_on_carlist_ideals
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_STABILITY}
@@ -6373,6 +7157,7 @@ allow_branch = {
 
 	focus = {
 		id = SPA_encourage_local_industrialization
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -6383,7 +7168,7 @@ allow_branch = {
 		x = -1
 		y = 1
 		relative_position_id = SPA_confirm_the_fueros
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -6461,6 +7246,7 @@ allow_branch = {
 
 	focus = {
 		id = SPA_encourage_local_mining
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -6471,7 +7257,7 @@ allow_branch = {
 		x = 0
 		y = 1
 		relative_position_id = SPA_encourage_local_industrialization
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {}
@@ -6544,6 +7330,7 @@ allow_branch = {
 
 	focus = {
 		id = SPA_settle_the_succession_question
+		cost = 5
 		available = {
 			has_global_flag = scw_over
 		}
@@ -6555,7 +7342,7 @@ allow_branch = {
 		x = 1
 		y = 2
 		relative_position_id = SPA_confirm_the_fueros
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -6567,6 +7354,7 @@ allow_branch = {
 
 	focus = {
 		id = SPA_dios_patria_rey
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -6577,7 +7365,7 @@ allow_branch = {
 		x = 3
 		y = 1
 		relative_position_id = SPA_settle_the_succession_question
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_STABILITY FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_INDUSTRY}
@@ -6593,6 +7381,7 @@ allow_branch = {
 
 	focus = {
 		id = SPA_restore_the_empire
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -6603,7 +7392,7 @@ allow_branch = {
 		x = 0
 		y = 1
 		relative_position_id = SPA_dios_patria_rey
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -6675,6 +7464,7 @@ allow_branch = {
 
 	focus = {
 		id = SPA_strengthen_the_empire
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -6685,7 +7475,7 @@ allow_branch = {
 		x = -2
 		y = 1
 		relative_position_id = SPA_restore_the_empire
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -6740,6 +7530,7 @@ allow_branch = {
 
 	focus = {
 		id = SPA_prosperity_of_the_empire
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -6750,7 +7541,7 @@ allow_branch = {
 		x = 0
 		y = 1
 		relative_position_id = SPA_strengthen_the_empire
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -6854,6 +7645,7 @@ allow_branch = {
 
 	focus = {
 		id = SPA_press_the_gibraltar_claim
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -6862,9 +7654,9 @@ allow_branch = {
 		
 		icon = GFX_focus_attack_britain
 		x = -1
-		y = 3
+		y = 4
 		relative_position_id = SPA_restore_the_empire
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -6880,6 +7672,7 @@ allow_branch = {
 
 	focus = {
 		id = SPA_claim_the_french_throne
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -6890,7 +7683,7 @@ allow_branch = {
 		x = 0
 		y = 1
 		relative_position_id = SPA_restore_the_empire
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -6914,6 +7707,7 @@ allow_branch = {
 
 	focus = {
 		id = SPA_retake_the_spanish_netherlands
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -6924,7 +7718,7 @@ allow_branch = {
 		x = 0
 		y = 1
 		relative_position_id = SPA_claim_the_french_throne
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -6949,6 +7743,7 @@ allow_branch = {
 
 	focus = {
 		id = SPA_restore_the_iberian_union
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -6957,9 +7752,9 @@ allow_branch = {
 		
 		icon = GFX_focus_generic_befriend_portugal
 		x = 1
-		y = 3
+		y = 4
 		relative_position_id = SPA_restore_the_empire
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -6970,6 +7765,7 @@ allow_branch = {
 
 	focus = {
 		id = SPA_the_war_of_vengeance
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -6981,7 +7777,7 @@ allow_branch = {
 		x = 1
 		y = 1
 		relative_position_id = SPA_press_the_gibraltar_claim
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -7007,6 +7803,7 @@ allow_branch = {
 
 	focus = {
 		id = SPA_found_the_academia_vazquez_de_mella
+		cost = 5
 		available = {
 			num_of_factories > 50
 		}
@@ -7018,7 +7815,7 @@ allow_branch = {
 		x = 2
 		y = 1
 		relative_position_id = SPA_dios_patria_rey
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
@@ -7029,6 +7826,7 @@ allow_branch = {
 
 	focus = {
 		id = SPA_a_fleet_worthy_of_a_king
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -7039,7 +7837,7 @@ allow_branch = {
 		x = 3
 		y = 1
 		relative_position_id = SPA_restore_the_empire
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -7103,6 +7901,7 @@ allow_branch = {
 
 	focus = {
 		id = SPA_rebuild_the_battlefleet
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -7113,7 +7912,7 @@ allow_branch = {
 		x = 0
 		y = 1
 		relative_position_id = SPA_a_fleet_worthy_of_a_king
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
@@ -7130,6 +7929,7 @@ allow_branch = {
 
 	focus = {
 		id = SPA_imperial_security
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -7140,7 +7940,7 @@ allow_branch = {
 		x = 0
 		y = 1
 		relative_position_id = SPA_rebuild_the_battlefleet
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
@@ -7241,6 +8041,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_appropriate_the_means_of_production
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -7252,7 +8053,7 @@ allow_branch = {
 		x = -1
 		y = 1
 		relative_position_id = SPR_regional_defense_council_of_aragon
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -7266,6 +8067,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_autogestion
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -7276,7 +8078,7 @@ allow_branch = {
 		x = -1
 		y = 1
 		relative_position_id = SPR_appropriate_the_means_of_production
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_INDUSTRY}
@@ -7339,6 +8141,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_collectivization_and_workers_control
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -7351,7 +8154,7 @@ allow_branch = {
 		x = 0
 		y = 2
 		relative_position_id = SPR_autogestion
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_INDUSTRY}
@@ -7414,6 +8217,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_arm_the_people
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -7424,7 +8228,7 @@ allow_branch = {
 		x = 1
 		y = 1
 		relative_position_id = SPR_regional_defense_council_of_aragon
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_WAR_SUPPORT}
@@ -7574,6 +8378,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_mujeres_libres
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -7585,7 +8390,7 @@ allow_branch = {
 		x = 1
 		y = 1
 		relative_position_id = SPR_seize_public_transport
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_MANPOWER}
@@ -7657,6 +8462,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_literacy_programs
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -7668,7 +8474,7 @@ allow_branch = {
 		x = 1
 		y = 1
 		relative_position_id = SPR_collectivization_and_workers_control
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
@@ -7906,163 +8712,315 @@ allow_branch = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_SPA_CIVIL_WAR}
 		completion_reward = {
-			effect_tooltip = {
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				effect_tooltip = {
+					if = {
+						limit = {
+							has_completed_focus = SPR_regional_defense_council_of_aragon
+						}
+						set_politics = {
+							ruling_party = neutrality
+						}
+						set_party_name = { ideology = communism long_name = SPR_communism_independent_party_long name = SPR_communism_independent_party }
+						create_country_leader = {
+							name = "Julián Gorkin"
+							desc = "POLITICS_JULIAN_GORKIN_DESC"
+							picture = "GFX_portrait_SPR_julian_gorkin"
+							expire = "1965.1.1"
+							ideology = anarchist_communism
+							traits = {
+								militant_socialist
+							}
+						}
+						promote_character = {
+							character = SPR_anarchist_commune
+							ideology = anarchism
+						}
+						add_popularity = {
+							ideology = fascism
+							popularity = -1
+						}
+						add_popularity = {
+							ideology = communism
+							popularity = -0.25
+						}
+						if = {
+							limit = {
+								democratic > 0.01
+							}
+							set_political_party = {
+								ideology = democratic
+								popularity = 1
+							}
+						}
+					}
+					if = {
+						limit = {
+							has_completed_focus = SPR_the_anti_fascist_workers_revolution
+						}
+						set_politics = {
+							ruling_party = communism
+						}
+						set_party_name = { ideology = communism long_name = SPR_communism_independent_party_long name = SPR_communism_independent_party }
+						create_country_leader = {
+							name = "Julián Gorkin"
+							desc = "POLITICS_JULIAN_GORKIN_DESC"
+							picture = "GFX_portrait_SPR_julian_gorkin"
+							expire = "1965.1.1"
+							ideology = anarchist_communism
+							traits = {
+								militant_socialist
+							}
+						}
+						create_field_marshal = {
+							name = "José Rovira"
+							portrait_path = GFX_portrait_Jose_Rovira
+							traits = { infantry_officer politically_connected }
+							skill = 3
+							attack_skill = 2
+							defense_skill = 2
+							planning_skill = 2
+							logistics_skill = 3
+						}
+						create_corps_commander = {
+							name = "Carmel Rosa Baserba"
+							portrait_path = GFX_portrait_Carmel_Rosa_Baserba
+							traits = { trait_cautious infantry_officer }
+							skill = 3
+							attack_skill = 2
+							defense_skill = 2
+							planning_skill = 2
+							logistics_skill = 2
+						}
+						create_corps_commander = {
+							name = "Luis Rastrollo"
+							portrait_path = GFX_portrait_Luis_Rastrollo
+							traits = { politically_connected }
+							skill = 1
+							attack_skill = 1
+							defense_skill = 2
+							planning_skill = 1
+							logistics_skill = 1
+						}
+						custom_effect_tooltip = SPR_masters_of_our_own_fate_tt_4
+						add_popularity = {
+							ideology = fascism
+							popularity = -1
+						}
+						add_popularity = {
+							ideology = communism
+							popularity = -0.05
+						}
+						if = {
+							limit = {
+								democratic > 0.01
+							}
+							set_political_party = {
+								ideology = democratic
+								popularity = 1
+							}
+						}
+						drop_cosmetic_tag = yes
+						set_cosmetic_tag = SPC_poum
+					}
+					if = {
+						limit = {
+							has_completed_focus = SPR_regional_defense_council_of_aragon
+						}
+						remove_ideas = SPR_the_maximum_concession
+						add_ideas = closed_economy
+					}
+				}
+				if = {
+					limit = {
+						NOT = { has_global_flag = spanish_civil_war }
+					}
+					effect_tooltip = { add_timed_idea = { idea = SPR_masters_of_our_own_fate_tooltip days = 60 } }
+				}
+				else = {
+					add_timed_idea = { idea = SPR_masters_of_our_own_fate days = 60 }
+				}
 				if = {
 					limit = {
 						has_completed_focus = SPR_regional_defense_council_of_aragon
 					}
-					set_politics = {
-						ruling_party = neutrality
-					}
-					set_party_name = { ideology = communism long_name = SPR_communism_independent_party_long name = SPR_communism_independent_party }
-					create_country_leader = {
-						name = "Julián Gorkin"
-						desc = "POLITICS_JULIAN_GORKIN_DESC"
-						picture = "GFX_portrait_SPR_julian_gorkin"
-						expire = "1965.1.1"
-						ideology = anarchist_communism
-						traits = {
-							militant_socialist
-						}
-					}
-					create_country_leader = {
-						name = "Anarchist Commune"
-						desc = "POLITICS_ANARCHIST_COMMUNE_DESC"
-						picture = "GFX_portrait_SPR_anarchist_commune"
-						expire = "1965.1.1"
-						ideology = anarchism
-						traits = {
-							our_right_to_survive
-						}
-					}
-					add_popularity = {
-					    ideology = fascism
-					    popularity = -1
-					}
-					add_popularity = {
-					    ideology = communism
-					    popularity = -0.25
-					}
-					if = {
-						limit = {
-							democratic > 0.01
-						}
-						set_political_party = {
-						    ideology = democratic
-						    popularity = 1
-						}
-					}
+					custom_effect_tooltip = SPR_masters_of_our_own_fate_tt_2
 				}
 				if = {
 					limit = {
 						has_completed_focus = SPR_the_anti_fascist_workers_revolution
 					}
-					set_politics = {
-						ruling_party = communism
+					custom_effect_tooltip = SPR_masters_of_our_own_fate_tt_3
+				}
+				custom_effect_tooltip = SPR_masters_of_our_own_fate_tt
+				if = {
+					limit = {
+						NOT = { has_war_with = SPD }
 					}
-					set_party_name = { ideology = communism long_name = SPR_communism_independent_party_long name = SPR_communism_independent_party }
-					create_country_leader = {
-						name = "Julián Gorkin"
-						desc = "POLITICS_JULIAN_GORKIN_DESC"
-						picture = "GFX_portrait_SPR_julian_gorkin"
-						expire = "1965.1.1"
-						ideology = anarchist_communism
-						traits = {
-							militant_socialist
+					hidden_effect = { country_event = lar_spain.10 }
+				}
+			}
+			else = {
+				effect_tooltip = {
+					if = {
+						limit = {
+							has_completed_focus = SPR_regional_defense_council_of_aragon
 						}
-					}
-					create_field_marshal = {
-						name = "José Rovira"
-						portrait_path = GFX_portrait_Jose_Rovira
-						traits = { infantry_officer politically_connected }
-						skill = 3
-					    attack_skill = 2
-					    defense_skill = 2
-					    planning_skill = 2
-					    logistics_skill = 3
-					}
-					create_corps_commander = {
-						name = "Carmel Rosa Baserba"
-						portrait_path = GFX_portrait_Carmel_Rosa_Baserba
-						traits = { trait_cautious infantry_officer }
-						skill = 3
-					    attack_skill = 2
-					    defense_skill = 2
-					    planning_skill = 2
-					    logistics_skill = 2
-					}
-					create_corps_commander = {
-						name = "Luis Rastrollo"
-						portrait_path = GFX_portrait_Luis_Rastrollo
-						traits = { politically_connected }
-						skill = 1
-					    attack_skill = 1
-					    defense_skill = 2
-					    planning_skill = 1
-					    logistics_skill = 1
-					}
-					custom_effect_tooltip = SPR_masters_of_our_own_fate_tt_4
-					add_popularity = {
-					    ideology = fascism
-					    popularity = -1
-					}
-					add_popularity = {
-					    ideology = communism
-					    popularity = -0.05
+						set_politics = {
+							ruling_party = neutrality
+						}
+						set_party_name = { ideology = communism long_name = SPR_communism_independent_party_long name = SPR_communism_independent_party }
+						create_country_leader = {
+							name = "Julián Gorkin"
+							desc = "POLITICS_JULIAN_GORKIN_DESC"
+							picture = "GFX_portrait_SPR_julian_gorkin"
+							expire = "1965.1.1"
+							ideology = anarchist_communism
+							traits = {
+								militant_socialist
+							}
+						}
+						create_country_leader = {
+							name = "Anarchist Commune"
+							desc = "POLITICS_ANARCHIST_COMMUNE_DESC"
+							picture = "GFX_portrait_SPR_anarchist_commune"
+							expire = "1965.1.1"
+							ideology = anarchism
+							traits = {
+								our_right_to_survive
+							}
+						}
+						add_popularity = {
+							ideology = fascism
+							popularity = -1
+						}
+						add_popularity = {
+							ideology = communism
+							popularity = -0.25
+						}
+						if = {
+							limit = {
+								democratic > 0.01
+							}
+							set_political_party = {
+								ideology = democratic
+								popularity = 1
+							}
+						}
 					}
 					if = {
 						limit = {
-							democratic > 0.01
+							has_completed_focus = SPR_the_anti_fascist_workers_revolution
 						}
-						set_political_party = {
-						    ideology = democratic
-						    popularity = 1
+						set_politics = {
+							ruling_party = communism
 						}
+						set_party_name = { ideology = communism long_name = SPR_communism_independent_party_long name = SPR_communism_independent_party }
+						create_country_leader = {
+							name = "Julián Gorkin"
+							desc = "POLITICS_JULIAN_GORKIN_DESC"
+							picture = "GFX_portrait_SPR_julian_gorkin"
+							expire = "1965.1.1"
+							ideology = anarchist_communism
+							traits = {
+								militant_socialist
+							}
+						}
+						create_field_marshal = {
+							name = "José Rovira"
+							portrait_path = GFX_portrait_Jose_Rovira
+							traits = { infantry_officer politically_connected }
+							skill = 3
+							attack_skill = 2
+							defense_skill = 2
+							planning_skill = 2
+							logistics_skill = 3
+						}
+						create_corps_commander = {
+							name = "Carmel Rosa Baserba"
+							portrait_path = GFX_portrait_Carmel_Rosa_Baserba
+							traits = { trait_cautious infantry_officer }
+							skill = 3
+							attack_skill = 2
+							defense_skill = 2
+							planning_skill = 2
+							logistics_skill = 2
+						}
+						create_corps_commander = {
+							name = "Luis Rastrollo"
+							portrait_path = GFX_portrait_Luis_Rastrollo
+							traits = { politically_connected }
+							skill = 1
+							attack_skill = 1
+							defense_skill = 2
+							planning_skill = 1
+							logistics_skill = 1
+						}
+						custom_effect_tooltip = SPR_masters_of_our_own_fate_tt_4
+						add_popularity = {
+							ideology = fascism
+							popularity = -1
+						}
+						add_popularity = {
+							ideology = communism
+							popularity = -0.05
+						}
+						if = {
+							limit = {
+								democratic > 0.01
+							}
+							set_political_party = {
+								ideology = democratic
+								popularity = 1
+							}
+						}
+						drop_cosmetic_tag = yes
+						set_cosmetic_tag = SPC_poum
 					}
-					drop_cosmetic_tag = yes
-					set_cosmetic_tag = SPC_poum
+					if = {
+						limit = {
+							has_completed_focus = SPR_regional_defense_council_of_aragon
+						}
+						remove_ideas = SPR_the_maximum_concession
+						add_ideas = closed_economy
+					}
+				}
+				if = {
+					limit = {
+						NOT = { has_global_flag = spanish_civil_war }
+					}
+					effect_tooltip = { add_timed_idea = { idea = SPR_masters_of_our_own_fate_tooltip days = 60 } }
+				}
+				else = {
+					add_timed_idea = { idea = SPR_masters_of_our_own_fate days = 60 }
 				}
 				if = {
 					limit = {
 						has_completed_focus = SPR_regional_defense_council_of_aragon
 					}
-					remove_ideas = SPR_the_maximum_concession
-					add_ideas = closed_economy
+					custom_effect_tooltip = SPR_masters_of_our_own_fate_tt_2
 				}
-			}
-			if = {
-				limit = {
-					NOT = { has_global_flag = spanish_civil_war }
+				if = {
+					limit = {
+						has_completed_focus = SPR_the_anti_fascist_workers_revolution
+					}
+					custom_effect_tooltip = SPR_masters_of_our_own_fate_tt_3
 				}
-				effect_tooltip = { add_timed_idea = { idea = SPR_masters_of_our_own_fate_tooltip days = 60 } }
-			}
-			else = {
-				add_timed_idea = { idea = SPR_masters_of_our_own_fate days = 60 }
-			}
-			if = {
-				limit = {
-					has_completed_focus = SPR_regional_defense_council_of_aragon
+				custom_effect_tooltip = SPR_masters_of_our_own_fate_tt
+				if = {
+					limit = {
+						NOT = { has_war_with = SPD }
+					}
+					hidden_effect = { country_event = lar_spain.10 }
 				}
-				custom_effect_tooltip = SPR_masters_of_our_own_fate_tt_2
-			}
-			if = {
-				limit = {
-					has_completed_focus = SPR_the_anti_fascist_workers_revolution
-				}
-				custom_effect_tooltip = SPR_masters_of_our_own_fate_tt_3
-			}
-			custom_effect_tooltip = SPR_masters_of_our_own_fate_tt
-			if = {
-				limit = {
-					NOT = { has_war_with = SPD }
-				}
-				hidden_effect = { country_event = lar_spain.10 }
 			}
 		}
 	}
 
 	focus = {
 		id = SPR_all_must_bear_the_torch
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -8075,7 +9033,7 @@ allow_branch = {
 		x = 1
 		y = 1
 		relative_position_id = SPR_mujeres_libres
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER}
@@ -8137,6 +9095,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_the_threats_abound
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -8147,7 +9106,7 @@ allow_branch = {
 		x = -1
 		y = 1
 		relative_position_id = SPR_all_must_bear_the_torch
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -8158,6 +9117,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_portuguese_anarchism
+		cost = 5
 		available = {
 			any_controlled_state = {
 				is_fully_controlled_by = ROOT
@@ -8181,7 +9141,7 @@ allow_branch = {
 		x = -2
 		y = 1
 		relative_position_id = SPR_the_threats_abound
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -8211,6 +9171,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_regional_defense_council_of_iberia
+		cost = 5
 		available = {
 			owns_state = 180
 			owns_state = 181
@@ -8226,7 +9187,7 @@ allow_branch = {
 		x = 0
 		y = 1
 		relative_position_id = SPR_portuguese_anarchism
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -8247,6 +9208,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_a_new_way_of_warfare
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -8257,7 +9219,7 @@ allow_branch = {
 		x = 0
 		y = 1
 		relative_position_id = SPR_the_threats_abound
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
@@ -8279,6 +9241,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_communal_military_strategies
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -8289,7 +9252,7 @@ allow_branch = {
 		x = 0
 		y = 1
 		relative_position_id = SPR_a_new_way_of_warfare
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
@@ -8308,9 +9271,16 @@ allow_branch = {
 
 	focus = {
 		id = SPR_maintaining_the_fire
+		cost = 5
 		available = {
 		}
 		bypass = {
+			OR = {
+				AND = {
+					has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_war_support > 0.99
+				}
+			}
 		}
 		prerequisite = { focus = SPR_all_must_bear_the_torch }
 		
@@ -8318,7 +9288,7 @@ allow_branch = {
 		x = 1
 		y = 1
 		relative_position_id = SPR_all_must_bear_the_torch
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_WAR_SUPPORT}
@@ -8329,6 +9299,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_freedom_of_thought
+		cost = 5
 		available = {
 			num_of_factories > 50
 		}
@@ -8340,7 +9311,7 @@ allow_branch = {
 		x = 0
 		y = 1
 		relative_position_id = SPR_maintaining_the_fire
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
@@ -8351,6 +9322,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_torchbearers_of_tomorrow
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -8362,7 +9334,7 @@ allow_branch = {
 		x = 2
 		y = 1
 		relative_position_id = SPR_a_new_way_of_warfare
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
@@ -8376,11 +9348,57 @@ allow_branch = {
 	}
 
 	focus = {
-		id = SPR_the_inevitable_counterblow
+		id = SPR_factory_and_plant_committees
 		available = {
-			has_country_leader = {
-				name = "Anarchist Commune"
-				ruling_only = yes
+		}
+		bypass = {
+		}
+		prerequisite = { focus = SPR_regional_defense_council_of_iberia }
+		prerequisite = { focus = SPR_torchbearers_of_tomorrow }
+		
+		icon = GFX_focus_SOV_merge_plants
+		x = 0
+		y = 1
+		relative_position_id = SPR_regional_defense_council_of_iberia
+		cost = 10
+
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_INDUSTRY}
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			swap_ideas = {
+				remove_idea = SPR_torchbearers_of_tomorrow
+				add_idea = SPR_torchbearers_of_tomorrow_2
+			}
+		}
+	}
+
+	focus = {
+		id = SPR_the_inevitable_counterblow
+		cost = 5
+		available = {
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				has_country_leader = {
+					character = SPR_anarchist_commune
+					ruling_only = yes
+				}
+			}
+			else = {
+				has_country_leader = {
+					name = "Anarchist Commune"
+					ruling_only = yes
+				}
 			}
 		}
 		bypass = {
@@ -8392,22 +9410,41 @@ allow_branch = {
 		x = 2
 		y = 1
 		relative_position_id = SPR_regional_defense_council_of_iberia
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_POLITICAL}
 		completion_reward = {
-			custom_effect_tooltip = SPR_recovering_from_civil_war_focus_tt
-			add_ideas = SPR_the_inevitable_counterblow
-			add_country_leader_trait = anarchist_zeal
-			hidden_effect = {
-				news_event = { id = lar_news.22 hours = 6 }
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				custom_effect_tooltip = SPR_recovering_from_civil_war_focus_tt
+				add_ideas = SPR_the_inevitable_counterblow
+				if = { # Target the Commune directly so the trait cannot land on another ruling leader
+					limit = {
+						has_character = SPR_anarchist_commune
+					}
+					SPR_anarchist_commune = {
+						add_country_leader_trait = anarchist_zeal
+					}
+				}
+				hidden_effect = {
+					news_event = { id = lar_news.22 hours = 6 }
+				}
+			}
+			else = {
+				custom_effect_tooltip = SPR_recovering_from_civil_war_focus_tt
+				add_ideas = SPR_the_inevitable_counterblow
+				add_country_leader_trait = anarchist_zeal
+				hidden_effect = {
+					news_event = { id = lar_news.22 hours = 6 }
+				}
 			}
 		}
 	}
 
 	focus = {
 		id = SPR_improve_military_infrastructure
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -8418,7 +9455,7 @@ allow_branch = {
 		x = -2
 		y = 1
 		relative_position_id = SPR_the_inevitable_counterblow
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_INDUSTRY}
@@ -8492,6 +9529,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_fortify_the_pyrenees
+		cost = 5
 		available = {
 			has_full_control_of_state = 792
 			has_full_control_of_state = 172
@@ -8507,7 +9545,7 @@ allow_branch = {
 		x = 0
 		y = 1
 		relative_position_id = SPR_improve_military_infrastructure
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -8575,6 +9613,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_fortify_la_linea_de_la_concepcion
+		cost = 5
 		available = {
 			has_full_control_of_state = 169
 			has_full_control_of_state = 173
@@ -8587,7 +9626,7 @@ allow_branch = {
 		x = -1
 		y = 1
 		relative_position_id = SPR_fortify_the_pyrenees
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -8621,6 +9660,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_fortify_the_coastlines
+		cost = 5
 		available = {
 			NOT = {
 				any_state = {
@@ -8639,7 +9679,7 @@ allow_branch = {
 		x = 1
 		y = 1
 		relative_position_id = SPR_fortify_the_pyrenees
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -8711,6 +9751,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_militarize_the_industry
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -8721,7 +9762,7 @@ allow_branch = {
 		x = 0
 		y = 1
 		relative_position_id = SPR_the_inevitable_counterblow
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -8810,6 +9851,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_communal_autarky
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -8820,7 +9862,7 @@ allow_branch = {
 		x = 0
 		y = 1
 		relative_position_id = SPR_militarize_the_industry
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH}
@@ -8864,7 +9906,15 @@ allow_branch = {
 
 	focus = {
 		id = SPR_faith_in_the_cause
+		cost = 5
 		available = {
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				has_country_leader = {
+					character = SPR_anarchist_commune
+					ruling_only = yes
+				}
+			}
 		}
 		bypass = {
 		}
@@ -8874,17 +9924,32 @@ allow_branch = {
 		x = 0
 		y = 1
 		relative_position_id = SPR_torchbearers_of_tomorrow
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_WAR_SUPPORT}
 		completion_reward = {
-			add_war_support = 0.1
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				add_war_support = 0.1
+				if = { # Target the Commune directly so the trait cannot land on another ruling leader
+					limit = {
+						has_character = SPR_anarchist_commune
+					}
+					SPR_anarchist_commune = {
+						add_country_leader_trait = protector_of_the_people
+					}
+				}
+			}
+			else = {
+				add_war_support = 0.1
+			}
 		}
 	}
 
 	focus = {
 		id = SPR_militarize_the_people
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -8896,10 +9961,10 @@ allow_branch = {
 		x = 2
 		y = 1
 		relative_position_id = SPR_the_inevitable_counterblow
-		cost = 5
+		
 
 		available_if_capitulated = yes
-		search_filters = {FOCUS_FILTER_RESEARCH}
+		search_filters = {FOCUS_FILTER_RESEARCH FOCUS_FILTER_MANPOWER}
 		completion_reward = {
 			add_doctrine_cost_reduction = {
 				name = SPA_doctrinal_advancements
@@ -8915,7 +9980,32 @@ allow_branch = {
 	}
 
 	focus = {
+		id = SPR_to_do_that_which_is_right
+		available = {
+		}
+		bypass = {
+		}
+		prerequisite = { focus = SPR_militarize_the_people }
+		
+		icon = GFX_focus_ITA_corpo_volontari_della_liberta
+		x = 2
+		y = 1
+		relative_position_id = SPR_militarize_the_people
+		cost = 10
+
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_MANPOWER}
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = SPR_the_threats_abound_3
+				add_idea = SPR_the_threats_abound_4
+			}
+		}
+	}
+
+	focus = {
 		id = SPR_anarchism_knows_no_borders
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -8926,7 +10016,7 @@ allow_branch = {
 		x = 0
 		y = 1
 		relative_position_id = SPR_militarize_the_people
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_WAR_SUPPORT}
@@ -8937,6 +10027,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_plant_the_seeds_of_revolution
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -8947,7 +10038,7 @@ allow_branch = {
 		x = -1
 		y = 1
 		relative_position_id = SPR_anarchism_knows_no_borders
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -8969,6 +10060,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_global_defense_council
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -8979,7 +10071,7 @@ allow_branch = {
 		x = 1
 		y = 1
 		relative_position_id = SPR_anarchism_knows_no_borders
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -9124,6 +10216,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_arm_the_workers_militias
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -9138,7 +10231,7 @@ allow_branch = {
 		x = -1
 		y = 1
 		relative_position_id = SPR_the_anti_fascist_workers_revolution
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_WAR_SUPPORT}
@@ -9207,6 +10300,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_demand_ministerial_positions
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -9221,7 +10315,7 @@ allow_branch = {
 		x = 1
 		y = 1
 		relative_position_id = SPR_the_anti_fascist_workers_revolution
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_POLITICAL}
@@ -9264,6 +10358,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_subvert_the_stalinists
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -9274,7 +10369,7 @@ allow_branch = {
 		x = -1
 		y = 1
 		relative_position_id = SPR_hinder_nkvd_interference
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL}
@@ -9286,6 +10381,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_class_war
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -9296,7 +10392,7 @@ allow_branch = {
 		x = 0
 		y = 1
 		relative_position_id = SPR_subvert_the_stalinists
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_MANPOWER FOCUS_FILTER_INDUSTRY}
@@ -9307,6 +10403,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_secularize_the_new_state
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -9317,7 +10414,7 @@ allow_branch = {
 		x = 2
 		y = 1
 		relative_position_id = SPR_hinder_nkvd_interference
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_POLITICAL}
@@ -9333,6 +10430,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_appropriate_church_riches
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -9343,7 +10441,7 @@ allow_branch = {
 		x = 0
 		y = 1
 		relative_position_id = SPR_secularize_the_new_state
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_INDUSTRY}
@@ -9354,6 +10452,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_an_army_of_all_classes
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -9364,7 +10463,7 @@ allow_branch = {
 		x = 1
 		y = 2
 		relative_position_id = SPR_the_stalinist_doctrine
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_MANPOWER}
@@ -9495,6 +10594,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_united_under_socialism
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -9506,7 +10606,7 @@ allow_branch = {
 		x = 0
 		y = 1
 		relative_position_id = SPR_class_war
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_WAR_SUPPORT}
@@ -9528,6 +10628,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_wealth_redistribution
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -9538,7 +10639,7 @@ allow_branch = {
 		x = -1
 		y = 1
 		relative_position_id = SPR_united_under_socialism
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_INDUSTRY}
@@ -9549,6 +10650,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_collective_recovery_efforts
+		cost = 5
 		available = {
 			has_global_flag = scw_over
 		}
@@ -9560,7 +10662,7 @@ allow_branch = {
 		x = -2
 		y = 1
 		relative_position_id = SPR_wealth_redistribution
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_INDUSTRY}
@@ -9583,6 +10685,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_repair_and_expand_the_dockyards
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -9593,7 +10696,7 @@ allow_branch = {
 		x = 0
 		y = 1
 		relative_position_id = SPR_collective_recovery_efforts
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -9651,6 +10754,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_the_peoples_fleet
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -9661,7 +10765,7 @@ allow_branch = {
 		x = 0
 		y = 1
 		relative_position_id = SPR_repair_and_expand_the_dockyards
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
@@ -9696,6 +10800,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_land_redistribution
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -9706,7 +10811,7 @@ allow_branch = {
 		x = 1
 		y = 1
 		relative_position_id = SPR_united_under_socialism
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -9787,6 +10892,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_expand_the_means_of_production
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -9797,7 +10903,7 @@ allow_branch = {
 		x = 0
 		y = 1
 		relative_position_id = SPR_land_redistribution
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -9867,6 +10973,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_invite_socialist_intellectuals
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -9877,7 +10984,7 @@ allow_branch = {
 		x = 3
 		y = 1
 		relative_position_id = SPR_class_war
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
@@ -9889,6 +10996,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_solidify_government_control
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -9899,7 +11007,7 @@ allow_branch = {
 		x = 0
 		y = 1
 		relative_position_id = SPR_an_army_of_all_classes
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_STABILITY}
@@ -9924,6 +11032,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_reeducate_the_bourgeoisie
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -9935,7 +11044,7 @@ allow_branch = {
 		x = 2
 		y = 1
 		relative_position_id = SPR_invite_socialist_intellectuals
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY}
@@ -9951,6 +11060,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_the_spanish_red_army
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -9961,7 +11071,7 @@ allow_branch = {
 		x = 0
 		y = 1
 		relative_position_id = SPR_reeducate_the_bourgeoisie
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
@@ -10284,6 +11394,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_soviet_recovery_aid
+		cost = 5
 		available = {
 			NOT = { has_war_with = SOV }
 			SOV = { has_government = communism }
@@ -10298,7 +11409,7 @@ allow_branch = {
 		x = 1
 		y = 1
 		relative_position_id = SPR_soviet_industrial_aid
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -10358,6 +11469,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_all_must_do_their_part
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -10369,7 +11481,7 @@ allow_branch = {
 		x = 3
 		y = 1
 		relative_position_id = SPR_collective_recovery_efforts
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_INDUSTRY}
@@ -10429,6 +11541,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_the_red_tide
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -10439,7 +11552,7 @@ allow_branch = {
 		x = -1
 		y = 2
 		relative_position_id = SPR_all_must_do_their_part
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_MANPOWER}
@@ -10453,6 +11566,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_arm_the_tide
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -10463,7 +11577,7 @@ allow_branch = {
 		x = -1
 		y = 1
 		relative_position_id = SPR_the_red_tide
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
@@ -10485,6 +11599,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_against_fascism
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -10495,7 +11610,7 @@ allow_branch = {
 		x = 0
 		y = 2
 		relative_position_id = SPR_the_red_tide
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -10518,6 +11633,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_doctrinal_advancements
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -10529,7 +11645,7 @@ allow_branch = {
 		x = 1
 		y = 1
 		relative_position_id = SPR_the_red_tide
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
@@ -10551,6 +11667,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_lessons_from_the_civil_war
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -10561,7 +11678,7 @@ allow_branch = {
 		x = 0
 		y = 1
 		relative_position_id = SPR_all_must_do_their_part
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
@@ -10578,6 +11695,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_nationalize_the_industry
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -10588,7 +11706,7 @@ allow_branch = {
 		x = 2
 		y = 2
 		relative_position_id = SPR_land_redistribution
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -10667,6 +11785,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_beacon_of_socialism
+		cost = 5
 		available = {
 			num_of_factories > 50
 		}
@@ -10678,7 +11797,7 @@ allow_branch = {
 		x = -1
 		y = 1
 		relative_position_id = SPR_nationalize_the_industry
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
@@ -10689,6 +11808,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_increase_arms_production
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -10699,7 +11819,7 @@ allow_branch = {
 		x = 1
 		y = 1
 		relative_position_id = SPR_nationalize_the_industry
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -10771,6 +11891,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_exploit_spains_riches
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -10782,7 +11903,7 @@ allow_branch = {
 		x = 1
 		y = 1
 		relative_position_id = SPR_beacon_of_socialism
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {}
@@ -10828,6 +11949,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_unify_the_london_bureau
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -10839,7 +11961,7 @@ allow_branch = {
 		x = 1
 		y = 1
 		relative_position_id = SPR_lessons_from_the_civil_war
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -10875,6 +11997,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_against_trotskyism_and_stalinism
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -10885,57 +12008,105 @@ allow_branch = {
 		x = 0
 		y = 2
 		relative_position_id = SPR_unify_the_london_bureau
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
 		completion_reward = {
 			if = {
-				limit = {
-					MEX = {
-						has_country_leader = {
-							character = SOV_lev_trotsky
-							ruling_only = yes
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				if = {
+					limit = {
+						MEX = {
+							has_country_leader = {
+								character = SOV_lev_trotsky
+								ruling_only = yes
+							}
 						}
 					}
-				}
-				create_wargoal = {
-					type = puppet_wargoal_focus
-					target = MEX
-					expire = 0
-				}
-			}
-			if = {
-				limit = {
-					any_country = {
-						original_tag = SOV
-						has_government = communism
-						NOT = { has_completed_focus = SOV_the_right_opposition }
+					create_wargoal = {
+						type = puppet_wargoal_focus
+						target = MEX
+						expire = 0
 					}
 				}
-				hidden_effect = {
-					every_other_country = {
-						limit = {
+				if = {
+					limit = {
+						any_country_with_original_tag = {
+							exists = yes
+							original_tag_to_check = SOV
+							has_government = communism
+							NOT = { has_completed_focus = SOV_the_right_opposition }
+						}
+					}
+					hidden_effect = {
+						every_other_country = {
+							limit = {
+								original_tag = SOV
+								has_government = communism
+								NOT = { has_completed_focus = SOV_the_right_opposition }
+							}
+							ROOT = {
+								create_wargoal = {
+									type = puppet_wargoal_focus
+									target = PREV
+									expire = 0
+								}
+							}
+						}
+					}
+					custom_effect_tooltip = SPR_against_trotskyism_and_stalinism_tt
+				}
+			}
+			else = {
+				if = {
+					limit = {
+						MEX = {
+							has_country_leader = {
+								character = SOV_lev_trotsky
+								ruling_only = yes
+							}
+						}
+					}
+					create_wargoal = {
+						type = puppet_wargoal_focus
+						target = MEX
+						expire = 0
+					}
+				}
+				if = {
+					limit = {
+						any_country = {
 							original_tag = SOV
 							has_government = communism
 							NOT = { has_completed_focus = SOV_the_right_opposition }
 						}
-						ROOT = {
-							create_wargoal = {
-								type = puppet_wargoal_focus
-								target = PREV
-								expire = 0
+					}
+					hidden_effect = {
+						every_other_country = {
+							limit = {
+								original_tag = SOV
+								has_government = communism
+								NOT = { has_completed_focus = SOV_the_right_opposition }
+							}
+							ROOT = {
+								create_wargoal = {
+									type = puppet_wargoal_focus
+									target = PREV
+									expire = 0
+								}
 							}
 						}
 					}
+					custom_effect_tooltip = SPR_against_trotskyism_and_stalinism_tt
 				}
-				custom_effect_tooltip = SPR_against_trotskyism_and_stalinism_tt
 			}
 		}
 	}
 
 	focus = {
 		id = SPR_red_bulwark_in_the_west
+		cost = 5
 		available = {
 			is_in_faction_with = SOV
 			SOV = { has_government = communism }
@@ -10961,7 +12132,7 @@ allow_branch = {
 		x = 1
 		y = 1
 		relative_position_id = SPR_the_spanish_red_army
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -11070,6 +12241,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_appeal_for_increased_autonomy
+		cost = 5
 		available = {
 			is_in_faction_with = SOV
 			is_subject_of = SOV
@@ -11084,7 +12256,7 @@ allow_branch = {
 		x = 0
 		y = 1
 		relative_position_id = SPR_red_bulwark_in_the_west
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -11095,6 +12267,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_modernize_the_armed_forces
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -11106,7 +12279,7 @@ allow_branch = {
 		x = 1
 		y = 1
 		relative_position_id = SPR_increase_arms_production
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
@@ -11140,6 +12313,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_a_red_iberia
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -11151,7 +12325,7 @@ allow_branch = {
 		x = 2
 		y = 1
 		relative_position_id = SPR_unify_the_london_bureau
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -11175,10 +12349,22 @@ allow_branch = {
 
 	focus = {
 		id = SPR_support_french_communists
+		cost = 5
 		available = {
 			is_subject = no
 		}
 		bypass = {
+			OR = {
+				AND = {
+					has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					FRA = {
+						OR = {
+							exists = no
+							is_ally_with = ROOT
+						}
+					}
+				}
+			}
 		}
 		prerequisite = { focus = SPR_modernize_the_armed_forces }
 
@@ -11186,7 +12372,9 @@ allow_branch = {
 		x = 0
 		y = 1
 		relative_position_id = SPR_modernize_the_armed_forces
-		cost = 5
+		
+
+		will_lead_to_war_with = FRA
 
 		available_if_capitulated = yes
 
@@ -11221,6 +12409,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_avenge_foreign_interference
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -11231,7 +12420,7 @@ allow_branch = {
 		x = 1
 		y = 1
 		relative_position_id = SPR_a_red_iberia
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -11254,6 +12443,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_provide_for_the_people
+		cost = 5
 		available = {
 			is_in_faction_with = SOV
 			SOV = { has_government = communism }
@@ -11266,7 +12456,7 @@ allow_branch = {
 		x = 0
 		y = 1
 		relative_position_id = SPR_soviet_recovery_aid
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY}
@@ -11277,6 +12467,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_collectivize_industry
+		cost = 5
 		available = {
 			is_in_faction_with = SOV
 			SOV = { has_government = communism }
@@ -11289,7 +12480,7 @@ allow_branch = {
 		x = -1
 		y = 1
 		relative_position_id = SPR_provide_for_the_people
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -11344,6 +12535,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_connect_the_country
+		cost = 5
 		available = {
 			is_in_faction_with = SOV
 			SOV = { has_government = communism }
@@ -11356,7 +12548,7 @@ allow_branch = {
 		x = 1
 		y = 1
 		relative_position_id = SPR_provide_for_the_people
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -11456,6 +12648,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_transplant_soviet_industry
+		cost = 5
 		available = {
 			is_in_faction_with = SOV
 			SOV = { has_government = communism }
@@ -11469,7 +12662,7 @@ allow_branch = {
 		x = 1
 		y = 1
 		relative_position_id = SPR_collectivize_industry
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -11524,6 +12717,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_the_five_year_plan
+		cost = 5
 		available = {
 			is_in_faction_with = SOV
 			SOV = { has_government = communism }
@@ -11536,7 +12730,7 @@ allow_branch = {
 		x = 0
 		y = 1
 		relative_position_id = SPR_transplant_soviet_industry
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_INDUSTRY}
@@ -11583,6 +12777,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_slipway_enlargement
+		cost = 5
 		available = {
 			is_in_faction_with = SOV
 			SOV = { has_government = communism }
@@ -11596,7 +12791,7 @@ allow_branch = {
 		x = -1
 		y = 1
 		relative_position_id = SPR_collectivize_industry
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -11669,6 +12864,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_a_red_fleet
+		cost = 5
 		available = {
 			is_in_faction_with = SOV
 			SOV = { has_government = communism }
@@ -11681,7 +12877,7 @@ allow_branch = {
 		x = 0
 		y = 1
 		relative_position_id = SPR_slipway_enlargement
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
@@ -11745,6 +12941,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_new_leadership
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -11756,7 +12953,7 @@ allow_branch = {
 		x = -1
 		y = 1
 		relative_position_id = SPR_maintain_the_second_republic
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_STABILITY}
@@ -11769,6 +12966,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_the_future_of_the_republic
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -11780,7 +12978,7 @@ allow_branch = {
 		x = 0
 		y = 1
 		relative_position_id = SPR_new_leadership
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_POLITICAL}
@@ -11791,6 +12989,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_petition_for_french_aid
+		cost = 5
 		available = {
 			NOT = { has_war_with = FRA }
 			NOT = { has_global_flag = scw_over }
@@ -11809,7 +13008,7 @@ allow_branch = {
 		x = 0
 		y = 1
 		relative_position_id = SPR_the_future_of_the_republic
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_WAR_SUPPORT}
@@ -11829,6 +13028,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_ensure_loyalty
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -11840,7 +13040,7 @@ allow_branch = {
 		x = 1
 		y = 1
 		relative_position_id = SPR_maintain_the_second_republic
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_STABILITY}
@@ -11944,6 +13144,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_the_popular_army
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -11955,7 +13156,7 @@ allow_branch = {
 		x = 1
 		y = 1
 		relative_position_id = SPR_ensure_loyalty
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -12002,6 +13203,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_no_pasaran
+		cost = 5
 		available = {
 			SPR_scw_in_progress = yes
 		}
@@ -12014,7 +13216,7 @@ allow_branch = {
 		x = 1
 		y = 1
 		relative_position_id = SPR_the_popular_army
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -12083,6 +13285,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_a_frontline_suited_for_intellectuals
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -12093,7 +13296,7 @@ allow_branch = {
 		x = 0
 		y = 1
 		relative_position_id = SPR_no_pasaran
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
@@ -12105,6 +13308,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_strengthen_the_anti_fascist_coalition
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -12117,7 +13321,7 @@ allow_branch = {
 		x = 4
 		y = 1
 		relative_position_id = SPR_crush_the_revolution
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_STABILITY FOCUS_FILTER_WAR_SUPPORT}
@@ -12129,6 +13333,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_oppose_the_communists
+		cost = 5
 		available = {
 			has_country_leader = {
 				character = SPR_manuel_azana
@@ -12144,7 +13349,7 @@ allow_branch = {
 		x = -1
 		y = 1
 		relative_position_id = SPR_strengthen_the_anti_fascist_coalition
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY}
@@ -12162,6 +13367,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_fortify_the_central_government
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -12172,7 +13378,7 @@ allow_branch = {
 		x = 0
 		y = 1
 		relative_position_id = SPR_oppose_the_communists
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL}
@@ -12184,6 +13390,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_secure_democratic_principles
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -12194,7 +13401,7 @@ allow_branch = {
 		x = -1
 		y = 1
 		relative_position_id = SPR_fortify_the_central_government
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -12211,6 +13418,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_subvert_soviet_control
+		cost = 5
 		available = {
 			has_global_flag = scw_over
 		}
@@ -12223,7 +13431,7 @@ allow_branch = {
 		x = 1
 		y = 1
 		relative_position_id = SPR_secure_democratic_principles
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_POLITICAL}
@@ -12242,6 +13450,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_war_of_independence
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -12253,7 +13462,7 @@ allow_branch = {
 		x = 0
 		y = 1
 		relative_position_id = SPR_subvert_soviet_control
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_POLITICAL}
@@ -12288,6 +13497,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_those_who_would_not_help_us
+		cost = 5
 		available = {
 			NOT = { is_subject_of = SOU }
 		}
@@ -12300,7 +13510,7 @@ allow_branch = {
 		x = -1
 		y = 1
 		relative_position_id = SPR_war_of_independence
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -12363,68 +13573,138 @@ allow_branch = {
 
 		completion_reward = {
 			if = {
-				limit = {
-					ENG = {
-						has_government = democratic
-						is_faction_leader = yes
-						NOT = { has_war_with = ROOT }
-					}
-				}
-				ENG = {
-					country_event = generic.2
-				}
-			}
-			else_if = {
-				limit = {
-					USA = {
-						has_government = democratic
-						is_faction_leader = yes
-						NOT = { has_war_with = ROOT }
-					}
-				}
-				USA = {
-					country_event = generic.2
-				}
-			}
-			else_if = {
-				limit = {
-					FRA = {
-						has_government = democratic
-						is_faction_leader = yes
-						NOT = { has_war_with = ROOT }
-					}
-				}
-				FRA = {
-					country_event = generic.2
-				}
-			}
-			else_if = {
-				limit = {
-					any_country = {
-						has_government = democratic
-						is_faction_leader = yes
-						NOT = { has_war_with = ROOT }
-						is_major = yes
-					}
-				}
-				random_country = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				if = {
 					limit = {
-						has_government = democratic
-						is_faction_leader = yes
-						NOT = { has_war_with = ROOT }
-						is_major = yes
+						ENG = {
+							has_government = democratic
+							is_faction_leader = yes
+							NOT = { has_war_with = ROOT }
+						}
 					}
-					country_event = generic.2
+					ENG = {
+						country_event = generic.2
+					}
+				}
+				else_if = {
+					limit = {
+						USA = {
+							has_government = democratic
+							is_faction_leader = yes
+							NOT = { has_war_with = ROOT }
+						}
+					}
+					USA = {
+						country_event = generic.2
+					}
+				}
+				else_if = {
+					limit = {
+						FRA = {
+							has_government = democratic
+							is_faction_leader = yes
+							NOT = { has_war_with = ROOT }
+						}
+					}
+					FRA = {
+						country_event = generic.2
+					}
+				}
+				else_if = {
+					limit = {
+						any_collection_element = {
+							collection = game:all_majors
+							has_government = democratic
+							is_faction_leader = yes
+							NOT = { has_war_with = ROOT }
+						}
+					}
+					random_country = {
+						limit = {
+							has_government = democratic
+							is_faction_leader = yes
+							NOT = { has_war_with = ROOT }
+							is_major = yes
+						}
+						country_event = generic.2
+					}
+				}
+				else = {
+					random_country = {
+						limit = {
+							has_government = democratic
+							is_faction_leader = yes
+							NOT = { has_war_with = ROOT }
+						}
+						country_event = generic.2
+					}
 				}
 			}
 			else = {
-				random_country = {
+				if = {
 					limit = {
-						has_government = democratic
-						is_faction_leader = yes
-						NOT = { has_war_with = ROOT }
+						ENG = {
+							has_government = democratic
+							is_faction_leader = yes
+							NOT = { has_war_with = ROOT }
+						}
 					}
-					country_event = generic.2
+					ENG = {
+						country_event = generic.2
+					}
+				}
+				else_if = {
+					limit = {
+						USA = {
+							has_government = democratic
+							is_faction_leader = yes
+							NOT = { has_war_with = ROOT }
+						}
+					}
+					USA = {
+						country_event = generic.2
+					}
+				}
+				else_if = {
+					limit = {
+						FRA = {
+							has_government = democratic
+							is_faction_leader = yes
+							NOT = { has_war_with = ROOT }
+						}
+					}
+					FRA = {
+						country_event = generic.2
+					}
+				}
+				else_if = {
+					limit = {
+						any_country = {
+							has_government = democratic
+							is_faction_leader = yes
+							NOT = { has_war_with = ROOT }
+							is_major = yes
+						}
+					}
+					random_country = {
+						limit = {
+							has_government = democratic
+							is_faction_leader = yes
+							NOT = { has_war_with = ROOT }
+							is_major = yes
+						}
+						country_event = generic.2
+					}
+				}
+				else = {
+					random_country = {
+						limit = {
+							has_government = democratic
+							is_faction_leader = yes
+							NOT = { has_war_with = ROOT }
+						}
+						country_event = generic.2
+					}
 				}
 			}
 		}
@@ -12432,6 +13712,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_enemies_of_our_enemy
+		cost = 5
 		available = {
 			NOT = {
 				has_war_with = GER
@@ -12448,7 +13729,7 @@ allow_branch = {
 		x = 1
 		y = 1
 		relative_position_id = SPR_war_of_independence
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -12513,6 +13794,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_foreign_industrial_aid
+		cost = 5
 		available = {
 			OR = {
 				ENG = {
@@ -12542,7 +13824,7 @@ allow_branch = {
 		x = 1
 		y = 1
 		relative_position_id = SPR_those_who_would_not_help_us
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -12641,6 +13923,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_stabilize_the_nation
+		cost = 5
 		available = {
 			has_global_flag = scw_over
 		}
@@ -12652,7 +13935,7 @@ allow_branch = {
 		x = 1
 		y = 1
 		relative_position_id = SPR_fortify_the_central_government
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_STABILITY}
@@ -12664,6 +13947,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_end_fascism_at_all_costs
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -12675,7 +13959,7 @@ allow_branch = {
 		x = 1
 		y = 1
 		relative_position_id = SPR_strengthen_the_anti_fascist_coalition
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_POLITICAL}
@@ -12689,6 +13973,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_communists_in_the_government
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -12699,7 +13984,7 @@ allow_branch = {
 		x = 0
 		y = 1
 		relative_position_id = SPR_end_fascism_at_all_costs
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -12737,6 +14022,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_restore_higher_education
+		cost = 5
 		available = {
 			num_of_factories > 50
 			has_global_flag = scw_over
@@ -12749,7 +14035,7 @@ allow_branch = {
 		x = 3
 		y = 1
 		relative_position_id = SPR_fortify_the_central_government
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
@@ -12761,6 +14047,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_engineering_advances
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -12771,7 +14058,7 @@ allow_branch = {
 		x = 1
 		y = 1
 		relative_position_id = SPR_stabilize_the_nation
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH}
@@ -12835,6 +14122,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_rebuild_the_nation
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -12845,7 +14133,7 @@ allow_branch = {
 		x = 0
 		y = 1
 		relative_position_id = SPR_engineering_advances
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -12900,6 +14188,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_reprofessionalize_the_military
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -12910,7 +14199,7 @@ allow_branch = {
 		x = 3
 		y = 1
 		relative_position_id = SPR_strengthen_the_anti_fascist_coalition
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_MANPOWER}
@@ -12921,6 +14210,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_experiences_from_the_civil_war
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -12931,7 +14221,7 @@ allow_branch = {
 		x = 0
 		y = 1
 		relative_position_id = SPR_reprofessionalize_the_military
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
@@ -12949,6 +14239,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_a_new_military_academy
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -12960,7 +14251,7 @@ allow_branch = {
 		x = 0
 		y = 2
 		relative_position_id = SPR_experiences_from_the_civil_war
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -12975,6 +14266,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_revive_the_republican_navy
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -12985,7 +14277,7 @@ allow_branch = {
 		x = 5
 		y = 1
 		relative_position_id = SPR_strengthen_the_anti_fascist_coalition
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -13061,6 +14353,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_navy_modernization
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -13071,7 +14364,7 @@ allow_branch = {
 		x = 0
 		y = 1
 		relative_position_id = SPR_revive_the_republican_navy
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
@@ -13095,6 +14388,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_expand_the_naval_academy
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -13106,7 +14400,7 @@ allow_branch = {
 		x = 0
 		y = 2
 		relative_position_id = SPR_navy_modernization
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
@@ -13124,6 +14418,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_prepare_for_the_next_war
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -13135,7 +14430,7 @@ allow_branch = {
 		x = 1
 		y = 1
 		relative_position_id = SPR_a_new_military_academy
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -13183,6 +14478,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_wartime_industry
+		cost = 5
 		available = {
 			has_war = yes
 		}
@@ -13194,7 +14490,7 @@ allow_branch = {
 		x = 2
 		y = 1
 		relative_position_id = SPR_prepare_for_the_next_war
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -13283,6 +14579,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_fuel_for_the_war_machine
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -13293,7 +14590,7 @@ allow_branch = {
 		x = 0
 		y = 1
 		relative_position_id = SPR_wartime_industry
-		cost = 5
+		
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
@@ -13310,6 +14607,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_join_the_global_fight_against_fascism
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -13321,7 +14619,7 @@ allow_branch = {
 		x = 0
 		y = 1
 		relative_position_id = SPR_prepare_for_the_next_war
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -13345,6 +14643,7 @@ allow_branch = {
 
 	focus = {
 		id = SPR_the_anti_fascist_crusade
+		cost = 5
 		available = {
 		}
 		bypass = {
@@ -13355,7 +14654,7 @@ allow_branch = {
 		x = 0
 		y = 1
 		relative_position_id = SPR_join_the_global_fight_against_fascism
-		cost = 5
+		
 
 		available_if_capitulated = yes
 
@@ -13364,4 +14663,45 @@ allow_branch = {
 		}
 	}
 
+
+	#### Modification Carliste ####
+	focus = {
+		id = SPA_prosperity_and_glory
+		icon = GFX_focus_FRA_prosperity_and_glory
+		x = 0
+		y = 1
+		relative_position_id = SPA_retake_the_spanish_netherlands
+		cost = 10
+
+		prerequisite = { focus = SPA_retake_the_spanish_netherlands }
+
+		available = {
+		}
+		bypass = {
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			# Modification Carliste : cores sur la France et le Benelux
+			every_state = {
+				limit = {
+					OR = {
+						is_core_of = FRA
+						is_core_of = BEL
+						is_core_of = HOL
+						is_core_of = LUX
+					}
+					NOT = { is_core_of = ROOT }
+				}
+				add_core_of = ROOT
+			}
+			# Le pays devient le Royaume Franco-Espagnol (nom et drapeau)
+			set_cosmetic_tag = FRANCO_SPAIN
+		}
+	}
 }

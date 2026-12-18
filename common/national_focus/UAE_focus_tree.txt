@@ -1,0 +1,1649 @@
+focus_tree = {
+	id = UAE_focus_tree
+
+	country = {
+		# Arbre charge par la regle de jeu (zzz_Hearts-of-Mod_new_focus_on_actions.txt)
+		factor = 0
+	}
+
+	default = no
+	reset_on_civilwar = no
+
+	initial_show_position = {
+		focus = UAE_proteger_democratie
+	}
+
+	focus = {
+		id = UAE_proteger_democratie
+		icon = GFX_goal_support_democracy
+		x = 41
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			add_stability = 0.05
+			add_timed_idea = {
+				idea = UAE_fragile_democratie_idee
+				days = 365
+			}
+		}
+	}
+
+	focus = {
+		id = UAE_soutien_emirs
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = UAE_proteger_democratie }
+		x = 39
+		y = 2
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			add_ideas = UAE_democratie_limitee_idee
+			add_popularity = {
+				ideology = democratic
+				popularity = 0.05
+			}
+		}
+	}
+
+	focus = {
+		id = UAE_nouvelles_institutions
+		icon = GFX_goal_generic_construct_infrastructure
+		prerequisite = { focus = UAE_proteger_democratie }
+		x = 41
+		y = 2
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			add_ideas = UAE_democratie_construction_idee
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = UAE_ecarter_affaires
+		icon = GFX_goal_generic_neutrality_focus
+		prerequisite = { focus = UAE_proteger_democratie }
+		x = 43
+		y = 2
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			add_stability = 0.05
+			add_war_support = -0.1
+		}
+	}
+
+	focus = {
+		id = UAE_promettre_elections
+		icon = GFX_goal_generic_political_pressure
+		prerequisite = { focus = UAE_soutien_emirs focus = UAE_nouvelles_institutions focus = UAE_ecarter_affaires }
+		available = {
+			OR = {
+				hidden_trigger = { is_ai = yes }
+				AND = {
+					democratic > 0.70
+					has_stability > 0.75
+				}
+			}
+		}
+		x = 41
+		y = 4
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = UAE_elections_tt
+			country_event = {
+				id = MCUAE.1
+				days = 5
+			}
+		}
+	}
+
+	focus = {
+		id = UAE_kha_institut
+		icon = GFX_goal_generic_army_doctrines
+		prerequisite = { focus = UAE_promettre_elections }
+		available = {
+			OR = {
+				hidden_trigger = { is_ai = yes }
+				has_country_leader = { character = UAE_khalifa }
+			}
+		}
+		x = 30
+		y = 6
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			658 = {
+				add_building_construction = {
+					type = land_facility
+					level = 1
+					province = 7960
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = UAE_kha_universites
+		icon = GFX_goal_generic_scientific_exchange
+		prerequisite = { focus = UAE_promettre_elections }
+		available = {
+			OR = {
+				hidden_trigger = { is_ai = yes }
+				has_country_leader = { character = UAE_khalifa }
+			}
+		}
+		x = 32
+		y = 6
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			add_ideas = UAE_universite_idee
+		}
+	}
+
+	focus = {
+		id = UAE_kha_reseau
+		icon = GFX_goal_generic_construct_infrastructure
+		prerequisite = { focus = UAE_promettre_elections }
+		available = {
+			OR = {
+				hidden_trigger = { is_ai = yes }
+				has_country_leader = { character = UAE_khalifa }
+			}
+		}
+		x = 34
+		y = 6
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			add_ideas = UAE_reseau_electrique_idee
+		}
+	}
+
+	focus = {
+		id = UAE_kha_academie
+		icon = GFX_goal_generic_scientific_exchange
+		prerequisite = { focus = UAE_kha_institut }
+		prerequisite = { focus = UAE_kha_universites }
+		prerequisite = { focus = UAE_kha_reseau }
+		available = {
+			OR = {
+				hidden_trigger = { is_ai = yes }
+				has_country_leader = { character = UAE_khalifa }
+			}
+		}
+		x = 32
+		y = 8
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
+
+	focus = {
+		id = UAE_gua_investisseurs
+		icon = GFX_goal_generic_improve_relations
+		prerequisite = { focus = UAE_promettre_elections }
+		available = {
+			OR = {
+				hidden_trigger = { is_ai = yes }
+				has_country_leader = { character = UAE_guardiola }
+			}
+		}
+		x = 39
+		y = 6
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			add_ideas = UAE_investisseurs_idee
+		}
+	}
+
+	focus = {
+		id = UAE_gua_villes
+		icon = GFX_goal_generic_production
+		prerequisite = { focus = UAE_promettre_elections }
+		available = {
+			OR = {
+				hidden_trigger = { is_ai = yes }
+				has_country_leader = { character = UAE_guardiola }
+			}
+		}
+		x = 41
+		y = 6
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			658 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = UAE_gua_petrole
+		icon = GFX_goal_generic_oil_refinery
+		prerequisite = { focus = UAE_promettre_elections }
+		available = {
+			OR = {
+				hidden_trigger = { is_ai = yes }
+				has_country_leader = { character = UAE_guardiola }
+			}
+		}
+		x = 43
+		y = 6
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			add_resource = {
+				type = oil
+				amount = 8
+				state = 658
+			}
+		}
+	}
+
+	focus = {
+		id = UAE_gua_club
+		icon = GFX_goal_generic_military_deal
+		prerequisite = { focus = UAE_gua_investisseurs }
+		prerequisite = { focus = UAE_gua_villes }
+		prerequisite = { focus = UAE_gua_petrole }
+		available = {
+			OR = {
+				hidden_trigger = { is_ai = yes }
+				has_country_leader = { character = UAE_guardiola }
+			}
+		}
+		x = 41
+		y = 8
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			add_offsite_building = {
+				type = industrial_complex
+				level = 3
+			}
+			custom_effect_tooltip = UAE_city_tt
+			country_event = {
+				id = MCUAE.2
+				days = 10
+			}
+		}
+	}
+
+	focus = {
+		id = UAE_ham_allies
+		icon = GFX_goal_generic_military_sphere
+		prerequisite = { focus = UAE_promettre_elections }
+		available = {
+			OR = {
+				hidden_trigger = { is_ai = yes }
+				has_country_leader = { character = UAE_hamdan }
+			}
+		}
+		x = 46
+		y = 6
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = UAE_ham_allies_tt
+			if = {
+				limit = {
+					country_exists = ENG
+					ENG = { is_faction_leader = yes }
+				}
+				ENG = { add_to_faction = ROOT }
+			}
+		}
+	}
+
+	focus = {
+		id = UAE_ham_corrompus
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = UAE_promettre_elections }
+		available = {
+			OR = {
+				hidden_trigger = { is_ai = yes }
+				has_country_leader = { character = UAE_hamdan }
+			}
+		}
+		x = 48
+		y = 6
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			remove_ideas = UAE_democratie_limitee_idee
+		}
+	}
+
+	focus = {
+		id = UAE_ham_monde
+		icon = GFX_goal_generic_improve_relations
+		prerequisite = { focus = UAE_promettre_elections }
+		available = {
+			OR = {
+				hidden_trigger = { is_ai = yes }
+				has_country_leader = { character = UAE_hamdan }
+			}
+		}
+		bypass = {
+			has_idea = free_trade
+			has_country_leader = { character = UAE_hamdan }
+			has_completed_focus = UAE_promettre_elections
+		}
+		x = 50
+		y = 6
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			add_ideas = free_trade
+		}
+	}
+
+	focus = {
+		id = UAE_ham_dubai
+		icon = GFX_goal_generic_construct_infrastructure
+		prerequisite = { focus = UAE_ham_allies }
+		prerequisite = { focus = UAE_ham_corrompus }
+		prerequisite = { focus = UAE_ham_monde }
+		available = {
+			OR = {
+				hidden_trigger = { is_ai = yes }
+				has_country_leader = { character = UAE_hamdan }
+			}
+		}
+		x = 48
+		y = 8
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			658 = {
+				add_extra_state_shared_building_slots = 6
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = dockyard
+					level = 2
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			add_equipment_to_stockpile = {
+				type = convoy_1
+				amount = 150
+			}
+		}
+	}
+
+	focus = {
+		id = UAE_unite_politique
+		icon = GFX_goal_support_democracy
+		prerequisite = { focus = UAE_kha_academie }
+		prerequisite = { focus = UAE_gua_club }
+		prerequisite = { focus = UAE_ham_dubai }
+		x = 41
+		y = 10
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			remove_ideas = UAE_democratie_construction_idee
+			add_ideas = UAE_democratie_solide_idee
+		}
+	}
+
+	focus = {
+		id = UAE_kha_tourisme
+		icon = GFX_goal_generic_improve_relations
+		prerequisite = { focus = UAE_unite_politique }
+		x = 37
+		y = 12
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			658 = {
+				add_manpower = 350000
+			}
+		}
+	}
+
+	focus = {
+		id = UAE_kha_science
+		icon = GFX_goal_generic_scientific_exchange
+		prerequisite = { focus = UAE_unite_politique }
+		x = 39
+		y = 12
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
+
+	focus = {
+		id = UAE_gua_amerique
+		icon = GFX_goal_generic_military_sphere
+		prerequisite = { focus = UAE_unite_politique }
+		x = 41
+		y = 12
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			set_country_flag = UAE_mio_usa_flag
+			custom_effect_tooltip = UAE_mio_usa_tt
+		}
+	}
+
+	focus = {
+		id = UAE_gua_profusion
+		icon = GFX_goal_generic_oil_refinery
+		prerequisite = { focus = UAE_unite_politique }
+		x = 43
+		y = 12
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			add_resource = {
+				type = oil
+				amount = 48
+				state = 658
+			}
+		}
+	}
+
+	focus = {
+		id = UAE_gua_ormuz
+		icon = GFX_goal_generic_political_pressure
+		prerequisite = { focus = UAE_unite_politique }
+		x = 45
+		y = 12
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			if = {
+				limit = { country_exists = YEM }
+				diplomatic_relation = {
+					country = YEM
+					relation = non_aggression_pact
+					active = yes
+				}
+			}
+			1013 = {
+				transfer_state_to = ROOT
+				add_core_of = ROOT
+			}
+		}
+	}
+
+	focus = {
+		id = UAE_redefinir_cartes
+		icon = GFX_goal_generic_territory_or_war
+		prerequisite = { focus = UAE_kha_tourisme }
+		prerequisite = { focus = UAE_kha_science }
+		prerequisite = { focus = UAE_gua_amerique }
+		prerequisite = { focus = UAE_gua_profusion }
+		prerequisite = { focus = UAE_gua_ormuz }
+		x = 41
+		y = 14
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			656 = {
+				transfer_state_to = ROOT
+				add_core_of = ROOT
+			}
+			1014 = {
+				transfer_state_to = ROOT
+				add_core_of = ROOT
+			}
+			country_event = {
+				id = MCUAE.20
+				days = 10
+			}
+			country_event = {
+				id = MCUAE.21
+				days = 25
+			}
+			hidden_effect = {
+				656 = {
+					add_extra_state_shared_building_slots = 10
+				}
+				1014 = {
+					add_extra_state_shared_building_slots = 10
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = UAE_respect_engagements
+		icon = GFX_goal_generic_military_deal
+		prerequisite = { focus = UAE_redefinir_cartes }
+		available = {
+			OR = {
+				hidden_trigger = { is_ai = yes }
+				custom_trigger_tooltip = {
+					tooltip = UAE_respect_tt
+					check_variable = { UAE_exigences_faites > 4 }
+				}
+			}
+		}
+		x = 41
+		y = 16
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			if = {
+				limit = {
+					country_exists = OMA
+				}
+				puppet = OMA
+			}
+			906 = {
+				transfer_state_to = ROOT
+				add_core_of = ROOT
+			}
+			country_event = {
+				id = MCUAE.27
+				days = 10
+			}
+			hidden_effect = {
+				QAT = {
+					add_offsite_building = {
+						type = industrial_complex
+						level = 10
+					}
+					add_offsite_building = {
+						type = arms_factory
+						level = 10
+					}
+					add_equipment_to_stockpile = {
+						type = convoy_1
+						amount = 150
+					}
+					add_research_slot = 1
+					add_manpower = 300000
+					765 = {
+						add_resource = {
+							type = steel
+							amount = 25
+							state = 765
+						}
+						add_resource = {
+							type = oil
+							amount = 105
+							state = 765
+						}
+					}
+				}
+				906 = {
+					add_extra_state_shared_building_slots = 10
+				}
+				294 = {
+					add_extra_state_shared_building_slots = 6
+					add_building_construction = {
+						type = industrial_complex
+						level = 3
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 3
+						instant_build = yes
+					}
+				}
+				1016 = {
+					add_extra_state_shared_building_slots = 4
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = UAE_mercenaires
+		icon = GFX_goal_generic_military_sphere
+		prerequisite = { focus = UAE_respect_engagements }
+		x = 41
+		y = 18
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			add_ideas = UAE_mercenaires_idee
+		}
+	}
+
+	focus = {
+		id = UAE_implication_peuple
+		icon = GFX_goal_generic_production
+		prerequisite = { focus = UAE_mercenaires }
+		x = 41
+		y = 20
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			add_ideas = UAE_implication_idee
+		}
+	}
+
+	focus = {
+		id = UAE_ind_territoire
+		icon = GFX_goal_generic_construction
+		x = 20
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 100
+		}
+
+		completion_reward = {
+			658 = {
+				add_extra_state_shared_building_slots = 4
+			}
+		}
+	}
+
+	focus = {
+		id = UAE_ind_industrialisation
+		icon = GFX_goal_generic_production
+		x = 24
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 100
+		}
+
+		completion_reward = {
+			658 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = UAE_ind_progres
+		icon = GFX_goal_generic_scientific_exchange
+		prerequisite = { focus = UAE_ind_territoire focus = UAE_ind_industrialisation }
+		x = 22
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 100
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = UAE_bonus_industrie
+				bonus = 1.0
+				uses = 1
+				category = industry
+			}
+		}
+	}
+
+	focus = {
+		id = UAE_ind_fer
+		icon = GFX_goal_generic_production
+		prerequisite = { focus = UAE_ind_progres }
+		x = 19
+		y = 2
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 100
+		}
+
+		completion_reward = {
+			add_resource = {
+				type = steel
+				amount = 8
+				state = 658
+			}
+		}
+	}
+
+	focus = {
+		id = UAE_ind_territoire2
+		icon = GFX_goal_generic_construction
+		prerequisite = { focus = UAE_ind_progres }
+		x = 22
+		y = 2
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 100
+		}
+
+		completion_reward = {
+			658 = {
+				add_extra_state_shared_building_slots = 3
+			}
+		}
+	}
+
+	focus = {
+		id = UAE_ind_extraction
+		icon = GFX_goal_generic_scientific_exchange
+		prerequisite = { focus = UAE_ind_progres }
+		x = 25
+		y = 2
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 100
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = UAE_bonus_extraction
+				bonus = 1.0
+				uses = 2
+				category = excavation_tech
+			}
+		}
+	}
+
+	focus = {
+		id = UAE_ind_regions
+		icon = GFX_goal_generic_production
+		prerequisite = { focus = UAE_ind_fer focus = UAE_ind_territoire2 focus = UAE_ind_extraction }
+		x = 22
+		y = 4
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 100
+		}
+
+		completion_reward = {
+			add_resource = {
+				type = steel
+				amount = 8
+				state = 1013
+			}
+			add_resource = {
+				type = tungsten
+				amount = 15
+				state = 1014
+			}
+			add_resource = {
+				type = coal
+				amount = 5
+				state = 658
+			}
+			add_resource = {
+				type = aluminium
+				amount = 10
+				state = 906
+			}
+		}
+	}
+
+	focus = {
+		id = UAE_ind_ormuz
+		icon = GFX_goal_generic_political_pressure
+		prerequisite = { focus = UAE_ind_regions }
+		available = {
+			owns_state = 1013
+		}
+		x = 22
+		y = 6
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 100
+		}
+
+		completion_reward = {
+			add_ideas = UAE_ormuz_taxe_idee
+		}
+	}
+
+	focus = {
+		id = UAE_ind_recherche
+		icon = GFX_goal_generic_scientific_exchange
+		prerequisite = { focus = UAE_ind_ormuz }
+		x = 20
+		y = 7
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 100
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = UAE_bonus_industrie2
+				bonus = 1.0
+				uses = 2
+				category = industry
+			}
+		}
+	}
+
+	focus = {
+		id = UAE_ind_personnel
+		icon = GFX_goal_generic_construction
+		prerequisite = { focus = UAE_ind_ormuz }
+		x = 24
+		y = 7
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 100
+		}
+
+		completion_reward = {
+			add_ideas = UAE_personnel_qualifie_idee
+		}
+	}
+
+	focus = {
+		id = UAE_ind_programme
+		icon = GFX_goal_generic_production
+		prerequisite = { focus = UAE_ind_recherche focus = UAE_ind_personnel }
+		x = 22
+		y = 9
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 100
+		}
+
+		completion_reward = {
+			658 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = industrial_complex
+					level = 3
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = UAE_nav_port
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 13
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			658 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = dockyard
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = UAE_nav_convois
+		icon = GFX_goal_generic_build_navy
+		prerequisite = { focus = UAE_nav_port }
+		x = 11
+		y = 2
+		cost = 10
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				type = convoy_1
+				amount = 50
+			}
+		}
+	}
+
+	focus = {
+		id = UAE_nav_patrouilleurs
+		icon = GFX_goal_generic_navy_anti_submarine
+		prerequisite = { focus = UAE_nav_port }
+		x = 15
+		y = 2
+		cost = 10
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			set_technology = {
+				early_destroyer = 1
+				basic_destroyer = 1
+			}
+			create_equipment_variant = {
+				name = "Patrouilleur d'Abou Dabi"
+				type = ship_hull_light_2
+				allow_without_tech = yes
+				modules = {
+					fixed_ship_battery_slot = ship_light_battery_2
+					fixed_ship_anti_air_slot = ship_anti_air_1
+					fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+					fixed_ship_radar_slot = ship_radar_1
+					fixed_ship_torpedo_slot = ship_torpedo_2
+					fixed_ship_engine_slot = light_ship_engine_2
+					mid_1_custom_slot = ship_depth_charge_1
+					rear_1_custom_slot = ship_anti_air_1
+				}
+			}
+			create_ship = {
+				type = ship_hull_light_2
+				equipment_variant = "Patrouilleur d'Abou Dabi"
+				amount = 1
+			}
+			create_ship = {
+				type = ship_hull_light_2
+				equipment_variant = "Patrouilleur d'Abou Dabi"
+				amount = 1
+			}
+			create_ship = {
+				type = ship_hull_light_2
+				equipment_variant = "Patrouilleur d'Abou Dabi"
+				amount = 1
+			}
+			create_ship = {
+				type = ship_hull_light_2
+				equipment_variant = "Patrouilleur d'Abou Dabi"
+				amount = 1
+			}
+			create_ship = {
+				type = ship_hull_light_2
+				equipment_variant = "Patrouilleur d'Abou Dabi"
+				amount = 1
+			}
+			create_ship = {
+				type = ship_hull_light_2
+				equipment_variant = "Patrouilleur d'Abou Dabi"
+				amount = 1
+			}
+			create_ship = {
+				type = ship_hull_light_2
+				equipment_variant = "Patrouilleur d'Abou Dabi"
+				amount = 1
+			}
+			create_ship = {
+				type = ship_hull_light_2
+				equipment_variant = "Patrouilleur d'Abou Dabi"
+				amount = 1
+			}
+			create_ship = {
+				type = ship_hull_light_2
+				equipment_variant = "Patrouilleur d'Abou Dabi"
+				amount = 1
+			}
+			create_ship = {
+				type = ship_hull_light_2
+				equipment_variant = "Patrouilleur d'Abou Dabi"
+				amount = 1
+			}
+		}
+	}
+
+	focus = {
+		id = UAE_nav_sousmarins
+		icon = GFX_goal_generic_navy_submarine
+		prerequisite = { focus = UAE_nav_convois focus = UAE_nav_patrouilleurs }
+		mutually_exclusive = { focus = UAE_nav_surface }
+		x = 11
+		y = 4
+		cost = 5
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = UAE_bonus_sousmarins
+				bonus = 1.0
+				uses = 2
+				category = ss_tech
+			}
+		}
+	}
+
+	focus = {
+		id = UAE_nav_surface
+		icon = GFX_goal_generic_navy_battleship
+		prerequisite = { focus = UAE_nav_convois focus = UAE_nav_patrouilleurs }
+		mutually_exclusive = { focus = UAE_nav_sousmarins }
+		x = 15
+		y = 4
+		cost = 5
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = UAE_bonus_cuirasses
+				bonus = 1.0
+				uses = 1
+				category = bb_tech
+			}
+			add_tech_bonus = {
+				name = UAE_bonus_croiseurs
+				bonus = 1.0
+				uses = 1
+				category = ca_tech
+			}
+		}
+	}
+
+	focus = {
+		id = UAE_nav_invasions
+		icon = GFX_goal_generic_amphibious_assault
+		prerequisite = { focus = UAE_nav_sousmarins focus = UAE_nav_surface }
+		x = 13
+		y = 6
+		cost = 10
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = UAE_bonus_debarquement
+				bonus = 1.0
+				uses = 1
+				technology = landing_craft
+				technology = mtg_landing_craft
+			}
+			add_tech_bonus = {
+				name = UAE_bonus_speciales
+				bonus = 1.0
+				uses = 2
+				category = cat_special_forces_generic
+			}
+		}
+	}
+
+	focus = {
+		id = UAE_nav_commandos
+		icon = GFX_goal_generic_special_forces
+		prerequisite = { focus = UAE_nav_invasions }
+		x = 13
+		y = 8
+		cost = 10
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_ideas = UAE_commandos_marins_idee
+		}
+	}
+
+	focus = {
+		id = UAE_mil_armee
+		icon = GFX_goal_generic_army_doctrines
+		x = 58
+		y = 0
+		cost = 5
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			army_experience = 25
+			add_tech_bonus = {
+				name = UAE_bonus_infanterie
+				bonus = 1.0
+				uses = 1
+				category = infantry_weapons
+			}
+		}
+	}
+
+	focus = {
+		id = UAE_mil_motorisation
+		icon = GFX_goal_generic_army_motorized
+		prerequisite = { focus = UAE_mil_armee }
+		x = 56
+		y = 2
+		cost = 5
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = UAE_bonus_camions
+				bonus = 0.5
+				uses = 1
+				category = motorized_equipment
+			}
+		}
+	}
+
+	focus = {
+		id = UAE_mil_industrie
+		icon = GFX_goal_generic_construct_military
+		prerequisite = { focus = UAE_mil_armee }
+		x = 60
+		y = 2
+		cost = 5
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			658 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = UAE_mil_recrutement
+		icon = GFX_goal_generic_allies_build_infantry
+		prerequisite = { focus = UAE_mil_motorisation focus = UAE_mil_industrie }
+		x = 58
+		y = 4
+		cost = 5
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_ideas = UAE_recrutement_idee
+		}
+	}
+
+	focus = {
+		id = UAE_mil_renseignement
+		icon = GFX_goal_generic_intelligence_exchange
+		prerequisite = { focus = UAE_mil_recrutement }
+		x = 58
+		y = 6
+		cost = 5
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_ideas = UAE_espions_idee
+		}
+	}
+
+	focus = {
+		id = UAE_mil_chars
+		icon = GFX_goal_generic_army_tanks
+		prerequisite = { focus = UAE_mil_renseignement }
+		x = 54
+		y = 8
+		cost = 10
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = UAE_bonus_chars
+				bonus = 0.5
+				uses = 2
+				category = armor
+			}
+		}
+	}
+
+	focus = {
+		id = UAE_mil_progres
+		icon = GFX_goal_generic_army_doctrines
+		prerequisite = { focus = UAE_mil_renseignement }
+		x = 58
+		y = 8
+		cost = 10
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = UAE_bonus_infanterie2
+				bonus = 0.5
+				uses = 2
+				category = infantry_weapons
+			}
+		}
+	}
+
+	focus = {
+		id = UAE_mil_masse
+		icon = GFX_goal_generic_construct_military
+		prerequisite = { focus = UAE_mil_renseignement }
+		x = 62
+		y = 8
+		cost = 10
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			658 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = UAE_mil_desert
+		icon = GFX_goal_generic_construct_infrastructure
+		prerequisite = { focus = UAE_mil_chars focus = UAE_mil_progres focus = UAE_mil_masse }
+		x = 58
+		y = 10
+		cost = 10
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_ideas = UAE_desert_idee
+		}
+	}
+
+	focus = {
+		id = UAE_mil_burj
+		icon = GFX_goal_generic_build_tank
+		prerequisite = { focus = UAE_mil_desert }
+		x = 58
+		y = 12
+		cost = 10
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = UAE_bonus_chars2
+				bonus = 1.0
+				uses = 2
+				category = armor
+			}
+		}
+	}
+
+	focus = {
+		id = UAE_air_fly
+		icon = GFX_goal_generic_build_airforce
+		x = 70
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_AIR_XP }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			set_technology = { early_transport_plane = 1 }
+			add_equipment_to_stockpile = {
+				type = transport_plane_equipment_1
+				amount = 50
+				producer = UAE
+			}
+		}
+	}
+
+	focus = {
+		id = UAE_air_personnel
+		icon = GFX_goal_generic_air_production
+		prerequisite = { focus = UAE_air_fly }
+		x = 68
+		y = 2
+		cost = 5
+		search_filters = { FOCUS_FILTER_AIR_XP }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_manpower = 35000
+		}
+	}
+
+	focus = {
+		id = UAE_air_moyens
+		icon = GFX_goal_generic_build_airforce
+		prerequisite = { focus = UAE_air_fly }
+		x = 72
+		y = 2
+		cost = 5
+		search_filters = { FOCUS_FILTER_AIR_XP }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			658 = {
+				add_building_construction = {
+					type = air_base
+					level = 10
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = UAE_air_ingenieurs
+		icon = GFX_goal_generic_air_doctrine
+		prerequisite = { focus = UAE_air_personnel focus = UAE_air_moyens }
+		x = 70
+		y = 4
+		cost = 10
+		search_filters = { FOCUS_FILTER_AIR_XP }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = UAE_bonus_avions1
+				bonus = 1.0
+				uses = 1
+				category = air_equipment
+			}
+		}
+	}
+
+	focus = {
+		id = UAE_air_tour
+		icon = GFX_goal_generic_radar
+		prerequisite = { focus = UAE_air_ingenieurs }
+		x = 70
+		y = 6
+		cost = 10
+		search_filters = { FOCUS_FILTER_AIR_XP }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			658 = {
+				add_building_construction = {
+					type = radar_station
+					level = 3
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = UAE_air_excellence
+		icon = GFX_goal_generic_air_fighter
+		prerequisite = { focus = UAE_air_tour }
+		available = {
+			owns_state = 1014
+		}
+		x = 70
+		y = 8
+		cost = 5
+		search_filters = { FOCUS_FILTER_AIR_XP }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			1014 = {
+				add_building_construction = {
+					type = air_facility
+					level = 1
+					province = 13313
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = UAE_air_compagnie
+		icon = GFX_goal_generic_air_bomber
+		prerequisite = { focus = UAE_air_excellence }
+		x = 70
+		y = 10
+		cost = 10
+		search_filters = { FOCUS_FILTER_AIR_XP }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = UAE_bonus_avions2
+				bonus = 1.0
+				uses = 2
+				category = air_equipment
+			}
+		}
+	}
+
+}

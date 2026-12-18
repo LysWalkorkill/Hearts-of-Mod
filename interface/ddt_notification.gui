@@ -1,0 +1,83 @@
+guiTypes = {
+	# En bas a droite, au meme endroit que les notifications du jeu
+	containerWindowType = {
+		name = "ddt_notification_window"
+		position = { x = -645 y = -474 }
+		size = { width = 350 height = 220 }
+		orientation = LOWER_RIGHT
+		moveable = yes
+		clipping = no
+
+		background = {
+			name = "Background"
+			spriteType = "GFX_tiled_window_1b_border"
+		}
+
+		instantTextBoxType = {
+			name = "ddt_notif_titre"
+			position = { x = 20 y = 18 }
+			font = "hoi_18mbs"
+			text = "ddt_notif_titre"
+			maxWidth = 310
+			maxHeight = 24
+			format = center
+		}
+
+		gridBoxType = {
+			name = "ddt_notif_liste"
+			position = { x = 15 y = 54 }
+			size = { width = 320 height = 150 }
+			slotsize = { width = 320 height = 46 }
+			max_slots_horizontal = 1
+			max_slots_vertical = 3
+			format = "UPPER_LEFT"
+		}
+
+		buttonType = {
+			name = "ddt_notif_fermer"
+			position = { x = -42 y = 10 }
+			quadTextureSprite = "GFX_closebutton"
+			orientation = UPPER_RIGHT
+			clicksound = click_close
+		}
+	}
+
+	containerWindowType = {
+		name = "ddt_notif_entree"
+		position = { x = 0 y = 0 }
+		size = { width = 320 height = 46 }
+
+		iconType = {
+			name = "ddt_notif_drapeau"
+			spriteType = "GFX_flag_small2"
+			position = { x = 6 y = 4 }
+		}
+
+		iconType = {
+			name = "ddt_notif_cadre"
+			spriteType = "GFX_small_flag_frame_thin2"
+			position = { x = 2 y = 0 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "ddt_notif_texte_bleue"
+			position = { x = 60 y = 4 }
+			font = "hoi_18mbs"
+			text = "ddt_notif_texte_bleue"
+			maxWidth = 260
+			maxHeight = 40
+			format = left
+		}
+
+		instantTextBoxType = {
+			name = "ddt_notif_texte_rouge"
+			position = { x = 60 y = 4 }
+			font = "hoi_18mbs"
+			text = "ddt_notif_texte_rouge"
+			maxWidth = 260
+			maxHeight = 40
+			format = left
+		}
+	}
+}

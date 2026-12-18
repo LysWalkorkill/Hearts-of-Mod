@@ -1,0 +1,104 @@
+# Personnages du jeu de base absents du mod, necessaires aux arbres non historiques
+characters = {
+	SPR_anarchist_commune={ # Abstract leader of the anarchist Regional Defense Councils
+		name=SPR_anarchist_commune
+		portraits={
+			civilian={
+				large="GFX_portrait_SPR_anarchist_commune"
+			}
+		}
+		country_leader={
+			ideology=anarchism
+			traits={ our_right_to_survive }
+			expire="1965.1.1.1"
+			id=-1
+		}
+	}
+
+	RAJ_GOE_subbier_appadurai_ayer = {
+		name = RAJ_GOE_subbier_appadurai_ayer
+		portraits = {
+			civilian = {
+				small = GFX_portrait_RAJ_subbier_appadurai_ayer_small
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = RAJ_GOE_subbier_appadurai_ayer
+			allowed = {
+				original_tag = RAJ
+				has_dlc = "Graveyard of Empires"
+			}
+			visible = {
+				OR = {
+					has_completed_focus = RAJ_azad_hind_dlc_radio
+					RAJ_forward_bloc_branch_open = yes
+				}
+			}
+			available = {
+				has_completed_focus = RAJ_azad_hind_dlc_radio
+			}
+			on_add = {
+				hidden_effect = {
+					ROOT = {
+						set_country_flag = RAJ_GOE_ayer_in_cabinet
+					}
+				}
+			}
+			on_remove = {
+				hidden_effect = {
+					ROOT = {
+						clr_country_flag = RAJ_GOE_ayer_in_cabinet
+					}
+				}
+			}
+			traits = {
+				RAJ_GOE_minister_of_publicity_and_propaganda
+			}
+		}
+	}
+
+	RAJ_GOE_vallabhbhai_patel = {
+		name = RAJ_GOE_vallabhbhai_patel
+		portraits = {
+			civilian = {
+				small = GFX_portrait_RAJ_vallabhbhai_patel_small
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = RAJ_GOE_vallabhbhai_patel
+			allowed = {
+				original_tag = RAJ
+				has_dlc = "Graveyard of Empires"
+			}
+			visible = {
+				OR = {
+					has_completed_focus = RAJ_a_congress_resurgent
+					RAJ_gandhian_branch_open = yes
+				}
+			}
+			available = {
+				has_completed_focus = RAJ_a_congress_resurgent
+			}
+			on_add = {
+				ROOT = {
+					hidden_effect = {
+						set_country_flag = RAJ_GOE_patel_in_cabinet
+					}
+					RAJ_GOE_patel_partition_pressure_effect = yes
+				}
+			}
+			on_remove = {
+				hidden_effect = {
+					ROOT = {
+						clr_country_flag = RAJ_GOE_patel_in_cabinet
+					}
+				}
+			}
+			traits = {
+				RAJ_GOE_iron_man_of_india
+			}
+		}
+	}
+}

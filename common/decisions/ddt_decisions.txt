@@ -1,0 +1,26 @@
+ddt_categorie = {
+	ddt_mission_roue_joueur = {
+		icon = GFX_decision_generic_operation
+		allowed = { always = yes }
+		activation = { always = no }
+		available = { hidden_trigger = { always = no } }
+		selectable_mission = no
+		fire_only_once = no
+		is_good = yes
+		days_mission_timeout = ddt_delai_joueur
+		timeout_effect = { custom_effect_tooltip = ddt_mission_roue_joueur_tt }
+		ai_will_do = { factor = 0 }
+	}
+	ddt_mission_roue_adversaire = {
+		icon = GFX_decision_generic_operation
+		allowed = { always = yes }
+		activation = { always = no }
+		available = { hidden_trigger = { always = no } }
+		selectable_mission = no
+		fire_only_once = no
+		is_good = no
+		days_mission_timeout = ddt_delai_adversaire
+		timeout_effect = { custom_effect_tooltip = ddt_mission_roue_adversaire_tt }
+		ai_will_do = { factor = 0 }
+	}
+}

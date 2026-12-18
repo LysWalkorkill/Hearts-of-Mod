@@ -430,6 +430,16 @@ country_event = {
 
 		#hidden_effect = {
 			VIC = {
+				# Non historique : Vichy n'existe pas avant l'armistice, il faut donc l'equiper
+				if = {
+					limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+					inherit_technology = FRA
+					if = {
+						limit = { 1084 = { CONTROLLER = { OR = { original_tag = FRA has_war_with = FRA } } } }
+						1084 = { add_core_of = VIC }
+						transfer_state = 1084
+					}
+				}
 				set_country_flag = vichy_france
 				save_event_target_as = vichy_france
 				# every_state = { #transfer French colonial empire
@@ -586,6 +596,20 @@ country_event = {
 				#		air_ratio = 1.0
 				#	}
 				#}
+				if = {
+					limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+					load_focus_tree = { tree = vichy_french_focus keep_completed = no }
+					FRA = {
+						transfer_units_fraction = {
+							target = VIC
+							size = 0.9
+							stockpile_ratio = 0.7
+							army_ratio = 0.5
+							navy_ratio = 0.85
+							air_ratio = 1.0
+						}
+					}
+				}
 				if = {
 					limit = { FRA = { has_country_flag = become_vichy } }
 					change_tag_from = FRA

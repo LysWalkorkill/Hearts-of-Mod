@@ -1,0 +1,30 @@
+TAH_scandale_cat = {
+
+	TAH_scandale_politique = {
+		icon = decision_generic_civil_support
+
+		allowed = {
+			original_tag = TAH
+		}
+
+		visible = {
+			has_country_flag = TAH_scandale_dispo
+		}
+
+		days_re_enable = 5
+
+		complete_effect = {
+			add_stability = -0.02
+			hidden_effect = {
+				country_event = {
+					id = MCTAH.72
+					days = 2
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+}

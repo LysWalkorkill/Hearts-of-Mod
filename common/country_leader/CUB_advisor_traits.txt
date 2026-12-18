@@ -1,0 +1,29 @@
+leader_traits = {
+	CUB_adv_quesada_trait = {
+		random = no
+		production_speed_arms_factory_factor = 0.1
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	CUB_adv_villanueva_trait = {
+		random = no
+		stability_factor = 0.15
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	CUB_adv_lezcano_trait = {
+		random = no
+		production_speed_buildings_factor = 0.05
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+}

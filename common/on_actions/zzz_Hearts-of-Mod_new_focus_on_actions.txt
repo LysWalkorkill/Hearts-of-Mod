@@ -1,70 +1,357 @@
 on_actions = {
 	on_startup = {
-		# Chargement focus CUB
+		# Cuba : pays actif, nouvel arbre, conseillers et divisions de base
 		effect = {
 			if = {
-				limit = {
-					has_game_rule = {
-						rule = hearts_of_mod_new_focus_cub
-						option = ENABLED
+				limit = { has_game_rule = { rule = hearts_of_mod_new_focus_cub option = ENABLED } }
+				every_possible_country = {
+					limit = {
+						has_idea = MIN_AI_disabled
+						OR = { tag = CUB tag = PUE }
 					}
+					remove_ideas = MIN_AI_disabled
 				}
 				CUB = {
-					load_focus_tree = {
-						tree = generic_focus # à remplacer
-						keep_completed = yes
-					}
 					if = {
 						limit = {
-							has_idea = MIN_AI_disabled
+							OR = {
+								has_cosmetic_tag = DISABLED_NATION_CT
+								has_cosmetic_tag = DISABLED_NATION_CT_GENERIC
+							}
 						}
-						set_cosmetic_tag = DISABLED_NATION_CT
+						drop_cosmetic_tag = yes
+					}
+					load_focus_tree = {
+						tree = CUB_focus_tree
+						keep_completed = no
+					}
+					# Formation en temps de paix : retiree par les memes conditions que les autres pays (MIN_ideas.txt)
+					set_country_flag = HOF_formation_paix
+					if = {
+						limit = { NOT = { has_idea = MIN_peacetime_training } }
+						add_ideas = MIN_peacetime_training
+					}
+					recruit_character = CUB_adv_quesada
+					recruit_character = CUB_adv_villanueva
+					recruit_character = CUB_adv_lezcano
+					# En mode non historique les divisions sont deja chargees par zzz_HOF_on_actions.txt
+					if = {
+						limit = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } }
+						load_oob = "HOF_AH_CUB"
+					}
+				}
+				if = {
+					limit = {
+						country_exists = CUB
+						CUB = { is_ai = yes }
+					}
+					CUB = {
+						random_list = {
+							1 = { set_country_flag = CUB_ia_gauche }
+							1 = { set_country_flag = CUB_ia_centre }
+							1 = { set_country_flag = CUB_ia_droite }
+						}
+						random_list = {
+							1 = { set_country_flag = CUB_ia5_gauche }
+							1 = { set_country_flag = CUB_ia5_centre }
+							1 = { set_country_flag = CUB_ia5_droite }
+						}
 					}
 				}
 			}
 		}
-		# Chargement focus UAE
+		# Emirats arabes unis : apparaissent avec leur arbre
 		effect = {
 			if = {
-				limit = {
-					has_game_rule = {
-						rule = hearts_of_mod_new_focus_uae
-						option = ENABLED
+				limit = { has_game_rule = { rule = hearts_of_mod_new_focus_uae option = ENABLED } }
+				every_possible_country = {
+					limit = {
+						has_idea = MIN_AI_disabled
+						OR = { tag = UAE tag = QAT tag = OMA }
 					}
+					remove_ideas = MIN_AI_disabled
 				}
 				UAE = {
-					load_focus_tree = {
-						tree = generic_focus # à remplacer
-						keep_completed = yes
-					}
+					transfer_state = 658
+					add_state_core = 658
+					set_capital = { state = 658 }
+				}
+				658 = {
+					add_extra_state_shared_building_slots = 5
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				}
+				UAE = {
 					if = {
 						limit = {
-							has_idea = MIN_AI_disabled
+							OR = {
+								has_cosmetic_tag = DISABLED_NATION_CT
+								has_cosmetic_tag = DISABLED_NATION_CT_GENERIC
+							}
 						}
-						set_cosmetic_tag = DISABLED_NATION_CT
+						drop_cosmetic_tag = yes
+					}
+					load_focus_tree = {
+						tree = UAE_focus_tree
+						keep_completed = no
+					}
+					# Formation en temps de paix : retiree par les memes conditions que les autres pays (MIN_ideas.txt)
+					set_country_flag = HOF_formation_paix
+					if = {
+						limit = { NOT = { has_idea = MIN_peacetime_training } }
+						add_ideas = MIN_peacetime_training
+					}
+					recruit_character = UAE_dirigeant_democratique
+					promote_character = UAE_dirigeant_democratique
+					load_oob = "UAE_1936"
+					add_manpower = 137520
+				}
+			}
+		}
+		# Tahiti : apparait avec son arbre, fantoche de la France
+		effect = {
+			if = {
+				limit = { has_game_rule = { rule = hearts_of_mod_new_focus_tah option = ENABLED } }
+				every_possible_country = {
+					limit = {
+						has_idea = MIN_AI_disabled
+						OR = { tag = TAH }
+					}
+					remove_ideas = MIN_AI_disabled
+				}
+				TAH = {
+					transfer_state = 641
+					add_state_core = 641
+					set_capital = { state = 641 }
+				}
+				641 = {
+					add_extra_state_shared_building_slots = 10
+					add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
+					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				}
+				TAH = {
+					add_victory_points = { province = 12148 value = 9 }
+					add_victory_points = { province = 10188 value = 5 }
+					if = {
+						limit = {
+							OR = {
+								has_cosmetic_tag = DISABLED_NATION_CT
+								has_cosmetic_tag = DISABLED_NATION_CT_GENERIC
+							}
+						}
+						drop_cosmetic_tag = yes
+					}
+					load_focus_tree = {
+						tree = TAH_focus_tree
+						keep_completed = no
+					}
+					# Formation en temps de paix : retiree par les memes conditions que les autres pays (MIN_ideas.txt)
+					set_country_flag = HOF_formation_paix
+					if = {
+						limit = { NOT = { has_idea = MIN_peacetime_training } }
+						add_ideas = MIN_peacetime_training
+					}
+					set_politics = {
+						ruling_party = democratic
+						last_election = "1936.1.1"
+						election_frequency = 48
+						elections_allowed = yes
+					}
+					set_popularities = {
+						democratic = 55
+						fascism = 6
+						communism = 6
+						neutrality = 33
+					}
+					recruit_character = TAH_superviseur_democratique
+					promote_character = TAH_superviseur_democratique
+					if = {
+						limit = { has_dlc = "No Step Back" }
+						load_oob = "TAH_1936_nsb"
+					}
+					else = {
+						load_oob = "TAH_1936"
+					}
+				}
+				if = {
+					limit = { country_exists = FRA }
+					FRA = { puppet = TAH }
+				}
+			}
+		}
+	}
+	on_monthly = {
+		# IA CUB
+		effect = {
+			if = {
+				limit = { has_game_rule = { rule = hearts_of_mod_new_focus_cub option = ENABLED } }
+				if = {
+					limit = {
+						country_exists = CUB
+						CUB = {
+							is_ai = yes
+							has_government = democratic
+							NOT = { has_idea = MC_ai_guerrier_idee }
+						}
+					}
+					CUB = {
+						add_ideas = MC_ai_guerrier_idee
+						if = {
+							limit = { NOT = { has_country_flag = MC_ai_cibles_ok } }
+							set_country_flag = MC_ai_cibles_ok
+								add_ai_strategy = {
+								type = antagonize
+								id = "GER"
+								value = 200
+							}
+								add_ai_strategy = {
+								type = conquer
+								id = "GER"
+								value = 100
+							}
+								add_ai_strategy = {
+								type = antagonize
+								id = "ITA"
+								value = 200
+							}
+								add_ai_strategy = {
+								type = conquer
+								id = "ITA"
+								value = 100
+							}
+						}
+					}
+				}
+				if = {
+					limit = {
+						country_exists = CUB
+						CUB = {
+							has_idea = MC_ai_guerrier_idee
+							NOT = { has_government = democratic }
+						}
+					}
+					CUB = {
+						remove_ideas = MC_ai_guerrier_idee
 					}
 				}
 			}
 		}
-		# Chargement focus TAH
+		# IA UAE
 		effect = {
 			if = {
-				limit = {
-					has_game_rule = {
-						rule = hearts_of_mod_new_focus_tah
-						option = ENABLED
+				limit = { has_game_rule = { rule = hearts_of_mod_new_focus_uae option = ENABLED } }
+				if = {
+					limit = {
+						country_exists = UAE
+						UAE = {
+							is_ai = yes
+							has_government = democratic
+							NOT = { has_idea = MC_ai_guerrier_idee }
+						}
+					}
+					UAE = {
+						add_ideas = MC_ai_guerrier_idee
+						if = {
+							limit = { NOT = { has_country_flag = MC_ai_cibles_ok } }
+							set_country_flag = MC_ai_cibles_ok
+								add_ai_strategy = {
+								type = antagonize
+								id = "GER"
+								value = 200
+							}
+								add_ai_strategy = {
+								type = conquer
+								id = "GER"
+								value = 100
+							}
+								add_ai_strategy = {
+								type = antagonize
+								id = "ITA"
+								value = 200
+							}
+								add_ai_strategy = {
+								type = conquer
+								id = "ITA"
+								value = 100
+							}
+						}
 					}
 				}
-				TAH = {
-					load_focus_tree = {
-						tree = generic_focus # à remplacer
-						keep_completed = yes
-					}
-					if = {
-						limit = {
-							has_idea = MIN_AI_disabled
+				if = {
+					limit = {
+						country_exists = UAE
+						UAE = {
+							has_idea = MC_ai_guerrier_idee
+							NOT = { has_government = democratic }
 						}
-						set_cosmetic_tag = DISABLED_NATION_CT
+					}
+					UAE = {
+						remove_ideas = MC_ai_guerrier_idee
+					}
+				}
+			}
+		}
+		# IA TAH
+		effect = {
+			if = {
+				limit = { has_game_rule = { rule = hearts_of_mod_new_focus_tah option = ENABLED } }
+				if = {
+					limit = {
+						country_exists = TAH
+						TAH = {
+							is_ai = yes
+							has_government = democratic
+							NOT = { has_idea = MC_ai_guerrier_idee }
+						}
+					}
+					TAH = {
+						add_ideas = MC_ai_guerrier_idee
+						if = {
+							limit = { NOT = { has_country_flag = MC_ai_cibles_ok } }
+							set_country_flag = MC_ai_cibles_ok
+								add_ai_strategy = {
+								type = antagonize
+								id = "GER"
+								value = 200
+							}
+								add_ai_strategy = {
+								type = conquer
+								id = "GER"
+								value = 100
+							}
+								add_ai_strategy = {
+								type = antagonize
+								id = "ITA"
+								value = 200
+							}
+								add_ai_strategy = {
+								type = conquer
+								id = "ITA"
+								value = 100
+							}
+								add_ai_strategy = {
+								type = antagonize
+								id = "JAP"
+								value = 200
+							}
+								add_ai_strategy = {
+								type = conquer
+								id = "JAP"
+								value = 100
+							}
+						}
+					}
+				}
+				if = {
+					limit = {
+						country_exists = TAH
+						TAH = {
+							has_idea = MC_ai_guerrier_idee
+							NOT = { has_government = democratic }
+						}
+					}
+					TAH = {
+						remove_ideas = MC_ai_guerrier_idee
 					}
 				}
 			}

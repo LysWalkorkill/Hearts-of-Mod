@@ -1,0 +1,166 @@
+# Modification Carliste - decisions de la Sainte-Alliance
+FRA_holy_alliance_category = {
+
+	FRA_invite_to_holy_alliance = {
+		icon = GFX_decision_generic_monarchy
+		priority = 50
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		targets = { GER AUS HUN ITA YUG ROM BUL GRE ALB SWE NOR DEN ICE FIN CZE POL LIT BEL POR ENG SOV TUR }
+
+		target_root_trigger = {
+			has_completed_focus = FRA_two_countries_two_crowns
+		}
+
+		target_trigger = {
+			FROM = {
+				exists = yes
+				NOT = { is_in_faction_with = ROOT }
+				FRA_holy_alliance_eligible = yes
+			}
+		}
+
+		visible = {
+			FROM = {
+				exists = yes
+				NOT = { is_in_faction_with = ROOT }
+			}
+		}
+
+		available = {
+			is_faction_leader = yes
+			NOT = { has_war_with = FROM }
+			FROM = {
+				is_in_faction = no
+				FRA_holy_alliance_eligible = yes
+			}
+		}
+
+		cost = 50
+		days_re_enable = 90
+
+		complete_effect = {
+			FROM = {
+				country_event = { id = mod_carliste.1 hours = 6 }
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}
+
+# Si l'Espagne carliste a disparu avant l'union des couronnes
+FRA_carlist_cause_category = {
+
+	# Entrer en guerre aux cotes de l'Espagne carliste pendant la guerre civile
+	FRA_join_the_carlist_war = {
+		icon = GFX_decision_generic_monarchy
+		priority = 60
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = {
+			has_completed_focus = FRA_secure_the_crown_of_spain
+			NOT = { has_completed_focus = FRA_unite_the_crowns }
+			country_exists = SPB
+			SPB = { has_war = yes }
+		}
+
+		available = {
+			is_subject = no
+			NOT = { has_war_with = SPB }
+			any_other_country = {
+				OR = {
+					original_tag = SPR
+					original_tag = SPA
+					original_tag = SPC
+					original_tag = SPD
+				}
+				has_war_with = SPB
+				NOT = { has_war_with = ROOT }
+			}
+		}
+
+		cost = 25
+		days_re_enable = 30
+
+		complete_effect = {
+			every_other_country = {
+				limit = {
+					OR = {
+						original_tag = SPR
+						original_tag = SPA
+						original_tag = SPC
+						original_tag = SPD
+					}
+					has_war_with = SPB
+					NOT = { has_war_with = ROOT }
+				}
+				ROOT = {
+					add_to_war = {
+						targeted_alliance = SPB
+						enemy = PREV
+						hostility_reason = asked_to_join
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	FRA_avenge_the_carlist_cause = {
+		icon = GFX_decision_generic_monarchy
+		priority = 50
+		fire_only_once = yes
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = {
+			has_completed_focus = FRA_secure_the_crown_of_spain
+			NOT = { has_completed_focus = FRA_unite_the_crowns }
+			NOT = { country_exists = SPB }
+		}
+
+		available = {
+			is_subject = no
+			any_other_country = {
+				NOT = { is_subject_of = ROOT }
+				any_owned_state = { is_core_of = SPR }
+			}
+		}
+
+		cost = 25
+
+		complete_effect = {
+			every_other_country = {
+				limit = {
+					NOT = { is_subject_of = ROOT }
+					any_owned_state = { is_core_of = SPR }
+				}
+				ROOT = {
+					create_wargoal = {
+						type = annex_everything
+						target = PREV
+						expire = 0
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

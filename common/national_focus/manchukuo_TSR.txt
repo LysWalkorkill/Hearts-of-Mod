@@ -9,10 +9,11 @@
 			has_dlc = "No Compromise, No Surrender"
 		}
 	}
+	
 
 	default = no
 
-	continuous_focus_position = { x = 1350 y = 1200 }
+	continuous_focus_position = { x = 20 y = 1800 }
 
 #	focus = {
 #		id = CHI_
@@ -23,7 +24,7 @@
 #		y = 0
 #		relative_position_id = 
 #
-#		cost = 5
+#		cost = 10
 #
 #		ai_will_do = {
 #			factor = 1
@@ -52,8 +53,9 @@
 
 	focus = {
 		id = MAN_tsr_pacify_the_countryside
+		offset = { x = -9 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_goal_generic_major_war
-		x = 0
+		x = 9
 		y = 0
 
 		cost = 5
@@ -151,13 +153,14 @@
 
 	focus = {
 		id = MAN_tsr_invite_japanese_settlers
+		cost = 5
 		icon = GFX_focus_JAP_promote_japanese_settlement
 		prerequisite = { focus = MAN_tsr_pacify_the_countryside }
 		x = 0
 		y = 1
 		relative_position_id = MAN_tsr_pacify_the_countryside
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -294,13 +297,14 @@
 
 	focus = {
 		id = MAN_tsr_law_university
+		cost = 5
 		icon = GFX_focus_research
 		prerequisite = { focus = MAN_tsr_collective_farms focus = MAN_tsr_mukden_military_academy focus = MAN_tsr_expand_the_textile_industry }
 		x = 0
 		y = 1
 		relative_position_id = MAN_tsr_collective_farms
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 10
@@ -328,20 +332,40 @@
 
 	focus = {
 		id = MAN_tsr_research_and_education_department
+		cost = 5
 		icon = GFX_focus_research
 		prerequisite = { focus = MAN_tsr_law_university }
 		x = 0
 		y = 1
 		relative_position_id = MAN_tsr_law_university
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
 		}
 
 		available = {
-			num_of_factories > 50			
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				OR = {
+					num_of_factories > 50
+					all_state = {
+						OR = {
+							NOT = { is_core_of = CHI }
+							NOT = { is_core_of = PRC }
+							OR = {
+								is_controlled_by = ROOT
+								CONTROLLER = { is_in_faction_with = ROOT }
+								CONTROLLER = { is_subject_of = ROOT }
+							}
+						}
+					}
+				}
+			}
+			else = {
+				num_of_factories > 50
+			}
 		}
 
 		bypass = {
@@ -401,13 +425,14 @@
 
 	focus = {
 		id = MAN_tsr_expand_the_textile_industry
+		cost = 5
 		icon = GFX_goal_generic_consumer_goods
 		prerequisite = { focus = MAN_tsr_trade_delegation }
 		x = 0
 		y = 1
 		relative_position_id = MAN_tsr_trade_delegation
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 4
@@ -463,11 +488,14 @@
 
 	focus = {
 		id = MAN_tsr_obedience
+		prerequisite = { focus = MAN_tsr_army_modernization focus = MAN_tsr_pacify_the_countryside }
+		offset = { x = 2 y = -1 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_focus_JAP_align_the_concordia_association
-		prerequisite = { focus = MAN_tsr_pacify_the_countryside }
+		
+		mutually_exclusive = { focus = MAN_tsr_assertiveness }
 		x = -3
 		y = 4
-		relative_position_id = MAN_tsr_pacify_the_countryside
+		relative_position_id = MAN_tsr_army_modernization
 
 		cost = 5
 
@@ -476,7 +504,13 @@
 		}
 
 		available = {
-
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				has_completed_focus = MAN_tsr_army_modernization
+			}
+			else = {
+				has_completed_focus = MAN_tsr_pacify_the_countryside
+			}
 		}
 
 		bypass = {
@@ -500,13 +534,14 @@
 
 	focus = {
 		id = MAN_tsr_hoankyoku
+		cost = 5
 		icon = GFX_goal_generic_intelligence_exchange
 		prerequisite = { focus = MAN_tsr_obedience }
 		x = -2
 		y = 1
 		relative_position_id = MAN_tsr_obedience
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 2
@@ -626,13 +661,14 @@
 
 	focus = {
 		id = MAN_tsr_first_five_year_plan
+		cost = 5
 		icon = GFX_goal_generic_production
 		prerequisite = { focus = MAN_tsr_obedience }
 		x = 0
 		y = 1
 		relative_position_id = MAN_tsr_obedience
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -660,13 +696,14 @@
 
 	focus = {
 		id = MAN_tsr_trading_illicit_goods
+		cost = 5
 		icon = GFX_focus_PRC_allow_special_goods_trade
 		prerequisite = { focus = MAN_tsr_first_five_year_plan }
 		x = -1
 		y = 1
 		relative_position_id = MAN_tsr_first_five_year_plan
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -694,13 +731,14 @@
 
 	focus = {
 		id = MAN_tsr_invite_japanese_investors
+		cost = 5
 		icon = GFX_goal_generic_improve_relations
 		prerequisite = { focus = MAN_tsr_first_five_year_plan }
 		x = -3
 		y = 1
 		relative_position_id = MAN_tsr_first_five_year_plan
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 4
@@ -875,13 +913,14 @@
 
 	focus = {
 		id = MAN_tsr_expand_showa_steel_works
+		cost = 5
 		icon = GFX_goal_generic_construct_civ_factory
 		prerequisite = { focus = MAN_tsr_invite_japanese_investors }
 		x = -2
 		y = 1
 		relative_position_id = MAN_tsr_invite_japanese_investors
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 4
@@ -998,43 +1037,81 @@
 
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-		random_owned_controlled_state = {
-			limit = {
-				free_building_slots = {
-					building = industrial_complex
-					size > 0
-					include_locked = yes
-				}
-			}
-			add_extra_state_shared_building_slots = 2
-			add_building_construction = {
-					type = industrial_complex
-					level = 2
-					instant_build = yes
-				}
-		}
-			IF = {
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				random_owned_controlled_state = {
 				limit = {
-					has_dlc = "Arms Against Tyranny"
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
 				}
-				custom_effect_tooltip = unlock_mio_tt
-				show_mio_tooltip = JAP_nissan_organization
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+				}
+				IF = {
+					limit = {
+						has_dlc = "Arms Against Tyranny"
+					}
+					custom_effect_tooltip = unlock_mio_tt
+					show_mio_tooltip = JAP_nissan_organization
+				}
+				ELSE = {
+					custom_effect_tooltip = available_designer
+					show_ideas_tooltip = MAN_nissan
+				}
+				add_tech_bonus = {
+					name = MAN_tsr_strengthen_ties_with_nissan
+					bonus = 1
+					uses = 1
+					category = motorized_equipment
+				}
 			}
-			ELSE = {
-				custom_effect_tooltip = available_designer
-				show_ideas_tooltip = MAN_nissan
-			}
-			add_tech_bonus = {
-				name = MAN_tsr_strengthen_ties_with_nissan
-				bonus = 1
-				uses = 1
-				category = motorized_equipment
+			else = {
+				random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
+				}
+				IF = {
+					limit = {
+						has_dlc = "Arms Against Tyranny"
+					}
+					custom_effect_tooltip = unlock_mio_tt
+					show_mio_tooltip = JAP_nissan_organization
+				}
+				ELSE = {
+					custom_effect_tooltip = available_designer
+					show_ideas_tooltip = MAN_nissan
+				}
+				add_tech_bonus = {
+					name = MAN_tsr_strengthen_ties_with_nissan
+					bonus = 1
+					uses = 1
+					category = motorized_equipment
+				}
 			}
 		}
 	}
 
 	focus = {
 		id = MAN_tsr_mangyo
+		cost = 5
 		icon = GFX_focus_generic_industrialists
 		prerequisite = { focus = MAN_tsr_strengthen_ties_with_nissan }
 		prerequisite = { focus = MAN_tsr_expand_showa_steel_works }
@@ -1043,7 +1120,7 @@
 		y = 1
 		relative_position_id = MAN_tsr_strengthen_ties_with_nissan
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -1131,13 +1208,14 @@
 
 	focus = {
 		id = MAN_tsr_social_research_unit
+		cost = 5
 		icon = GFX_focus_JAP_expand_the_showa_research_association
 		prerequisite = { focus = MAN_tsr_expand_the_railways }
 		x = 2
 		y = 2
 		relative_position_id = MAN_tsr_invite_japanese_investors
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 8
@@ -1165,13 +1243,14 @@
 
 	focus = {
 		id = MAN_tsr_second_five_year_plan
+		cost = 5
 		icon = GFX_goal_generic_production
 		prerequisite = { focus = MAN_tsr_mangyo }
 		x = 0
 		y = 1
 		relative_position_id = MAN_tsr_mangyo
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 4
@@ -1221,13 +1300,14 @@
 
 	focus = {
 		id = MAN_tsr_national_defense_state
+		cost = 5
 		icon = GFX_goal_generic_build_tank
 		prerequisite = { focus = MAN_tsr_second_five_year_plan }
 		x = 0
 		y = 1
 		relative_position_id = MAN_tsr_second_five_year_plan
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 5
@@ -1283,40 +1363,64 @@
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
 		completion_reward = {
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				716 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
 
-			716 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = arms_factory
-					level = 2
-					instant_build = yes
+				custom_effect_tooltip = generic_skip_one_line_tt
+
+				IF = {
+					limit = {
+						has_dlc = "Arms Against Tyranny"
+					}
+
+					mio:CHI_mukden_arsenal_organization = {
+						add_mio_size = 2
+					}
 				}
 			}
-
-			custom_effect_tooltip = generic_skip_one_line_tt
-
-			IF = {
-				limit = {
-					has_dlc = "Arms Against Tyranny"
+			else = {
+				716 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
 				}
 
-				mio:CHI_mukden_arsenal_organization = {
-					add_mio_size = 2
+				custom_effect_tooltip = generic_skip_one_line_tt
+
+				IF = {
+					limit = {
+						has_dlc = "Arms Against Tyranny"
+					}
+
+					mio:CHI_mukden_arsenal_organization = {
+						add_mio_size = 2
+					}
 				}
 			}
-
 		}
 	}
 
 	focus = {
 		id = MAN_tsr_mamc
+		cost = 5
 		icon = GFX_focus_JAP_strenghten_manchukuo_imperial_airforce #GFX_goal_generic_air_fighter
 		prerequisite = { focus = MAN_tsr_mukden_arsenal }
 		x = 0
 		y = 2
 		relative_position_id = MAN_tsr_mukden_arsenal
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -1378,13 +1482,14 @@
 
 	focus = {
 		id = MAN_tsr_alliance_with_the_kwantung_army
+		cost = 5
 		icon = GFX_goal_generic_occupy_states_ongoing_war
 		prerequisite = { focus = MAN_tsr_first_five_year_plan }
 		x = 3
 		y = 1
 		relative_position_id = MAN_tsr_first_five_year_plan
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -1425,13 +1530,14 @@
 
 	focus = {
 		id = MAN_tsr_request_dalian
+		cost = 5
 		icon = GFX_focus_PER_fascist_reach_out_to_japan
 		prerequisite = { focus = MAN_tsr_alliance_with_the_kwantung_army }
 		x = 3
 		y = 1
 		relative_position_id = MAN_tsr_alliance_with_the_kwantung_army
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -1699,21 +1805,35 @@
 
 	focus = {
 		id = MAN_tsr_chinese_leadership
+		cost = 5
+		offset = { x = 2 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_focus_generic_support_the_left_right
 		prerequisite = { focus = MAN_tsr_the_question_of_leadership }
-		x = 0
+		x = -2
 		y = 1
+
+		mutually_exclusive = {
+			focus = MAN_tsr_empire_of_manchukuo
+		}
 
 		relative_position_id = MAN_tsr_the_question_of_leadership
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
 		}
 
 		available = {
-			
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				NOT = {
+					has_country_leader = {
+						ruling_only = yes
+						character = MAN_zhang_jinghui
+					}
+				}
+			}
 		}
 
 		bypass = {
@@ -1728,44 +1848,105 @@
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				IF = {
+					limit = {
+						MAN_pujie = {
+							is_country_leader = no
+						}
+					}
+					add_corps_commander_role = {
+						character = MAN_pujie
+						traits = { politically_connected infantry_leader }
+						skill = 3
+						attack_skill = 2
+						defense_skill = 3
+						planning_skill = 2
+						logistics_skill = 3
+						legacy_id = -1
+					}
+				}
+				ELSE_IF = {
+					limit = {
+						MAN_pujie = {
+							is_country_leader = yes
+						}
+					}
+					add_field_marshal_role = {
+						character = MAN_pujie
+						traits = { politically_connected infantry_leader offensive_doctrine }
+						skill = 4
+						attack_skill = 4
+						defense_skill = 3
+						planning_skill = 2
+						logistics_skill = 4
+						legacy_id = -1
+					}
+				}
+				IF = {
+					limit = {
+						MAN_aisin_gioro_puyi = {
+							is_country_leader = yes
+						}
+					}
+					add_field_marshal_role = {
+						character = MAN_aisin_gioro_puyi
+						traits = { trait_cautious }
+						skill = 2
+						attack_skill = 1
+						defense_skill = 2
+						planning_skill = 2
+						logistics_skill = 2
+						legacy_id = -1
+					}
+				}
 
-			custom_effect_tooltip = generic_skip_one_line_tt
+				custom_effect_tooltip = generic_skip_one_line_tt
 
-			custom_effect_tooltip = MAN_tsr_chinese_leadership_tt
+				custom_effect_tooltip = MAN_tsr_chinese_leadership_tt
 
-			custom_effect_tooltip = generic_skip_one_line_tt
-			MAN_low_legitimacy_level_down = yes
+				custom_effect_tooltip = generic_skip_one_line_tt
+				MAN_low_legitimacy_level_down = yes
+			}
+			else = {
+				custom_effect_tooltip = generic_skip_one_line_tt
 
+				custom_effect_tooltip = MAN_tsr_chinese_leadership_tt
+
+				custom_effect_tooltip = generic_skip_one_line_tt
+				MAN_low_legitimacy_level_down = yes
+			}
 		}
 	}
 
 	focus = {
 		id = MAN_tsr_vassalize_mengukuo
+		cost = 5
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_focus_JAP_mengjiang_united_autonomous_government 
 		prerequisite = { focus = MAN_tsr_chinese_leadership }
 		x = -1
 		y = 1
 		relative_position_id = MAN_tsr_chinese_leadership
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
 		}
 
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
-
 		available = {
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				is_subject_of = JAP
+				NOT = { has_war_with = JAP }
+				NOT = { has_war_with = MEN }
+				MEN = {
+					exists = yes
+					is_subject_of = JAP
+				}
+			}
 		}
 
 		bypass = {
@@ -1798,13 +1979,15 @@
 
 	focus = {
 		id = MAN_tsr_national_cooperation_government
+		cost = 5
+		offset = { x = -1 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_goal_generic_improve_relations
 		prerequisite = { focus = MAN_tsr_chinese_leadership }
-		x = 0
+		x = 1
 		y = 1
 		relative_position_id = MAN_tsr_chinese_leadership
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -1835,21 +2018,44 @@
 
 	focus = {
 		id = MAN_tsr_the_two_emperors
-		icon = GFX_goal_anschluss
 		prerequisite = { focus = MAN_tsr_national_cooperation_government }
+		cost = 5
+		icon = GFX_goal_anschluss
+		
+		
 		x = 0
 		y = 2
 		relative_position_id = MAN_tsr_chinese_leadership
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
 		}
 
 		available = {
-			is_subject_of = JAP
-			controls_state = 608
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				is_subject_of = JAP
+				compare_autonomy_state > autonomy_wtt_imperial_protectorate
+				MAN = {
+					ic_ratio = {
+						tag = JAP
+						ratio > 0.2
+					}
+				}
+				strength_ratio = {
+					tag = JAP
+					ratio > 0.25
+				}
+				controls_state = 608
+
+				has_completed_focus = MAN_tsr_vassalize_mengukuo
+			}
+			else = {
+				is_subject_of = JAP
+				controls_state = 608
+			}
 		}
 
 		bypass = {
@@ -1879,26 +2085,20 @@
 
 	focus = {
 		id = MAN_tsr_empire_of_manchukuo
+		cost = 5
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_focus_ETH_an_empire_in_the_shade_of_the_sun 
 		prerequisite = { focus = MAN_tsr_the_question_of_leadership }
 		x = 2
 		y = 1
 
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
+		mutually_exclusive = {
+			focus = MAN_tsr_chinese_leadership
+		}
 
 		relative_position_id = MAN_tsr_the_question_of_leadership
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -1932,6 +2132,7 @@
 
 	focus = {
 		id = MAN_tsr_embrace_state_shintoism
+		cost = 5
 		icon = GFX_focus_jap_spiritual_mobilization
 		prerequisite = { focus = MAN_tsr_empire_of_manchukuo }
 		x = 0
@@ -1939,7 +2140,7 @@
 
 		relative_position_id = MAN_tsr_empire_of_manchukuo
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -1971,6 +2172,7 @@
 
 	focus = {
 		id = MAN_tsr_work_with_the_kempeitai
+		cost = 5
 		icon = GFX_focus_generic_secret_service_agency
 		prerequisite = { focus = MAN_tsr_embrace_state_shintoism }
 		x = -1
@@ -1978,7 +2180,7 @@
 
 		relative_position_id = MAN_tsr_embrace_state_shintoism
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -2030,6 +2232,7 @@
 
 	focus = {
 		id = MAN_tsr_promote_manchu_identity
+		cost = 5
 		icon = GFX_goal_generic_national_unity
 		prerequisite = { focus = MAN_tsr_embrace_state_shintoism }
 		x = 1
@@ -2037,7 +2240,7 @@
 
 		relative_position_id = MAN_tsr_embrace_state_shintoism
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -2069,6 +2272,7 @@
 
 	focus = {
 		id = MAN_tsr_claim_outer_manchuria
+		cost = 5
 		icon = GFX_focus_attack_soviet
 		prerequisite = { focus = MAN_tsr_promote_manchu_identity }
 		prerequisite = { focus = MAN_tsr_work_with_the_kempeitai }
@@ -2077,7 +2281,7 @@
 
 		relative_position_id = MAN_tsr_promote_manchu_identity
 
-		cost = 5
+		
 
 		ai_will_do = {
 			base = 1
@@ -2118,23 +2322,13 @@
 
 	focus = {
 		id = MAN_tsr_assertiveness
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_goal_generic_demand_territory
 		prerequisite = { focus = MAN_tsr_trade_delegation }
+		mutually_exclusive = { focus = MAN_tsr_obedience }
 		x = 3
 		y = 4
 		relative_position_id = MAN_tsr_trade_delegation
-
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
 
 		cost = 5
 
@@ -2192,13 +2386,14 @@
 
 	focus = {
 		id = MAN_tsr_request_control_of_the_railways
+		cost = 5
 		icon = GFX_goal_generic_construct_infrastructure
 		prerequisite = { focus = MAN_tsr_assertiveness }
 		x = 0
 		y = 1
 		relative_position_id = MAN_tsr_assertiveness
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -2315,13 +2510,14 @@
 
 	focus = {
 		id = MAN_tsr_expand_the_imperial_guards
+		cost = 5
 		icon = GFX_focus_generic_little_entente
 		prerequisite = { focus = MAN_tsr_staff_the_court_with_manchus }
 		x = -1
 		y = 1
 		relative_position_id = MAN_tsr_staff_the_court_with_manchus
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 3
@@ -2387,13 +2583,14 @@
 
 	focus = {
 		id = MAN_tsr_local_arms_procurement
+		cost = 5
 		icon = GFX_goal_generic_construct_mil_factory
 		prerequisite = { focus = MAN_tsr_expand_the_imperial_guards }
 		x = 0
 		y = 1
 		relative_position_id = MAN_tsr_expand_the_imperial_guards
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 6
@@ -2476,6 +2673,7 @@
 
 	focus = {
 		id = MAN_tsr_bolster_nationalism
+		cost = 5
 		icon = GFX_goal_generic_political_pressure
 		prerequisite = { focus = MAN_tsr_staff_the_court_with_manchus focus = MAN_tsr_five_equal_peoples }
 		x = 1
@@ -2487,7 +2685,7 @@
 
 		relative_position_id = MAN_tsr_staff_the_court_with_manchus
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 10
@@ -2558,13 +2756,14 @@
 
 	focus = {
 		id = MAN_tsr_white_russian_advisers
+		cost = 5
 		icon = GFX_focus_SOV_approach_semyonov
 		prerequisite = { focus = MAN_tsr_five_equal_peoples }
 		x = 3
 		y = 1
 		relative_position_id = MAN_tsr_five_equal_peoples
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 4
@@ -2591,13 +2790,14 @@
 
 	focus = {
 		id = MAN_tsr_empower_the_legislative_council
+		cost = 5
 		icon = GFX_goal_generic_dangerous_deal
 		prerequisite = { focus = MAN_tsr_five_equal_peoples }
 		x = 5
 		y = 1
 		relative_position_id = MAN_tsr_five_equal_peoples
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -2625,13 +2825,14 @@
 
 	focus = {
 		id = MAN_tsr_five_people_armies
+		cost = 5
 		icon = GFX_goal_generic_occupy_states_ongoing_war
 		prerequisite = { focus = MAN_tsr_white_russian_advisers }
 		x = 0
 		y = 1
 		relative_position_id = MAN_tsr_white_russian_advisers
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -2719,6 +2920,7 @@
 
 	focus = {
 		id = MAN_tsr_question_the_emperors_authority
+		cost = 5
 		icon = GFX_focus_rom_handle_king
 		prerequisite = { focus = MAN_tsr_five_equal_peoples  }
 		x = 1
@@ -2730,7 +2932,7 @@
 
 		relative_position_id = MAN_tsr_five_equal_peoples 
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 10
@@ -2761,6 +2963,7 @@
 
 	focus = {
 		id = MAN_tsr_bandit_recruitment
+		cost = 5
 		icon = GFX_focus_generic_workers
 		prerequisite = { focus = MAN_tsr_question_the_emperors_authority  }
 		x = 0
@@ -2768,7 +2971,7 @@
 
 		relative_position_id = MAN_tsr_question_the_emperors_authority 
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 10
@@ -2909,6 +3112,7 @@
 
 	focus = {
 		id = MAN_tsr_persuade_the_IMPRP
+		cost = 5
 		icon = GFX_focus_MAN_persuade_the_imprp 
 		prerequisite = { focus = MAN_tsr_bandit_recruitment  }
 		x = 3
@@ -2916,7 +3120,7 @@
 
 		relative_position_id = MAN_tsr_bandit_recruitment 
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 10
@@ -3114,6 +3318,7 @@
 
 	focus = {
 		id = MAN_tsr_the_new_beiyang_government
+		cost = 5
 		icon = GFX_focus_CHI_restore_the_old_republic
 		prerequisite = { focus = MAN_tsr_depose_puyi  }
 		x = -3
@@ -3125,7 +3330,7 @@
 
 		relative_position_id = MAN_tsr_depose_puyi 
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 10
@@ -3204,6 +3409,7 @@
 
 	focus = {
 		id = MAN_tsr_beiyang_university
+		cost = 5
 		icon = GFX_focus_generic_university_2
 		prerequisite = { focus = MAN_tsr_the_new_beiyang_government  }
 		x = 2
@@ -3211,7 +3417,7 @@
 
 		relative_position_id = MAN_tsr_the_new_beiyang_government 
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 10
@@ -3236,6 +3442,7 @@
 
 	focus = {
 		id = MAN_tsr_reform_the_army
+		cost = 5
 		icon = GFX_focus_MAN_the_new_fengtian_army
 		prerequisite = { focus = MAN_tsr_the_new_beiyang_government  }
 		x = -2
@@ -3243,7 +3450,7 @@
 
 		relative_position_id = MAN_tsr_the_new_beiyang_government 
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 10
@@ -3268,6 +3475,7 @@
 
 	focus = {
 		id = MAN_tsr_the_southern_expedition
+		cost = 5
 		icon = GFX_focus_attack_china
 		prerequisite = { focus = MAN_tsr_the_new_beiyang_government  }
 		x = 0
@@ -3275,7 +3483,7 @@
 
 		relative_position_id = MAN_tsr_the_new_beiyang_government 
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 10
@@ -3314,6 +3522,7 @@
 
 	focus = {
 		id = MAN_tsr_proclaim_the_republic_of_china
+		cost = 5
 		icon = GFX_focus_chi_one_china_policy
 		prerequisite = { focus = MAN_tsr_the_southern_expedition  }
 		x = 0
@@ -3321,7 +3530,7 @@
 
 		relative_position_id = MAN_tsr_the_southern_expedition 
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 10
@@ -3382,6 +3591,7 @@
 
 	focus = {
 		id = MAN_tsr_finish_off_the_japanese_threat
+		cost = 5
 		icon = GFX_focus_AST_war_japan
 		prerequisite = { focus = MAN_tsr_proclaim_the_republic_of_china  }
 		x = 1
@@ -3389,7 +3599,7 @@
 
 		relative_position_id = MAN_tsr_proclaim_the_republic_of_china 
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 10
@@ -3420,6 +3630,7 @@
 
 	focus = {
 		id = MAN_tsr_an_industrial_power
+		cost = 5
 		icon = GFX_focus_generic_industrial_experts
 		prerequisite = { focus = MAN_tsr_proclaim_the_republic_of_china  }
 		x = -1
@@ -3427,7 +3638,7 @@
 
 		relative_position_id = MAN_tsr_proclaim_the_republic_of_china 
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 10
@@ -3485,6 +3696,7 @@
 
 	focus = {
 		id = MAN_tsr_zhao_shangzhis_coup
+		cost = 5
 		icon = GFX_focus_generic_spur_communist_revolutions 
 		prerequisite = { focus = MAN_tsr_depose_puyi  }
 		x = 2
@@ -3496,7 +3708,7 @@
 
 		relative_position_id = MAN_tsr_depose_puyi 
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 10
@@ -3549,6 +3761,7 @@
 
 	focus = {
 		id = MAN_tsr_ally_the_soviet_republic
+		cost = 5
 		icon = GFX_focus_generic_befriend_the_chinese_soviet
 		prerequisite = { focus = MAN_tsr_zhao_shangzhis_coup  }
 		x = 0
@@ -3556,7 +3769,7 @@
 
 		relative_position_id = MAN_tsr_zhao_shangzhis_coup 
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 10
@@ -3616,6 +3829,7 @@
 
 	focus = {
 		id = MAN_tsr_research_cooperation
+		cost = 5
 		icon = GFX_focus_PRC_form_the_yanan_university
 		prerequisite = { focus = MAN_tsr_ally_the_soviet_republic  }
 		x = -2
@@ -3623,7 +3837,7 @@
 
 		relative_position_id = MAN_tsr_ally_the_soviet_republic 
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 10
@@ -3655,6 +3869,7 @@
 
 	focus = {
 		id = MAN_tsr_the_long_march_south
+		cost = 5
 		icon = GFX_focus_PRC_towards_one_china 
 		prerequisite = { focus = MAN_tsr_ally_the_soviet_republic  }
 		x = 0
@@ -3662,7 +3877,7 @@
 
 		relative_position_id = MAN_tsr_ally_the_soviet_republic 
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 10
@@ -3705,6 +3920,7 @@
 
 	focus = {
 		id = MAN_tsr_proclaim_the_peoples_republic
+		cost = 5
 		icon = GFX_focus_PRC_revolutionary_war_of_the_masses 
 		prerequisite = { focus = MAN_tsr_the_long_march_south  }
 		x = 0
@@ -3712,7 +3928,7 @@
 
 		relative_position_id = MAN_tsr_the_long_march_south 
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 10
@@ -3779,6 +3995,7 @@
 
 	focus = {
 		id = MAN_tsr_soviet_aid
+		cost = 5
 		icon = GFX_focus_PRC_join_comintern
 		prerequisite = { focus = MAN_tsr_ally_the_soviet_republic  }
 		x = 2
@@ -3786,7 +4003,7 @@
 
 		relative_position_id = MAN_tsr_ally_the_soviet_republic 
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 10
@@ -3825,6 +4042,7 @@
 
 	focus = {
 		id = MAN_tsr_request_our_lost_territories
+		cost = 5
 		icon = GFX_focus_PRC_petition_for_freedom
 		prerequisite = { focus = MAN_tsr_ally_the_soviet_republic  }
 		prerequisite = { focus = MAN_tsr_the_long_march_south  }
@@ -3833,7 +4051,7 @@
 
 		relative_position_id = MAN_tsr_soviet_aid 
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 10
@@ -3870,13 +4088,14 @@
 
 	focus = {
 		id = MAN_tsr_purge_the_general_affairs_council
+		cost = 5
 		icon = GFX_goal_generic_major_war
 		prerequisite = { focus = MAN_tsr_bolster_nationalism  }
 		x = 0
 		y = 1
 		relative_position_id = MAN_tsr_bolster_nationalism 
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 10
@@ -3932,13 +4151,14 @@
 
 	focus = {
 		id = MAN_tsr_reform_the_civil_service
+		cost = 5
 		icon = GFX_goal_generic_intelligence_exchange
 		prerequisite = { focus = MAN_tsr_purge_the_general_affairs_council }
 		x = -2
 		y = 1
 		relative_position_id = MAN_tsr_purge_the_general_affairs_council
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 5
@@ -4102,13 +4322,14 @@
 
 	focus = {
 		id = MAN_tsr_reclaim_our_lost_possessions
+		cost = 5
 		icon = GFX_focus_GER_end_european_communism
 		prerequisite = { focus = MAN_tsr_imperial_divinity }
 		x = 0
 		y = 1
 		relative_position_id = MAN_tsr_imperial_divinity
 
-		cost = 5
+		
 
 		ai_will_do = {
 			base = 1
@@ -4288,27 +4509,46 @@
 		
 
 		completion_reward = {
-			add_popularity = {
-				ideology = neutrality
-				popularity = 0.05
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				add_popularity = {
+					ideology = neutrality
+					popularity = 0.05
+				}
+
+				custom_effect_tooltip = generic_skip_one_line_tt
+
+				add_trait = {
+					character = MAN_aisin_gioro_puyi
+					trait = MAN_figurehead_emperor
+					ideology = despotism
+				}
 			}
-			add_trait = {
-				character = MAN_aisin_gioro_puyi
-				trait = MAN_figurehead_emperor
-				ideology = despotism
+			else = {
+				add_popularity = {
+					ideology = neutrality
+					popularity = 0.05
+				}
+				add_trait = {
+					character = MAN_aisin_gioro_puyi
+					trait = MAN_figurehead_emperor
+					ideology = despotism
+				}
 			}
 		}
+
 	}
 
 	focus = {
 		id = MAN_tsr_reestablish_the_qing_army
+		cost = 5
 		icon = GFX_focus_MAN_reestablish_the_imperial_army
 		prerequisite = { focus = MAN_tsr_imperial_divinity focus = MAN_tsr_a_new_constitution }
 		x = 2
 		y = 1
 		relative_position_id = MAN_tsr_imperial_divinity
 
-		cost = 5
+		
 
 		ai_will_do = {
 			base = 10
@@ -4426,13 +4666,14 @@
 
 	focus = {
 		id = MAN_tsr_reclaim_the_empire
+		cost = 5
 		icon = GFX_focus_generic_strike_at_democracy1
 		prerequisite = { focus = MAN_tsr_reestablish_the_qing_army }
 		x = 0
 		y = 1
 		relative_position_id = MAN_tsr_reestablish_the_qing_army
 
-		cost = 5
+		
 
 		ai_will_do = {
 			base = 10
@@ -4472,13 +4713,14 @@
 
 	focus = {
 		id = MAN_tsr_imperial_university
+		cost = 5
 		icon = GFX_focus_research
 		prerequisite = { focus = MAN_tsr_reclaim_the_empire }
 		x = -3
 		y = 1
 		relative_position_id = MAN_tsr_reclaim_the_empire
 
-		cost = 5
+		
 
 		ai_will_do = {
 			base = 5
@@ -4506,6 +4748,7 @@
 
 	focus = {
 		id = MAN_tsr_assert_our_authority
+		cost = 5
 		icon = GFX_goal_demand_sudetenland
 		mutually_exclusive = { focus = MAN_tsr_offer_vassalization }
 		prerequisite = { focus = MAN_tsr_reclaim_the_empire }
@@ -4513,7 +4756,7 @@
 		y = 1
 		relative_position_id = MAN_tsr_reclaim_the_empire
 
-		cost = 5
+		
 
 		ai_will_do = {
 			base = 1
@@ -4551,6 +4794,7 @@
 
 	focus = {
 		id = MAN_tsr_offer_vassalization
+		cost = 5
 		icon = GFX_goal_generic_air_doctrine
 		mutually_exclusive = { focus = MAN_tsr_assert_our_authority }
 		prerequisite = { focus = MAN_tsr_reclaim_the_empire }
@@ -4558,7 +4802,7 @@
 		y = 1
 		relative_position_id = MAN_tsr_reclaim_the_empire
 
-		cost = 5
+		
 
 		ai_will_do = {
 			base = 1
@@ -4580,13 +4824,29 @@
 
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 		completion_reward = {
-			every_country = {
-				limit = {
-					is_chinese_warlord = yes
-					NOT = { tag = event_target:WTT_current_china_leader }
-					is_subject = no
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				every_country = {
+					limit = {
+						is_chinese_warlord = yes
+						NOT = { tag = event_target:WTT_current_china_leader }
+						is_subject = no
+					}
+					country_event = {
+						id = wtt_manchukou.1
+						hours = 2
+					}
 				}
-				country_event = { id = wtt_manchukou.1 }
+			}
+			else = {
+				every_country = {
+					limit = {
+						is_chinese_warlord = yes
+						NOT = { tag = event_target:WTT_current_china_leader }
+						is_subject = no
+					}
+					country_event = { id = wtt_manchukou.1 }
+				}
 			}
 		}
 	}
@@ -4642,13 +4902,14 @@
 
 	focus = {
 		id = MAN_tsr_reestablish_the_gansu_braves
+		cost = 5
 		icon = GFX_focus_PRC_reorganize_divisions
 		prerequisite = { focus = MAN_tsr_assert_our_authority focus = MAN_tsr_offer_vassalization }
 		x = 1
 		y = 1
 		relative_position_id = MAN_tsr_assert_our_authority
 
-		cost = 5
+		
 
 		ai_will_do = {
 			base = 25
@@ -4684,175 +4945,326 @@
 		
 
 		completion_reward = {
-			IF = {
-				limit = {
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				IF = {
+					limit = {
+						KHM = {
+							has_character = XSM_ma_hongbin
+						}
+					}
 					KHM = {
-						has_character = XSM_ma_hongbin
-					}
-				}
-				KHM = {
-					XSM_ma_hongbin = {
-						set_nationality = ROOT
-						clr_character_flag = yes
-						remove_trait = {
-							trait = XSM_dubious_loyalty
+						XSM_ma_hongbin = {
+							set_nationality = ROOT
+							CHI_clear_dubious_loyalty_effect = yes
 						}
 					}
 				}
-			}
-			ELSE_IF = {
-				limit = {
+				ELSE_IF = {
+					limit = {
+						NXM = {
+							has_character = XSM_ma_hongbin
+						}
+					}
 					NXM = {
-						has_character = XSM_ma_hongbin
-					}
-				}
-				NXM = {
-					XSM_ma_hongbin = {
-						set_nationality = ROOT
-						clr_character_flag = yes
-						remove_trait = {
-							trait = XSM_dubious_loyalty
+						XSM_ma_hongbin = {
+							set_nationality = ROOT
+							CHI_clear_dubious_loyalty_effect = yes
 						}
 					}
 				}
-			}
-			ELSE_IF = {
-				limit = {
+				ELSE_IF = {
+					limit = {
+						XSM = {
+							has_character = XSM_ma_hongbin
+						}
+					}
 					XSM = {
-						has_character = XSM_ma_hongbin
+						XSM_ma_hongbin = {
+							set_nationality = ROOT
+							CHI_clear_dubious_loyalty_effect = yes
+						}
+					}
+				}
+				ELSE_IF = {
+					limit = {
+						GSM = {
+							has_character = XSM_ma_hongbin
+						}
+					}
+					GSM = {
+						XSM_ma_hongbin = {
+							set_nationality = ROOT
+							CHI_clear_dubious_loyalty_effect = yes
+						}
 					}
 				}
 				XSM = {
-					XSM_ma_hongbin = {
+					XSM_ma_bufang = {
 						set_nationality = ROOT
-						clr_character_flag = yes
-						remove_trait = {
-							trait = XSM_dubious_loyalty
+					}
+					IF = {
+						limit = {
+							XSM_ma_bufang = {
+								is_corps_commander = no
+							}
+						}
+						XSM_ma_bufang = {
+						 	add_corps_commander_role = {
+							traits = { }
+							attack_skill = 4
+							defense_skill = 2
+							planning_skill = 2
+							logistics_skill = 2
+							skill = 3
+							legacy_id=-1
+							}
 						}
 					}
 				}
-			}
-			ELSE_IF = {
-				limit = {
-					GSM = {
-						has_character = XSM_ma_hongbin
+				KHM = {
+					KHM_ma_hushan = {
+						set_nationality = ROOT
+					}
+					KHM_ma_zhancang = {
+						set_nationality = ROOT
+					}
+				}
+				NXM = {
+					XSM_ma_hongkui = {
+						set_nationality = ROOT
 					}
 				}
 				GSM = {
-					XSM_ma_hongbin = {
+					XSM_ma_buqing = {
 						set_nationality = ROOT
-						clr_character_flag = yes
-						remove_trait = {
-							trait = XSM_dubious_loyalty
+					}
+				}
+				custom_effect_tooltip = generic_skip_one_line_tt
+				hidden_effect = {
+					delete_unit_template_and_units = {
+						division_template = "Gansu Braves"
+						disband = yes #if yes, will refund equipment/manpower.
+					}
+
+					division_template = {
+						name = "Gansu Braves"
+						division_names_group = XSM_CAV_01
+						role = garrison
+						template_counter = 5
+						is_locked = no
+						regiments = {
+							cavalry = { x = 0 y = 0 }
+							cavalry = { x = 0 y = 1 }
+							cavalry = { x = 0 y = 2 }
+							cavalry = { x = 1 y = 0 }
+							cavalry = { x = 1 y = 1 }
+							cavalry = { x = 1 y = 2 }
+							cavalry = { x = 2 y = 0 }
+							cavalry = { x = 2 y = 1 }
+							cavalry = { x = 2 y = 2 }
+						}
+						support = {
+							artillery = { x = 0 y = 0 }
 						}
 					}
 				}
-			}
-			XSM = {
-				XSM_ma_bufang = {
-					set_nationality = ROOT
+
+				random_owned_controlled_state = {
+					prioritize = { 238 1045 1044 756 }
+					limit = {
+						is_controlled_by = ROOT
+					}
+					create_unit = {
+						division = "name = \"First Gansu Braves\" division_template = \"Gansu Braves\" start_experience_factor = 0.5 start_equipment_factor = 0.8"
+						owner = ROOT
+					}
+					create_unit = {
+						division = "name = \"Second Gansu Braves\" division_template = \"Gansu Braves\" start_experience_factor = 0.5 start_equipment_factor = 0.8"
+						owner = ROOT
+					}
+					create_unit = {
+						division = "name = \"Third Gansu Braves\" division_template = \"Gansu Braves\" start_experience_factor = 0.5 start_equipment_factor = 0.8"
+						owner = ROOT
+					}
+					create_unit = {
+						division = "name = \"Fourth Gansu Braves\" division_template = \"Gansu Braves\" start_experience_factor = 0.5 start_equipment_factor = 0.8"
+						owner = ROOT
+					}
 				}
+			}
+			else = {
 				IF = {
 					limit = {
-						XSM_ma_bufang = {
-							is_corps_commander = no
+						KHM = {
+							has_character = XSM_ma_hongbin
 						}
 					}
+					KHM = {
+						XSM_ma_hongbin = {
+							set_nationality = ROOT
+							clr_character_flag = yes
+							remove_trait = {
+								trait = XSM_dubious_loyalty
+							}
+						}
+					}
+				}
+				ELSE_IF = {
+					limit = {
+						NXM = {
+							has_character = XSM_ma_hongbin
+						}
+					}
+					NXM = {
+						XSM_ma_hongbin = {
+							set_nationality = ROOT
+							clr_character_flag = yes
+							remove_trait = {
+								trait = XSM_dubious_loyalty
+							}
+						}
+					}
+				}
+				ELSE_IF = {
+					limit = {
+						XSM = {
+							has_character = XSM_ma_hongbin
+						}
+					}
+					XSM = {
+						XSM_ma_hongbin = {
+							set_nationality = ROOT
+							clr_character_flag = yes
+							remove_trait = {
+								trait = XSM_dubious_loyalty
+							}
+						}
+					}
+				}
+				ELSE_IF = {
+					limit = {
+						GSM = {
+							has_character = XSM_ma_hongbin
+						}
+					}
+					GSM = {
+						XSM_ma_hongbin = {
+							set_nationality = ROOT
+							clr_character_flag = yes
+							remove_trait = {
+								trait = XSM_dubious_loyalty
+							}
+						}
+					}
+				}
+				XSM = {
 					XSM_ma_bufang = {
-					 	add_corps_commander_role = {
-						traits = { }
-						attack_skill = 4
-						defense_skill = 2
-						planning_skill = 2
-						logistics_skill = 2
-						skill = 3
-						legacy_id=-1
+						set_nationality = ROOT
+					}
+					IF = {
+						limit = {
+							XSM_ma_bufang = {
+								is_corps_commander = no
+							}
+						}
+						XSM_ma_bufang = {
+						 	add_corps_commander_role = {
+							traits = { }
+							attack_skill = 4
+							defense_skill = 2
+							planning_skill = 2
+							logistics_skill = 2
+							skill = 3
+							legacy_id=-1
+							}
 						}
 					}
 				}
-			}
-			KHM = {
-				KHM_ma_hushan = {
-					set_nationality = ROOT
-				}
-				KHM_ma_zhancang = {
-					set_nationality = ROOT
-				}
-			}
-			NXM = {
-				XSM_ma_hongkui = {
-					set_nationality = ROOT
-				}
-			}
-			GSM = {
-				XSM_ma_buqing = {
-					set_nationality = ROOT
-				}
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			hidden_effect = {
-				delete_unit_template_and_units = {
-					division_template = "Gansu Braves"
-					disband = yes #if yes, will refund equipment/manpower.
-				}
-
-				division_template = {
-					name = "Gansu Braves"
-					division_names_group = XSM_CAV_01
-					role = garrison
-					template_counter = 5
-					is_locked = no
-					regiments = {
-						cavalry = { x = 0 y = 0 }
-						cavalry = { x = 0 y = 1 }
-						cavalry = { x = 0 y = 2 }
-						cavalry = { x = 1 y = 0 }
-						cavalry = { x = 1 y = 1 }
-						cavalry = { x = 1 y = 2 }
-						cavalry = { x = 2 y = 0 }
-						cavalry = { x = 2 y = 1 }
-						cavalry = { x = 2 y = 2 }
+				KHM = {
+					KHM_ma_hushan = {
+						set_nationality = ROOT
 					}
-					support = {
-						artillery = { x = 0 y = 0 }
+					KHM_ma_zhancang = {
+						set_nationality = ROOT
 					}
 				}
-			}
+				NXM = {
+					XSM_ma_hongkui = {
+						set_nationality = ROOT
+					}
+				}
+				GSM = {
+					XSM_ma_buqing = {
+						set_nationality = ROOT
+					}
+				}
+				custom_effect_tooltip = generic_skip_one_line_tt
+				hidden_effect = {
+					delete_unit_template_and_units = {
+						division_template = "Gansu Braves"
+						disband = yes #if yes, will refund equipment/manpower.
+					}
 
-			random_owned_controlled_state = {
-				prioritize = { 238 1045 1044 756 }
-				limit = {
-					is_controlled_by = ROOT
+					division_template = {
+						name = "Gansu Braves"
+						division_names_group = XSM_CAV_01
+						role = garrison
+						template_counter = 5
+						is_locked = no
+						regiments = {
+							cavalry = { x = 0 y = 0 }
+							cavalry = { x = 0 y = 1 }
+							cavalry = { x = 0 y = 2 }
+							cavalry = { x = 1 y = 0 }
+							cavalry = { x = 1 y = 1 }
+							cavalry = { x = 1 y = 2 }
+							cavalry = { x = 2 y = 0 }
+							cavalry = { x = 2 y = 1 }
+							cavalry = { x = 2 y = 2 }
+						}
+						support = {
+							artillery = { x = 0 y = 0 }
+						}
+					}
 				}
-				create_unit = {
-				    division = "name = \"First Gansu Braves\" division_template = \"Gansu Braves\" start_experience_factor = 0.5 start_equipment_factor = 0.8"
-				    owner = ROOT
+
+				random_owned_controlled_state = {
+					prioritize = { 238 1045 1044 756 }
+					limit = {
+						is_controlled_by = ROOT
+					}
+					create_unit = {
+						division = "name = \"First Gansu Braves\" division_template = \"Gansu Braves\" start_experience_factor = 0.5 start_equipment_factor = 0.8"
+						owner = ROOT
+					}
+					create_unit = {
+						division = "name = \"Second Gansu Braves\" division_template = \"Gansu Braves\" start_experience_factor = 0.5 start_equipment_factor = 0.8"
+						owner = ROOT
+					}
+					create_unit = {
+						division = "name = \"Third Gansu Braves\" division_template = \"Gansu Braves\" start_experience_factor = 0.5 start_equipment_factor = 0.8"
+						owner = ROOT
+					}
+					create_unit = {
+						division = "name = \"Fourth Gansu Braves\" division_template = \"Gansu Braves\" start_experience_factor = 0.5 start_equipment_factor = 0.8"
+						owner = ROOT
+					}
 				}
-				create_unit = {
-				    division = "name = \"Second Gansu Braves\" division_template = \"Gansu Braves\" start_experience_factor = 0.5 start_equipment_factor = 0.8"
-				    owner = ROOT
-				}
-				create_unit = {
-				    division = "name = \"Third Gansu Braves\" division_template = \"Gansu Braves\" start_experience_factor = 0.5 start_equipment_factor = 0.8"
-				    owner = ROOT
-				}
-				create_unit = {
-				    division = "name = \"Fourth Gansu Braves\" division_template = \"Gansu Braves\" start_experience_factor = 0.5 start_equipment_factor = 0.8"
-				    owner = ROOT
-				}
-			}	
+			}
 		}
 	}
 
 	focus = {
 		id = MAN_tsr_a_new_self_strengthening_movement
+		cost = 5
 		icon = GFX_focus_generic_modernize_industry
 		prerequisite = { focus = MAN_tsr_assert_our_authority focus = MAN_tsr_offer_vassalization }
 		x = -1
 		y = 1
 		relative_position_id = MAN_tsr_offer_vassalization
 
-		cost = 5
+		
 
 		ai_will_do = {
 			base = 10
@@ -4925,29 +5337,48 @@
 
 	focus = {
 		id = MAN_tsr_claim_the_mandate_of_heaven
+		cost = 5
 		icon = GFX_focus_man_claim_the_mandate_of_heaven
 		prerequisite = { focus = MAN_tsr_move_capitals }
 		x = 0
 		y = 1
 		relative_position_id = MAN_tsr_move_capitals
 
-		cost = 5
+		
 
 		ai_will_do = {
 			base = 50
 		}
 
 		available = {
-			all_state = { 
-				OR = {
-					NOT = { is_core_of = ROOT }
-					state = 729
-					state = 326
-					state = 728
-					state = 524
-					is_controlled_by = ROOT
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				custom_trigger_tooltip = {
+					tooltip = MAN_claim_the_mandate_of_heaven_available_tt
+					all_state = {
+						OR = {
+							NOT = { is_core_of = ROOT }
+							state = 729
+							state = 326
+							state = 728
+							state = 524
+							is_controlled_by = ROOT
+						}
+					}
 				}
-				
+			}
+			else = {
+				all_state = {
+					OR = {
+						NOT = { is_core_of = ROOT }
+						state = 729
+						state = 326
+						state = 728
+						state = 524
+						is_controlled_by = ROOT
+					}
+
+				}
 			}
 		}
 
@@ -4962,31 +5393,59 @@
 		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL_CHARACTER }
 
 		completion_reward = {
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				MAN_low_legitimacy_clear_all = yes
 
-			MAN_low_legitimacy_clear_all = yes	
+				custom_effect_tooltip = generic_skip_one_line_tt
 
-			set_cosmetic_tag = MAN_restored
+				set_cosmetic_tag = MAN_restored
 
-			custom_effect_tooltip = generic_skip_one_line_tt
+				custom_effect_tooltip = generic_skip_one_line_tt
 
-			add_country_leader_trait = CHI_tsr_son_of_heaven
+				add_country_leader_trait = CHI_tsr_son_of_heaven_2
 
-			hidden_effect = {
-				news_event = { id = wtt_news.44 days = 2 }
+				hidden_effect = {
+					news_event = { id = wtt_news.44 days = 2 }
 
-				MAN_aisin_gioro_puyi = {
-					set_portraits = {
-						civilian = {
-							large = "GFX_portrait_man_henry_pu_yi_emperor" 
+					MAN_aisin_gioro_puyi = {
+						set_portraits = {
+							civilian = {
+								large = "GFX_portrait_man_henry_pu_yi_emperor"
+							}
+						}
+						set_character_name = {
+							name = MAN_aisin_gioro_puyi_xuantong_name
 						}
 					}
-					set_character_name = {
-						name = MAN_aisin_gioro_puyi_xuantong_name
-					}
+
 				}
-
 			}
+			else = {
+				MAN_low_legitimacy_clear_all = yes
 
+				set_cosmetic_tag = MAN_restored
+
+				custom_effect_tooltip = generic_skip_one_line_tt
+
+				add_country_leader_trait = CHI_tsr_son_of_heaven
+
+				hidden_effect = {
+					news_event = { id = wtt_news.44 days = 2 }
+
+					MAN_aisin_gioro_puyi = {
+						set_portraits = {
+							civilian = {
+								large = "GFX_portrait_man_henry_pu_yi_emperor"
+							}
+						}
+						set_character_name = {
+							name = MAN_aisin_gioro_puyi_xuantong_name
+						}
+					}
+
+				}
+			}
 		}
 
 	}

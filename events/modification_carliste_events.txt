@@ -1,0 +1,164 @@
+add_namespace = mod_carliste
+add_namespace = mod_carliste_news
+
+# Invitation dans la Sainte-Alliance (recue par le pays invite, FROM = la France)
+country_event = {
+	id = mod_carliste.1
+	title = mod_carliste.1.t
+	desc = mod_carliste.1.d
+	picture = GFX_report_event_generic_sign_treaty1
+
+	is_triggered_only = yes
+
+	option = { # Accepter
+		name = mod_carliste.1.a
+		ai_chance = {
+			base = 50
+			modifier = {
+				factor = 0
+				OR = {
+					is_in_faction = yes
+					has_war_with = FROM
+				}
+			}
+			modifier = {
+				factor = 2
+				has_opinion = { target = FROM value > 49 }
+			}
+			modifier = {
+				factor = 0.25
+				has_opinion = { target = FROM value < 0 }
+			}
+			modifier = {
+				factor = 1.5
+				threat > 0.5
+			}
+		}
+		FROM = {
+			add_to_faction = ROOT
+			country_event = { id = mod_carliste.2 hours = 6 }
+		}
+	}
+
+	option = { # Refuser
+		name = mod_carliste.1.b
+		ai_chance = {
+			base = 50
+		}
+		FROM = {
+			country_event = { id = mod_carliste.3 hours = 6 }
+		}
+	}
+}
+
+# Reponse : invitation acceptee (recue par la France, FROM = le pays invite)
+country_event = {
+	id = mod_carliste.2
+	title = mod_carliste.2.t
+	desc = mod_carliste.2.d
+	picture = GFX_report_event_generic_sign_treaty2
+
+	is_triggered_only = yes
+
+	option = {
+		name = mod_carliste.2.a
+	}
+}
+
+# Reponse : invitation refusee
+country_event = {
+	id = mod_carliste.3
+	title = mod_carliste.3.t
+	desc = mod_carliste.3.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	option = {
+		name = mod_carliste.3.a
+	}
+}
+
+############ Events d'ambiance ############
+
+# Unifier les Couronnes
+country_event = {
+	id = mod_carliste.10
+	title = mod_carliste.10.t
+	desc = mod_carliste.10.d
+	picture = GFX_report_event_royal_parade
+
+	is_triggered_only = yes
+
+	option = {
+		name = mod_carliste.10.a
+	}
+}
+
+# Restauration de l'Empire
+country_event = {
+	id = mod_carliste.11
+	title = mod_carliste.11.t
+	desc = mod_carliste.11.d
+	picture = GFX_report_event_spr_carlists
+
+	is_triggered_only = yes
+
+	option = {
+		name = mod_carliste.11.a
+	}
+}
+
+# Prosperite et gloire
+country_event = {
+	id = mod_carliste.12
+	title = mod_carliste.12.t
+	desc = mod_carliste.12.d
+	picture = GFX_report_event_generic_military_parade
+
+	is_triggered_only = yes
+
+	option = {
+		name = mod_carliste.12.a
+	}
+}
+
+# Actualite : union des couronnes
+news_event = {
+	id = mod_carliste_news.1
+	title = mod_carliste_news.1.t
+	desc = mod_carliste_news.1.d
+	picture = GFX_news_event_royal_visit
+
+	major = yes
+	is_triggered_only = yes
+
+	option = { # Vu par les autres pays
+		name = mod_carliste_news.1.a
+		trigger = { NOT = { original_tag = FRA } }
+	}
+	option = { # Vu par la France
+		name = mod_carliste_news.1.b
+		trigger = { original_tag = FRA }
+	}
+}
+
+# Actualite : Sainte-Alliance
+news_event = {
+	id = mod_carliste_news.2
+	title = mod_carliste_news.2.t
+	desc = mod_carliste_news.2.d
+	picture = GFX_news_event_generic_sign_treaty1
+
+	major = yes
+	is_triggered_only = yes
+
+	option = { # Vu par les autres pays
+		name = mod_carliste_news.2.a
+		trigger = { NOT = { original_tag = FRA } }
+	}
+	option = { # Vu par la France
+		name = mod_carliste_news.2.b
+		trigger = { original_tag = FRA }
+	}
+}

@@ -1,0 +1,440 @@
+# Ajoute un pays tire au sort a l'equipe bleue, puis l'entraine dans les guerres de l'equipe
+ddt_recruter_bleue = {
+	ddt_activer_nation = yes
+	set_country_flag = ddt_membre
+	set_country_flag = ddt_equipe_bleue
+	clr_country_flag = ddt_sur_roue
+	ddt_rejoindre_bleue = yes
+	ddt_notifier = yes
+	every_country = {
+		limit = {
+			has_faction_template = ddt_faction_bleue
+			has_war = yes
+		}
+		country_event = { id = ddt.50 hours = 1 }
+	}
+}
+
+# Remplit les 3 cases de la roue (1 majeur au hasard s'il en reste, sinon 3 pays normaux)
+ddt_remplir_roue_bleue = {
+	set_temp_variable = { ddt_n = 0 }
+	if = {
+		limit = {
+			any_other_country = {
+				ddt_eligible_bleue = yes
+				ddt_pays_majeur = yes
+			}
+		}
+		random_list = {
+			1 = {
+				random_other_country = {
+					limit = {
+						ddt_eligible_bleue = yes
+						ddt_pays_majeur = yes
+					}
+					set_country_flag = { flag = ddt_sur_roue value = 1 days = 45 }
+					save_event_target_as = ddt_roue_fort
+					add_to_temp_variable = { ddt_n = 1 }
+				}
+				random_other_country = {
+					limit = {
+						ddt_eligible_bleue = yes
+						NOT = { ddt_pays_majeur = yes }
+					}
+					set_country_flag = { flag = ddt_sur_roue value = 1 days = 45 }
+					save_event_target_as = ddt_roue_normal
+					add_to_temp_variable = { ddt_n = 1 }
+				}
+				random_other_country = {
+					limit = {
+						ddt_eligible_bleue = yes
+						NOT = { ddt_pays_majeur = yes }
+					}
+					set_country_flag = { flag = ddt_sur_roue value = 1 days = 45 }
+					save_event_target_as = ddt_roue_doux
+					add_to_temp_variable = { ddt_n = 1 }
+				}
+			}
+			1 = {
+				random_other_country = {
+					limit = {
+						ddt_eligible_bleue = yes
+						NOT = { ddt_pays_majeur = yes }
+					}
+					set_country_flag = { flag = ddt_sur_roue value = 1 days = 45 }
+					save_event_target_as = ddt_roue_fort
+					add_to_temp_variable = { ddt_n = 1 }
+				}
+				random_other_country = {
+					limit = {
+						ddt_eligible_bleue = yes
+						ddt_pays_majeur = yes
+					}
+					set_country_flag = { flag = ddt_sur_roue value = 1 days = 45 }
+					save_event_target_as = ddt_roue_normal
+					add_to_temp_variable = { ddt_n = 1 }
+				}
+				random_other_country = {
+					limit = {
+						ddt_eligible_bleue = yes
+						NOT = { ddt_pays_majeur = yes }
+					}
+					set_country_flag = { flag = ddt_sur_roue value = 1 days = 45 }
+					save_event_target_as = ddt_roue_doux
+					add_to_temp_variable = { ddt_n = 1 }
+				}
+			}
+			1 = {
+				random_other_country = {
+					limit = {
+						ddt_eligible_bleue = yes
+						NOT = { ddt_pays_majeur = yes }
+					}
+					set_country_flag = { flag = ddt_sur_roue value = 1 days = 45 }
+					save_event_target_as = ddt_roue_fort
+					add_to_temp_variable = { ddt_n = 1 }
+				}
+				random_other_country = {
+					limit = {
+						ddt_eligible_bleue = yes
+						NOT = { ddt_pays_majeur = yes }
+					}
+					set_country_flag = { flag = ddt_sur_roue value = 1 days = 45 }
+					save_event_target_as = ddt_roue_normal
+					add_to_temp_variable = { ddt_n = 1 }
+				}
+				random_other_country = {
+					limit = {
+						ddt_eligible_bleue = yes
+						ddt_pays_majeur = yes
+					}
+					set_country_flag = { flag = ddt_sur_roue value = 1 days = 45 }
+					save_event_target_as = ddt_roue_doux
+					add_to_temp_variable = { ddt_n = 1 }
+				}
+			}
+		}
+	}
+	else = {
+		random_other_country = {
+			limit = {
+				ddt_eligible_bleue = yes
+				NOT = { ddt_pays_majeur = yes }
+			}
+			set_country_flag = { flag = ddt_sur_roue value = 1 days = 45 }
+			save_event_target_as = ddt_roue_fort
+			add_to_temp_variable = { ddt_n = 1 }
+		}
+		random_other_country = {
+			limit = {
+				ddt_eligible_bleue = yes
+				NOT = { ddt_pays_majeur = yes }
+			}
+			set_country_flag = { flag = ddt_sur_roue value = 1 days = 45 }
+			save_event_target_as = ddt_roue_normal
+			add_to_temp_variable = { ddt_n = 1 }
+		}
+		random_other_country = {
+			limit = {
+				ddt_eligible_bleue = yes
+				NOT = { ddt_pays_majeur = yes }
+			}
+			set_country_flag = { flag = ddt_sur_roue value = 1 days = 45 }
+			save_event_target_as = ddt_roue_doux
+			add_to_temp_variable = { ddt_n = 1 }
+		}
+	}
+}
+
+# Roue du joueur, 1 jour apres : le pays gagne rejoint l'equipe bleue
+ddt_resultat_roue_bleue = {
+	event_target:ddt_roue_fort = { clr_country_flag = ddt_sur_roue }
+	event_target:ddt_roue_normal = { clr_country_flag = ddt_sur_roue }
+	event_target:ddt_roue_doux = { clr_country_flag = ddt_sur_roue }
+	# Secours : le pays gagne n'est plus disponible (annexe entre-temps...)
+	if = {
+		limit = { NOT = { event_target:ddt_gagnant = { ddt_eligible_bleue = yes } } }
+		random_other_country = {
+			limit = { ddt_eligible_bleue = yes }
+			save_event_target_as = ddt_gagnant
+		}
+	}
+	event_target:ddt_gagnant = { ddt_recruter_bleue = yes }
+}
+
+# Tirage du bot : 1, 2 ou 3 pays totalement au hasard dans l'equipe bleue. Scope = joueur adverse
+ddt_tirage_bot_bleue = {
+	set_temp_variable = { ddt_n = 0 }
+	set_temp_variable = { ddt_m = 0 }
+	random_other_country = {
+		limit = { ddt_eligible_bleue = yes }
+		save_event_target_as = ddt_bot_1
+		add_to_temp_variable = { ddt_n = 1 }
+		if = {
+			limit = { ddt_pays_majeur = yes }
+			add_to_temp_variable = { ddt_m = 1 }
+		}
+		ddt_recruter_bleue = yes
+	}
+	if = {
+		limit = { OR = { has_country_flag = ddt_tirage_double has_country_flag = ddt_tirage_triple } }
+		random_other_country = {
+			limit = { ddt_eligible_bleue = yes }
+			save_event_target_as = ddt_bot_2
+			add_to_temp_variable = { ddt_n = 1 }
+			if = {
+				limit = { ddt_pays_majeur = yes }
+				add_to_temp_variable = { ddt_m = 1 }
+			}
+			ddt_recruter_bleue = yes
+		}
+	}
+	if = {
+		limit = { has_country_flag = ddt_tirage_triple }
+		random_other_country = {
+			limit = { ddt_eligible_bleue = yes }
+			save_event_target_as = ddt_bot_3
+			add_to_temp_variable = { ddt_n = 1 }
+			if = {
+				limit = { ddt_pays_majeur = yes }
+				add_to_temp_variable = { ddt_m = 1 }
+			}
+			ddt_recruter_bleue = yes
+		}
+	}
+	# Nombre de majeurs obtenus : choisit le texte (normal, clutch, mega clutch, humiliation)
+	set_variable = { ddt_majeurs_bot = ddt_m }
+	if = {
+		limit = { check_variable = { ddt_n = 1 } }
+		news_event = { id = ddt.44 }
+	}
+	else_if = {
+		limit = { check_variable = { ddt_n = 2 } }
+		news_event = { id = ddt.45 }
+	}
+	else_if = {
+		limit = { check_variable = { ddt_n = 3 } }
+		news_event = { id = ddt.46 }
+	}
+}
+
+# Ajoute un pays tire au sort a l'equipe rouge, puis l'entraine dans les guerres de l'equipe
+ddt_recruter_rouge = {
+	ddt_activer_nation = yes
+	set_country_flag = ddt_membre
+	set_country_flag = ddt_equipe_rouge
+	clr_country_flag = ddt_sur_roue
+	ddt_rejoindre_rouge = yes
+	ddt_notifier = yes
+	every_country = {
+		limit = {
+			has_faction_template = ddt_faction_rouge
+			has_war = yes
+		}
+		country_event = { id = ddt.50 hours = 1 }
+	}
+}
+
+# Remplit les 3 cases de la roue (1 majeur au hasard s'il en reste, sinon 3 pays normaux)
+ddt_remplir_roue_rouge = {
+	set_temp_variable = { ddt_n = 0 }
+	if = {
+		limit = {
+			any_other_country = {
+				ddt_eligible_rouge = yes
+				ddt_pays_majeur = yes
+			}
+		}
+		random_list = {
+			1 = {
+				random_other_country = {
+					limit = {
+						ddt_eligible_rouge = yes
+						ddt_pays_majeur = yes
+					}
+					set_country_flag = { flag = ddt_sur_roue value = 1 days = 45 }
+					save_event_target_as = ddt_roue_fort
+					add_to_temp_variable = { ddt_n = 1 }
+				}
+				random_other_country = {
+					limit = {
+						ddt_eligible_rouge = yes
+						NOT = { ddt_pays_majeur = yes }
+					}
+					set_country_flag = { flag = ddt_sur_roue value = 1 days = 45 }
+					save_event_target_as = ddt_roue_normal
+					add_to_temp_variable = { ddt_n = 1 }
+				}
+				random_other_country = {
+					limit = {
+						ddt_eligible_rouge = yes
+						NOT = { ddt_pays_majeur = yes }
+					}
+					set_country_flag = { flag = ddt_sur_roue value = 1 days = 45 }
+					save_event_target_as = ddt_roue_doux
+					add_to_temp_variable = { ddt_n = 1 }
+				}
+			}
+			1 = {
+				random_other_country = {
+					limit = {
+						ddt_eligible_rouge = yes
+						NOT = { ddt_pays_majeur = yes }
+					}
+					set_country_flag = { flag = ddt_sur_roue value = 1 days = 45 }
+					save_event_target_as = ddt_roue_fort
+					add_to_temp_variable = { ddt_n = 1 }
+				}
+				random_other_country = {
+					limit = {
+						ddt_eligible_rouge = yes
+						ddt_pays_majeur = yes
+					}
+					set_country_flag = { flag = ddt_sur_roue value = 1 days = 45 }
+					save_event_target_as = ddt_roue_normal
+					add_to_temp_variable = { ddt_n = 1 }
+				}
+				random_other_country = {
+					limit = {
+						ddt_eligible_rouge = yes
+						NOT = { ddt_pays_majeur = yes }
+					}
+					set_country_flag = { flag = ddt_sur_roue value = 1 days = 45 }
+					save_event_target_as = ddt_roue_doux
+					add_to_temp_variable = { ddt_n = 1 }
+				}
+			}
+			1 = {
+				random_other_country = {
+					limit = {
+						ddt_eligible_rouge = yes
+						NOT = { ddt_pays_majeur = yes }
+					}
+					set_country_flag = { flag = ddt_sur_roue value = 1 days = 45 }
+					save_event_target_as = ddt_roue_fort
+					add_to_temp_variable = { ddt_n = 1 }
+				}
+				random_other_country = {
+					limit = {
+						ddt_eligible_rouge = yes
+						NOT = { ddt_pays_majeur = yes }
+					}
+					set_country_flag = { flag = ddt_sur_roue value = 1 days = 45 }
+					save_event_target_as = ddt_roue_normal
+					add_to_temp_variable = { ddt_n = 1 }
+				}
+				random_other_country = {
+					limit = {
+						ddt_eligible_rouge = yes
+						ddt_pays_majeur = yes
+					}
+					set_country_flag = { flag = ddt_sur_roue value = 1 days = 45 }
+					save_event_target_as = ddt_roue_doux
+					add_to_temp_variable = { ddt_n = 1 }
+				}
+			}
+		}
+	}
+	else = {
+		random_other_country = {
+			limit = {
+				ddt_eligible_rouge = yes
+				NOT = { ddt_pays_majeur = yes }
+			}
+			set_country_flag = { flag = ddt_sur_roue value = 1 days = 45 }
+			save_event_target_as = ddt_roue_fort
+			add_to_temp_variable = { ddt_n = 1 }
+		}
+		random_other_country = {
+			limit = {
+				ddt_eligible_rouge = yes
+				NOT = { ddt_pays_majeur = yes }
+			}
+			set_country_flag = { flag = ddt_sur_roue value = 1 days = 45 }
+			save_event_target_as = ddt_roue_normal
+			add_to_temp_variable = { ddt_n = 1 }
+		}
+		random_other_country = {
+			limit = {
+				ddt_eligible_rouge = yes
+				NOT = { ddt_pays_majeur = yes }
+			}
+			set_country_flag = { flag = ddt_sur_roue value = 1 days = 45 }
+			save_event_target_as = ddt_roue_doux
+			add_to_temp_variable = { ddt_n = 1 }
+		}
+	}
+}
+
+# Roue du joueur, 1 jour apres : le pays gagne rejoint l'equipe rouge
+ddt_resultat_roue_rouge = {
+	event_target:ddt_roue_fort = { clr_country_flag = ddt_sur_roue }
+	event_target:ddt_roue_normal = { clr_country_flag = ddt_sur_roue }
+	event_target:ddt_roue_doux = { clr_country_flag = ddt_sur_roue }
+	# Secours : le pays gagne n'est plus disponible (annexe entre-temps...)
+	if = {
+		limit = { NOT = { event_target:ddt_gagnant = { ddt_eligible_rouge = yes } } }
+		random_other_country = {
+			limit = { ddt_eligible_rouge = yes }
+			save_event_target_as = ddt_gagnant
+		}
+	}
+	event_target:ddt_gagnant = { ddt_recruter_rouge = yes }
+}
+
+# Tirage du bot : 1, 2 ou 3 pays totalement au hasard dans l'equipe rouge. Scope = joueur adverse
+ddt_tirage_bot_rouge = {
+	set_temp_variable = { ddt_n = 0 }
+	set_temp_variable = { ddt_m = 0 }
+	random_other_country = {
+		limit = { ddt_eligible_rouge = yes }
+		save_event_target_as = ddt_bot_1
+		add_to_temp_variable = { ddt_n = 1 }
+		if = {
+			limit = { ddt_pays_majeur = yes }
+			add_to_temp_variable = { ddt_m = 1 }
+		}
+		ddt_recruter_rouge = yes
+	}
+	if = {
+		limit = { OR = { has_country_flag = ddt_tirage_double has_country_flag = ddt_tirage_triple } }
+		random_other_country = {
+			limit = { ddt_eligible_rouge = yes }
+			save_event_target_as = ddt_bot_2
+			add_to_temp_variable = { ddt_n = 1 }
+			if = {
+				limit = { ddt_pays_majeur = yes }
+				add_to_temp_variable = { ddt_m = 1 }
+			}
+			ddt_recruter_rouge = yes
+		}
+	}
+	if = {
+		limit = { has_country_flag = ddt_tirage_triple }
+		random_other_country = {
+			limit = { ddt_eligible_rouge = yes }
+			save_event_target_as = ddt_bot_3
+			add_to_temp_variable = { ddt_n = 1 }
+			if = {
+				limit = { ddt_pays_majeur = yes }
+				add_to_temp_variable = { ddt_m = 1 }
+			}
+			ddt_recruter_rouge = yes
+		}
+	}
+	# Nombre de majeurs obtenus : choisit le texte (normal, clutch, mega clutch, humiliation)
+	set_variable = { ddt_majeurs_bot = ddt_m }
+	if = {
+		limit = { check_variable = { ddt_n = 1 } }
+		news_event = { id = ddt.44 }
+	}
+	else_if = {
+		limit = { check_variable = { ddt_n = 2 } }
+		news_event = { id = ddt.45 }
+	}
+	else_if = {
+		limit = { check_variable = { ddt_n = 3 } }
+		news_event = { id = ddt.46 }
+	}
+}
+

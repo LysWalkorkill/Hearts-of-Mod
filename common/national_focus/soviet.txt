@@ -26,7 +26,7 @@ focus_tree = {
 	
 	default = no
 
-	continuous_focus_position = { x = 55 y = 1100 }
+	continuous_focus_position = { x = 55 y = 1600 }
 
 
 ##    ##  #######      ######  ######## ######## ########     ########     ###     ######  ##    ## 
@@ -89,33 +89,118 @@ focus_tree = {
 			}
 		}
 
-		completion_reward = { #TODO_Manu: This is just copy-pasted from the old focus -> Is this what we want?
-			572 = {
-				add_building_construction = {
-					type = infrastructure
-					level = 2
-					instant_build = yes
+		completion_reward = {
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				if = {
+					limit = {
+						all_owned_state = {
+							infrastructure > 2
+						}
+					}
+					random_owned_controlled_state = {
+						limit = {
+							free_building_slots = {
+								building = infrastructure
+								size > 1
+							}
+						}
+						add_building_construction = {
+							type = infrastructure
+							level = 2
+							instant_build = yes
+						}
+						set_state_flag = SOV_infrastructure_effort_3Inf
+					}
+					random_owned_controlled_state = {
+						limit = {
+							free_building_slots = {
+								building = infrastructure
+								size > 1
+							}
+						}
+						add_building_construction = {
+							type = infrastructure
+							level = 2
+							instant_build = yes
+						}
+						set_state_flag = SOV_infrastructure_effort_3Inf
+					}
+				}
+				random_owned_controlled_state = {
+					limit = {
+						infrastructure < 3
+					}
+					add_building_construction = {
+						type = infrastructure
+						level = 2
+						instant_build = yes
+					}
+					set_state_flag = SOV_infrastructure_effort_3Inf
+				}
+				random_owned_controlled_state = {
+					limit = {
+						infrastructure < 3
+					}
+					add_building_construction = {
+						type = infrastructure
+						level = 2
+						instant_build = yes
+					}
+					set_state_flag = SOV_infrastructure_effort_3Inf
+				}
+				random_owned_controlled_state = {
+					limit = {
+						infrastructure < 3
+					}
+					add_building_construction = {
+						type = infrastructure
+						level = 2
+						instant_build = yes
+					}
+					set_state_flag = SOV_infrastructure_effort_3Inf
+				}
+				random_owned_controlled_state = {
+					limit = {
+						infrastructure < 3
+					}
+					add_building_construction = {
+						type = infrastructure
+						level = 2
+						instant_build = yes
+					}
+					set_state_flag = SOV_infrastructure_effort_3Inf
 				}
 			}
-			571 = {
-				add_building_construction = {
-					type = infrastructure
-					level = 2
-					instant_build = yes
+			else = {
+				 #TODO_Manu: This is just copy-pasted from the old focus -> Is this what we want?
+				572 = {
+					add_building_construction = {
+						type = infrastructure
+						level = 2
+						instant_build = yes
+					}
 				}
-			}
-			255 = {
-				add_building_construction = {
-					type = infrastructure
-					level = 2
-					instant_build = yes
+				571 = {
+					add_building_construction = {
+						type = infrastructure
+						level = 2
+						instant_build = yes
+					}
 				}
-			}
-			400 = {
-				add_building_construction = {
-					type = infrastructure
-					level = 2
-					instant_build = yes
+				255 = {
+					add_building_construction = {
+						type = infrastructure
+						level = 2
+						instant_build = yes
+					}
+				}
+				400 = {
+					add_building_construction = {
+						type = infrastructure
+						level = 2
+						instant_build = yes
+					}
 				}
 			}
 		}
@@ -340,13 +425,14 @@ focus_tree = {
 
 	focus = {
 		id = SOV_improve_railway_network
+		cost = 5
 
 		icon = GFX_goal_generic_construct_infrastructure
 		prerequisite = { focus = SOV_finish_the_five_year_plan }
 		x = -2
 		y = 1
 		relative_position_id = SOV_finish_the_five_year_plan
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -469,13 +555,14 @@ focus_tree = {
 
 	focus = {
 		id = SOV_reorganize_the_pc_of_heavy_industry
+		cost = 10
 
 		icon = GFX_SOV_reorganize_the_pc_of_heavy_industry_ccp_2d_sov_compatibility
 		prerequisite = { focus = SOV_third_five_year_plan }
 		x = -2
 		y = 2
 		relative_position_id = SOV_third_five_year_plan
-		cost = 10
+		
 
 		mutually_exclusive = { focus = SOV_shift_to_armaments_production }
 
@@ -553,16 +640,45 @@ focus_tree = {
 		search_filters = {FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH}
 
 		completion_reward = {
-			add_to_variable = { SOV_fyp_production_factory_max_efficiency_factor = 0.05 }
-			add_to_variable = { SOV_fyp_line_change_production_efficiency_factor = 0.1 }
-			custom_effect_tooltip = SOV_industrial_modernization_ns_tt
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				add_to_variable = { SOV_fyp_production_factory_max_efficiency_factor = 0.05 }
+				add_to_variable = { SOV_fyp_line_change_production_efficiency_factor = 0.1 }
+				custom_effect_tooltip = SOV_industrial_modernization_ns_tt
+				if = {
+					limit = {
+						217 = { is_controlled_by = ROOT }
+					}
+					217 = {
+						add_extra_state_shared_building_slots = 2
+						add_building_construction = {
+							type = industrial_complex
+							level = 2
+							instant_build = yes
+						}
+					}
+				}
 
-			add_tech_bonus = {
-				name = SOV_industrial_modernization
-				ahead_reduction = 2
-				bonus = 1.0
-				uses = 1
-				category = industry
+				add_tech_bonus = {
+					name = SOV_industrial_modernization
+					ahead_reduction = 2
+					bonus = 1.0
+					uses = 1
+					category = industry
+				}
+			}
+			else = {
+				add_to_variable = { SOV_fyp_production_factory_max_efficiency_factor = 0.05 }
+				add_to_variable = { SOV_fyp_line_change_production_efficiency_factor = 0.1 }
+				custom_effect_tooltip = SOV_industrial_modernization_ns_tt
+
+				add_tech_bonus = {
+					name = SOV_industrial_modernization
+					ahead_reduction = 2
+					bonus = 1.0
+					uses = 1
+					category = industry
+				}
 			}
 		}
 	}
@@ -667,13 +783,14 @@ focus_tree = {
 
 	focus = {
 		id = SOV_shift_to_armaments_production
+		cost = 10
 
 		icon = GFX_SOV_shift_to_armaments_production_ccp_2d_sov_compatibility
 		prerequisite = { focus = SOV_third_five_year_plan }
 		x = 2
 		y = 2
 		relative_position_id = SOV_third_five_year_plan
-		cost = 10
+		
 
 		mutually_exclusive = { focus = SOV_reorganize_the_pc_of_heavy_industry}
 
@@ -689,33 +806,79 @@ focus_tree = {
 		search_filters = {FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH}
 
 		completion_reward = {
-			hidden_effect = {
-				set_variable = { SOV_fyp_production_speed_industrial_complex_factor = 0 } #Remove Civ constr speed
-			}
 			if = {
-				limit = {
-					has_government = communism
-				}
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
 				hidden_effect = {
-					#Swap dynamic modifier to change icon
-					remove_dynamic_modifier = { modifier = SOV_third_five_year_plan_dynamic_modifier }
-					add_dynamic_modifier = { modifier = SOV_third_five_year_plan_military_dynamic_modifier }
+					set_variable = { SOV_fyp_production_speed_industrial_complex_factor = 0 } #Remove Civ constr speed
+				}
+				if = {
+					limit = {
+						has_government = communism
+					}
+					hidden_effect = {
+						#Swap dynamic modifier to change icon
+						remove_dynamic_modifier = { modifier = SOV_third_five_year_plan_dynamic_modifier }
+						add_dynamic_modifier = { modifier = SOV_third_five_year_plan_military_dynamic_modifier }
+					}
+				}
+				else = {
+					hidden_effect = {
+						#Swap dynamic modifier to change icon
+						remove_dynamic_modifier = { modifier = SOV_third_five_year_plan_dynamic_modifier_alt }
+						add_dynamic_modifier = { modifier = SOV_third_five_year_plan_military_dynamic_modifier_alt }
+					}
+				}
+				custom_effect_tooltip = SOV_shift_to_armaments_production_ns_tt
+				if = {
+					limit = {
+						217 = { is_controlled_by = ROOT }
+					}
+					217 = {
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = {
+							type = arms_factory
+							level = 1
+							instant_build = yes
+						}
+					}
+				}
+
+				add_tech_bonus = {
+					name = SOV_shift_to_armaments_production
+					bonus = 1.0
+					uses = 2
+					category = infantry_weapons
 				}
 			}
 			else = {
 				hidden_effect = {
-					#Swap dynamic modifier to change icon
-					remove_dynamic_modifier = { modifier = SOV_third_five_year_plan_dynamic_modifier_alt }
-					add_dynamic_modifier = { modifier = SOV_third_five_year_plan_military_dynamic_modifier_alt }
+					set_variable = { SOV_fyp_production_speed_industrial_complex_factor = 0 } #Remove Civ constr speed
 				}
-			}
-			custom_effect_tooltip = SOV_shift_to_armaments_production_ns_tt
+				if = {
+					limit = {
+						has_government = communism
+					}
+					hidden_effect = {
+						#Swap dynamic modifier to change icon
+						remove_dynamic_modifier = { modifier = SOV_third_five_year_plan_dynamic_modifier }
+						add_dynamic_modifier = { modifier = SOV_third_five_year_plan_military_dynamic_modifier }
+					}
+				}
+				else = {
+					hidden_effect = {
+						#Swap dynamic modifier to change icon
+						remove_dynamic_modifier = { modifier = SOV_third_five_year_plan_dynamic_modifier_alt }
+						add_dynamic_modifier = { modifier = SOV_third_five_year_plan_military_dynamic_modifier_alt }
+					}
+				}
+				custom_effect_tooltip = SOV_shift_to_armaments_production_ns_tt
 
-			add_tech_bonus = {
-				name = SOV_shift_to_armaments_production
-				bonus = 1.0
-				uses = 2
-				category = infantry_weapons
+				add_tech_bonus = {
+					name = SOV_shift_to_armaments_production
+					bonus = 1.0
+					uses = 2
+					category = infantry_weapons
+				}
 			}
 		}
 	}
@@ -742,29 +905,46 @@ focus_tree = {
 		search_filters = {FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH}
 
 		completion_reward = {
-			add_to_variable = { SOV_fyp_production_factory_efficiency_gain_factor = 0.05 } #Add efficiency gain
-			add_to_variable = { SOV_fyp_production_factory_start_efficiency_factor = 0.05 } #Add efficiency start
-			add_to_variable = { SOV_fyp_industrial_capacity_factory = 0.02 } #Add small output bonus
-			custom_effect_tooltip = SOV_optimize_production_lines_ns_tt
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				add_to_variable = { SOV_fyp_production_factory_efficiency_gain_factor = 0.05 } #Add efficiency gain
+				add_to_variable = { SOV_fyp_production_factory_start_efficiency_factor = 0.05 } #Add efficiency start
+				add_to_variable = { SOV_fyp_industrial_capacity_factory = 0.10 } #Add small output bonus
+				custom_effect_tooltip = SOV_optimize_production_lines_ns_tt
 
-			add_tech_bonus = {
-				name = SOV_optimize_production_lines
-				bonus = 1
-				uses = 2
-				category = cat_production
+				add_tech_bonus = {
+					name = SOV_optimize_production_lines
+					bonus = 1
+					uses = 2
+					category = cat_production
+				}
+			}
+			else = {
+				add_to_variable = { SOV_fyp_production_factory_efficiency_gain_factor = 0.05 } #Add efficiency gain
+				add_to_variable = { SOV_fyp_production_factory_start_efficiency_factor = 0.05 } #Add efficiency start
+				add_to_variable = { SOV_fyp_industrial_capacity_factory = 0.02 } #Add small output bonus
+				custom_effect_tooltip = SOV_optimize_production_lines_ns_tt
+
+				add_tech_bonus = {
+					name = SOV_optimize_production_lines
+					bonus = 1
+					uses = 2
+					category = cat_production
+				}
 			}
 		}
 	}
 
 	focus = {
 		id = SOV_steel_casting_industry
+		cost = 5
 
 		icon = GFX_SOV_steel_casting_industry_ccp_2d_sov_compatibility
 		prerequisite = { focus = SOV_reorganize_the_pc_of_heavy_industry focus = SOV_shift_to_armaments_production }
 		x = 2
 		y = 1
 		relative_position_id = SOV_reorganize_the_pc_of_heavy_industry
-		cost = 5
+		
 
 		available = {
 			any_owned_state = {
@@ -785,50 +965,13 @@ focus_tree = {
 		search_filters = {FOCUS_FILTER_INDUSTRY}
 
 		completion_reward = {
-			set_variable = { SOV_fyp_industrial_capacity_factory = 0.05 }
-			set_variable = { SOV_fyp_industrial_capacity_dockyard = 0.05 }
-
-			custom_effect_tooltip = SOV_steel_casting_industry_ns_tt
-
-			random_owned_controlled_state = {
-				limit = {
-					has_resources_amount = {
-						resource = steel
-						amount > 0
-					}
-					free_building_slots = {
-						building = industrial_complex
-						size > 0
-						include_locked = yes
-					}
-				}
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = industrial_complex
-					level = 1
-					instant_build = yes
-				}
-				add_resource = {
-					type = steel
-					amount = 5
-				}
-				set_state_flag = SOV_steel_casting_industry_flag
-			}
 			if = {
-				limit = {
-					any_owned_state = {
-						has_resources_amount = {
-							resource = steel
-							amount > 0
-						}
-						free_building_slots = {
-							building = industrial_complex
-							size > 1
-							include_locked = yes
-						}
-						NOT = {	has_state_flag = SOV_steel_casting_industry_flag }
-					}
-				}
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				add_to_variable = { SOV_fyp_industrial_capacity_factory = 0.05 }
+				add_to_variable = { SOV_fyp_industrial_capacity_dockyard = 0.05 }
+
+				custom_effect_tooltip = SOV_steel_casting_industry_ns_tt
+
 				random_owned_controlled_state = {
 					limit = {
 						has_resources_amount = {
@@ -840,7 +983,6 @@ focus_tree = {
 							size > 0
 							include_locked = yes
 						}
-						NOT = {	has_state_flag = SOV_steel_casting_industry_flag }
 					}
 					add_extra_state_shared_building_slots = 1
 					add_building_construction = {
@@ -853,6 +995,119 @@ focus_tree = {
 						amount = 5
 					}
 					set_state_flag = SOV_steel_casting_industry_flag
+				}
+				if = {
+					limit = {
+						any_owned_state = {
+							has_resources_amount = {
+								resource = steel
+								amount > 0
+							}
+							free_building_slots = {
+								building = industrial_complex
+								size > 1
+								include_locked = yes
+							}
+							NOT = {	has_state_flag = SOV_steel_casting_industry_flag }
+						}
+					}
+					random_owned_controlled_state = {
+						limit = {
+							has_resources_amount = {
+								resource = steel
+								amount > 0
+							}
+							free_building_slots = {
+								building = industrial_complex
+								size > 0
+								include_locked = yes
+							}
+							NOT = {	has_state_flag = SOV_steel_casting_industry_flag }
+						}
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = {
+							type = industrial_complex
+							level = 1
+							instant_build = yes
+						}
+						add_resource = {
+							type = steel
+							amount = 5
+						}
+						set_state_flag = SOV_steel_casting_industry_flag
+					}
+				}
+			}
+			else = {
+				set_variable = { SOV_fyp_industrial_capacity_factory = 0.05 }
+				set_variable = { SOV_fyp_industrial_capacity_dockyard = 0.05 }
+
+				custom_effect_tooltip = SOV_steel_casting_industry_ns_tt
+
+				random_owned_controlled_state = {
+					limit = {
+						has_resources_amount = {
+							resource = steel
+							amount > 0
+						}
+						free_building_slots = {
+							building = industrial_complex
+							size > 0
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+					add_resource = {
+						type = steel
+						amount = 5
+					}
+					set_state_flag = SOV_steel_casting_industry_flag
+				}
+				if = {
+					limit = {
+						any_owned_state = {
+							has_resources_amount = {
+								resource = steel
+								amount > 0
+							}
+							free_building_slots = {
+								building = industrial_complex
+								size > 1
+								include_locked = yes
+							}
+							NOT = {	has_state_flag = SOV_steel_casting_industry_flag }
+						}
+					}
+					random_owned_controlled_state = {
+						limit = {
+							has_resources_amount = {
+								resource = steel
+								amount > 0
+							}
+							free_building_slots = {
+								building = industrial_complex
+								size > 0
+								include_locked = yes
+							}
+							NOT = {	has_state_flag = SOV_steel_casting_industry_flag }
+						}
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = {
+							type = industrial_complex
+							level = 1
+							instant_build = yes
+						}
+						add_resource = {
+							type = steel
+							amount = 5
+						}
+						set_state_flag = SOV_steel_casting_industry_flag
+					}
 				}
 			}
 		}
@@ -1011,6 +1266,7 @@ focus_tree = {
 
 	focus = { #unlock this focus once the war with a major is over
 		id = SOV_restoration_and_development
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 
 		icon = GFX_SOV_restoration_and_development_ccp_2d_sov_compatibility
 		prerequisite = { focus = SOV_industrial_modernization focus = SOV_optimize_production_lines }
@@ -1018,18 +1274,6 @@ focus_tree = {
 		y = 1
 		relative_position_id = SOV_industrial_modernization
 		cost = 5
-
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
 
 		cancel_if_invalid = no
 
@@ -1145,18 +1389,6 @@ focus_tree = {
 		relative_position_id = SOV_fourth_five_year_plan
 		cost = 10
 
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
-
 		ai_will_do = {
 			base = 1
 			modifier = {
@@ -1166,6 +1398,7 @@ focus_tree = {
 		}
 
 		allow_branch = {
+			has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # Hearts of Francophone : regle non historique
 			has_government = communism
 		}
 
@@ -1175,11 +1408,30 @@ focus_tree = {
 		}
 
 		bypass = {
-			IF = {
-				limit = {
-					has_dlc = "No Compromise, No Surrender"
+			OR = {
+				AND = {
+					has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					IF = {
+						limit = {
+							has_dlc = "No Compromise, No Surrender"
+						}
+						has_completed_focus = SOV_curtailment_of_the_collective_farms
+					}
+					ELSE = {
+						hidden_trigger = {
+							always = no
+						}
+					}
 				}
-				has_completed_focus = SOV_curtailment_of_the_collective_farms 
+				AND = {
+					NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+					IF = {
+						limit = {
+							has_dlc = "No Compromise, No Surrender"
+						}
+						has_completed_focus = SOV_curtailment_of_the_collective_farms
+					}
+				}
 			}
 		}
 		
@@ -1300,18 +1552,7 @@ focus_tree = {
 		cost = 10
 
 		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
-
-		allow_branch = {
+			has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # Hearts of Francophone : regle non historique
 			has_government = communism
 			has_dlc = "No Compromise, No Surrender"
 		}
@@ -1836,6 +2077,7 @@ focus_tree = {
 
 	focus = {
 		id = SOV_the_ussr_academy_of_sciences
+		cost = 5
 
 		icon = GFX_SOV_the_ussr_academy_of_sciences_ccp_2d_sov_compatibility
 		prerequisite = { focus = SOV_eastern_development }
@@ -1843,7 +2085,7 @@ focus_tree = {
 		x = 1
 		y = 1
 		relative_position_id = SOV_eastern_development
-		cost = 5
+		
 
 		available = {
 
@@ -1941,18 +2183,7 @@ focus_tree = {
 		cost = 12
 
 		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
-
-		allow_branch = {
+			has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # Hearts of Francophone : regle non historique
 			has_government = communism
 		}
 
@@ -2133,13 +2364,14 @@ focus_tree = {
 
 	focus = {
 		id = SOV_expand_the_aircraft_industry
+		cost = 5
 
 		icon = GFX_SOV_expand_the_aircraft_industry_ccp_2d_sov_compatibility
 		prerequisite = { focus = SOV_transpolar_flights }
 		x = -1
 		y = 1
 		relative_position_id = SOV_transpolar_flights
-		cost = 5
+		
 
 		available = {
 			any_owned_state = {
@@ -2202,13 +2434,14 @@ focus_tree = {
 
 	focus = {
 		id = SOV_modernize_aircraft_facilities
+		cost = 3
 
 		icon = GFX_SOV_modernize_aircraft_facilities_ccp_2d_sov_compatibility
 		prerequisite = { focus = SOV_expand_the_aircraft_industry }
 		x = -1
 		y = 1
 		relative_position_id = SOV_expand_the_aircraft_industry
-		cost = 3
+		
 
 		available = {
 
@@ -2320,13 +2553,14 @@ focus_tree = {
 
 	focus = {
 		id = SOV_increase_aircraft_production
+		cost = 3
 
 		icon = GFX_SOV_increase_aircraft_production_ccp_2d_sov_compatibility
 		prerequisite = { focus = SOV_expand_the_aircraft_industry }
 		x = 0
 		y = 2
 		relative_position_id = SOV_expand_the_aircraft_industry
-		cost = 3
+		
 
 		mutually_exclusive = { focus = SOV_intensify_pilot_training_program }
 
@@ -2372,13 +2606,14 @@ focus_tree = {
 
 	focus = {
 		id = SOV_foster_flying_clubs
+		cost = 3
 
 		icon = GFX_focus_SOV_flying_clubs
 		prerequisite = { focus = SOV_transpolar_flights }
 		x = 1
 		y = 1
 		relative_position_id = SOV_transpolar_flights
-		cost = 3
+		
 
 		available = {
 
@@ -2399,13 +2634,14 @@ focus_tree = {
 
 	focus = {
 		id = SOV_women_in_aviation
+		cost = 3
 
 		icon = GFX_focus_SOV_women_in_aviation
 		prerequisite = { focus = SOV_foster_flying_clubs }
 		x = 1
 		y = 1
 		relative_position_id = SOV_foster_flying_clubs
-		cost = 3
+		
 
 		available = {
 			OR = {
@@ -2432,13 +2668,14 @@ focus_tree = {
 
 	focus = {
 		id = SOV_raskovas_aviation_group
+		cost = 3
 
 		icon = GFX_SOV_raskovas_aviation_group_ccp_2d_sov_compatibility
 		prerequisite = { focus = SOV_women_in_aviation }
 		x = 1
 		y = 1
 		relative_position_id = SOV_women_in_aviation
-		cost = 3
+		
 
 		available = {
 			any_enemy_country = {
@@ -2461,36 +2698,45 @@ focus_tree = {
 					limit = {
 						has_dlc = "By Blood Alone"
 					}
-					create_equipment_variant = {
-						name = "U-2" #
-						type = small_plane_cas_airframe_0
-						modules = {
-							fixed_main_weapon_slot = bomb_locks
-							fixed_auxiliary_weapon_slot_1 = empty
-							engine_type_slot = engine_1_1x
-							special_type_slot_1 = non_strategic_materials_small
+					if = { # HoF : pas de modele offert si l'IA amelioree gere ce pays
+						limit = { hom_uses_improved_ai = no }
+						create_equipment_variant = {
+							name = "U-2" #
+							type = small_plane_cas_airframe_0
+							modules = {
+								fixed_main_weapon_slot = bomb_locks
+								fixed_auxiliary_weapon_slot_1 = empty
+								engine_type_slot = engine_1_1x
+								special_type_slot_1 = non_strategic_materials_small
+							}
 						}
 					}
-					create_equipment_variant = {
-						name = "Pe-2" #
-						type = small_plane_cas_airframe_2
-						allow_without_tech = yes
-						modules = {
-							fixed_main_weapon_slot = small_bomb_bay
-							fixed_auxiliary_weapon_slot_1 = light_mg_2x
-							engine_type_slot = engine_2_2x
-							special_type_slot_1 = lmg_defense_turret
-							special_type_slot_2 = dive_brakes_small
+					if = { # HoF : pas de modele offert si l'IA amelioree gere ce pays
+						limit = { hom_uses_improved_ai = no }
+						create_equipment_variant = {
+							name = "Pe-2" #
+							type = small_plane_cas_airframe_2
+							allow_without_tech = yes
+							modules = {
+								fixed_main_weapon_slot = small_bomb_bay
+								fixed_auxiliary_weapon_slot_1 = light_mg_2x
+								engine_type_slot = engine_2_2x
+								special_type_slot_1 = lmg_defense_turret
+								special_type_slot_2 = dive_brakes_small
+							}
 						}
 					}
-					create_equipment_variant = {
-						name = "Yak-1" #
-						type = small_plane_airframe_1
-						modules = {
-							fixed_main_weapon_slot = aircraft_cannon_1_1x
-							fixed_auxiliary_weapon_slot_1 = heavy_mg_2x
-							engine_type_slot = engine_2_1x
-							special_type_slot_1 = non_strategic_materials_small
+					if = { # HoF : pas de modele offert si l'IA amelioree gere ce pays
+						limit = { hom_uses_improved_ai = no }
+						create_equipment_variant = {
+							name = "Yak-1" #
+							type = small_plane_airframe_1
+							modules = {
+								fixed_main_weapon_slot = aircraft_cannon_1_1x
+								fixed_auxiliary_weapon_slot_1 = heavy_mg_2x
+								engine_type_slot = engine_2_1x
+								special_type_slot_1 = non_strategic_materials_small
+							}
 						}
 					}
 					if = {
@@ -2519,13 +2765,14 @@ focus_tree = {
 
 	focus = {
 		id = SOV_intensify_pilot_training_program
+		cost = 3
 
 		icon = GFX_SOV_intensify_pilot_training_program_ccp_2d_sov_compatibility
 		prerequisite = { focus = SOV_foster_flying_clubs }
 		x = 0
 		y = 2
 		relative_position_id = SOV_foster_flying_clubs
-		cost = 3
+		
 
 		mutually_exclusive = { focus = SOV_increase_aircraft_production }
 
@@ -2550,13 +2797,14 @@ focus_tree = {
 
 	focus = {
 		id = SOV_expand_aviation_institutes
+		cost = 3
 
 		icon = GFX_SOV_expand_aviation_institutes_ccp_2d_sov_compatibility
 		prerequisite = { focus = SOV_expand_the_aircraft_industry focus = SOV_foster_flying_clubs }
 		x = 1
 		y = 1
 		relative_position_id = SOV_expand_the_aircraft_industry
-		cost = 3
+		
 
 		available = {
 
@@ -2575,13 +2823,14 @@ focus_tree = {
 
 	focus = {
 		id = SOV_ground_support
+		cost = 3
 
 		icon = GFX_SOV_ground_support_ccp_2d_sov_compatibility
 		prerequisite = { focus = SOV_increase_aircraft_production focus = SOV_intensify_pilot_training_program }
 		x = 0
 		y = 1
 		relative_position_id = SOV_increase_aircraft_production
-		cost = 3
+		
 
 		mutually_exclusive = { focus = SOV_long_range_aircraft }
 
@@ -2607,13 +2856,14 @@ focus_tree = {
 
 	focus = {
 		id = SOV_long_range_aircraft
+		cost = 3
 
 		icon = GFX_SOV_long_range_aircraft_ccp_2d_sov_compatibility
 		prerequisite = { focus = SOV_increase_aircraft_production focus = SOV_intensify_pilot_training_program }
 		x = 0
 		y = 1
 		relative_position_id = SOV_intensify_pilot_training_program
-		cost = 3
+		
 
 		mutually_exclusive = { focus = SOV_ground_support }
 
@@ -2640,13 +2890,14 @@ focus_tree = {
 
 	focus = {
 		id = SOV_the_modern_war_in_the_skies
+		cost = 5
 
 		icon = GFX_SOV_the_modern_war_in_the_skies_ccp_2d_sov_compatibility
 		prerequisite = { focus = SOV_ground_support focus = SOV_long_range_aircraft }
 		x = 1
 		y = 1
 		relative_position_id = SOV_ground_support
-		cost = 5
+		
 
 		available = {
 
@@ -4234,13 +4485,14 @@ focus_tree = {
 
 	focus = {
 		id = SOV_pc_of_mechanical_engineering
+		cost = 5
 
 		icon = GFX_SOV_pc_of_mechanical_engineering_ccp_2d_sov_compatibility
 		prerequisite = { focus = SOV_found_the_pcdi }
 		x = -5
 		y = 1
 		relative_position_id = SOV_found_the_pcdi
-		cost = 5
+		
 
 		available = {
 			has_full_control_of_state = 219 #MOSCOW
@@ -4249,46 +4501,94 @@ focus_tree = {
 		search_filters = {FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH}
 
 		completion_reward = {
-			add_to_variable = { SOV_defense_industry_production_factory_max_efficiency_factor = 0.05 }
-			add_to_variable = { SOV_defense_industry_production_factory_efficiency_gain_factor = -0.05 }
-			custom_effect_tooltip = SOV_pc_of_mechanical_engineering_ns_tt
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				add_to_variable = { SOV_defense_industry_production_factory_max_efficiency_factor = 0.05 }
+				add_to_variable = { SOV_defense_industry_production_factory_efficiency_gain_factor = -0.05 }
+				custom_effect_tooltip = SOV_pc_of_mechanical_engineering_ns_tt
 
-			if = { #DEFAULT COMMIE
-				limit = {
-					has_government = communism
-				}
-				add_tech_bonus = {
-					name = SOV_pc_of_mechanical_engineering_name_default
-					bonus = 1
-					uses = 2
-					category = motorized_equipment
-					category = infantry_weapons
-				}
-			}
-			else = { #ALT IDEOLOGY
-				add_tech_bonus = {
-					name = SOV_pc_of_mechanical_engineering_name_alt
-					bonus = 1
-					uses = 2
-					category = motorized_equipment
-					category = infantry_weapons
-				}
-			}
-			
-			219 = {
-				if = {
+				if = { #DEFAULT COMMIE
 					limit = {
-						free_building_slots = {
-							building = arms_factory
-							size > 0
-							include_locked = yes
+						has_government = communism
+					}
+					add_tech_bonus = {
+						name = SOV_pc_of_mechanical_engineering_name_default
+						bonus = 1
+						uses = 2
+						category = motorized_equipment
+						category = infantry_weapons
+					}
+				}
+				else = { #ALT IDEOLOGY
+					add_tech_bonus = {
+						name = SOV_pc_of_mechanical_engineering_name_alt
+						bonus = 1
+						uses = 2
+						category = motorized_equipment
+						category = infantry_weapons
+					}
+				}
+
+				219 = {
+					if = {
+						limit = {
+							free_building_slots = {
+								building = arms_factory
+								size > 0
+								include_locked = yes
+							}
+						}
+						add_extra_state_shared_building_slots = 2
+						add_building_construction = {
+							type = arms_factory
+							level = 2
+							instant_build = yes
 						}
 					}
-					add_extra_state_shared_building_slots = 1
-					add_building_construction = {
-						type = arms_factory
-						level = 1
-						instant_build = yes
+				}
+			}
+			else = {
+				add_to_variable = { SOV_defense_industry_production_factory_max_efficiency_factor = 0.05 }
+				add_to_variable = { SOV_defense_industry_production_factory_efficiency_gain_factor = -0.05 }
+				custom_effect_tooltip = SOV_pc_of_mechanical_engineering_ns_tt
+
+				if = { #DEFAULT COMMIE
+					limit = {
+						has_government = communism
+					}
+					add_tech_bonus = {
+						name = SOV_pc_of_mechanical_engineering_name_default
+						bonus = 1
+						uses = 2
+						category = motorized_equipment
+						category = infantry_weapons
+					}
+				}
+				else = { #ALT IDEOLOGY
+					add_tech_bonus = {
+						name = SOV_pc_of_mechanical_engineering_name_alt
+						bonus = 1
+						uses = 2
+						category = motorized_equipment
+						category = infantry_weapons
+					}
+				}
+
+				219 = {
+					if = {
+						limit = {
+							free_building_slots = {
+								building = arms_factory
+								size > 0
+								include_locked = yes
+							}
+						}
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = {
+							type = arms_factory
+							level = 1
+							instant_build = yes
+						}
 					}
 				}
 			}
@@ -4341,23 +4641,26 @@ focus_tree = {
 							has_tech = antitank3
 						}
 					}
-					create_equipment_variant = {
-						name = "T-34"
-						type = medium_tank_chassis_2
-						parent_version = 0
-						modules = {
-							main_armament_slot = tank_medium_cannon_2
-							turret_type_slot = tank_medium_two_man_tank_turret
-							suspension_type_slot = tank_christie_suspension
-							armor_type_slot = tank_welded_armor
-							engine_type_slot = tank_diesel_engine
-							special_type_slot_1 = sloped_armor
+					if = { # HoF : pas de modele offert si l'IA amelioree gere ce pays
+						limit = { hom_uses_improved_ai = no }
+						create_equipment_variant = {
+							name = "T-34"
+							type = medium_tank_chassis_2
+							parent_version = 0
+							modules = {
+								main_armament_slot = tank_medium_cannon_2
+								turret_type_slot = tank_medium_two_man_tank_turret
+								suspension_type_slot = tank_christie_suspension
+								armor_type_slot = tank_welded_armor
+								engine_type_slot = tank_diesel_engine
+								special_type_slot_1 = sloped_armor
+							}
+							upgrades = {
+								tank_nsb_engine_upgrade = 10
+								tank_nsb_armor_upgrade = 7
+							}
+							icon = "GFX_SOV_improved_medium_tank_medium"
 						}
-						upgrades = {
-							tank_nsb_engine_upgrade = 10
-							tank_nsb_armor_upgrade = 7
-						}
-						icon = "GFX_SOV_improved_medium_tank_medium"
 					}
 				}
 				else_if = {
@@ -4367,66 +4670,75 @@ focus_tree = {
 							has_tech = antitank1
 						}
 					}
-					create_equipment_variant = {
-						name = "T-34"
-						type = medium_tank_chassis_2
-						parent_version = 0
-						modules = {
-							main_armament_slot = tank_medium_cannon
-							turret_type_slot = tank_medium_two_man_tank_turret
-							suspension_type_slot = tank_christie_suspension
-							armor_type_slot = tank_welded_armor
-							engine_type_slot = tank_diesel_engine
-							special_type_slot_1 = sloped_armor
+					if = { # HoF : pas de modele offert si l'IA amelioree gere ce pays
+						limit = { hom_uses_improved_ai = no }
+						create_equipment_variant = {
+							name = "T-34"
+							type = medium_tank_chassis_2
+							parent_version = 0
+							modules = {
+								main_armament_slot = tank_medium_cannon
+								turret_type_slot = tank_medium_two_man_tank_turret
+								suspension_type_slot = tank_christie_suspension
+								armor_type_slot = tank_welded_armor
+								engine_type_slot = tank_diesel_engine
+								special_type_slot_1 = sloped_armor
+							}
+							upgrades = {
+								tank_nsb_engine_upgrade = 7
+								tank_nsb_armor_upgrade = 5
+							}
+							icon = "GFX_SOV_improved_medium_tank_medium"
 						}
-						upgrades = {
-							tank_nsb_engine_upgrade = 7
-							tank_nsb_armor_upgrade = 5
-						}
-						icon = "GFX_SOV_improved_medium_tank_medium"
 					}
 				}
 				else_if = { #Why? You ruined your T-34
 					limit = {
 						has_tech = interwar_artillery
 					}
-					create_equipment_variant = {
-						name = "T-34"
-						type = medium_tank_chassis_2
-						parent_version = 0
-						modules = {
-							main_armament_slot = tank_small_cannon_2
-							turret_type_slot = tank_medium_two_man_tank_turret
-							suspension_type_slot = tank_christie_suspension
-							armor_type_slot = tank_welded_armor
-							engine_type_slot = tank_diesel_engine
-							special_type_slot_1 = sloped_armor
+					if = { # HoF : pas de modele offert si l'IA amelioree gere ce pays
+						limit = { hom_uses_improved_ai = no }
+						create_equipment_variant = {
+							name = "T-34"
+							type = medium_tank_chassis_2
+							parent_version = 0
+							modules = {
+								main_armament_slot = tank_small_cannon_2
+								turret_type_slot = tank_medium_two_man_tank_turret
+								suspension_type_slot = tank_christie_suspension
+								armor_type_slot = tank_welded_armor
+								engine_type_slot = tank_diesel_engine
+								special_type_slot_1 = sloped_armor
+							}
+							upgrades = {
+								tank_nsb_engine_upgrade = 5
+								tank_nsb_armor_upgrade = 5
+							}
+							icon = "GFX_SOV_improved_medium_tank_medium"
 						}
-						upgrades = {
-							tank_nsb_engine_upgrade = 5
-							tank_nsb_armor_upgrade = 5
-						}
-						icon = "GFX_SOV_improved_medium_tank_medium"
 					}
 				}
 				else = { #Don't do this to yourself dude
-					create_equipment_variant = {
-						name = "T-34"
-						type = medium_tank_chassis_2
-						parent_version = 0
-						modules = {
-							main_armament_slot = tank_small_cannon
-							turret_type_slot = tank_medium_two_man_tank_turret
-							suspension_type_slot = tank_christie_suspension
-							armor_type_slot = tank_welded_armor
-							engine_type_slot = tank_diesel_engine
-							special_type_slot_1 = sloped_armor
+					if = { # HoF : pas de modele offert si l'IA amelioree gere ce pays
+						limit = { hom_uses_improved_ai = no }
+						create_equipment_variant = {
+							name = "T-34"
+							type = medium_tank_chassis_2
+							parent_version = 0
+							modules = {
+								main_armament_slot = tank_small_cannon
+								turret_type_slot = tank_medium_two_man_tank_turret
+								suspension_type_slot = tank_christie_suspension
+								armor_type_slot = tank_welded_armor
+								engine_type_slot = tank_diesel_engine
+								special_type_slot_1 = sloped_armor
+							}
+							upgrades = {
+								tank_nsb_engine_upgrade = 5
+								tank_nsb_armor_upgrade = 3
+							}
+							icon = "GFX_SOV_improved_medium_tank_medium"
 						}
-						upgrades = {
-							tank_nsb_engine_upgrade = 5
-							tank_nsb_armor_upgrade = 3
-						}
-						icon = "GFX_SOV_improved_medium_tank_medium"
 					}
 				}
 			}
@@ -4479,235 +4791,515 @@ focus_tree = {
 
 		completion_reward = {
 			if = {
-				limit = {
-					has_government = communism
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				if = {
+					limit = {
+						has_government = communism
+					}
+					add_tech_bonus = {
+						name = SOV_soviet_artillery_tech_bonus_name_default
+						bonus = 0.75
+						uses = 2
+						ahead_reduction = 2
+						category = artillery
+					}
 				}
-				add_tech_bonus = {
-					name = SOV_soviet_artillery_tech_bonus_name_default
-					bonus = 0.75
-					uses = 2
-					ahead_reduction = 2
-					category = artillery
+				else  ={
+					add_tech_bonus = {
+						name = SOV_soviet_artillery_tech_bonus_name_alt
+						bonus = 0.75
+						uses = 2
+						ahead_reduction = 2
+						category = artillery
+					}
 				}
-			}
-			else  ={
-				add_tech_bonus = {
-					name = SOV_soviet_artillery_tech_bonus_name_alt
-					bonus = 0.75
-					uses = 2
-					ahead_reduction = 2
-					category = artillery
-				}
-			}
 
-			custom_effect_tooltip = generic_skip_one_line_tt
-			
-			if = { # 2 Mils in Chelyabinsk
-				limit = {
-					has_full_control_of_state = 572
+				custom_effect_tooltip = generic_skip_one_line_tt
+
+				if = { # 2 Mils in Chelyabinsk
+					limit = {
+						has_full_control_of_state = 572
+						572 = {
+							free_building_slots = {
+								building = arms_factory
+								size > 0
+								include_locked = yes
+							}
+						}
+					}
 					572 = {
-						free_building_slots = {
-							building = arms_factory
-							size > 0
-							include_locked = yes
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = {
+							type = arms_factory
+							level = 1
+							instant_build = yes
 						}
 					}
 				}
-				572 = {
-					add_extra_state_shared_building_slots = 1
-					add_building_construction = {
-						type = arms_factory
-						level = 1
-						instant_build = yes
+				else = { # If Chelyabinsk not available, then 1 Mil elsewhere
+					random_owned_state = {
+						limit = {
+							is_fully_controlled_by = ROOT
+							arms_factory > 1
+							free_building_slots = {
+								building = arms_factory
+								size > 0
+								include_locked = yes
+							}
+						}
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = {
+							type = arms_factory
+							level = 1
+							instant_build = yes
+						}
+					}
+				}
+
+				custom_effect_tooltip = generic_skip_one_line_tt
+
+				add_ideas = SOV_defense_industry_artillery_bonus
+
+				custom_effect_tooltip = generic_skip_one_line_tt
+
+				if = {
+					limit = {
+						has_dlc = "No Step Back"
+					}
+					#SU-85/100 tank template (AT)
+					if = {
+						limit = {
+							has_tech = antitank5
+						}
+						if = { # HoF : pas de modele offert si l'IA amelioree gere ce pays
+							limit = { hom_uses_improved_ai = no }
+							create_equipment_variant = {
+								name = "SU-100"
+								type = medium_tank_destroyer_chassis_2
+								parent_version = 0
+								modules = {
+									main_armament_slot = tank_high_velocity_cannon_3
+									turret_type_slot = tank_medium_fixed_superstructure_turret
+									suspension_type_slot = tank_christie_suspension
+									armor_type_slot = tank_welded_armor
+									engine_type_slot = tank_diesel_engine
+									special_type_slot_1 = sloped_armor
+								}
+								upgrades = {
+									tank_nsb_engine_upgrade = 10
+									tank_nsb_armor_upgrade = 8
+								}
+								icon = "GFX_SOV_advanced_medium_td_medium"
+							}
+						}
+					}
+					else_if = {
+						limit = {
+							has_tech = antitank4
+						}
+						if = { # HoF : pas de modele offert si l'IA amelioree gere ce pays
+							limit = { hom_uses_improved_ai = no }
+							create_equipment_variant = {
+								name = "SU-100"
+								type = medium_tank_destroyer_chassis_2
+								parent_version = 0
+								modules = {
+									main_armament_slot = tank_high_velocity_cannon_2
+									turret_type_slot = tank_medium_fixed_superstructure_turret
+									suspension_type_slot = tank_christie_suspension
+									armor_type_slot = tank_welded_armor
+									engine_type_slot = tank_diesel_engine
+									special_type_slot_1 = sloped_armor
+								}
+								upgrades = {
+									tank_nsb_engine_upgrade = 10
+									tank_nsb_armor_upgrade = 8
+								}
+								icon = "GFX_SOV_advanced_medium_td_medium"
+							}
+						}
+					}
+					else_if = { #You really should invest some time in research AT...
+						limit = {
+							has_tech = interwar_antitank
+						}
+						if = { # HoF : pas de modele offert si l'IA amelioree gere ce pays
+							limit = { hom_uses_improved_ai = no }
+							create_equipment_variant = {
+								name = "SU-85"
+								type = medium_tank_destroyer_chassis_2
+								parent_version = 0
+								modules = {
+									main_armament_slot = tank_high_velocity_cannon
+									turret_type_slot = tank_medium_fixed_superstructure_turret
+									suspension_type_slot = tank_christie_suspension
+									armor_type_slot = tank_welded_armor
+									engine_type_slot = tank_diesel_engine
+									special_type_slot_1 = sloped_armor
+								}
+								upgrades = {
+									tank_nsb_engine_upgrade = 10
+									tank_nsb_armor_upgrade = 8
+								}
+								icon = "GFX_SOV_improved_medium_td_medium"
+							}
+						}
+					}
+					else = { #This is just blasphemy
+						if = { # HoF : pas de modele offert si l'IA amelioree gere ce pays
+							limit = { hom_uses_improved_ai = no }
+							create_equipment_variant = {
+								name = "SU-85"
+								type = medium_tank_destroyer_chassis_2
+								parent_version = 0
+								modules = {
+									main_armament_slot = tank_heavy_cannon
+									turret_type_slot = tank_medium_fixed_superstructure_turret
+									suspension_type_slot = tank_christie_suspension
+									armor_type_slot = tank_welded_armor
+									engine_type_slot = tank_diesel_engine
+									special_type_slot_1 = sloped_armor
+								}
+								upgrades = {
+									tank_nsb_engine_upgrade = 10
+									tank_nsb_armor_upgrade = 8
+								}
+								icon = "GFX_SOV_improved_medium_td_medium"
+							}
+						}
+					}
+
+					#SU-122 tank template (SPG)
+					if = {
+						limit = {
+							has_tech = artillery4
+						}
+						if = { # HoF : pas de modele offert si l'IA amelioree gere ce pays
+							limit = { hom_uses_improved_ai = no }
+							create_equipment_variant = {
+								name = "SU-122"
+								type = medium_tank_artillery_chassis_2
+								parent_version = 0
+								modules = {
+									main_armament_slot = tank_heavy_howitzer
+									turret_type_slot = tank_medium_fixed_superstructure_turret
+									suspension_type_slot = tank_bogie_suspension
+									armor_type_slot = tank_riveted_armor
+									engine_type_slot = tank_diesel_engine
+									special_type_slot_1 = sloped_armor
+								}
+								upgrades = {
+									tank_nsb_engine_upgrade = 10
+									tank_nsb_armor_upgrade = 8
+								}
+								icon = "GFX_SOV_improved_medium_art_medium"
+							}
+						}
+					}
+					else_if = {
+						limit = {
+							has_tech = artillery1
+						}
+						if = { # HoF : pas de modele offert si l'IA amelioree gere ce pays
+							limit = { hom_uses_improved_ai = no }
+							create_equipment_variant = {
+								name = "SU-122"
+								type = medium_tank_artillery_chassis_2
+								parent_version = 0
+								modules = {
+									main_armament_slot = tank_medium_howitzer_2
+									turret_type_slot = tank_medium_fixed_superstructure_turret
+									suspension_type_slot = tank_bogie_suspension
+									armor_type_slot = tank_riveted_armor
+									engine_type_slot = tank_diesel_engine
+									special_type_slot_1 = sloped_armor
+								}
+								upgrades = {
+									tank_nsb_engine_upgrade = 10
+									tank_nsb_armor_upgrade = 8
+								}
+								icon = "GFX_SOV_improved_medium_art_medium"
+							}
+						}
+					}
+					else = { #You really need some arty research
+						if = { # HoF : pas de modele offert si l'IA amelioree gere ce pays
+							limit = { hom_uses_improved_ai = no }
+							create_equipment_variant = {
+								name = "SU-122"
+								type = medium_tank_artillery_chassis_2
+								parent_version = 0
+								modules = {
+									main_armament_slot = tank_medium_howitzer
+									turret_type_slot = tank_medium_fixed_superstructure_turret
+									suspension_type_slot = tank_bogie_suspension
+									armor_type_slot = tank_riveted_armor
+									engine_type_slot = tank_diesel_engine
+									special_type_slot_1 = sloped_armor
+								}
+								upgrades = {
+									tank_nsb_engine_upgrade = 10
+									tank_nsb_armor_upgrade = 8
+								}
+								icon = "GFX_SOV_improved_medium_art_medium"
+							}
+						}
 					}
 				}
 			}
-			else = { # If Chelyabinsk not available, then 1 Mil elsewhere
-				random_owned_state = {
-					limit = {
-						is_fully_controlled_by = ROOT
-						arms_factory > 1
-						free_building_slots = {
-							building = arms_factory
-							size > 0
-							include_locked = yes
-						}
-					}
-					add_extra_state_shared_building_slots = 1
-					add_building_construction = {
-						type = arms_factory
-						level = 1
-						instant_build = yes
-					}
-				}
-			}
-
-			custom_effect_tooltip = generic_skip_one_line_tt
-
-			add_ideas = SOV_defense_industry_artillery_bonus
-
-			custom_effect_tooltip = generic_skip_one_line_tt
-
-			if = {
-				limit = {
-					has_dlc = "No Step Back"
-				}
-				#SU-85/100 tank template (AT)
+			else = {
 				if = {
 					limit = {
-						has_tech = antitank5
+						has_government = communism
 					}
-					create_equipment_variant = {
-						name = "SU-100"
-						type = medium_tank_destroyer_chassis_2
-						parent_version = 0
-						modules = {
-							main_armament_slot = tank_high_velocity_cannon_3
-							turret_type_slot = tank_medium_fixed_superstructure_turret
-							suspension_type_slot = tank_christie_suspension
-							armor_type_slot = tank_welded_armor
-							engine_type_slot = tank_diesel_engine
-							special_type_slot_1 = sloped_armor
-						}
-						upgrades = {
-							tank_nsb_engine_upgrade = 10
-							tank_nsb_armor_upgrade = 8
-						}
-						icon = "GFX_SOV_advanced_medium_td_medium"
+					add_tech_bonus = {
+						name = SOV_soviet_artillery_tech_bonus_name_default
+						bonus = 0.75
+						uses = 2
+						ahead_reduction = 2
+						category = artillery
 					}
 				}
-				else_if = {
-					limit = {
-						has_tech = antitank2
-					}
-					create_equipment_variant = {
-						name = "SU-100"
-						type = medium_tank_destroyer_chassis_2
-						parent_version = 0
-						modules = {
-							main_armament_slot = tank_high_velocity_cannon_2
-							turret_type_slot = tank_medium_fixed_superstructure_turret
-							suspension_type_slot = tank_christie_suspension
-							armor_type_slot = tank_welded_armor
-							engine_type_slot = tank_diesel_engine
-							special_type_slot_1 = sloped_armor
-						}
-						upgrades = {
-							tank_nsb_engine_upgrade = 10
-							tank_nsb_armor_upgrade = 8
-						}
-						icon = "GFX_SOV_advanced_medium_td_medium"
-					}
-				}
-				else_if = { #You really should invest some time in research AT...
-					limit = {
-						has_tech = interwar_antitank
-					}
-					create_equipment_variant = {
-						name = "SU-85"
-						type = medium_tank_destroyer_chassis_2
-						parent_version = 0
-						modules = {
-							main_armament_slot = tank_high_velocity_cannon
-							turret_type_slot = tank_medium_fixed_superstructure_turret
-							suspension_type_slot = tank_christie_suspension
-							armor_type_slot = tank_welded_armor
-							engine_type_slot = tank_diesel_engine
-							special_type_slot_1 = sloped_armor
-						}
-						upgrades = {
-							tank_nsb_engine_upgrade = 10
-							tank_nsb_armor_upgrade = 8
-						}
-						icon = "GFX_SOV_improved_medium_td_medium"
-					}
-				}
-				else = { #This is just blasphemy
-					create_equipment_variant = {
-						name = "SU-85"
-						type = medium_tank_destroyer_chassis_2
-						parent_version = 0
-						modules = {
-							main_armament_slot = tank_heavy_cannon
-							turret_type_slot = tank_medium_fixed_superstructure_turret
-							suspension_type_slot = tank_christie_suspension
-							armor_type_slot = tank_welded_armor
-							engine_type_slot = tank_diesel_engine
-							special_type_slot_1 = sloped_armor
-						}
-						upgrades = {
-							tank_nsb_engine_upgrade = 10
-							tank_nsb_armor_upgrade = 8
-						}
-						icon = "GFX_SOV_improved_medium_td_medium"
+				else  ={
+					add_tech_bonus = {
+						name = SOV_soviet_artillery_tech_bonus_name_alt
+						bonus = 0.75
+						uses = 2
+						ahead_reduction = 2
+						category = artillery
 					}
 				}
 
-				#SU-122 tank template (SPG)
+				custom_effect_tooltip = generic_skip_one_line_tt
+
+				if = { # 2 Mils in Chelyabinsk
+					limit = {
+						has_full_control_of_state = 572
+						572 = {
+							free_building_slots = {
+								building = arms_factory
+								size > 0
+								include_locked = yes
+							}
+						}
+					}
+					572 = {
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = {
+							type = arms_factory
+							level = 1
+							instant_build = yes
+						}
+					}
+				}
+				else = { # If Chelyabinsk not available, then 1 Mil elsewhere
+					random_owned_state = {
+						limit = {
+							is_fully_controlled_by = ROOT
+							arms_factory > 1
+							free_building_slots = {
+								building = arms_factory
+								size > 0
+								include_locked = yes
+							}
+						}
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = {
+							type = arms_factory
+							level = 1
+							instant_build = yes
+						}
+					}
+				}
+
+				custom_effect_tooltip = generic_skip_one_line_tt
+
+				add_ideas = SOV_defense_industry_artillery_bonus
+
+				custom_effect_tooltip = generic_skip_one_line_tt
+
 				if = {
 					limit = {
-						has_tech = artillery4
+						has_dlc = "No Step Back"
 					}
-					create_equipment_variant = {
-						name = "SU-122"
-						type = medium_tank_artillery_chassis_2
-						parent_version = 0
-						modules = {
-							main_armament_slot = tank_heavy_howitzer
-							turret_type_slot = tank_medium_fixed_superstructure_turret
-							suspension_type_slot = tank_bogie_suspension
-							armor_type_slot = tank_riveted_armor
-							engine_type_slot = tank_diesel_engine
-							special_type_slot_1 = sloped_armor
+					#SU-85/100 tank template (AT)
+					if = {
+						limit = {
+							has_tech = antitank5
 						}
-						upgrades = {
-							tank_nsb_engine_upgrade = 10
-							tank_nsb_armor_upgrade = 8
+						if = { # HoF : pas de modele offert si l'IA amelioree gere ce pays
+							limit = { hom_uses_improved_ai = no }
+							create_equipment_variant = {
+								name = "SU-100"
+								type = medium_tank_destroyer_chassis_2
+								parent_version = 0
+								modules = {
+									main_armament_slot = tank_high_velocity_cannon_3
+									turret_type_slot = tank_medium_fixed_superstructure_turret
+									suspension_type_slot = tank_christie_suspension
+									armor_type_slot = tank_welded_armor
+									engine_type_slot = tank_diesel_engine
+									special_type_slot_1 = sloped_armor
+								}
+								upgrades = {
+									tank_nsb_engine_upgrade = 10
+									tank_nsb_armor_upgrade = 8
+								}
+								icon = "GFX_SOV_advanced_medium_td_medium"
+							}
 						}
-						icon = "GFX_SOV_improved_medium_art_medium"
 					}
-				}
-				else_if = {
-					limit = {
-						has_tech = artillery1
+					else_if = {
+						limit = {
+							has_tech = antitank2
+						}
+						if = { # HoF : pas de modele offert si l'IA amelioree gere ce pays
+							limit = { hom_uses_improved_ai = no }
+							create_equipment_variant = {
+								name = "SU-100"
+								type = medium_tank_destroyer_chassis_2
+								parent_version = 0
+								modules = {
+									main_armament_slot = tank_high_velocity_cannon_2
+									turret_type_slot = tank_medium_fixed_superstructure_turret
+									suspension_type_slot = tank_christie_suspension
+									armor_type_slot = tank_welded_armor
+									engine_type_slot = tank_diesel_engine
+									special_type_slot_1 = sloped_armor
+								}
+								upgrades = {
+									tank_nsb_engine_upgrade = 10
+									tank_nsb_armor_upgrade = 8
+								}
+								icon = "GFX_SOV_advanced_medium_td_medium"
+							}
+						}
 					}
-					create_equipment_variant = {
-						name = "SU-122"
-						type = medium_tank_artillery_chassis_2
-						parent_version = 0
-						modules = {
-							main_armament_slot = tank_medium_howitzer_2
-							turret_type_slot = tank_medium_fixed_superstructure_turret
-							suspension_type_slot = tank_bogie_suspension
-							armor_type_slot = tank_riveted_armor
-							engine_type_slot = tank_diesel_engine
-							special_type_slot_1 = sloped_armor
+					else_if = { #You really should invest some time in research AT...
+						limit = {
+							has_tech = interwar_antitank
 						}
-						upgrades = {
-							tank_nsb_engine_upgrade = 10
-							tank_nsb_armor_upgrade = 8
+						if = { # HoF : pas de modele offert si l'IA amelioree gere ce pays
+							limit = { hom_uses_improved_ai = no }
+							create_equipment_variant = {
+								name = "SU-85"
+								type = medium_tank_destroyer_chassis_2
+								parent_version = 0
+								modules = {
+									main_armament_slot = tank_high_velocity_cannon
+									turret_type_slot = tank_medium_fixed_superstructure_turret
+									suspension_type_slot = tank_christie_suspension
+									armor_type_slot = tank_welded_armor
+									engine_type_slot = tank_diesel_engine
+									special_type_slot_1 = sloped_armor
+								}
+								upgrades = {
+									tank_nsb_engine_upgrade = 10
+									tank_nsb_armor_upgrade = 8
+								}
+								icon = "GFX_SOV_improved_medium_td_medium"
+							}
 						}
-						icon = "GFX_SOV_improved_medium_art_medium"
 					}
-				}
-				else = { #You really need some arty research
-					create_equipment_variant = {
-						name = "SU-122"
-						type = medium_tank_artillery_chassis_2
-						parent_version = 0
-						modules = {
-							main_armament_slot = tank_medium_howitzer
-							turret_type_slot = tank_medium_fixed_superstructure_turret
-							suspension_type_slot = tank_bogie_suspension
-							armor_type_slot = tank_riveted_armor
-							engine_type_slot = tank_diesel_engine
-							special_type_slot_1 = sloped_armor
+					else = { #This is just blasphemy
+						if = { # HoF : pas de modele offert si l'IA amelioree gere ce pays
+							limit = { hom_uses_improved_ai = no }
+							create_equipment_variant = {
+								name = "SU-85"
+								type = medium_tank_destroyer_chassis_2
+								parent_version = 0
+								modules = {
+									main_armament_slot = tank_heavy_cannon
+									turret_type_slot = tank_medium_fixed_superstructure_turret
+									suspension_type_slot = tank_christie_suspension
+									armor_type_slot = tank_welded_armor
+									engine_type_slot = tank_diesel_engine
+									special_type_slot_1 = sloped_armor
+								}
+								upgrades = {
+									tank_nsb_engine_upgrade = 10
+									tank_nsb_armor_upgrade = 8
+								}
+								icon = "GFX_SOV_improved_medium_td_medium"
+							}
 						}
-						upgrades = {
-							tank_nsb_engine_upgrade = 10
-							tank_nsb_armor_upgrade = 8
+					}
+
+					#SU-122 tank template (SPG)
+					if = {
+						limit = {
+							has_tech = artillery4
 						}
-						icon = "GFX_SOV_improved_medium_art_medium"
+						if = { # HoF : pas de modele offert si l'IA amelioree gere ce pays
+							limit = { hom_uses_improved_ai = no }
+							create_equipment_variant = {
+								name = "SU-122"
+								type = medium_tank_artillery_chassis_2
+								parent_version = 0
+								modules = {
+									main_armament_slot = tank_heavy_howitzer
+									turret_type_slot = tank_medium_fixed_superstructure_turret
+									suspension_type_slot = tank_bogie_suspension
+									armor_type_slot = tank_riveted_armor
+									engine_type_slot = tank_diesel_engine
+									special_type_slot_1 = sloped_armor
+								}
+								upgrades = {
+									tank_nsb_engine_upgrade = 10
+									tank_nsb_armor_upgrade = 8
+								}
+								icon = "GFX_SOV_improved_medium_art_medium"
+							}
+						}
+					}
+					else_if = {
+						limit = {
+							has_tech = artillery1
+						}
+						if = { # HoF : pas de modele offert si l'IA amelioree gere ce pays
+							limit = { hom_uses_improved_ai = no }
+							create_equipment_variant = {
+								name = "SU-122"
+								type = medium_tank_artillery_chassis_2
+								parent_version = 0
+								modules = {
+									main_armament_slot = tank_medium_howitzer_2
+									turret_type_slot = tank_medium_fixed_superstructure_turret
+									suspension_type_slot = tank_bogie_suspension
+									armor_type_slot = tank_riveted_armor
+									engine_type_slot = tank_diesel_engine
+									special_type_slot_1 = sloped_armor
+								}
+								upgrades = {
+									tank_nsb_engine_upgrade = 10
+									tank_nsb_armor_upgrade = 8
+								}
+								icon = "GFX_SOV_improved_medium_art_medium"
+							}
+						}
+					}
+					else = { #You really need some arty research
+						if = { # HoF : pas de modele offert si l'IA amelioree gere ce pays
+							limit = { hom_uses_improved_ai = no }
+							create_equipment_variant = {
+								name = "SU-122"
+								type = medium_tank_artillery_chassis_2
+								parent_version = 0
+								modules = {
+									main_armament_slot = tank_medium_howitzer
+									turret_type_slot = tank_medium_fixed_superstructure_turret
+									suspension_type_slot = tank_bogie_suspension
+									armor_type_slot = tank_riveted_armor
+									engine_type_slot = tank_diesel_engine
+									special_type_slot_1 = sloped_armor
+								}
+								upgrades = {
+									tank_nsb_engine_upgrade = 10
+									tank_nsb_armor_upgrade = 8
+								}
+								icon = "GFX_SOV_improved_medium_art_medium"
+							}
+						}
 					}
 				}
 			}
@@ -4777,13 +5369,14 @@ focus_tree = {
 
 	focus = {
 		id = SOV_development_of_tankograd
+		cost = 5
 
 		icon = GFX_SOV_development_of_tankograd_ccp_2d_sov_compatibility
 		prerequisite = { focus = SOV_the_means_to_wage_war }
 		x = 1
 		y = 1
 		relative_position_id = SOV_the_means_to_wage_war
-		cost = 5
+		
 
 		available = {
 			custom_trigger_tooltip = {
@@ -4930,9 +5523,22 @@ focus_tree = {
 		search_filters = {FOCUS_FILTER_MANPOWER}
 
 		completion_reward = {
-			add_to_variable = { SOV_the_red_army_mobilization_speed = 0.05 }
-			add_to_variable = { SOV_the_red_army_conscription_factor = 0.03 }
-			custom_effect_tooltip = SOV_strengthen_the_mobilization_plan_ns_tt
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				custom_effect_tooltip = modify_the_red_army_tt
+				add_to_variable = { SOV_the_red_army_mobilization_speed = 0.05 tooltip = mobilization_speed_tt}
+				add_to_variable = { SOV_the_red_army_conscription_factor = 0.03 tooltip = conscription_factor_tt }
+				add_to_variable = { SOV_the_red_army_mastery_loss_factor = 0.05 tooltip = land_mastery_gain_factor_tt }
+
+				#Need for tooltip
+				set_variable = { SOV_the_red_army_mastery_loss_factor_inverted = SOV_the_red_army_mastery_loss_factor }
+				multiply_variable = { SOV_the_red_army_mastery_loss_factor_inverted = -1 }
+			}
+			else = {
+				add_to_variable = { SOV_the_red_army_mobilization_speed = 0.05 }
+				add_to_variable = { SOV_the_red_army_conscription_factor = 0.03 }
+				custom_effect_tooltip = SOV_strengthen_the_mobilization_plan_ns_tt
+			}
 		}
 	}
 
@@ -4953,10 +5559,19 @@ focus_tree = {
 		search_filters = {}
 
 		completion_reward = {
-			add_to_variable = { SOV_defense_industry_production_speed_coastal_bunker_factor = 0.05 }
-			add_to_variable = { SOV_defense_industry_production_speed_bunker_factor = 0.05 }
-			add_to_variable = { SOV_defense_industry_max_dig_in_factor = 0.05 }
-			custom_effect_tooltip = SOV_military_engineering_university_ns_tt
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				add_to_variable = { SOV_defense_industry_production_speed_coastal_bunker_factor = 0.05 }
+				add_to_variable = { SOV_defense_industry_production_speed_bunker_factor = 0.05 }
+				add_to_variable = { SOV_defense_industry_max_dig_in = 2 }
+				custom_effect_tooltip = SOV_military_engineering_university_ns_tt
+			}
+			else = {
+				add_to_variable = { SOV_defense_industry_production_speed_coastal_bunker_factor = 0.05 }
+				add_to_variable = { SOV_defense_industry_production_speed_bunker_factor = 0.05 }
+				add_to_variable = { SOV_defense_industry_max_dig_in_factor = 0.05 }
+				custom_effect_tooltip = SOV_military_engineering_university_ns_tt
+			}
 		}
 	}
 
@@ -5082,12 +5697,13 @@ focus_tree = {
 
 	focus = {
 		id = SOV_move_industry_to_the_urals
+		cost = 10
 		icon = GFX_SOV_move_industry_to_the_urals_ccp_2d_sov_compatibility
 		prerequisite = { focus = SOV_military_engineering_university }
 		x = -3
 		y = 1
 		relative_position_id = SOV_military_engineering_university
-		cost = 10
+		
 
 		available = {
 			has_full_control_of_state = 219 #MOSCOW
@@ -6344,12 +6960,13 @@ focus_tree = {
 
 	focus = {
 		id = SOV_rehabilitated_military
+		cost = 5
 		icon = GFX_SOV_rehabilitated_military_ccp_2d_sov_compatibility
 		prerequisite = { focus = SOV_restore_cossack_units focus = SOV_cohesion_first }
 		x = 0
 		y = 2
 		relative_position_id = SOV_strengthen_the_mobilization_plan
-		cost = 5
+		
 
 		available = {
 			NOT = { has_country_flag = SOV_paranoia_system_active_flag }
@@ -6358,21 +6975,41 @@ focus_tree = {
 		search_filters = {}
 
 		completion_reward = {
-			add_to_variable = { SOV_the_red_army_army_org_factor = 0.05 }
-			custom_effect_tooltip = SOV_rehabilitated_military_ns_tt
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				custom_effect_tooltip = modify_the_red_army_tt
+				add_to_variable = { SOV_the_red_army_army_org_factor = 0.05 tooltip = army_org_factor_tt }
+				if = {
+					limit = {
+						NOT = { has_completed_focus = SOV_lessons_of_war }
+					}
 
-			add_ideas = SOV_rehabilitated_military_ns
+					add_to_variable = { SOV_the_red_army_mastery_loss_factor = 0.15 tooltip = land_mastery_gain_factor_tt }
+
+					#Need for tooltip
+					set_variable = { SOV_the_red_army_mastery_loss_factor_inverted = SOV_the_red_army_mastery_loss_factor }
+					multiply_variable = { SOV_the_red_army_mastery_loss_factor_inverted = -1 }
+				}
+				add_ideas = SOV_rehabilitated_military_ns
+			}
+			else = {
+				add_to_variable = { SOV_the_red_army_army_org_factor = 0.05 }
+				custom_effect_tooltip = SOV_rehabilitated_military_ns_tt
+
+				add_ideas = SOV_rehabilitated_military_ns
+			}
 		}
 	}
 
 	focus = {
 		id = SOV_military_reorganization
+		cost = 5
 		icon = GFX_SOV_military_reorganization_ccp_2d_sov_compatibility
 		prerequisite = { focus = SOV_rehabilitated_military }
 		x = 0
 		y = 2
 		relative_position_id = SOV_rehabilitated_military
-		cost = 5
+		
 
 		select_effect = {
 			add_ideas = SOV_military_reorganization_ns
@@ -6437,13 +7074,14 @@ focus_tree = {
 
 	focus = {
 		id = SOV_an_adaptable_army
+		cost = 5
 		icon = GFX_SOV_an_adaptable_army_ccp_2d_sov_compatibility
 		prerequisite = { focus = SOV_rehabilitated_military }
 		prerequisite = { focus = SOV_desperate_measures }
 		x = 1
 		y = 1
 		relative_position_id = SOV_rehabilitated_military
-		cost = 5
+		
 
 		available = {
 
@@ -6478,28 +7116,61 @@ focus_tree = {
 		search_filters = {FOCUS_FILTER_ARMY_XP}
 
 		completion_reward = {
-			add_to_variable = { SOV_the_red_army_army_org_factor = 0.05 }
-			set_variable = { SOV_the_red_army_experience_gain_army_factor = 0 }
-			set_variable = { SOV_the_red_army_experience_loss_factor = 0 }
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				add_to_variable = { SOV_the_red_army_army_org_factor = 0.05 }
+				set_variable = { SOV_the_red_army_experience_loss_factor = 0 }
+				set_variable = { SOV_the_red_army_mastery_loss_factor = 0 }
 
-			custom_effect_tooltip = SOV_lessons_of_war_ns_tt
-
-			unlock_decision_tooltip = SOV_order_227
-			custom_effect_tooltip = SOV_lessons_of_war_unlock_military_operations_tt
-
-			custom_effect_tooltip = SOV_lessons_of_war_cowed_trait_tt
-			hidden_effect = {
-				every_army_leader = {
-					limit = {
-						has_trait = trait_SOV_cowed_by_stalin_army
-					}
-					remove_unit_leader_trait =  trait_SOV_cowed_by_stalin_army
+				custom_effect_tooltip = SOV_lessons_of_war_ns_tt
+				effect_tooltip = {
+					#this should be the positive of whatever the negative mastery lsos is, only used for tooltip
+					add_to_variable = { SOV_the_red_army_mastery_loss_factor = SOV_the_red_army_mastery_loss_factor_inverted tooltip = land_mastery_gain_factor_tt }
 				}
-				every_navy_leader = {
-					limit = {
-						has_trait = trait_SOV_cowed_by_stalin_navy
+
+				unlock_decision_tooltip = SOV_order_227
+				custom_effect_tooltip = SOV_lessons_of_war_unlock_military_operations_tt
+
+				custom_effect_tooltip = SOV_lessons_of_war_cowed_trait_tt
+				hidden_effect = {
+					every_army_leader = {
+						limit = {
+							has_trait = trait_SOV_cowed_by_stalin_army
+						}
+						remove_unit_leader_trait =  trait_SOV_cowed_by_stalin_army
 					}
-					remove_unit_leader_trait =  trait_SOV_cowed_by_stalin_navy
+					every_navy_leader = {
+						limit = {
+							has_trait = trait_SOV_cowed_by_stalin_navy
+						}
+						remove_unit_leader_trait =  trait_SOV_cowed_by_stalin_navy
+					}
+				}
+			}
+			else = {
+				add_to_variable = { SOV_the_red_army_army_org_factor = 0.05 }
+				set_variable = { SOV_the_red_army_experience_gain_army_factor = 0 }
+				set_variable = { SOV_the_red_army_experience_loss_factor = 0 }
+
+				custom_effect_tooltip = SOV_lessons_of_war_ns_tt
+
+				unlock_decision_tooltip = SOV_order_227
+				custom_effect_tooltip = SOV_lessons_of_war_unlock_military_operations_tt
+
+				custom_effect_tooltip = SOV_lessons_of_war_cowed_trait_tt
+				hidden_effect = {
+					every_army_leader = {
+						limit = {
+							has_trait = trait_SOV_cowed_by_stalin_army
+						}
+						remove_unit_leader_trait =  trait_SOV_cowed_by_stalin_army
+					}
+					every_navy_leader = {
+						limit = {
+							has_trait = trait_SOV_cowed_by_stalin_navy
+						}
+						remove_unit_leader_trait =  trait_SOV_cowed_by_stalin_navy
+					}
 				}
 			}
 		}
@@ -6984,9 +7655,37 @@ focus_tree = {
 	focus = {
 		id = SOV_the_path_of_marxism_leninism
 		icon = GFX_focus_SOV_the_path_of_marxism_leninism
-		x = 55
+		x = 16
 		y = 0
+		offset = {
+			x = -8
+			y = 0
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = SOV_beaten_but_not_defeated
+			}
+		}
+		relative_position_id = SOV_strengthen_the_mobilization_plan
 		cost = 5
+
+		mutually_exclusive = { focus = SOV_beaten_but_not_defeated }
+
+		allow_branch = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = obsolete_focus_branches_visibility
+						option = HIDE
+					}
+				}
+				NOT = { has_completed_focus = SOV_the_hands_do }
+			}
+		}
+
 		available = {
 
 		}
@@ -7016,8 +7715,23 @@ focus_tree = {
 		prerequisite = { focus = SOV_the_path_of_marxism_leninism }
 		x = -8
 		y = 1
+		offset = {
+			x = 8
+			y = 1
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = SOV_beaten_but_not_defeated
+				NOT = { has_completed_focus = SOV_the_hands_do }
+			}
+		}
 		relative_position_id = SOV_the_path_of_marxism_leninism
 		cost = 5
+
+		mutually_exclusive = { focus = SOV_the_right_opposition focus = SOV_the_left_opposition }
 
 		allow_branch = {
 			if = {
@@ -7157,84 +7871,179 @@ focus_tree = {
 		}
 
 		completion_reward = {
-			clr_country_flag = SOV_paranoia_do_not_cancel_focus_flag
-			set_country_flag = { flag = SOV_paranoia_random_purge_cooldown_from_focus_flag days = 15 } #Used to prevent random purges from popping up while this is active
-			set_country_flag = SOV_first_moscow_trial_flag #Used to unlock the next purge focus
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				clr_country_flag = SOV_paranoia_do_not_cancel_focus_flag
+				set_country_flag = { flag = SOV_paranoia_random_purge_cooldown_from_focus_flag days = 15 } #Used to prevent random purges from popping up while this is active
+				set_country_flag = SOV_first_moscow_trial_flag #Used to unlock the next purge focus
 
-			add_political_power = 25
+				add_political_power = 25
 
-			SOV_paranoia_high_increase_effect = yes
-			
-			#HISTORICAL
-			#Zinovyev
-			if = {
-				limit = {
-					has_character = SOV_grigory_zinovyev
-				}
-				SOV_grigory_zinovyev = {
-					set_character_flag = SOV_targeted_for_purge_flag
-				}
-			}
-			else = {
-				SOV_add_random_character_to_purge_targets_effect = yes
-			}
-			#Kamenev
-			if = {
-				limit = {
-					has_character = SOV_lev_kamenev
-				}
-				SOV_lev_kamenev = {
-					set_character_flag = SOV_targeted_for_purge_flag
-				}
-			}
-			else = {
-				SOV_add_random_character_to_purge_targets_effect = yes
-			}
-			#Smirnov
-			if = {
-				limit = {
-					has_character = SOV_ivan_smirnov
-				}
-				SOV_ivan_smirnov = {
-					set_character_flag = SOV_targeted_for_purge_flag
-				}
-			}
-			else = {
-				SOV_add_random_character_to_purge_targets_effect = yes
-			}
+				SOV_paranoia_high_increase_effect = yes
 
-			#NOT-SO-HISTORICAL
-			#Sokolnikov
-			if = {
-				limit = {
-					has_character = SOV_grigory_sokolnikov
+				#HISTORICAL
+				#Zinovyev
+				if = {
+					limit = {
+						has_character = SOV_grigory_zinovyev
+					}
+					SOV_grigory_zinovyev = {
+						set_character_flag = SOV_targeted_for_purge_flag
+					}
 				}
-				SOV_grigory_sokolnikov = {
-					set_character_flag = SOV_targeted_for_purge_flag
+				else = {
+					SOV_add_random_character_to_purge_targets_effect = yes
+				}
+				#Kamenev
+				if = {
+					limit = {
+						has_character = SOV_lev_kamenev
+					}
+					SOV_lev_kamenev = {
+						set_character_flag = SOV_targeted_for_purge_flag
+					}
+				}
+				else = {
+					SOV_add_random_character_to_purge_targets_effect = yes
+				}
+				#Smirnov
+				if = {
+					limit = {
+						has_character = SOV_ivan_smirnov
+					}
+					SOV_ivan_smirnov = {
+						set_character_flag = SOV_targeted_for_purge_flag
+					}
+				}
+				else = {
+					SOV_add_random_character_to_purge_targets_effect = yes
+				}
+
+				#NOT-SO-HISTORICAL
+				#Sokolnikov
+				if = {
+					limit = {
+						has_character = SOV_grigory_sokolnikov
+					}
+					SOV_grigory_sokolnikov = {
+						set_character_flag = SOV_targeted_for_purge_flag
+					}
+				}
+				else = {
+					SOV_add_random_character_to_purge_targets_effect = yes
+				}
+				#Shlyapnikov
+				if = {
+					limit = {
+						has_character = SOV_aleksandr_shlyapnikov
+					}
+					SOV_aleksandr_shlyapnikov = {
+						set_character_flag = SOV_targeted_for_purge_flag
+					}
+				}
+				else = {
+					SOV_add_random_character_to_purge_targets_effect = yes
+				}
+
+				custom_effect_tooltip = SOV_will_trigger_a_great_purge_tt
+				hidden_effect = {
+					set_country_flag = SOV_purge_event_unavoidable_flag #No way to avoid this purge. This people are about to be purged and there's nothing you can do for them.
+					SOV_trigger_great_purge_moscow_trial_effect = yes #FIRST MOSCOW TRIAL -> Zinovyev & friends
+				}
+				custom_effect_tooltip = SOV_trigger_first_moscow_trial_tt
+
+				custom_effect_tooltip = newline_tt
+				if = {
+					limit = { NOT = { has_completed_focus = SOV_lessons_of_war } }
+
+					custom_effect_tooltip = modify_the_red_army_tt
+					add_to_variable = { SOV_the_red_army_mastery_loss_factor  = -0.05 tooltip = land_mastery_gain_factor_tt }
+
+					#Need for tooltip
+					set_variable = { SOV_the_red_army_mastery_loss_factor_inverted = SOV_the_red_army_mastery_loss_factor }
+					multiply_variable = { SOV_the_red_army_mastery_loss_factor_inverted = -1 }
 				}
 			}
 			else = {
-				SOV_add_random_character_to_purge_targets_effect = yes
-			}
-			#Shlyapnikov
-			if = {
-				limit = {
-					has_character = SOV_aleksandr_shlyapnikov
+				clr_country_flag = SOV_paranoia_do_not_cancel_focus_flag
+				set_country_flag = { flag = SOV_paranoia_random_purge_cooldown_from_focus_flag days = 15 } #Used to prevent random purges from popping up while this is active
+				set_country_flag = SOV_first_moscow_trial_flag #Used to unlock the next purge focus
+
+				add_political_power = 25
+
+				SOV_paranoia_high_increase_effect = yes
+
+				#HISTORICAL
+				#Zinovyev
+				if = {
+					limit = {
+						has_character = SOV_grigory_zinovyev
+					}
+					SOV_grigory_zinovyev = {
+						set_character_flag = SOV_targeted_for_purge_flag
+					}
 				}
-				SOV_aleksandr_shlyapnikov = {
-					set_character_flag = SOV_targeted_for_purge_flag
+				else = {
+					SOV_add_random_character_to_purge_targets_effect = yes
 				}
+				#Kamenev
+				if = {
+					limit = {
+						has_character = SOV_lev_kamenev
+					}
+					SOV_lev_kamenev = {
+						set_character_flag = SOV_targeted_for_purge_flag
+					}
+				}
+				else = {
+					SOV_add_random_character_to_purge_targets_effect = yes
+				}
+				#Smirnov
+				if = {
+					limit = {
+						has_character = SOV_ivan_smirnov
+					}
+					SOV_ivan_smirnov = {
+						set_character_flag = SOV_targeted_for_purge_flag
+					}
+				}
+				else = {
+					SOV_add_random_character_to_purge_targets_effect = yes
+				}
+
+				#NOT-SO-HISTORICAL
+				#Sokolnikov
+				if = {
+					limit = {
+						has_character = SOV_grigory_sokolnikov
+					}
+					SOV_grigory_sokolnikov = {
+						set_character_flag = SOV_targeted_for_purge_flag
+					}
+				}
+				else = {
+					SOV_add_random_character_to_purge_targets_effect = yes
+				}
+				#Shlyapnikov
+				if = {
+					limit = {
+						has_character = SOV_aleksandr_shlyapnikov
+					}
+					SOV_aleksandr_shlyapnikov = {
+						set_character_flag = SOV_targeted_for_purge_flag
+					}
+				}
+				else = {
+					SOV_add_random_character_to_purge_targets_effect = yes
+				}
+
+				custom_effect_tooltip = SOV_will_trigger_a_great_purge_tt
+				hidden_effect = {
+					set_country_flag = SOV_purge_event_unavoidable_flag #No way to avoid this purge. This people are about to be purged and there's nothing you can do for them.
+					SOV_trigger_great_purge_moscow_trial_effect = yes #FIRST MOSCOW TRIAL -> Zinovyev & friends
+				}
+				custom_effect_tooltip = SOV_trigger_first_moscow_trial_tt
 			}
-			else = {
-				SOV_add_random_character_to_purge_targets_effect = yes
-			}
-			
-			custom_effect_tooltip = SOV_will_trigger_a_great_purge_tt
-			hidden_effect = {
-				set_country_flag = SOV_purge_event_unavoidable_flag #No way to avoid this purge. This people are about to be purged and there's nothing you can do for them.
-				SOV_trigger_great_purge_moscow_trial_effect = yes #FIRST MOSCOW TRIAL -> Zinovyev & friends
-			}
-			custom_effect_tooltip = SOV_trigger_first_moscow_trial_tt
 		}
 	}
 
@@ -7431,98 +8240,208 @@ focus_tree = {
 		}
 
 		completion_reward = {
-			clr_country_flag = SOV_paranoia_do_not_cancel_focus_flag
-			set_country_flag = { flag = SOV_paranoia_random_purge_cooldown_from_focus_flag days = 15 } #Used to prevent random purges from popping up while this is active
-			set_country_flag = SOV_second_moscow_trial_flag #Used to unlock the next purge focus
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				clr_country_flag = SOV_paranoia_do_not_cancel_focus_flag
+				set_country_flag = { flag = SOV_paranoia_random_purge_cooldown_from_focus_flag days = 15 } #Used to prevent random purges from popping up while this is active
+				set_country_flag = SOV_second_moscow_trial_flag #Used to unlock the next purge focus
 
-			add_political_power = 25
+				add_political_power = 25
 
-			SOV_paranoia_high_increase_effect = yes
+				SOV_paranoia_high_increase_effect = yes
 
-			#HISTORICAL
-			#Radek
-			if = {
-				limit = {
-					has_character = SOV_karl_radek
-				}
-				SOV_karl_radek = {
-					set_character_flag = SOV_targeted_for_purge_flag
-				}
-			}
-			else = {
-				SOV_add_random_character_to_purge_targets_effect = yes
-			}
-			#NOT-SO-HISTORICAL
-			#Smilga
-			if = {
-				limit = {
-					has_character = SOV_ivar_smilga
-				}
-				SOV_ivar_smilga = {
-					set_character_flag = SOV_targeted_for_purge_flag
-				}
-			}
-			else = {
-				SOV_add_random_character_to_purge_targets_effect = yes
-			}
-			#Preobrazhensky
-			if = {
-				limit = {
-					has_character = SOV_yevgeny_preobrazhensky
-				}
-				SOV_yevgeny_preobrazhensky = {
-					set_character_flag = SOV_targeted_for_purge_flag
-				}
-			}
-			else = {
-				SOV_add_random_character_to_purge_targets_effect = yes
-			}
-			#Ryutin
-			if = {
-				limit = {
-					has_character = SOV_martemyan_ryutin
-				}
-				SOV_martemyan_ryutin = {
-					set_character_flag = SOV_targeted_for_purge_flag
-				}
-			}
-			else = {
-				SOV_add_random_character_to_purge_targets_effect = yes
-			}
-			#Ustryalov
-			if = {
-				limit = {
-					has_dlc = "No Step Back"
-				}
+				#HISTORICAL
+				#Radek
 				if = {
 					limit = {
-						has_character = SOV_nikolay_ustryalov
+						has_character = SOV_karl_radek
 					}
-					SOV_nikolay_ustryalov = {
+					SOV_karl_radek = {
 						set_character_flag = SOV_targeted_for_purge_flag
 					}
 				}
 				else = {
 					SOV_add_random_character_to_purge_targets_effect = yes
 				}
-			}
-
-			custom_effect_tooltip = SOV_will_trigger_a_great_purge_tt
-			hidden_effect = {
-				set_country_flag = SOV_purge_event_unavoidable_flag #No way to avoid this purge. This people are about to be purged and there's nothing you can do for them.
-				SOV_trigger_great_purge_moscow_trial_effect = yes #SECOND MOSCOW TRIAL -> Left Opposition
-			}
-			custom_effect_tooltip = SOV_trigger_second_moscow_trial_tt
-
-			hidden_effect = {
-				swap_ruler_traits = {
-					remove = stalin_political_paranoia
-					add = stalin_political_paranoia_advanced
+				#NOT-SO-HISTORICAL
+				#Smilga
+				if = {
+					limit = {
+						has_character = SOV_ivar_smilga
+					}
+					SOV_ivar_smilga = {
+						set_character_flag = SOV_targeted_for_purge_flag
+					}
 				}
-				add_to_variable = { SOV_paranoia_weekly_modifiers_amount = 1 }
-				SOV_paranoia_modifier_update_gui_tooltip = yes
-			}		
-			custom_effect_tooltip = SOV_increase_weekly_paranoia_in_trait_tt
+				else = {
+					SOV_add_random_character_to_purge_targets_effect = yes
+				}
+				#Preobrazhensky
+				if = {
+					limit = {
+						has_character = SOV_yevgeny_preobrazhensky
+					}
+					SOV_yevgeny_preobrazhensky = {
+						set_character_flag = SOV_targeted_for_purge_flag
+					}
+				}
+				else = {
+					SOV_add_random_character_to_purge_targets_effect = yes
+				}
+				#Ryutin
+				if = {
+					limit = {
+						has_character = SOV_martemyan_ryutin
+					}
+					SOV_martemyan_ryutin = {
+						set_character_flag = SOV_targeted_for_purge_flag
+					}
+				}
+				else = {
+					SOV_add_random_character_to_purge_targets_effect = yes
+				}
+				#Ustryalov
+				if = {
+					limit = {
+						has_dlc = "No Step Back"
+					}
+					if = {
+						limit = {
+							has_character = SOV_nikolay_ustryalov
+						}
+						SOV_nikolay_ustryalov = {
+							set_character_flag = SOV_targeted_for_purge_flag
+						}
+					}
+					else = {
+						SOV_add_random_character_to_purge_targets_effect = yes
+					}
+				}
+
+				custom_effect_tooltip = SOV_will_trigger_a_great_purge_tt
+				hidden_effect = {
+					set_country_flag = SOV_purge_event_unavoidable_flag #No way to avoid this purge. This people are about to be purged and there's nothing you can do for them.
+					SOV_trigger_great_purge_moscow_trial_effect = yes #SECOND MOSCOW TRIAL -> Left Opposition
+				}
+				custom_effect_tooltip = SOV_trigger_second_moscow_trial_tt
+
+				hidden_effect = {
+					swap_ruler_traits = {
+						remove = stalin_political_paranoia
+						add = stalin_political_paranoia_advanced
+					}
+					add_to_variable = { SOV_paranoia_weekly_modifiers_amount = 1 }
+					SOV_paranoia_modifier_update_gui_tooltip = yes
+				}
+				custom_effect_tooltip = SOV_increase_weekly_paranoia_in_trait_tt
+
+				custom_effect_tooltip = newline_tt
+
+				if = {
+					limit = { NOT = { has_completed_focus = SOV_lessons_of_war } }
+
+					custom_effect_tooltip = modify_the_red_army_tt
+					add_to_variable = { SOV_the_red_army_mastery_loss_factor = -0.05 tooltip = land_mastery_gain_factor_tt }
+
+					#Need for tooltip
+					set_variable = { SOV_the_red_army_mastery_loss_factor_inverted = SOV_the_red_army_mastery_loss_factor }
+					multiply_variable = { SOV_the_red_army_mastery_loss_factor_inverted = -1 }
+				}
+			}
+			else = {
+				clr_country_flag = SOV_paranoia_do_not_cancel_focus_flag
+				set_country_flag = { flag = SOV_paranoia_random_purge_cooldown_from_focus_flag days = 15 } #Used to prevent random purges from popping up while this is active
+				set_country_flag = SOV_second_moscow_trial_flag #Used to unlock the next purge focus
+
+				add_political_power = 25
+
+				SOV_paranoia_high_increase_effect = yes
+
+				#HISTORICAL
+				#Radek
+				if = {
+					limit = {
+						has_character = SOV_karl_radek
+					}
+					SOV_karl_radek = {
+						set_character_flag = SOV_targeted_for_purge_flag
+					}
+				}
+				else = {
+					SOV_add_random_character_to_purge_targets_effect = yes
+				}
+				#NOT-SO-HISTORICAL
+				#Smilga
+				if = {
+					limit = {
+						has_character = SOV_ivar_smilga
+					}
+					SOV_ivar_smilga = {
+						set_character_flag = SOV_targeted_for_purge_flag
+					}
+				}
+				else = {
+					SOV_add_random_character_to_purge_targets_effect = yes
+				}
+				#Preobrazhensky
+				if = {
+					limit = {
+						has_character = SOV_yevgeny_preobrazhensky
+					}
+					SOV_yevgeny_preobrazhensky = {
+						set_character_flag = SOV_targeted_for_purge_flag
+					}
+				}
+				else = {
+					SOV_add_random_character_to_purge_targets_effect = yes
+				}
+				#Ryutin
+				if = {
+					limit = {
+						has_character = SOV_martemyan_ryutin
+					}
+					SOV_martemyan_ryutin = {
+						set_character_flag = SOV_targeted_for_purge_flag
+					}
+				}
+				else = {
+					SOV_add_random_character_to_purge_targets_effect = yes
+				}
+				#Ustryalov
+				if = {
+					limit = {
+						has_dlc = "No Step Back"
+					}
+					if = {
+						limit = {
+							has_character = SOV_nikolay_ustryalov
+						}
+						SOV_nikolay_ustryalov = {
+							set_character_flag = SOV_targeted_for_purge_flag
+						}
+					}
+					else = {
+						SOV_add_random_character_to_purge_targets_effect = yes
+					}
+				}
+
+				custom_effect_tooltip = SOV_will_trigger_a_great_purge_tt
+				hidden_effect = {
+					set_country_flag = SOV_purge_event_unavoidable_flag #No way to avoid this purge. This people are about to be purged and there's nothing you can do for them.
+					SOV_trigger_great_purge_moscow_trial_effect = yes #SECOND MOSCOW TRIAL -> Left Opposition
+				}
+				custom_effect_tooltip = SOV_trigger_second_moscow_trial_tt
+
+				hidden_effect = {
+					swap_ruler_traits = {
+						remove = stalin_political_paranoia
+						add = stalin_political_paranoia_advanced
+					}
+					add_to_variable = { SOV_paranoia_weekly_modifiers_amount = 1 }
+					SOV_paranoia_modifier_update_gui_tooltip = yes
+				}
+				custom_effect_tooltip = SOV_increase_weekly_paranoia_in_trait_tt
+			}
 		}
 	}
 
@@ -7684,71 +8603,153 @@ focus_tree = {
 		}
 
 		completion_reward = {
-			clr_country_flag = SOV_paranoia_do_not_cancel_focus_flag
-			set_country_flag = { flag = SOV_paranoia_random_purge_cooldown_from_focus_flag days = 15 } #Used to prevent random purges from popping up while this is active
-			set_country_flag = SOV_trial_of_the_generals_flag #Used to unlock the next purge focus
-
-			add_political_power = 25
-
-			SOV_paranoia_high_increase_effect = yes
-
-			#Historical
 			if = {
-				limit = {
-					has_character = SOV_mikhail_tukhachevsky
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				clr_country_flag = SOV_paranoia_do_not_cancel_focus_flag
+				set_country_flag = { flag = SOV_paranoia_random_purge_cooldown_from_focus_flag days = 15 } #Used to prevent random purges from popping up while this is active
+				set_country_flag = SOV_trial_of_the_generals_flag #Used to unlock the next purge focus
+
+				add_political_power = 25
+
+				SOV_paranoia_high_increase_effect = yes
+
+				#Historical
+				if = {
+					limit = {
+						has_character = SOV_mikhail_tukhachevsky
+					}
+					SOV_mikhail_tukhachevsky = {
+						set_character_flag = SOV_targeted_for_purge_flag
+					}
 				}
-				SOV_mikhail_tukhachevsky = {
-					set_character_flag = SOV_targeted_for_purge_flag
+				else = {
+					SOV_add_random_character_to_purge_targets_effect = yes
+				}
+				#NOT-SO-HISTORICAL
+				#Yegorov
+				if = {
+					limit = {
+						has_character = SOV_aleksandr_yegorov
+					}
+					SOV_aleksandr_yegorov = {
+						set_character_flag = SOV_targeted_for_purge_flag
+					}
+				}
+				else = {
+					SOV_add_random_character_to_purge_targets_effect = yes
+				}
+				#Blyukher
+				if = {
+					limit = {
+						has_character = SOV_vasily_blyukher
+					}
+					SOV_vasily_blyukher = {
+						set_character_flag = SOV_targeted_for_purge_flag
+					}
+				}
+				else = {
+					SOV_add_random_character_to_purge_targets_effect = yes
+				}
+				#Primakov
+				if = {
+					limit = {
+						has_character = SOV_vitaly_primakov
+					}
+					SOV_vitaly_primakov = {
+						set_character_flag = SOV_targeted_for_purge_flag
+					}
+				}
+				else = {
+					SOV_add_random_character_to_purge_targets_effect = yes
+				}
+
+				custom_effect_tooltip = SOV_will_trigger_a_great_purge_tt
+				hidden_effect = {
+					set_country_flag = SOV_purge_event_unavoidable_flag #No way to avoid this purge. This people are about to be purged and there's nothing you can do for them.
+					SOV_great_purge_army_trial_of_the_generals_effect = yes #TRIAL OF THE GENERALS -> Tukhachevsky
+				}
+
+				set_country_flag = SOV_stalinist_military_flag #New Generals have more chances of being Stalinists after this
+
+				custom_effect_tooltip = newline_tt
+				if = {
+					limit = { NOT = { has_completed_focus = SOV_lessons_of_war } }
+
+					custom_effect_tooltip = modify_the_red_army_tt
+					add_to_variable = { SOV_the_red_army_mastery_loss_factor = -0.05 tooltip = land_mastery_gain_factor_tt }
+
+					#Need for tooltip
+					set_variable = { SOV_the_red_army_mastery_loss_factor_inverted = SOV_the_red_army_mastery_loss_factor }
+					multiply_variable = { SOV_the_red_army_mastery_loss_factor_inverted = -1 }
 				}
 			}
 			else = {
-				SOV_add_random_character_to_purge_targets_effect = yes
-			}
-			#NOT-SO-HISTORICAL
-			#Yegorov
-			if = {
-				limit = {
-					has_character = SOV_aleksandr_yegorov
-				}
-				SOV_aleksandr_yegorov = {
-					set_character_flag = SOV_targeted_for_purge_flag
-				}
-			}
-			else = {
-				SOV_add_random_character_to_purge_targets_effect = yes
-			}
-			#Blyukher
-			if = {
-				limit = {
-					has_character = SOV_vasily_blyukher
-				}
-				SOV_vasily_blyukher = {
-					set_character_flag = SOV_targeted_for_purge_flag
-				}
-			}
-			else = {
-				SOV_add_random_character_to_purge_targets_effect = yes
-			}
-			#Primakov
-			if = {
-				limit = {
-					has_character = SOV_vitaly_primakov
-				}
-				SOV_vitaly_primakov = {
-					set_character_flag = SOV_targeted_for_purge_flag
-				}
-			}
-			else = {
-				SOV_add_random_character_to_purge_targets_effect = yes
-			}			
+				clr_country_flag = SOV_paranoia_do_not_cancel_focus_flag
+				set_country_flag = { flag = SOV_paranoia_random_purge_cooldown_from_focus_flag days = 15 } #Used to prevent random purges from popping up while this is active
+				set_country_flag = SOV_trial_of_the_generals_flag #Used to unlock the next purge focus
 
-			custom_effect_tooltip = SOV_will_trigger_a_great_purge_tt
-			hidden_effect = {
-				set_country_flag = SOV_purge_event_unavoidable_flag #No way to avoid this purge. This people are about to be purged and there's nothing you can do for them.
-				SOV_great_purge_army_trial_of_the_generals_effect = yes #TRIAL OF THE GENERALS -> Tukhachevsky
-			}
+				add_political_power = 25
 
-			set_country_flag = SOV_stalinist_military_flag #New Generals have more chances of being Stalinists after this
+				SOV_paranoia_high_increase_effect = yes
+
+				#Historical
+				if = {
+					limit = {
+						has_character = SOV_mikhail_tukhachevsky
+					}
+					SOV_mikhail_tukhachevsky = {
+						set_character_flag = SOV_targeted_for_purge_flag
+					}
+				}
+				else = {
+					SOV_add_random_character_to_purge_targets_effect = yes
+				}
+				#NOT-SO-HISTORICAL
+				#Yegorov
+				if = {
+					limit = {
+						has_character = SOV_aleksandr_yegorov
+					}
+					SOV_aleksandr_yegorov = {
+						set_character_flag = SOV_targeted_for_purge_flag
+					}
+				}
+				else = {
+					SOV_add_random_character_to_purge_targets_effect = yes
+				}
+				#Blyukher
+				if = {
+					limit = {
+						has_character = SOV_vasily_blyukher
+					}
+					SOV_vasily_blyukher = {
+						set_character_flag = SOV_targeted_for_purge_flag
+					}
+				}
+				else = {
+					SOV_add_random_character_to_purge_targets_effect = yes
+				}
+				#Primakov
+				if = {
+					limit = {
+						has_character = SOV_vitaly_primakov
+					}
+					SOV_vitaly_primakov = {
+						set_character_flag = SOV_targeted_for_purge_flag
+					}
+				}
+				else = {
+					SOV_add_random_character_to_purge_targets_effect = yes
+				}
+
+				custom_effect_tooltip = SOV_will_trigger_a_great_purge_tt
+				hidden_effect = {
+					set_country_flag = SOV_purge_event_unavoidable_flag #No way to avoid this purge. This people are about to be purged and there's nothing you can do for them.
+					SOV_great_purge_army_trial_of_the_generals_effect = yes #TRIAL OF THE GENERALS -> Tukhachevsky
+				}
+
+				set_country_flag = SOV_stalinist_military_flag #New Generals have more chances of being Stalinists after this
+			}
 		}
 	}
 
@@ -7782,82 +8783,165 @@ focus_tree = {
 		}
 
 		completion_reward = {
-			clr_country_flag = SOV_paranoia_do_not_cancel_focus_flag
-			set_country_flag = { flag = SOV_paranoia_random_purge_cooldown_from_focus_flag days = 15 } #Used to prevent random purges from popping up while this is active
-			set_country_flag = SOV_third_moscow_trial_flag #Used to unlock the next purge focus
-
-			add_political_power = 25
-
-			#HISTORICAL
-			#Bukharin
 			if = {
-				limit = {
-					has_character = SOV_nikolay_bukharin
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				clr_country_flag = SOV_paranoia_do_not_cancel_focus_flag
+				set_country_flag = { flag = SOV_paranoia_random_purge_cooldown_from_focus_flag days = 15 } #Used to prevent random purges from popping up while this is active
+				set_country_flag = SOV_third_moscow_trial_flag #Used to unlock the next purge focus
+
+				add_political_power = 25
+
+				#HISTORICAL
+				#Bukharin
+				if = {
+					limit = {
+						has_character = SOV_nikolay_bukharin
+					}
+					SOV_nikolay_bukharin = {
+						set_character_flag = SOV_targeted_for_purge_flag
+					}
 				}
-				SOV_nikolay_bukharin = {
-					set_character_flag = SOV_targeted_for_purge_flag
+				else = {
+					SOV_add_random_character_to_purge_targets_effect = yes
+				}
+				#Rykov
+				if = {
+					limit = {
+						has_character = SOV_aleksey_rykov
+					}
+					SOV_aleksey_rykov = {
+						set_character_flag = SOV_targeted_for_purge_flag
+					}
+				}
+				else = {
+					SOV_add_random_character_to_purge_targets_effect = yes
+				}
+				#NOT-SO-HISTORICAL
+				#Tomsky
+				if = {
+					limit = {
+						has_character = SOV_mikhail_tomsky
+					}
+					SOV_mikhail_tomsky = {
+						set_character_flag = SOV_targeted_for_purge_flag
+					}
+				}
+				else = {
+					SOV_add_random_character_to_purge_targets_effect = yes
+				}
+				#Litvinov
+				if = {
+					limit = {
+						has_character = SOV_maksim_litvinov
+					}
+					SOV_maksim_litvinov = {
+						set_character_flag = SOV_targeted_for_purge_flag
+					}
+				}
+				else = {
+					SOV_add_random_character_to_purge_targets_effect = yes
+				}
+
+				custom_effect_tooltip = SOV_will_trigger_a_great_purge_tt
+				hidden_effect = {
+					set_country_flag = SOV_purge_event_unavoidable_flag #No way to avoid this purge. This people are about to be purged and there's nothing you can do for them.
+					SOV_trigger_great_purge_moscow_trial_effect = yes #THIRD MOSCOW TRIAL -> Right Opposition
+				}
+				custom_effect_tooltip = SOV_trigger_third_moscow_trial_tt
+
+				SOV_remove_paranoia_effect = yes #REMOVE PARANOIA SYSTEM
+
+				custom_effect_tooltip = newline_tt
+				if = {
+					limit = { NOT = { has_completed_focus = SOV_lessons_of_war } }
+
+					custom_effect_tooltip = modify_the_red_army_tt
+					add_to_variable = { SOV_the_red_army_mastery_loss_factor = -0.05 tooltip = land_mastery_gain_factor_tt }
+
+					#Need for tooltip
+					set_variable = { SOV_the_red_army_mastery_loss_factor_inverted = SOV_the_red_army_mastery_loss_factor }
+					multiply_variable = { SOV_the_red_army_mastery_loss_factor_inverted = -1 }
 				}
 			}
 			else = {
-				SOV_add_random_character_to_purge_targets_effect = yes
-			}
-			#Rykov
-			if = {
-				limit = {
-					has_character = SOV_aleksey_rykov
-				}
-				SOV_aleksey_rykov = {
-					set_character_flag = SOV_targeted_for_purge_flag
-				}
-			}
-			else = {
-				SOV_add_random_character_to_purge_targets_effect = yes
-			}
-			#NOT-SO-HISTORICAL
-			#Tomsky
-			if = {
-				limit = {
-					has_character = SOV_mikhail_tomsky
-				}
-				SOV_mikhail_tomsky = {
-					set_character_flag = SOV_targeted_for_purge_flag
-				}
-			}
-			else = {
-				SOV_add_random_character_to_purge_targets_effect = yes
-			}
-			#Litvinov
-			if = {
-				limit = {
-					has_character = SOV_maksim_litvinov
-				}
-				SOV_maksim_litvinov = {
-					set_character_flag = SOV_targeted_for_purge_flag
-				}
-			}
-			else = {
-				SOV_add_random_character_to_purge_targets_effect = yes
-			}
+				clr_country_flag = SOV_paranoia_do_not_cancel_focus_flag
+				set_country_flag = { flag = SOV_paranoia_random_purge_cooldown_from_focus_flag days = 15 } #Used to prevent random purges from popping up while this is active
+				set_country_flag = SOV_third_moscow_trial_flag #Used to unlock the next purge focus
 
-			custom_effect_tooltip = SOV_will_trigger_a_great_purge_tt
-			hidden_effect = {
-				set_country_flag = SOV_purge_event_unavoidable_flag #No way to avoid this purge. This people are about to be purged and there's nothing you can do for them.
-				SOV_trigger_great_purge_moscow_trial_effect = yes #THIRD MOSCOW TRIAL -> Right Opposition
-			}
-			custom_effect_tooltip = SOV_trigger_third_moscow_trial_tt
+				add_political_power = 25
 
-			SOV_remove_paranoia_effect = yes #REMOVE PARANOIA SYSTEM
+				#HISTORICAL
+				#Bukharin
+				if = {
+					limit = {
+						has_character = SOV_nikolay_bukharin
+					}
+					SOV_nikolay_bukharin = {
+						set_character_flag = SOV_targeted_for_purge_flag
+					}
+				}
+				else = {
+					SOV_add_random_character_to_purge_targets_effect = yes
+				}
+				#Rykov
+				if = {
+					limit = {
+						has_character = SOV_aleksey_rykov
+					}
+					SOV_aleksey_rykov = {
+						set_character_flag = SOV_targeted_for_purge_flag
+					}
+				}
+				else = {
+					SOV_add_random_character_to_purge_targets_effect = yes
+				}
+				#NOT-SO-HISTORICAL
+				#Tomsky
+				if = {
+					limit = {
+						has_character = SOV_mikhail_tomsky
+					}
+					SOV_mikhail_tomsky = {
+						set_character_flag = SOV_targeted_for_purge_flag
+					}
+				}
+				else = {
+					SOV_add_random_character_to_purge_targets_effect = yes
+				}
+				#Litvinov
+				if = {
+					limit = {
+						has_character = SOV_maksim_litvinov
+					}
+					SOV_maksim_litvinov = {
+						set_character_flag = SOV_targeted_for_purge_flag
+					}
+				}
+				else = {
+					SOV_add_random_character_to_purge_targets_effect = yes
+				}
+
+				custom_effect_tooltip = SOV_will_trigger_a_great_purge_tt
+				hidden_effect = {
+					set_country_flag = SOV_purge_event_unavoidable_flag #No way to avoid this purge. This people are about to be purged and there's nothing you can do for them.
+					SOV_trigger_great_purge_moscow_trial_effect = yes #THIRD MOSCOW TRIAL -> Right Opposition
+				}
+				custom_effect_tooltip = SOV_trigger_third_moscow_trial_tt
+
+				SOV_remove_paranoia_effect = yes #REMOVE PARANOIA SYSTEM
+			}
 		}
 	}
 
 	focus = {
 		id = SOV_behead_the_snake
+		cost = 5
 		icon = GFX_focus_SOV_behead_the_snake
 		prerequisite = { focus = SOV_the_military_conspiracy }
 		x = 2
 		y = 1
 		relative_position_id = SOV_the_military_conspiracy
-		cost = 5
+		
 
 		available = {
 			has_government = communism
@@ -7983,25 +9067,28 @@ focus_tree = {
 							has_tech = antitank2
 						}
 					}
-					create_equipment_variant = {
-						name = "IS-2"
-						type = heavy_tank_chassis_3
-						parent_version = 0
-						modules = {
-							main_armament_slot = tank_heavy_cannon_2
-							turret_type_slot = tank_heavy_three_man_tank_turret
-							suspension_type_slot = tank_torsion_bar_suspension
-							armor_type_slot = tank_welded_armor
-							engine_type_slot = tank_diesel_engine
-							special_type_slot_1 = tank_radio_1
-							special_type_slot_2 = sloped_armor
-							special_type_slot_3 = smoke_launchers
+					if = { # HoF : pas de modele offert si l'IA amelioree gere ce pays
+						limit = { hom_uses_improved_ai = no }
+						create_equipment_variant = {
+							name = "IS-2"
+							type = heavy_tank_chassis_3
+							parent_version = 0
+							modules = {
+								main_armament_slot = tank_heavy_cannon_2
+								turret_type_slot = tank_heavy_three_man_tank_turret
+								suspension_type_slot = tank_torsion_bar_suspension
+								armor_type_slot = tank_welded_armor
+								engine_type_slot = tank_diesel_engine
+								special_type_slot_1 = tank_radio_1
+								special_type_slot_2 = sloped_armor
+								special_type_slot_3 = smoke_launchers
+							}
+							upgrades = {
+								tank_nsb_engine_upgrade = 8
+								tank_nsb_armor_upgrade = 6
+							}
+							icon = "GFX_SOV_advanced_heavy_tank_medium"
 						}
-						upgrades = {
-							tank_nsb_engine_upgrade = 8
-							tank_nsb_armor_upgrade = 6
-						}
-						icon = "GFX_SOV_advanced_heavy_tank_medium"
 					}
 				}
 				else_if = {
@@ -8011,25 +9098,28 @@ focus_tree = {
 							has_tech = interwar_antitank
 						}
 					}
-					create_equipment_variant = {
-						name = "IS-2"
-						type = heavy_tank_chassis_3
-						parent_version = 0
-						modules = {
-							main_armament_slot = tank_heavy_cannon
-							turret_type_slot = tank_heavy_three_man_tank_turret
-							suspension_type_slot = tank_torsion_bar_suspension
-							armor_type_slot = tank_welded_armor
-							engine_type_slot = tank_diesel_engine
-							special_type_slot_1 = tank_radio_1
-							special_type_slot_2 = sloped_armor
-							special_type_slot_3 = smoke_launchers
+					if = { # HoF : pas de modele offert si l'IA amelioree gere ce pays
+						limit = { hom_uses_improved_ai = no }
+						create_equipment_variant = {
+							name = "IS-2"
+							type = heavy_tank_chassis_3
+							parent_version = 0
+							modules = {
+								main_armament_slot = tank_heavy_cannon
+								turret_type_slot = tank_heavy_three_man_tank_turret
+								suspension_type_slot = tank_torsion_bar_suspension
+								armor_type_slot = tank_welded_armor
+								engine_type_slot = tank_diesel_engine
+								special_type_slot_1 = tank_radio_1
+								special_type_slot_2 = sloped_armor
+								special_type_slot_3 = smoke_launchers
+							}
+							upgrades = {
+								tank_nsb_engine_upgrade = 8
+								tank_nsb_armor_upgrade = 6
+							}
+							icon = "GFX_SOV_advanced_heavy_tank_medium"
 						}
-						upgrades = {
-							tank_nsb_engine_upgrade = 8
-							tank_nsb_armor_upgrade = 6
-						}
-						icon = "GFX_SOV_advanced_heavy_tank_medium"
 					}
 				}
 			}
@@ -8435,21 +9525,24 @@ focus_tree = {
 		id = SOV_the_left_opposition
 		icon = GFX_focus_fra_loyalty_trotzky
 		prerequisite = { focus = SOV_the_path_of_marxism_leninism }
-
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
-
+		mutually_exclusive = { focus = SOV_the_right_opposition focus = SOV_the_centre }
 		x = 2
 		y = 1
+		offset = {
+			x = -7
+			y = 0
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				OR = {
+					has_completed_focus = SOV_left_opposition_coup 
+					has_completed_focus = SOV_coup_detat
+				}
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+			}
+		}
 		relative_position_id = SOV_the_path_of_marxism_leninism
 		cost = 5
 
@@ -8461,6 +9554,7 @@ focus_tree = {
 			}
 		}
 		allow_branch = {
+			has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # Hearts of Francophone : regle non historique
 			if = {
 				limit = {
 					has_game_rule = {
@@ -9451,6 +10545,14 @@ focus_tree = {
 		y = 1
 		relative_position_id = SOV_all_power_to_the_soviets
 		mutually_exclusive = { focus = SOV_strengthen_the_trade_unions }
+		offset = {
+			x = -1
+			y = 0
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				NOT = { has_dlc = "No Step Back"}
+			}
+		}
 		
 		cost = 10
 
@@ -9691,6 +10793,7 @@ focus_tree = {
 
 	focus = {
 		id = SOV_the_right_opposition
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
 		icon = GFX_focus_SOV_bukharinists
 		prerequisite = { focus = SOV_the_path_of_marxism_leninism }
 		allow_branch = { 
@@ -9706,17 +10809,7 @@ focus_tree = {
 				NOT = { has_completed_focus = SOV_beaten_but_not_defeated }
 			}
 		}
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
+		mutually_exclusive = { focus = SOV_the_left_opposition focus = SOV_the_centre}
 		x = 15
 		y = 0
 		relative_position_id = SOV_the_left_opposition
@@ -9916,6 +11009,14 @@ focus_tree = {
 		mutually_exclusive = { focus = SOV_covert_support_for_spanish_poum }
 		x = -1
 		y = 2
+		offset = {
+			x = 1
+			y = -1 
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				NOT = { has_dlc = "La Resistance" }
+			}
+		}
 		relative_position_id = SOV_reverse_the_collectivization_process
 		cost = 5
 		available = {
@@ -9940,17 +11041,6 @@ focus_tree = {
 		y = 2
 		relative_position_id = SOV_reverse_the_collectivization_process
 		cost = 5
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
 		available = {
 			SOV_soviet_civil_war_not_started = yes
 			NOT = { has_global_flag = scw_over } #Allowed Soviets to do this before SCW starts, so that they can make Spanish AI go POUM
@@ -9965,6 +11055,7 @@ focus_tree = {
 			
 		}
 		allow_branch = {
+			has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # Hearts of Francophone : regle non historique
 			has_dlc = "La Resistance"
 			has_dlc = "No Step Back"
 			if = {
@@ -10349,9 +11440,18 @@ focus_tree = {
 		relative_position_id = SOV_curtailment_of_the_collective_farms
 		cost = 10
 		available = {
-			has_character = SOV_aleksey_rykov
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				OR = {
+					has_character = SOV_aleksey_rykov
+					NOT = { SOV_nikolay_bukharin = { is_country_leader = yes } }
+				}
+			}
+			else = {
+				has_character = SOV_aleksey_rykov
+			}
 		}
-		                
+
 		search_filters = {FOCUS_FILTER_STABILITY FOCUS_FILTER_INDUSTRY}
 
 		completion_reward = {
@@ -11455,6 +12555,14 @@ focus_tree = {
 		prerequisite = { focus = SOV_all_power_to_the_soviets focus = SOV_incorporate_local_organizations }
 		x = 6
 		y = 1
+		offset = {
+			x = -5
+			y = 0
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				NOT = { has_dlc = "No Step Back" }
+			}
+		}
 		relative_position_id = SOV_all_power_to_the_soviets
 		mutually_exclusive = { focus = SOV_regional_development }
 		cost = 10
@@ -11542,10 +12650,83 @@ focus_tree = {
 
 	focus = {
 		id = SOV_addressing_internal_affairs
+		offset = { x = -27 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_focus_generic_self_management
 		prerequisite = { focus = SOV_the_path_of_marxism_leninism }
-		x = -3
+		x = 24
 		y = 1
+		offset = {
+			x = -7
+			y = 0
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			 #Basic offset to compensate for missing Bukharinist branch
+				NOT = { has_dlc = "No Step Back" }
+			}
+		}
+		offset = {
+			x = -19
+			y = 0
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			 #Trotskyist branch hides
+				NOT = { has_dlc = "No Step Back" }
+				has_completed_focus = SOV_the_centre 
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+			}
+		}
+		offset = {
+			x = -7
+			y = 0
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			 # Stalinist branch hides
+				NOT = { has_dlc = "No Step Back" }
+				AND = {
+					has_completed_focus = SOV_left_opposition_coup
+					has_completed_focus = SOV_the_left_opposition
+				}
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+			}
+		}
+		offset = {
+			x = -26
+			y = 0
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_dlc = "No Step Back"
+				has_completed_focus = SOV_the_centre
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+			}
+		}
+		offset = {
+			x = -7
+			y = 0
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_dlc = "No Step Back"
+				OR = {
+					AND = {
+						has_completed_focus = SOV_the_left_opposition
+						has_completed_focus = SOV_left_opposition_coup
+					}
+					AND = {
+						has_completed_focus = SOV_the_right_opposition
+						has_completed_focus = SOV_coup_detat
+					}
+				}
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+			}
+		}
 
 		relative_position_id = SOV_the_path_of_marxism_leninism
 		cost = 5
@@ -11928,11 +13109,12 @@ focus_tree = {
 
 	focus = {
 		id = SOV_the_comintern
+		offset = { x = -4 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_goal_support_communism
 		prerequisite = { focus = SOV_the_path_of_marxism_leninism }
-		x = 2
-		y = 1
-		relative_position_id = SOV_the_path_of_marxism_leninism
+		x = 9
+		y = 0
+		relative_position_id = SOV_addressing_internal_affairs
 		cost = 5
 
 		allow_branch = {
@@ -11978,24 +13160,13 @@ focus_tree = {
 
 	focus = {
 		id = SOV_development_aid_for_eastern_allies
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_SOV_development_aid_for_eastern_allies_ccp_2d_sov_compatibility
 		prerequisite = { focus = SOV_the_comintern }
 		x = -5
 		y = 1
 		relative_position_id = SOV_the_comintern
 		cost = 5
-
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
 
 		ai_will_do = {
 			factor = 1
@@ -12164,12 +13335,15 @@ focus_tree = {
 
 	focus = {
 		id = SOV_send_military_advisors_to_spain
-		icon = GFX_focus_intervention_spain_republic
-		prerequisite = { focus = SOV_the_path_of_marxism_leninism }
-		x = 4
-		y = 1
-		relative_position_id = SOV_the_path_of_marxism_leninism
+		prerequisite = { focus = SOV_the_comintern focus = SOV_the_path_of_marxism_leninism }
 		cost = 2
+		offset = { x = 5 y = -1 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
+		icon = GFX_focus_intervention_spain_republic
+		
+		x = -3
+		y = 1
+		relative_position_id = SOV_the_comintern
+		
 
 		ai_will_do = {
 			factor = 1
@@ -12180,6 +13354,66 @@ focus_tree = {
 		}
 		
 		available = {
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				has_civil_war = no
+				OR = {
+					has_completed_focus = SOV_the_centre
+					has_completed_focus = SOV_the_left_opposition
+					has_completed_focus = SOV_the_right_opposition
+				}
+				if = {
+					limit = {
+						has_dlc = "La Resistance"
+					}
+					SPR_scw_in_progress = yes
+					if = {
+						limit = {
+							NOT = { has_global_flag = spanish_civil_war }
+						}
+						custom_trigger_tooltip = {
+							tooltip = POR_spr_tooltip_country_exist_tt
+							country_exists = SPR
+						}
+						custom_trigger_tooltip = {
+							tooltip = POR_spr_tooltip_at_peace_tt
+							NOT = { has_war_with = SPR }
+						}
+					}
+					else = {
+						if = {
+							limit = {
+								has_completed_focus = SOV_covert_support_for_spanish_poum
+							}
+							country_exists = SPC
+							NOT = { has_war_with = SPC }
+						}
+						else = {
+							country_exists = SPD
+							NOT = { has_war_with = SPD }
+						}
+					}
+				}
+				else = {
+					any_country_with_original_tag = {
+						exists = yes
+						original_tag_to_check = SPR
+						has_civil_war = yes
+						NOT = { has_war_with = ROOT }
+						OR = {
+							has_government = democratic
+							has_government = communism
+						}
+					}
+				}
+				has_government = communism
+				is_subject = no
+
+				has_completed_focus = SOV_the_comintern
+			}
+			else = {
+				has_completed_focus = SOV_the_path_of_marxism_leninism
+			}
 		}
 		
 		search_filters = {}
@@ -12261,6 +13495,8 @@ focus_tree = {
 			}	
 		}
 		
+		mutually_exclusive = { focus = SOV_policy_of_individual_security }
+
 		available = {
 
 		}
@@ -12340,24 +13576,13 @@ focus_tree = {
 
 	focus = {
 		id = SOV_seek_a_defense_pact_with_the_allies
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_goal_generic_major_alliance
 		prerequisite = { focus = SOV_anti_fascist_policies }
 		x = 0
 		y = 1
 		relative_position_id = SOV_anti_fascist_policies
 		cost = 5
-
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
 
 		ai_will_do = {
 			factor = 1
@@ -12511,18 +13736,35 @@ focus_tree = {
 		}
 		
 		available = {
-			NOT = { has_country_flag = SOV_paranoia_system_active_flag }
-			any_country = {
-				OR = {
-					tag = ENG
-					tag = FRA
-					tag = GER
-					tag = ITA
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				NOT = { has_country_flag = SOV_paranoia_system_active_flag }
+				any_collection_element = {
+					collection = game:all_majors
+					OR = {
+						tag = ENG
+						tag = FRA
+						tag = GER
+						tag = ITA
+					}
+					has_government = fascism
 				}
-				has_government = fascism
-				is_major = yes
+				is_subject = no
 			}
-			is_subject = no
+			else = {
+				NOT = { has_country_flag = SOV_paranoia_system_active_flag }
+				any_country = {
+					OR = {
+						tag = ENG
+						tag = FRA
+						tag = GER
+						tag = ITA
+					}
+					has_government = fascism
+					is_major = yes
+				}
+				is_subject = no
+			}
 		}
 		
 		search_filters = {}
@@ -12588,24 +13830,13 @@ focus_tree = {
 
 	focus = {
 		id = SOV_policy_of_individual_security
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_SOV_policy_of_individual_security_ccp_2d_sov_compatibility
 		prerequisite = { focus = SOV_the_comintern }
 		x = 1
 		y = 1
 		relative_position_id = SOV_the_comintern
 		cost = 5
-
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
 
 		ai_will_do = {
 			factor = 1
@@ -12615,6 +13846,8 @@ focus_tree = {
 			}	
 		}
 		
+		mutually_exclusive = { focus = SOV_policy_of_collective_security }
+
 		available = {
 
 		}
@@ -12839,41 +14072,47 @@ focus_tree = {
 					limit = {
 						has_dlc = "No Step Back"
 					}
-					create_equipment_variant = {
-						name = "A-20"
-						type = medium_tank_chassis_1
-						parent_version = 0
-						allow_without_tech = no
-						modules = {
-							main_armament_slot = tank_small_cannon_2
-							turret_type_slot = tank_medium_two_man_tank_turret
-							suspension_type_slot = tank_christie_suspension
-							armor_type_slot = tank_welded_armor
-							engine_type_slot = tank_diesel_engine
-							special_type_slot_1 = sloped_armor
+					if = { # HoF : pas de modele offert si l'IA amelioree gere ce pays
+						limit = { hom_uses_improved_ai = no }
+						create_equipment_variant = {
+							name = "A-20"
+							type = medium_tank_chassis_1
+							parent_version = 0
+							allow_without_tech = no
+							modules = {
+								main_armament_slot = tank_small_cannon_2
+								turret_type_slot = tank_medium_two_man_tank_turret
+								suspension_type_slot = tank_christie_suspension
+								armor_type_slot = tank_welded_armor
+								engine_type_slot = tank_diesel_engine
+								special_type_slot_1 = sloped_armor
+							}
+							upgrades = {
+								tank_nsb_engine_upgrade = 8
+								tank_nsb_armor_upgrade = 2
+							}
+							icon = "GFX_SOV_basic_medium_tank_medium"
 						}
-						upgrades = {
-							tank_nsb_engine_upgrade = 8
-							tank_nsb_armor_upgrade = 2
-						}
-						icon = "GFX_SOV_basic_medium_tank_medium"
 					}
-					create_equipment_variant = {
-						name = "KV-1"
-						type = heavy_tank_chassis_1
-						parent_version = 0
-						modules = {
-							main_armament_slot = tank_medium_cannon
-							turret_type_slot = tank_heavy_three_man_tank_turret
-							suspension_type_slot = tank_torsion_bar_suspension
-							armor_type_slot = tank_welded_armor
-							engine_type_slot = tank_diesel_engine		
+					if = { # HoF : pas de modele offert si l'IA amelioree gere ce pays
+						limit = { hom_uses_improved_ai = no }
+						create_equipment_variant = {
+							name = "KV-1"
+							type = heavy_tank_chassis_1
+							parent_version = 0
+							modules = {
+								main_armament_slot = tank_medium_cannon
+								turret_type_slot = tank_heavy_three_man_tank_turret
+								suspension_type_slot = tank_torsion_bar_suspension
+								armor_type_slot = tank_welded_armor
+								engine_type_slot = tank_diesel_engine		
+							}
+							upgrades = {
+								tank_nsb_engine_upgrade = 10
+								tank_nsb_armor_upgrade = 9
+							}
+							icon = "GFX_SOV_improved_heavy_tank_medium"
 						}
-						upgrades = {
-							tank_nsb_engine_upgrade = 10
-							tank_nsb_armor_upgrade = 9
-						}
-						icon = "GFX_SOV_improved_heavy_tank_medium"
 					}
 				}
 
@@ -12956,17 +14195,35 @@ focus_tree = {
 		}
 		
 		available = {
-			NOT = { has_country_flag = SOV_paranoia_system_active_flag }
-			any_country = {
-				OR = {
-					tag = ENG
-					tag = FRA
-					tag = GER
-					tag = ITA
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				NOT = { has_country_flag = SOV_paranoia_system_active_flag }
+
+				any_collection_element = {
+					collection = game:all_majors
+					OR = {
+						tag = ENG
+						tag = FRA
+						tag = GER
+						tag = ITA
+					}
+					has_government = democratic
+					is_subject = no
 				}
-				has_government = democratic
-				is_major = yes
-				is_subject = no
+			}
+			else = {
+				NOT = { has_country_flag = SOV_paranoia_system_active_flag }
+				any_country = {
+					OR = {
+						tag = ENG
+						tag = FRA
+						tag = GER
+						tag = ITA
+					}
+					has_government = democratic
+					is_major = yes
+					is_subject = no
+				}
 			}
 		}
 		
@@ -13046,6 +14303,7 @@ focus_tree = {
 
 	focus = {
 		id = SOV_anti_capitalist_policies
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_focus_spr_class_war
 		prerequisite = { focus = SOV_the_comintern }
 		x = 2
@@ -13060,17 +14318,6 @@ focus_tree = {
 				has_civil_war = yes
 			}	
 		}
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
 		
 		available = {
 			NOT = { has_government = democratic }
@@ -13112,24 +14359,13 @@ focus_tree = {
 
 	focus = {
 		id = SOV_recover_alaska
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_focus_SOV_recover_alaska
 		prerequisite = { focus = SOV_anti_capitalist_policies }
 		x = 0
 		y = 1
 		relative_position_id = SOV_anti_capitalist_policies
 		cost = 10
-
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
 
 		ai_will_do = {
 			factor = 1
@@ -13428,11 +14664,12 @@ focus_tree = {
 
 	focus = {
 		id = SOV_baltic_security
+		offset = { x = -4 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_focus_SOV_baltic_security
 		prerequisite = { focus = SOV_the_comintern }
-		x = 2
-		y = 1
-		relative_position_id = SOV_the_comintern
+		x = 3
+		y = -1
+		relative_position_id = SOV_anti_capitalist_policies
 		cost = 5
 
 		ai_will_do = {
@@ -13533,6 +14770,7 @@ focus_tree = {
 
 	focus = {
 		id = SOV_respect_baltic_self_determination
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_SOV_respect_baltic_self_determination_ccp_2d_sov_compatibility
 		prerequisite = { focus = SOV_baltic_security }
 		x = -1
@@ -13547,19 +14785,8 @@ focus_tree = {
 				has_civil_war = yes
 			}	
 		}
-
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
 		
+		mutually_exclusive = { focus = SOV_claims_in_baltic }
 
 		bypass = {
 			NOT = {
@@ -13570,9 +14797,16 @@ focus_tree = {
 		}
 
 		available = {
-			NOT = { has_country_flag = SOV_paranoia_system_active_flag }
-			is_subject = no
-			date > 1939.8.23
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				NOT = { has_country_flag = SOV_paranoia_system_active_flag }
+				is_subject = no
+			}
+			else = {
+				NOT = { has_country_flag = SOV_paranoia_system_active_flag }
+				is_subject = no
+				date > 1939.8.23
+			}
 		}
 		
 		search_filters = {}
@@ -13589,9 +14823,10 @@ focus_tree = {
 
 	focus = {
 		id = SOV_claims_in_baltic
+		offset = { x = -1 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_SOV_claims_in_baltic_ccp_2d_sov_compatibility
 		prerequisite = { focus = SOV_baltic_security }
-		x = 0
+		x = 1
 		y = 1
 		relative_position_id = SOV_baltic_security
 		cost = 10
@@ -13607,11 +14842,19 @@ focus_tree = {
 			}	
 		}
 
+		mutually_exclusive = { focus = SOV_respect_baltic_self_determination }
 
 		available = {
-			NOT = { has_country_flag = SOV_paranoia_system_active_flag }
-			is_subject = no
-			date > 1939.8.23
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				NOT = { has_country_flag = SOV_paranoia_system_active_flag }
+				is_subject = no
+			}
+			else = {
+				NOT = { has_country_flag = SOV_paranoia_system_active_flag }
+				is_subject = no
+				date > 1939.8.23
+			}
 		}
 
 		bypass = {
@@ -13676,11 +14919,12 @@ focus_tree = {
 
 	focus = {
 		id = SOV_secure_leningrad
+		offset = { x = -1 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_focus_generic_attack_finland
-		prerequisite = { focus = SOV_claims_in_baltic }
-		x = -2
+		prerequisite = { focus = SOV_respect_baltic_self_determination focus = SOV_claims_in_baltic }
+		x = 0
 		y = 1
-		relative_position_id = SOV_claims_in_baltic
+		relative_position_id = SOV_respect_baltic_self_determination
 		cost = 10
 		
 		ai_will_do = {
@@ -13737,24 +14981,13 @@ focus_tree = {
 
 	focus = {
 		id = SOV_control_scandinavia
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_SOV_control_scandinavia_ccp_2d_sov_compatibility
 		prerequisite = { focus = SOV_secure_leningrad }
 		x = 0
 		y = 2
 		relative_position_id = SOV_secure_leningrad
 		cost = 10
-
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
 
 		ai_will_do = {
 			factor = 1
@@ -13958,24 +15191,13 @@ focus_tree = {
 
 	focus = {
 		id = SOV_demand_eastern_poland
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_SOV_demand_eastern_poland_ccp_2d_sov_compatibility
 		prerequisite = { focus = SOV_claims_on_poland }
 		x = -1
 		y = 1
 		relative_position_id = SOV_claims_on_poland
 		cost = 10
-
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
 
 		ai_will_do = {
 			factor = 1
@@ -14073,23 +15295,13 @@ focus_tree = {
 
 	focus = {
 		id = SOV_offer_poland_protection
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_focus_generic_polish_deal
 		prerequisite = { focus = SOV_claims_on_poland }
 		x = 1
 		y = 1
 		relative_position_id = SOV_claims_on_poland
 		cost = 10
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
 
 		ai_will_do = {
 			factor = 1
@@ -14189,9 +15401,10 @@ focus_tree = {
 
 	focus = {
 		id = SOV_claim_on_bessarabia
+		offset = { x = -3 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_focus_generic_attack_romania
 		prerequisite = { focus = SOV_claims_on_poland }
-		x = 0
+		x = 3
 		y = 1
 		relative_position_id = SOV_claims_on_poland
 		cost = 10
@@ -14212,41 +15425,108 @@ focus_tree = {
 		}
 
 		available = {
-			NOT = { has_country_flag = SOV_paranoia_system_active_flag }
-			is_subject = no
-			any_country = {
-				owns_state = 78
-				controls_state = 78
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				NOT = { has_country_flag = SOV_paranoia_system_active_flag }
+				is_subject = no
+				78 = {
+					owner = {
+						controls_state = 78
+					}
+				}
+			}
+			else = {
+				NOT = { has_country_flag = SOV_paranoia_system_active_flag }
+				is_subject = no
+				any_country = {
+					owns_state = 78
+					controls_state = 78
+				}
 			}
 		}
 
 		bypass = {
 			OR = {
 				AND = {
+					has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
 					OR = {
-						owns_state = 78 #Bessarabia
-						78 = {
-							owner = { is_in_faction_with = ROOT }
+						NOT = {		#primarily for TTBE content but might fix some rare weird situations as well
+							owns_state = 834
 						}
-					}
-					OR = {
-						owns_state = 80 #Bucovina
-						80 = {
-							owner = { is_in_faction_with = ROOT }
+						AND = {
+							78 = { #Bessarabia
+								owner = {
+									OR = {
+										tag = ROOT
+										AND = {
+											is_in_faction_with = ROOT
+											NOT = { tag = ROOT}
+										}
+									}
+								}
+							}
+							80 = { #Bucovina
+								owner = {
+									OR = {
+										tag = ROOT
+										AND = {
+											is_in_faction_with = ROOT
+											NOT = { tag = ROOT}
+										}
+									}
+								}
+							}
+							766 = { #Southern Bessarabia
+								owner = {
+									OR = {
+										tag = ROOT
+										AND = {
+											is_in_faction_with = ROOT
+											NOT = { tag = ROOT}
+										}
+									}
+								}
+							}
 						}
-					}
-					OR = {
-						owns_state = 766 #Southern Bessarabia
-						766 = {
-							owner = { is_in_faction_with = ROOT }
+						78 = { #Besserabia
+							owner = {
+								owns_state = 80 #Bucovina
+								owns_state = 766 #Southern Bessarabia
+								has_war_with = ROOT
+							}
 						}
 					}
 				}
-				any_country = {
-					owns_state = 78
-					owns_state = 80
-					owns_state = 766
-					has_war_with = ROOT
+				AND = {
+					NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+					OR = {
+						AND = {
+							OR = {
+								owns_state = 78 #Bessarabia
+								78 = {
+									owner = { is_in_faction_with = ROOT }
+								}
+							}
+							OR = {
+								owns_state = 80 #Bucovina
+								80 = {
+									owner = { is_in_faction_with = ROOT }
+								}
+							}
+							OR = {
+								owns_state = 766 #Southern Bessarabia
+								766 = {
+									owner = { is_in_faction_with = ROOT }
+								}
+							}
+						}
+						any_country = {
+							owns_state = 78
+							owns_state = 80
+							owns_state = 766
+							has_war_with = ROOT
+						}
+					}
 				}
 			}
 		}
@@ -14317,24 +15597,13 @@ focus_tree = {
 
 	focus = {
 		id = SOV_demand_balkan_submission
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_SOV_demand_balkan_submission_ccp_2d_sov_compatibility
 		prerequisite = { focus = SOV_claim_on_bessarabia }
 		x = -1
 		y = 1
 		relative_position_id = SOV_claim_on_bessarabia
 		cost = 10
-
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
 
 		ai_will_do = {
 			factor = 1
@@ -14382,23 +15651,13 @@ focus_tree = {
 
 	focus = {
 		id = SOV_seek_balkan_cooperation
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_focus_BUL_free_balkan_states
 		prerequisite = { focus = SOV_claim_on_bessarabia }
 		x = 1
 		y = 1
 		relative_position_id = SOV_claim_on_bessarabia
 		cost = 10
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
 
 		ai_will_do = {
 			factor = 1
@@ -14451,24 +15710,13 @@ focus_tree = {
 
 	focus = {
 		id = SOV_middle_east_diplomacy
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_focus_TUR_treaty_of_saadabad
 		prerequisite = { focus = SOV_the_comintern }
 		x = 4
 		y = 0
 		relative_position_id = SOV_baltic_security
 		cost = 5
-
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
 		
 ai_will_do = {
 			factor = 1
@@ -14811,24 +16059,13 @@ ai_will_do = {
 
 	focus = {
 		id = SOV_the_threat_from_the_land_of_the_rising_sun
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_focus_attack_japan
 		prerequisite = { focus = SOV_the_comintern }
 		x = 5
 		y = 0
 		relative_position_id = SOV_middle_east_diplomacy
 		cost = 5
-
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
 
 		ai_will_do = {
 			factor = 1
@@ -14909,25 +16146,65 @@ ai_will_do = {
 		mutually_exclusive = { focus = SOV_two_red_flags focus = SOV_support_the_kuomintang }
 
 		available = {
-			#SOV controls the states in which railway lines will be built
-			controls_state = 405 #TASHKENT
-			controls_state = 404 #KYZYL ORDA
-			controls_state = 732 #PAMIR
-			controls_state = 586 #ALMA-ATA
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				#SOV controls the states in which railway lines will be built
 
-			OR = {
-				AND = { #Relevant states under Soviet control
-					controls_state = 617 #URUMQI
-					controls_state = 618 #DZUNGARIA
+				#TASHKENT
+				405 = {
+					is_controlled_by_ROOT_or_subject = yes
 				}
-				SIK = { #Relevant states under Sinkiang control
-					NOT = { has_war_with = ROOT }
-					controls_state = 617 #URUMQI
-					controls_state = 618 #DZUNGARIA
+
+				#KYZYL ORDA
+				404 = {
+					is_controlled_by_ROOT_or_subject = yes
 				}
+
+				#PAMIR
+				732 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+
+				#ALMA-ATA
+				586 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+
+				OR = {
+					AND = { #Relevant states under Soviet control
+						controls_state = 617 #URUMQI
+						controls_state = 618 #DZUNGARIA
+					}
+					SIK = { #Relevant states under Sinkiang control
+						NOT = { has_war_with = ROOT }
+						controls_state = 617 #URUMQI
+						controls_state = 618 #DZUNGARIA
+					}
+				}
+
+				is_subject = no
 			}
+			else = {
+				#SOV controls the states in which railway lines will be built
+				controls_state = 405 #TASHKENT
+				controls_state = 404 #KYZYL ORDA
+				controls_state = 732 #PAMIR
+				controls_state = 586 #ALMA-ATA
 
-			is_subject = no
+				OR = {
+					AND = { #Relevant states under Soviet control
+						controls_state = 617 #URUMQI
+						controls_state = 618 #DZUNGARIA
+					}
+					SIK = { #Relevant states under Sinkiang control
+						NOT = { has_war_with = ROOT }
+						controls_state = 617 #URUMQI
+						controls_state = 618 #DZUNGARIA
+					}
+				}
+
+				is_subject = no
+			}
 		}
 
 		search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -15104,6 +16381,12 @@ ai_will_do = {
 				}
 			}
 		}
+		historical_ai = { # Setting this so that they can actually go down the Gobi gambit if CHI doesn't exist.
+			OR = {
+				country_exists = CHI
+				NOT = { has_subject = SIK }
+			}
+		}
 		
 		mutually_exclusive = { focus = SOV_the_gobi_gambit focus = SOV_two_red_flags }
 
@@ -15263,37 +16546,68 @@ ai_will_do = {
 		search_filters = {}
 
 		completion_reward = {
-
-			add_timed_idea = {
-				idea = SOV_preparations_for_soviet_japanese_war
-				days = 365
-			}
-
-			custom_effect_tooltip = generic_skip_one_line_tt
-
-			unlock_decision_tooltip = {
-				decision = SOV_cancel_the_japanese_resource_rights_to_sakhalin_decision 
-				show_effect_tooltip = yes
-			}	
-
-			custom_effect_tooltip = generic_skip_one_line_tt
-			every_country = {
-				limit = {
-					is_in_faction_with = ROOT
-					SOV_is_chinese_tag = yes
-					is_in_faction_with = ROOT
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				add_timed_idea = {
+					idea = SOV_preparations_for_soviet_japanese_war
+					days = 365
 				}
-				hidden_effect = {
-					country_event = NSB_soviet_foreign_politics_events.251
+
+				custom_effect_tooltip = generic_skip_one_line_tt
+
+				unlock_decision_tooltip = {
+					decision = SOV_cancel_the_japanese_resource_rights_to_sakhalin_decision
+					show_effect_tooltip = yes
 				}
-				effect_tooltip = {
-					add_timed_idea = {
-						idea = SOV_preparations_for_soviet_japanese_war_china
-						days = 365
+
+				custom_effect_tooltip = generic_skip_one_line_tt
+				every_country = {
+					limit = {
+						is_in_faction_with = ROOT
+						SOV_is_chinese_tag = yes
+					}
+					hidden_effect = {
+						country_event = NSB_soviet_foreign_politics_events.251
+					}
+					effect_tooltip = {
+						add_timed_idea = {
+							idea = SOV_preparations_for_soviet_japanese_war_china
+							days = 365
+						}
 					}
 				}
 			}
+			else = {
+				add_timed_idea = {
+					idea = SOV_preparations_for_soviet_japanese_war
+					days = 365
+				}
 
+				custom_effect_tooltip = generic_skip_one_line_tt
+
+				unlock_decision_tooltip = {
+					decision = SOV_cancel_the_japanese_resource_rights_to_sakhalin_decision
+					show_effect_tooltip = yes
+				}
+
+				custom_effect_tooltip = generic_skip_one_line_tt
+				every_country = {
+					limit = {
+						is_in_faction_with = ROOT
+						SOV_is_chinese_tag = yes
+						is_in_faction_with = ROOT
+					}
+					hidden_effect = {
+						country_event = NSB_soviet_foreign_politics_events.251
+					}
+					effect_tooltip = {
+						add_timed_idea = {
+							idea = SOV_preparations_for_soviet_japanese_war_china
+							days = 365
+						}
+					}
+				}
+			}
 		}
 	}
 
@@ -15495,21 +16809,11 @@ ai_will_do = {
 
 	focus = {
 		id = SOV_reconcile_japan
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_focus_chi_collaboration_with_the_japanese
 		prerequisite = { focus = SOV_the_comintern }
 		x = 3
 		y = 0
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
 		relative_position_id = SOV_the_threat_from_the_land_of_the_rising_sun
 		cost = 10
 
@@ -15734,10 +17038,35 @@ ai_will_do = {
 
 	focus = {
 		id = SOV_beaten_but_not_defeated
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
 		icon = GFX_SOV_beaten_but_not_defeated_ccp_2d_sov_compatibility
 		x = 61
 		y = 0
 		relative_position_id = SOV_the_path_of_marxism_leninism
+		offset = {
+			x = -44
+			y = 0
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			 #All commie branches hide except for Stalinist
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = SOV_beaten_but_not_defeated
+			}
+		}
+		offset = {
+			x = -10
+			y = 0
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = SOV_the_hands_do #Stalinist branch hides
+			}
+		}
 		allow_branch = { 
 			has_dlc = "No Step Back" 
 			if = {
@@ -15750,17 +17079,7 @@ ai_will_do = {
 				NOT = { has_completed_focus = SOV_the_path_of_marxism_leninism }
 			}
 		}
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
+		mutually_exclusive = { focus = SOV_the_path_of_marxism_leninism }
 
 		cost = 5
 		ai_will_do = {
@@ -16307,21 +17626,42 @@ ai_will_do = {
 		search_filters = {}
 
 		completion_reward = {
-			country_event = { 
-				id = NSB_Soviet_fascist_civil_war.001 hours = 6 random_hours = 6 
-			}
-			SOV_opposition_support_high_increase_effect = yes 
-			SOV_increase_opposition_army_support = yes
-			custom_effect_tooltip = SOV_the_hands_do_tt
-
 			if = {
-				limit = {
-					has_game_rule = {
-						rule = obsolete_focus_branches_visibility
-						option = HIDE
-					}
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				country_event = {
+					id = NSB_Soviet_fascist_civil_war.001 hours = 2
 				}
-				mark_focus_tree_layout_dirty = yes
+				SOV_opposition_support_high_increase_effect = yes
+				SOV_increase_opposition_army_support = yes
+				custom_effect_tooltip = SOV_the_hands_do_tt
+
+				if = {
+					limit = {
+						has_game_rule = {
+							rule = obsolete_focus_branches_visibility
+							option = HIDE
+						}
+					}
+					mark_focus_tree_layout_dirty = yes
+				}
+			}
+			else = {
+				country_event = {
+					id = NSB_Soviet_fascist_civil_war.001 hours = 6 random_hours = 6
+				}
+				SOV_opposition_support_high_increase_effect = yes
+				SOV_increase_opposition_army_support = yes
+				custom_effect_tooltip = SOV_the_hands_do_tt
+
+				if = {
+					limit = {
+						has_game_rule = {
+							rule = obsolete_focus_branches_visibility
+							option = HIDE
+						}
+					}
+					mark_focus_tree_layout_dirty = yes
+				}
 			}
 		}
 	}
@@ -16342,40 +17682,85 @@ ai_will_do = {
 		search_filters = {}
 
 		completion_reward = {
-			every_other_country = {
-				limit = {
-					is_major = yes
-					OR = {
-						has_government = fascism
-						AND = {
-							tag = JAP
-							has_government = neutrality
-						}
-						AND = {
-							tag = ITA
-							has_government = neutrality
-						}
-						AND = {
-							tag = GER
-							has_government = neutrality
-						}
-						AND = {
-							tag = ENG
-							has_government = neutrality
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				every_other_country = {
+					limit = {
+						is_major = yes
+						OR = {
+							has_government = fascism
+							AND = {
+								tag = JAP
+								has_government = neutrality
+							}
+							AND = {
+								tag = ITA
+								has_government = neutrality
+							}
+							AND = {
+								tag = GER
+								has_government = neutrality
+							}
+							AND = {
+								tag = ENG
+								has_government = neutrality
+							}
 						}
 					}
+					add_timed_idea = { idea = SOV_national_brotherhood_idea days = 730 }
+					add_opinion_modifier = { target = ROOT modifier = SOV_support_for_exiles }
+					add_ai_strategy = {
+						type = send_volunteers_desire
+						id = SOV
+						value = 400
+					}
+					add_ai_strategy = {
+						type = send_lend_lease_desire
+						id = SOV
+						value = 300
+					}
+					add_relation_rule_override = {
+						target = SOV
+						can_send_volunteers = yes
+					}
 				}
-				add_timed_idea = { idea = SOV_national_brotherhood_idea days = 730 }
-				add_opinion_modifier = { target = ROOT modifier = SOV_support_for_exiles }
-				add_ai_strategy = {
-					type = send_volunteers_desire
-					id = SOV
-					value = 400
-				}
-				add_ai_strategy = {
-					type = send_lend_lease_desire
-					id = SOV
-					value = 300
+			}
+			else = {
+				every_other_country = {
+					limit = {
+						is_major = yes
+						OR = {
+							has_government = fascism
+							AND = {
+								tag = JAP
+								has_government = neutrality
+							}
+							AND = {
+								tag = ITA
+								has_government = neutrality
+							}
+							AND = {
+								tag = GER
+								has_government = neutrality
+							}
+							AND = {
+								tag = ENG
+								has_government = neutrality
+							}
+						}
+					}
+					add_timed_idea = { idea = SOV_national_brotherhood_idea days = 730 }
+					add_opinion_modifier = { target = ROOT modifier = SOV_support_for_exiles }
+					add_ai_strategy = {
+						type = send_volunteers_desire
+						id = SOV
+						value = 400
+					}
+					add_ai_strategy = {
+						type = send_lend_lease_desire
+						id = SOV
+						value = 300
+					}
 				}
 			}
 		}
@@ -18080,171 +19465,341 @@ ai_will_do = {
 		search_filters = {FOCUS_FILTER_ANNEXATION}
 
 		completion_reward = {
-			effect_tooltip = {
-				every_country = {
-	 			 	limit = {
-	     				OR = {
-	     					tag = POL
-	     					tag = BUL
-	     					tag = YUG
-	     					tag = CZE
-	     				}
-	     				NOT = { has_war_with = ROOT }
-	  				}
-	  				country_event = {
-	  					id = NSB_soviet_fascist_tsarist.1 days = 3
-	  				}
-    				ROOT = {
-						annex_country = {
-							target = PREV
-							transfer_troops = yes
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				effect_tooltip = {
+					every_country = {
+				 			 	limit = {
+					 				OR = {
+					 					tag = POL
+					 					tag = BUL
+					 					tag = YUG
+					 					tag = CZE
+					 				}
+					 				NOT = { has_war_with = ROOT }
+				  				}
+				  				country_event = {
+				  					id = NSB_soviet_fascist_tsarist.1 days = 3
+				  				}
+									ROOT = {
+							annex_country = {
+								target = PREV
+								transfer_troops = yes
+							}
 						}
-					}
-    			}
-    		}
-    		custom_effect_tooltip = SOV_panslavic_nationalism_tt
-    		hidden_effect = {
-    			every_country = {
-	 			 	limit = {
-	     				OR = {
-	     					tag = POL
-	     					tag = BUL
-	     					tag = YUG
-	     					tag = CZE
-	     				}
-	     				NOT = { has_war_with = ROOT }
-	  				}
-	  				country_event = {
-	  					id = NSB_soviet_fascist_tsarist.1 days = 3
-	  				}
-	  			}
-    		}
-    		every_country = {
-    			limit = {
-    				NOT = {
-    					tag = POL
-	     				tag = BUL
-	     				tag = YUG
-	     				tag = CZE
-	     				tag = ROOT
-    				}
-    				OR = {
-    					controls_state = 9
-						controls_state = 69
-						controls_state = 972
-						controls_state = 70
-						controls_state = 71
-						controls_state = 72
-						controls_state = 73
-						controls_state = 74
-						controls_state = 75
-						controls_state = 664
-						controls_state = 48
-						controls_state = 211
-						controls_state = 212
-						controls_state = 801
-						controls_state = 97
-						controls_state = 85
-						controls_state = 762
-						controls_state = 90
-						controls_state = 88
-						controls_state = 92
-						controls_state = 91
-						controls_state = 95
-						controls_state = 94
-						controls_state = 86
-						controls_state = 98
-						controls_state = 89
-						controls_state = 10
-						controls_state = 96
-						controls_state = 784
-						controls_state = 93
-						controls_state = 87
-						controls_state = 104
-						controls_state = 109
-						controls_state = 103
-						controls_state = 804
-						controls_state = 802
-						controls_state = 106
-						controls_state = 970
-						controls_state = 105
-						controls_state = 108
-						controls_state = 107
-						controls_state = 102
-						controls_state = 853
-						controls_state = 803
-						controls_state = 45
-						controls_state = 764
-						controls_state = 736
-						controls_state = 852
-						controls_state = 163
-					}
-    			}
-    			every_state = {
-					limit = { 
-						OR = {
-							state = 9
-							state = 69
-							state = 972
-							state = 70
-							state = 71
-							state = 72
-							state = 73
-							state = 74
-							state = 75
-							state = 664
-							state = 48
-							state = 211
-							state = 212
-							state = 801
-							state = 97
-							state = 85
-							state = 762
-							state = 90
-							state = 88
-							state = 92
-							state = 91
-							state = 95
-							state = 94
-							state = 86
-							state = 98
-							state = 89
-							state = 10
-							state = 96
-							state = 784
-							state = 93
-							state = 87
-							state = 104
-							state = 109
-							state = 103
-							state = 804
-							state = 802
-							state = 106
-							state = 970
-							state = 105
-							state = 108
-							state = 107
-							state = 102
-							state = 853
-							state = 803
-							state = 45
-							state = 764
-							state = 736
-							state = 852
-							state = 163
+								}
+							}
+							custom_effect_tooltip = SOV_panslavic_nationalism_tt
+							hidden_effect = {
+								every_country = {
+				 			 	limit = {
+					 				OR = {
+					 					tag = POL
+					 					tag = BUL
+					 					tag = YUG
+					 					tag = CZE
+					 				}
+					 				NOT = { has_war_with = ROOT }
+				  				}
+				  				country_event = {
+				  					id = NSB_soviet_fascist_tsarist.1 days = 3
+				  				}
+				  			}
+							}
+							# every_country = {
+							# 	limit = {
+							# 		NOT = {
+							# 			tag = POL
+					 	# 			tag = BUL
+					 	# 			tag = YUG
+					 	# 			tag = CZE
+					 	# 			tag = ROOT
+							# 		}
+							# 		OR = {
+							# 			controls_state = 9
+				# 			controls_state = 69
+				# 			controls_state = 972
+				# 			controls_state = 70
+				# 			controls_state = 71
+				# 			controls_state = 72
+				# 			controls_state = 73
+				# 			controls_state = 74
+				# 			controls_state = 75
+				# 			controls_state = 664
+				# 			controls_state = 48
+				# 			controls_state = 211
+				# 			controls_state = 212
+				# 			controls_state = 801
+				# 			controls_state = 97
+				# 			controls_state = 85
+				# 			controls_state = 762
+				# 			controls_state = 90
+				# 			controls_state = 88
+				# 			controls_state = 92
+				# 			controls_state = 91
+				# 			controls_state = 95
+				# 			controls_state = 94
+				# 			controls_state = 86
+				# 			controls_state = 98
+				# 			controls_state = 89
+				# 			controls_state = 10
+				# 			controls_state = 96
+				# 			controls_state = 784
+				# 			controls_state = 93
+				# 			controls_state = 87
+				# 			controls_state = 104
+				# 			controls_state = 109
+				# 			controls_state = 103
+				# 			controls_state = 804
+				# 			controls_state = 802
+				# 			controls_state = 106
+				# 			controls_state = 970
+				# 			controls_state = 105
+				# 			controls_state = 108
+				# 			controls_state = 107
+				# 			controls_state = 102
+				# 			controls_state = 853
+				# 			controls_state = 803
+				# 			controls_state = 45
+				# 			controls_state = 764
+				# 			controls_state = 736
+				# 			controls_state = 852
+				# 			controls_state = 163
+				# 		}
+							# 	}
+								every_state = {
+						limit = {
+							OR = {
+								state = 9
+								state = 69
+								state = 972
+								state = 70
+								state = 71
+								state = 72
+								state = 73
+								state = 74
+								state = 75
+								state = 664
+								state = 48
+								state = 211
+								state = 212
+								state = 801
+								state = 97
+								state = 85
+								state = 762
+								state = 90
+								state = 88
+								state = 92
+								state = 91
+								state = 95
+								state = 94
+								state = 86
+								state = 98
+								state = 89
+								state = 10
+								state = 96
+								state = 784
+								state = 93
+								state = 87
+								state = 104
+								state = 109
+								state = 103
+								state = 804
+								state = 802
+								state = 106
+								state = 970
+								state = 105
+								state = 108
+								state = 107
+								state = 102
+								state = 853
+								state = 803
+								state = 45
+								state = 764
+								state = 736
+								state = 852
+								state = 163
+							}
 						}
+						ROOT = { add_state_claim = PREV }
 					}
-					ROOT = { add_state_claim = PREV } 
-				}
-#				Changed the outcome from getting war goals to getting claims. 
-#    			ROOT = {
-#    				create_wargoal = {
-#					    type = take_state_focus
-#					    generator = { 9 69 70 71 72 73 74 75 664 48 211 212 801 97 85 762 90 88 92 91 95 94 86 98 89 10 96 784 93 87 104 109 103 804 802 106 105 108 107 102 853 803 #45 764 736 852 163 }
-#					    target = PREV
-#					}
-#				}
-    		}
+				#				Changed the outcome from getting war goals to getting claims.
+				#				ROOT = {
+				#					create_wargoal = {
+				#						type = take_state_focus
+				#						generator = { 9 69 70 71 72 73 74 75 664 48 211 212 801 97 85 762 90 88 92 91 95 94 86 98 89 10 96 784 93 87 104 109 103 804 802 106 105 108 107 102 853 803 #45 764 736 852 163 }
+				#						target = PREV
+				#					}
+				#				}
+				#			}
+			}
+			else = {
+				effect_tooltip = {
+					every_country = {
+				 			 	limit = {
+					 				OR = {
+					 					tag = POL
+					 					tag = BUL
+					 					tag = YUG
+					 					tag = CZE
+					 				}
+					 				NOT = { has_war_with = ROOT }
+				  				}
+				  				country_event = {
+				  					id = NSB_soviet_fascist_tsarist.1 days = 3
+				  				}
+									ROOT = {
+							annex_country = {
+								target = PREV
+								transfer_troops = yes
+							}
+						}
+								}
+							}
+							custom_effect_tooltip = SOV_panslavic_nationalism_tt
+							hidden_effect = {
+								every_country = {
+				 			 	limit = {
+					 				OR = {
+					 					tag = POL
+					 					tag = BUL
+					 					tag = YUG
+					 					tag = CZE
+					 				}
+					 				NOT = { has_war_with = ROOT }
+				  				}
+				  				country_event = {
+				  					id = NSB_soviet_fascist_tsarist.1 days = 3
+				  				}
+				  			}
+							}
+							every_country = {
+								limit = {
+									NOT = {
+										tag = POL
+					 				tag = BUL
+					 				tag = YUG
+					 				tag = CZE
+					 				tag = ROOT
+									}
+									OR = {
+										controls_state = 9
+							controls_state = 69
+							controls_state = 972
+							controls_state = 70
+							controls_state = 71
+							controls_state = 72
+							controls_state = 73
+							controls_state = 74
+							controls_state = 75
+							controls_state = 664
+							controls_state = 48
+							controls_state = 211
+							controls_state = 212
+							controls_state = 801
+							controls_state = 97
+							controls_state = 85
+							controls_state = 762
+							controls_state = 90
+							controls_state = 88
+							controls_state = 92
+							controls_state = 91
+							controls_state = 95
+							controls_state = 94
+							controls_state = 86
+							controls_state = 98
+							controls_state = 89
+							controls_state = 10
+							controls_state = 96
+							controls_state = 784
+							controls_state = 93
+							controls_state = 87
+							controls_state = 104
+							controls_state = 109
+							controls_state = 103
+							controls_state = 804
+							controls_state = 802
+							controls_state = 106
+							controls_state = 970
+							controls_state = 105
+							controls_state = 108
+							controls_state = 107
+							controls_state = 102
+							controls_state = 853
+							controls_state = 803
+							controls_state = 45
+							controls_state = 764
+							controls_state = 736
+							controls_state = 852
+							controls_state = 163
+						}
+								}
+								every_state = {
+						limit = {
+							OR = {
+								state = 9
+								state = 69
+								state = 972
+								state = 70
+								state = 71
+								state = 72
+								state = 73
+								state = 74
+								state = 75
+								state = 664
+								state = 48
+								state = 211
+								state = 212
+								state = 801
+								state = 97
+								state = 85
+								state = 762
+								state = 90
+								state = 88
+								state = 92
+								state = 91
+								state = 95
+								state = 94
+								state = 86
+								state = 98
+								state = 89
+								state = 10
+								state = 96
+								state = 784
+								state = 93
+								state = 87
+								state = 104
+								state = 109
+								state = 103
+								state = 804
+								state = 802
+								state = 106
+								state = 970
+								state = 105
+								state = 108
+								state = 107
+								state = 102
+								state = 853
+								state = 803
+								state = 45
+								state = 764
+								state = 736
+								state = 852
+								state = 163
+							}
+						}
+						ROOT = { add_state_claim = PREV }
+					}
+				#				Changed the outcome from getting war goals to getting claims.
+				#				ROOT = {
+				#					create_wargoal = {
+				#						type = take_state_focus
+				#						generator = { 9 69 70 71 72 73 74 75 664 48 211 212 801 97 85 762 90 88 92 91 95 94 86 98 89 10 96 784 93 87 104 109 103 804 802 106 105 108 107 102 853 803 #45 764 736 852 163 }
+				#						target = PREV
+				#					}
+				#				}
+							}
+			}
 		}
 	}
 

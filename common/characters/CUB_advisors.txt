@@ -1,0 +1,62 @@
+characters = {
+	CUB_adv_quesada = {
+		name = "Rafael Quesada Dorta"
+		advisor = {
+			slot = political_advisor
+			idea_token = CUB_adv_quesada
+			allowed = {
+				original_tag = CUB
+			}
+			traits = { CUB_adv_quesada_trait }
+			cost = 75
+			ai_will_do = {
+				factor = 1
+			}
+		}
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_political_advisor_south_america_1"
+			}
+		}
+	}
+	CUB_adv_villanueva = {
+		name = "Marta Villanueva Cruz"
+		advisor = {
+			slot = political_advisor
+			idea_token = CUB_adv_villanueva
+			allowed = {
+				original_tag = CUB
+			}
+			traits = { CUB_adv_villanueva_trait }
+			cost = 75
+			ai_will_do = {
+				factor = 1
+			}
+		}
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_political_advisor_south_america_2"
+			}
+		}
+	}
+	CUB_adv_lezcano = {
+		name = "Armando Lezcano Ortiz"
+		advisor = {
+			slot = political_advisor
+			idea_token = CUB_adv_lezcano
+			allowed = {
+				original_tag = CUB
+			}
+			traits = { CUB_adv_lezcano_trait }
+			cost = 75
+			ai_will_do = {
+				factor = 1
+			}
+		}
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_political_advisor_south_america_1"
+			}
+		}
+	}
+}

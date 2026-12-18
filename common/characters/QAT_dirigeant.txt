@@ -1,0 +1,16 @@
+characters = {
+	QAT_dirigeant_democratique = {
+		name = "Nasser Pauvre"
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/QAT/QAT_dirigeant_democratique.dds"
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+}

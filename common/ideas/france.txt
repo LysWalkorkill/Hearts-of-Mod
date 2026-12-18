@@ -397,6 +397,7 @@ ideas = {
 			
 			modifier = {
 				stability_weekly = 0.0025
+				neutrality_drift = 0.15	# Modification Carliste
 			}
 		}
 

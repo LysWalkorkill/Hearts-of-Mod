@@ -1,0 +1,58 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_report_event_MCTAH_superviseur"
+		texturefile = "gfx/event_pictures/MCTAH_superviseur.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_MCTAH_saisie"
+		texturefile = "gfx/event_pictures/MCTAH_saisie.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_MCTAH_satisfait"
+		texturefile = "gfx/event_pictures/MCTAH_satisfait.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_MCTAH_refus"
+		texturefile = "gfx/event_pictures/MCTAH_refus.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_MCTAH_foule"
+		texturefile = "gfx/event_pictures/MCTAH_foule.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_MCTAH_arrestation"
+		texturefile = "gfx/event_pictures/MCTAH_arrestation.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_MCTAH_scandale"
+		texturefile = "gfx/event_pictures/MCTAH_scandale.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_MCTAH_perles"
+		texturefile = "gfx/event_pictures/MCTAH_perles.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_MCTAH_pirogues"
+		texturefile = "gfx/event_pictures/MCTAH_pirogues.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_MCTAH_tribu"
+		texturefile = "gfx/event_pictures/MCTAH_tribu.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_MCTAH_cartel"
+		texturefile = "gfx/event_pictures/MCTAH_cartel.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_MCTAH_imbrules"
+		texturefile = "gfx/event_pictures/MCTAH_imbrules.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_MCTAH_gooners"
+		texturefile = "gfx/event_pictures/MCTAH_gooners.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_MCTAH_kingfishers"
+		texturefile = "gfx/event_pictures/MCTAH_kingfishers.dds"
+	}
+}

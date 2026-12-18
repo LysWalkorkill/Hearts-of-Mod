@@ -1,0 +1,418 @@
+add_namespace = MCBRA_amaz
+add_namespace = MCBRA_mil
+add_namespace = MCBRA_nat
+add_namespace = MCBRA_or
+
+country_event = {
+	id = MCBRA_mil.1
+	title = MCBRA_mil.t
+	desc = MCBRA_mil.d
+	picture = GFX_report_event_MCBRA_bra1
+
+	is_triggered_only = yes
+	option = {
+		name = MCBRA_mil.a
+			every_state = {
+				limit = { is_owned_by = PAR }
+				add_core_of = BRA
+			}
+			if = {
+				limit = { country_exists = PAR }
+				annex_country = {
+					target = PAR
+					transfer_troops = yes
+				}
+			}
+			set_country_flag = MCBRA_mil_1_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCBRA_mil.2
+	title = MCBRA_mil.t
+	desc = MCBRA_mil.d
+	picture = GFX_report_event_MCBRA_bra1
+
+	is_triggered_only = yes
+	option = {
+		name = MCBRA_mil.a
+			every_state = {
+				limit = { is_owned_by = BOL }
+				add_core_of = BRA
+			}
+			if = {
+				limit = { country_exists = BOL }
+				annex_country = {
+					target = BOL
+					transfer_troops = yes
+				}
+			}
+			set_country_flag = MCBRA_mil_2_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCBRA_mil.3
+	title = MCBRA_mil.t
+	desc = MCBRA_mil.d
+	picture = GFX_report_event_MCBRA_bra1
+
+	is_triggered_only = yes
+	option = {
+		name = MCBRA_mil.a
+			every_state = {
+				limit = { is_owned_by = URG }
+				add_core_of = BRA
+			}
+			if = {
+				limit = { country_exists = URG }
+				annex_country = {
+					target = URG
+					transfer_troops = yes
+				}
+			}
+			set_country_flag = MCBRA_mil_3_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCBRA_nat.1
+	title = MCBRA_nat.t
+	desc = MCBRA_nat.d
+	picture = GFX_report_event_MCBRA_bra2
+
+	is_triggered_only = yes
+	option = {
+		name = MCBRA_nat.a
+			add_political_power = 150
+			set_country_flag = MCBRA_nat_1_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCBRA_nat.2
+	title = MCBRA_nat.t
+	desc = MCBRA_nat.d
+	picture = GFX_report_event_MCBRA_bra3
+
+	is_triggered_only = yes
+	option = {
+		name = MCBRA_nat.a
+			add_ideas = MCBRA_tarentule_idee
+			set_country_flag = MCBRA_nat_2_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCBRA_nat.3
+	title = MCBRA_nat.t
+	desc = MCBRA_nat.d
+	picture = GFX_report_event_MCBRA_bra4
+
+	is_triggered_only = yes
+	option = {
+		name = MCBRA_nat.a
+			500 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = dockyard
+					level = 3
+					instant_build = yes
+				}
+			}
+			set_country_flag = MCBRA_nat_3_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCBRA_amaz.1
+	title = MCBRA_amaz.t
+	desc = MCBRA_amaz.d
+	picture = GFX_report_event_MCBRA_bra5
+
+	is_triggered_only = yes
+	option = {
+		name = MCBRA_amaz.a
+			add_stability = -0.05
+			495 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			set_country_flag = MCBRA_amaz_1_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCBRA_amaz.2
+	title = MCBRA_amaz.t
+	desc = MCBRA_amaz.d
+	picture = GFX_report_event_MCBRA_bra5
+
+	is_triggered_only = yes
+	option = {
+		name = MCBRA_amaz.a
+			add_stability = -0.1
+			495 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			set_country_flag = MCBRA_amaz_2_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCBRA_amaz.3
+	title = MCBRA_amaz.t
+	desc = MCBRA_amaz.d
+	picture = GFX_report_event_MCBRA_bra5
+
+	is_triggered_only = yes
+	option = {
+		name = MCBRA_amaz.a
+			add_stability = -0.15
+			938 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			set_country_flag = MCBRA_amaz_3_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCBRA_amaz.4
+	title = MCBRA_amaz.t
+	desc = MCBRA_amaz.d
+	picture = GFX_report_event_MCBRA_bra5
+
+	is_triggered_only = yes
+	option = {
+		name = MCBRA_amaz.a
+			add_stability = -0.2
+			938 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			set_country_flag = MCBRA_amaz_4_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCBRA_amaz.5
+	title = MCBRA_amaz.t
+	desc = MCBRA_amaz.d
+	picture = GFX_report_event_MCBRA_bra5
+
+	is_triggered_only = yes
+	option = {
+		name = MCBRA_amaz.a
+			add_stability = -0.25
+			495 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			set_country_flag = MCBRA_amaz_5_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCBRA_amaz.6
+	title = MCBRA_amaz6.t
+	desc = MCBRA_amaz6.d
+	picture = GFX_report_event_MCBRA_bra6
+
+	is_triggered_only = yes
+	option = {
+		name = MCBRA_amaz6.a
+			add_stability = -0.3
+			495 = {
+				add_extra_state_shared_building_slots = 5
+				add_building_construction = {
+					type = industrial_complex
+					level = 5
+					instant_build = yes
+				}
+			}
+			hidden_effect = {
+				set_party_name = {
+					ideology = communism
+					long_name = MCBRA_ECO_party_long
+					name = MCBRA_ECO_party
+				}
+				start_civil_war = {
+					ideology = communism
+					size = 0.2
+				}
+			}
+			set_country_flag = MCBRA_amaz_6_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCBRA_or.1
+	title = MCBRA_or1.t
+	desc = MCBRA_or1.d
+	picture = GFX_report_event_MCBRA_bra7
+
+	is_triggered_only = yes
+	option = {
+		name = MCBRA_or1.a
+			add_ideas = MCBRA_orange_rech3_idee
+			set_country_flag = MCBRA_or_1_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+	option = {
+		name = MCBRA_or1.b
+			add_ideas = MCBRA_orange_prod2a_idee
+			set_country_flag = MCBRA_or_1_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCBRA_or.2
+	title = MCBRA_or2.t
+	desc = MCBRA_or2.d
+	picture = GFX_report_event_MCBRA_bra7
+
+	is_triggered_only = yes
+	option = {
+		name = MCBRA_or2.a
+			add_stability = 0.1
+			set_country_flag = MCBRA_or_2_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+	option = {
+		name = MCBRA_or2.b
+			500 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			set_country_flag = MCBRA_or_2_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCBRA_or.3
+	title = MCBRA_or3.t
+	desc = MCBRA_or3.d
+	picture = GFX_report_event_MCBRA_bra7
+
+	is_triggered_only = yes
+	option = {
+		name = MCBRA_or3.a
+			add_ideas = MCBRA_orange_prod2b_idee
+			set_country_flag = MCBRA_or_3_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+	option = {
+		name = MCBRA_or3.b
+			500 = {
+				add_resource = {
+					type = steel
+					amount = 15
+					state = 500
+				}
+			}
+			set_country_flag = MCBRA_or_3_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCBRA_or.4
+	title = MCBRA_or4.t
+	desc = MCBRA_or4.d
+	picture = GFX_report_event_MCBRA_bra7
+
+	is_triggered_only = yes
+	option = {
+		name = MCBRA_or4.a
+			add_ideas = MCBRA_orange_prod5_idee
+			set_country_flag = MCBRA_or_4_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+	option = {
+		name = MCBRA_or4.b
+			add_ideas = MCBRA_orange_rech7_idee
+			set_country_flag = MCBRA_or_4_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+

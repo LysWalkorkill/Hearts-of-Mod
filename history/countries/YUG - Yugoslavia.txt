@@ -319,7 +319,7 @@ set_grand_doctrine = new_strategic_destruction
 	}
 }
 
-set_convoys = 10
+set_convoys = 100
 
 set_politics = {
 	ruling_party = neutrality

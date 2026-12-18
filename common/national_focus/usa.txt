@@ -23,7 +23,8 @@ focus_tree = {
 			original_tag = USA
 		}
 	}
-	continuous_focus_position = { x = 50 y = 800 }
+	continuous_focus_position = { x = 50 y = 1600 }
+	shared_focus = ABDA_abdacom
 	default = no
 #	focus = {
 #		id = USA_
@@ -63,10 +64,41 @@ focus_tree = {
 
 	focus = {
 		id = USA_continue_the_new_deal
+		offset = { x = -9 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_focus_generic_self_management
-		x = 5
+		x = 14
 		y = 0
+		offset = {
+			x = -12
+			y = 0
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				OR = {
+					NOT = { has_dlc = "Man the Guns" }
+					AND = {
+						has_game_rule = {
+							rule = obsolete_focus_branches_visibility
+							option = HIDE
+						}
+						has_completed_focus = USA_reestablish_the_gold_standard
+					}
+				}
+			}
+		}
+		offset = {
+			x = -1
+			y = 0
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = USA_neutrality_act
+			}
+		}
 
+		mutually_exclusive = { focus = USA_reestablish_the_gold_standard }
 		cost = 10
 
 		ai_will_do = {
@@ -117,8 +149,9 @@ focus_tree = {
 
 	focus = {
 		id = USA_suspend_the_presecution
+		offset = { x = 2 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_focus_generic_diplomatic_treaty
-		x = -5
+		x = -7
 		y = 1
 		prerequisite = { focus = USA_continue_the_new_deal }
 		relative_position_id = USA_continue_the_new_deal
@@ -174,24 +207,13 @@ focus_tree = {
 	}
 	focus = {
 		id = USA_desegregate_the_armed_forces
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_goal_generic_small_arms
 		x = -6
 		y = 1
 		prerequisite = { focus = USA_suspend_the_presecution }
 		relative_position_id = USA_suspend_the_presecution
 		cost = 10
-
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
 
 		ai_will_do = {
 			factor = 1
@@ -429,6 +451,7 @@ focus_tree = {
 	
 	focus = {
 		id = USA_union_representation_act
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_focus_usa_union_representation_act
 		x = -3
 		y = 1
@@ -439,18 +462,6 @@ focus_tree = {
 		ai_will_do = {
 			factor = 1
 		}
-
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
 
 		available = {
 			congress_high_support_trigger = yes
@@ -826,24 +837,13 @@ focus_tree = {
 	}
 	focus = {
 		id = USA_us_ussr_economic_cooperation
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_goal_generic_soviet_construction
 		x = 0
 		y = 5
 		prerequisite = { focus = USA_reach_out_to_the_ware_group }
 		relative_position_id = USA_suspend_the_presecution
 		cost = 10
-
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
 
 		ai_will_do = {
 			factor = 1
@@ -907,6 +907,7 @@ focus_tree = {
 	}
 	focus = {
 		id = USA_secure_china
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_focus_chi_cooperation_with_the_communists
 		x = 2
 		y = 3
@@ -915,30 +916,39 @@ focus_tree = {
 		relative_position_id = USA_reach_out_to_the_ware_group
 		cost = 10
 
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
-
 		ai_will_do = {
 			factor = 1
+			modifier = {
+				is_historical_focus_on = yes
+				factor = 0
+			}
 		}
 
 		available = {
-			not = {
-				has_war_with = event_target:WTT_communist_china
-			}
-			OR = {
-				is_faction_leader = yes
-				event_target:WTT_communist_china = {
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				not = {
+					has_war_with = event_target:WTT_communist_china
+				}
+				OR = {
 					is_faction_leader = yes
+					event_target:WTT_communist_china = {
+						is_faction_leader = yes
+					}
+				}
+				event_target:WTT_communist_china = {
+					has_rule = can_join_factions
+				}
+			}
+			else = {
+				not = {
+					has_war_with = event_target:WTT_communist_china
+				}
+				OR = {
+					is_faction_leader = yes
+					event_target:WTT_communist_china = {
+						is_faction_leader = yes
+					}
 				}
 			}
 		}
@@ -974,24 +984,13 @@ focus_tree = {
 	}
 	focus = {
 		id = USA_end_monarchism
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_focus_rom_abdicate
 		x = 4
 		y = 1
 		prerequisite = { focus = USA_reach_out_to_the_ware_group }
 		relative_position_id = USA_reach_out_to_the_ware_group
 		cost = 10
-
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
 
 		ai_will_do = {
 			factor = 1
@@ -1274,11 +1273,37 @@ focus_tree = {
 
 	focus = {
 		id = USA_wpa
+		offset = { x = 1 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_goal_generic_production
 		prerequisite = { focus = USA_continue_the_new_deal }
 		relative_position_id = USA_continue_the_new_deal
-		x = -3
+		x = -4
 		y = 1
+
+		offset = {
+			x = 1
+			y = 0
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = USA_neutrality_act
+			}
+		}
+		offset = {
+			x = -1
+			y = 0
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = USA_limited_intervention
+			}
+		}
 
 		cost = 10
 		#ai_will_do = {
@@ -1513,7 +1538,10 @@ focus_tree = {
 		icon = GFX_focus_generic_rubber
 		prerequisite = { focus = USA_office_of_scientific_research_and_development }
 		available = {
-			has_war = yes
+			if = {
+				limit = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } }
+				has_war = yes
+			}
 		}
 		x = 2
 		y = 2
@@ -1545,21 +1573,24 @@ focus_tree = {
 		id = USA_limited_intervention
 		icon = GFX_goal_generic_territory_or_war
 		prerequisite = { focus = USA_continue_the_new_deal focus = USA_reestablish_the_gold_standard }
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
+		mutually_exclusive = { focus = USA_neutrality_act }
 		continue_if_invalid = yes
 		x = 0
 		y = 1
 		relative_position_id = USA_continue_the_new_deal
+
+		offset = {
+			x = -1
+			y = 0
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = USA_reestablish_the_gold_standard
+			}
+		}
 
 		cost = 10
 		#ai_will_do = {
@@ -1571,6 +1602,7 @@ focus_tree = {
 		continue_if_invalid = yes
 
 		allow_branch = {
+			has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # Hearts of Francophone : regle non historique
 			if = {
 				limit = {
 					has_game_rule = {
@@ -1667,6 +1699,19 @@ focus_tree = {
 		x = 0
 		y = 2
 
+		offset = {
+			x = 0
+			y = -1
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = USA_limited_intervention
+			}
+		}
+
 		cost = 10
 		#ai_will_do = {
 		#	factor = 1
@@ -1690,6 +1735,19 @@ focus_tree = {
 		prerequisite = { focus = USA_war_propaganda }
 		mutually_exclusive = { focus = USA_focus_on_asia }
 		relative_position_id = USA_limited_intervention
+
+		offset = {
+			x = 0
+			y = -1
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = USA_limited_intervention
+			}
+		}
 
 		cost = 10
 
@@ -1747,6 +1805,19 @@ focus_tree = {
 		y = 4
 		relative_position_id = USA_limited_intervention
 
+		offset = {
+			x = 0
+			y = -1
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = USA_limited_intervention
+			}
+		}
+
 		cost = 10
 		ai_will_do = {
 			factor = 1
@@ -1775,6 +1846,19 @@ focus_tree = {
 		prerequisite = { focus = USA_war_propaganda }
 		mutually_exclusive = { focus = USA_focus_on_europe }
 		relative_position_id = USA_limited_intervention
+
+		offset = {
+			x = 0
+			y = -1
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = USA_limited_intervention
+			}
+		}
 
 		cost = 10
 
@@ -1812,6 +1896,19 @@ focus_tree = {
 		prerequisite = { focus = USA_focus_on_asia }
 		relative_position_id = USA_limited_intervention
 
+		offset = {
+			x = 0
+			y = -1
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = USA_limited_intervention
+			}
+		}
+
 		cost = 10
 
 		ai_will_do = {
@@ -1843,6 +1940,19 @@ focus_tree = {
 		y = 3
 		relative_position_id = USA_war_propaganda
 
+		offset = {
+			x = -1
+			y = 0
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = USA_limited_intervention
+			}
+		}
+
 		cost = 10
 		ai_will_do = {
 			factor = 1
@@ -1871,16 +1981,66 @@ focus_tree = {
 
 	focus = {
 		id = USA_scientist_haven
+		offset = { x = -1 y = -4 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_focus_research
-		prerequisite = { focus = USA_arsenal_of_democracy }
-		x = 0
-		y = -3
+		prerequisite = { focus = USA_black_chamber focus = USA_arsenal_of_democracy }
+		x = 1
+		y = 1
 		relative_position_id = USA_black_chamber
 
+		offset = {
+			x = -1
+			y = -4
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = USA_neutrality_act
+			}
+		}
+		offset = {
+			x = -1
+			y = 0
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = USA_neutrality_act
+				has_completed_focus = USA_reestablish_the_gold_standard
+			}
+		}
+		offset = {
+			x = -1
+			y = 0
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = USA_limited_intervention
+			}
+		}
+
 		cost = 10
-		#ai_will_do = {
-		#	factor = 1
-		#}
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 2
+				date > 1938.1.1
+			}
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		
+			modifier = { factor = 0 NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } }
+			modifier = { add = 1 NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } }
+		}
 
 		available_if_capitulated = yes
 		available = {
@@ -1901,9 +2061,20 @@ focus_tree = {
 		y = 1
 		relative_position_id = USA_scientist_haven
 		cost = 10
-		#ai_will_do = {
-		#	factor = 1
-		#}
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 2
+				date > 1938.1.1
+			}
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		
+			modifier = { factor = 0 NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } }
+			modifier = { add = 1 NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } }
+		}
 
 		available_if_capitulated = yes
 
@@ -1940,11 +2111,42 @@ focus_tree = {
 
 	focus = {
 		id = USA_neutrality_act
-		icon = GFX_focus_ARG_the_american_push
-		x = 3
+		offset = { x = -1 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
+		icon = GFX_goal_generic_neutrality_focus
+		x = 4
 		y = 1
-		prerequisite = { focus = USA_continue_the_new_deal }
+		prerequisite = { focus = USA_continue_the_new_deal focus = USA_reestablish_the_gold_standard }
+		mutually_exclusive = { focus = USA_limited_intervention }
 		relative_position_id = USA_continue_the_new_deal
+
+		offset = {
+			x = -1
+			y = 0
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				OR = {
+					has_completed_focus = USA_reestablish_the_gold_standard
+					has_completed_focus = USA_neutrality_act
+				}
+			}
+		}
+		offset = {
+			x = -2
+			y = 0
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = USA_reestablish_the_gold_standard
+				has_completed_focus = USA_neutrality_act
+			}
+		}
 
 		cost = 10
 
@@ -1983,72 +2185,149 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_USA_CONGRESS}
 		completion_reward = {
-			add_ideas = disturbed_isolation
-
-			add_political_power = 200
-			add_war_support = -0.05
 			if = {
-				limit = {
-					has_dlc = "Arms Against Tyranny"
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				add_political_power = 200
+				add_war_support = -0.05
+				if = {
+					limit = {
+						has_dlc = "Arms Against Tyranny"
+					}
+					add_ideas = USA_neutrality_act_aat
+					hidden_effect = {
+						add_relation_rule_override = {
+							can_access_market = no
+							trigger = trade_partner_not_at_war
+							usage_desc = trade_partner_not_at_war_tt
+						}
+					}
 				}
-				add_ideas = USA_neutrality_act_aat
+				else = {
+					add_ideas = USA_neutrality_act
+				}
+
+				if = {
+					limit = {
+						has_war_support < 0.4
+					}
+					USA_congress_small_support = yes
+				}
+
+
+				custom_effect_tooltip = USA_lend_lease_act_neutrality_tt
 				hidden_effect = {
-					add_relation_rule_override = {
-						can_access_market = no
-						trigger = trade_partner_not_at_war
-						usage_desc = trade_partner_not_at_war_tt
+					news_event = { id = mtg_news.3 days = 3 random_days = 5 }
+					set_country_flag = USA_passed_neutrality_pact_flag
+				}
+				hidden_effect = {
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						mark_focus_tree_layout_dirty = yes
 					}
 				}
 			}
 			else = {
-				add_ideas = USA_neutrality_act
-			}
-			
-			if = {
-				limit = {
-					has_war_support < 0.4
-				}
-				USA_congress_small_support = yes
-			}
+				add_ideas = disturbed_isolation
 
-			
-			custom_effect_tooltip = USA_lend_lease_act_neutrality_tt
-			hidden_effect = {
-				news_event = { id = mtg_news.3 days = 3 random_days = 5 }
-				set_country_flag = USA_passed_neutrality_pact_flag
-			}
-			hidden_effect = {
+				add_political_power = 200
+				add_war_support = -0.05
 				if = {
 					limit = {
-						has_game_rule = {
-							rule = obsolete_focus_branches_visibility
-							option = HIDE
+						has_dlc = "Arms Against Tyranny"
+					}
+					add_ideas = USA_neutrality_act_aat
+					hidden_effect = {
+						add_relation_rule_override = {
+							can_access_market = no
+							trigger = trade_partner_not_at_war
+							usage_desc = trade_partner_not_at_war_tt
 						}
 					}
-					mark_focus_tree_layout_dirty = yes
+				}
+				else = {
+					add_ideas = USA_neutrality_act
+				}
+
+				if = {
+					limit = {
+						has_war_support < 0.4
+					}
+					USA_congress_small_support = yes
+				}
+
+
+				custom_effect_tooltip = USA_lend_lease_act_neutrality_tt
+				hidden_effect = {
+					news_event = { id = mtg_news.3 days = 3 random_days = 5 }
+					set_country_flag = USA_passed_neutrality_pact_flag
+				}
+				hidden_effect = {
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						mark_focus_tree_layout_dirty = yes
+					}
 				}
 			}
 		}
 	}
 	focus = {
 		id = USA_lend_lease_act
+		offset = { x = 0 y = -1 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_focus_generic_treaty
 		x = 2
-		y = 1
-		prerequisite = { focus = USA_neutrality_act  }
+		y = 2
+		prerequisite = { focus = USA_neutrality_act focus = USA_limited_intervention }
 		relative_position_id = USA_limited_intervention
 
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
+		offset = {
+			x = -1
+			y = -1
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				NOT = { has_completed_focus = USA_reestablish_the_gold_standard }
+				has_completed_focus = USA_neutrality_act
+			}
+		}
+		offset = {
+			x = -2
+			y = -1
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = USA_reestablish_the_gold_standard
+				has_completed_focus = USA_neutrality_act
+			}
+		}
+		offset = {
+			x = 0
+			y = -1
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = USA_limited_intervention
+			}
+		}
 
 		cost = 10
 
@@ -2163,11 +2442,25 @@ focus_tree = {
 	}
 	focus = {
 		id = USA_arsenal_of_democracy
+		offset = { x = 0 y = -1 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_goal_support_democracy
 		prerequisite = { focus = USA_neutrality_act }
 		x = 0
-		y = 1
+		y = 2
 		relative_position_id = USA_neutrality_act
+
+		offset = {
+			x = 0
+			y = -1
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = USA_neutrality_act
+			}
+		}
 
 		cost = 10
 		ai_will_do = {
@@ -2293,18 +2586,29 @@ focus_tree = {
 	}
 	focus = {
 		id = USA_the_giant_wakes
+		offset = { x = 0 y = -1 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_goal_generic_construct_civ_factory
 		prerequisite = { focus = USA_arsenal_of_democracy }
 		available = {
-			OR = {
-				has_war = yes
-				has_war_support > 0.40
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				OR = {
+					has_war = yes
+					has_war_support > 0.3
+				}
+				democratic > 0.95
 			}
-			democratic > 0.95
+			else = {
+				OR = {
+					has_war = yes
+					has_war_support > 0.40
+				}
+				democratic > 0.95
+			}
 		}
 		continue_if_invalid = yes
 		x = 0
-		y = 1
+		y = 2
 		relative_position_id = USA_arsenal_of_democracy
 		cost = 10
 		ai_will_do = {
@@ -2341,10 +2645,11 @@ focus_tree = {
 	}
 	focus = {
 		id = USA_wartime_industry
+		offset = { x = 0 y = -1 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_goal_generic_construct_mil_factory
 		prerequisite = { focus = USA_the_giant_wakes }
 		x = 0
-		y = 1
+		y = 2
 		relative_position_id = USA_the_giant_wakes
 		cost = 10
 		ai_will_do = {
@@ -2365,6 +2670,7 @@ focus_tree = {
 
 	focus = {
 		id = USA_military_construction
+		offset = { x = 1 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_goal_generic_build_tank
 		prerequisite = { focus = USA_arsenal_of_democracy }
 		
@@ -2378,7 +2684,7 @@ focus_tree = {
 		continue_if_invalid = yes
 		available_if_capitulated = yes
 
-		x = 2
+		x = 1
 		y = 1
 		relative_position_id = USA_arsenal_of_democracy
 		cost = 10
@@ -2650,6 +2956,7 @@ focus_tree = {
 
 	focus = {
 		id = USA_USACE_projects
+		offset = { x = 0 y = -1 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_goal_generic_production
 		prerequisite = { focus = USA_military_construction }
 		available = {
@@ -2662,7 +2969,7 @@ focus_tree = {
 		continue_if_invalid = yes
 		
 		x = 0
-		y = 1
+		y = 2
 		relative_position_id = USA_military_construction
 		cost = 10
 		#ai_will_do = {
@@ -2777,25 +3084,82 @@ focus_tree = {
 		icon = GFX_focus_usa_reestablish_the_gold_standard
 		x = 18
 		y = 0
+		offset = {
+			x = -12
+			y = 0
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				OR = {
+					NOT = { has_dlc = "Man the Guns" }
+					AND = {
+						has_game_rule = {
+							rule = obsolete_focus_branches_visibility
+							option = HIDE
+						}
+						has_completed_focus = USA_reestablish_the_gold_standard
+					}
+				}
+			}
+		}
+		offset = {
+			x = -1
+			y = 0
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = USA_reestablish_the_gold_standard
+			}
+		}
+		offset = {
+			x = -1
+			y = 0
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = USA_neutrality_act
+			}
+		}
+		offset = {
+			x = -1
+			y = 0
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = USA_reestablish_the_gold_standard
+				has_completed_focus = USA_neutrality_act
+			}
+		}
+		offset = {
+			x = -2
+			y = 0
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = USA_reestablish_the_gold_standard
+				has_completed_focus = USA_limited_intervention
+			}
+		}
 		cost = 10
 
 		ai_will_do = {
 			factor = 1
 		}
+		mutually_exclusive = { focus = USA_continue_the_new_deal }
 
 		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
-
-		allow_branch = {
+			has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # Hearts of Francophone : regle non historique
 			if = {
 				limit = {
 					has_game_rule = {
@@ -3024,22 +3388,11 @@ focus_tree = {
 		relative_position_id = USA_reestablish_the_gold_standard
 		cost = 10
 
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
-
 		ai_will_do = {
 			factor = 1
 		}
 		allow_branch = {
+			has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # Hearts of Francophone : regle non historique
 			has_dlc = "Man the Guns"
 			if = {
 				limit = {
@@ -3901,26 +4254,66 @@ focus_tree = {
 		}
 		
 		bypass = {
+			OR = {
 				AND = {
-					336 = {
-						OR = {
-							is_controlled_by = ROOT
-							CONTROLLER = { has_war_with = ROOT }
-						}	
-					}
-					326 = {
-						OR = {
-							is_controlled_by = ROOT
-							CONTROLLER = { has_war_with = ROOT }
-						}	
-					}
-					118 = {
-						OR = {
-							is_controlled_by = ROOT
-							CONTROLLER = { has_war_with = ROOT }
-						}	
-					}
+					has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+						AND = {
+							336 = {
+								OR = {
+									is_controlled_by = ROOT
+									CONTROLLER = { has_war_with = ROOT }
+								}
+							}
+							1065 = {
+								OR = {
+									is_controlled_by = ROOT
+									CONTROLLER = { has_war_with = ROOT }
+								}
+							}
+							1031 = {
+								OR = {
+									is_controlled_by = ROOT
+									CONTROLLER = { has_war_with = ROOT }
+								}
+							}
+							326 = {
+								OR = {
+									is_controlled_by = ROOT
+									CONTROLLER = { has_war_with = ROOT }
+								}
+							}
+							118 = {
+								OR = {
+									is_controlled_by = ROOT
+									CONTROLLER = { has_war_with = ROOT }
+								}
+							}
+						}
 				}
+				AND = {
+					NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+						AND = {
+							336 = {
+								OR = {
+									is_controlled_by = ROOT
+									CONTROLLER = { has_war_with = ROOT }
+								}
+							}
+							326 = {
+								OR = {
+									is_controlled_by = ROOT
+									CONTROLLER = { has_war_with = ROOT }
+								}
+							}
+							118 = {
+								OR = {
+									is_controlled_by = ROOT
+									CONTROLLER = { has_war_with = ROOT }
+								}
+							}
+						}
+				}
+			}
 		}
 
 		cancel_if_invalid = yes
@@ -4469,11 +4862,92 @@ focus_tree = {
 
  	focus = {
 		id = USA_war_plans_division
-		icon = GFX_goal_generic_position_armies
-		x = 15
-		y = 0
-		
 		cost = 5
+		offset = { x = -27 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
+		icon = GFX_goal_generic_position_armies
+		x = 42
+		y = 0
+		offset = {
+			x = -26
+			y = 0
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				NOT = { has_dlc = "Man the Guns" }
+			}
+		}
+		offset = {
+			x = -17
+			y = 0
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_dlc = "Man the Guns"
+				has_completed_focus = USA_continue_the_new_deal
+			}
+		}
+		offset = {
+			x = -2
+			y = 0
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				NOT = { has_dlc = "Man the Guns" }
+				has_completed_focus = USA_continue_the_new_deal
+			}
+		}
+		offset = {
+			x = -14
+			y = 0
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_dlc = "Man the Guns"
+				has_completed_focus = USA_reestablish_the_gold_standard
+			}
+		}
+		offset = {
+			x = -2
+			y = 0
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				NOT = { has_dlc = "Man the Guns" }
+				has_completed_focus = USA_reestablish_the_gold_standard
+			}
+		}
+		offset = {
+			x = -2
+			y = 0
+			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
+			
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				OR = {
+					has_completed_focus = USA_continue_the_new_deal
+					has_completed_focus = USA_reestablish_the_gold_standard
+				}
+				OR = {
+					has_completed_focus = USA_limited_intervention
+					has_completed_focus = USA_neutrality_act
+				}
+			}
+		}
+		
+		
 
 		ai_will_do = {
 			factor = 1
@@ -4499,12 +4973,14 @@ focus_tree = {
 	}
 	focus = {
 		id = USA_intervention_in_the_americas
+		cost = 5
+		offset = { x = 1 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_goal_generic_occupy_states_ongoing_war
-		x = -3
+		x = -4
 		y = 1
 		prerequisite = { focus = USA_war_plans_division }
 		relative_position_id = USA_war_plans_division
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -4528,24 +5004,14 @@ focus_tree = {
 	}
 	focus = {
 		id = USA_war_plan_green
+		cost = 5
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_focus_attack_mexico
 		x = -1
 		y = 1
 		prerequisite = { focus = USA_intervention_in_the_americas }
 		relative_position_id = USA_intervention_in_the_americas
-		cost = 5
-
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
+		
 
 		ai_will_do = {
 			factor = 1
@@ -4569,23 +5035,14 @@ focus_tree = {
 	}
 	focus = {
 		id = USA_war_plan_crimson
+		cost = 5
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_focus_attack_canada
 		x = 1
 		y = 1
 		prerequisite = { focus = USA_intervention_in_the_americas }
 		relative_position_id = USA_intervention_in_the_americas
-		cost =5
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
+		
 
 		ai_will_do = {
 			factor = 1
@@ -4609,12 +5066,14 @@ focus_tree = {
 	}
 	focus = {
 		id = USA_reinforce_monroe_doctrine
+		cost = 5
+		offset = { x = 0 y = -1 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_goal_generic_positive_trade_relations
 		x = 0
-		y = 1
+		y = 2
 		prerequisite = { focus = USA_intervention_in_the_americas }
 		relative_position_id = USA_intervention_in_the_americas
-		cost = 5
+		
 		ai_will_do = {
 			factor = 2
 		}
@@ -4649,12 +5108,14 @@ focus_tree = {
 
 	focus = {
 		id = USA_war_plan_gray
+		cost = 5
+		offset = { x = 0 y = -1 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_goal_generic_more_territorial_claims
 		x = 0
-		y = 2
+		y = 3
 		prerequisite = { focus = USA_reinforce_monroe_doctrine }
 		relative_position_id = USA_intervention_in_the_americas
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -4678,24 +5139,14 @@ focus_tree = {
 	}
 	focus = {
 		id = USA_hemisphere_defense
+		cost = 5
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_goal_generic_defence
 		x = 0
 		y = 4
 		prerequisite = { focus = USA_war_plan_gray }
 		relative_position_id = USA_intervention_in_the_americas
-		cost = 5
-
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
+		
 
 		ai_will_do = {
 			factor = 1
@@ -4767,12 +5218,13 @@ focus_tree = {
 	}
 	focus = {
 		id = USA_intervention_in_europe
+		cost = 5
 		icon = GFX_goal_generic_territory_or_war
 		x = 0
 		y = 1
 		prerequisite = { focus = USA_war_plans_division }
 		relative_position_id = USA_war_plans_division
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -4802,24 +5254,14 @@ focus_tree = {
 	}
 	focus = {
 		id = USA_war_plan_gold
+		cost = 5
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_focus_attack_france
 		x = -2
 		y = 2
 		prerequisite = { focus = USA_intervention_in_europe }
 		relative_position_id = USA_intervention_in_europe
-		cost = 5
-
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
+		
 
 		ai_will_do = {
 			factor = 1
@@ -4849,13 +5291,14 @@ focus_tree = {
 	}
 	focus = {
 		id = USA_war_plan_silver
+		cost = 5
 		icon = GFX_focus_attack_italy
 		x = -1
 		y = 1
 		prerequisite = { focus = USA_intervention_in_europe }
 		mutually_exclusive = { }
 		relative_position_id = USA_intervention_in_europe
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -4885,6 +5328,8 @@ focus_tree = {
 	}
 	focus = {
 		id = USA_war_plan_black
+		cost = 5
+		offset = { x = 1 y = -1 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_focus_attack_germany
 		prerequisite = { focus = USA_intervention_in_europe }
 		available = {
@@ -4893,10 +5338,10 @@ focus_tree = {
 		continue_if_invalid = yes
 		available_if_capitulated = yes
 
-		x = 1
-		y = 1
+		x = 0
+		y = 2
 		relative_position_id = USA_intervention_in_europe
-		cost = 5
+		
 		#ai_will_do = {
 		#	factor = 1
 		#}
@@ -4915,6 +5360,7 @@ focus_tree = {
 	}
 	focus = {
 		id = USA_destroyers_for_bases
+		cost = 5
 		icon = GFX_goal_generic_navy_cruiser
 		prerequisite = { focus = USA_war_plan_black }
 		available = {
@@ -4945,7 +5391,7 @@ focus_tree = {
 		x = 0
 		y = 1
 		relative_position_id = USA_war_plan_black
-		cost = 5
+		
 		#ai_will_do = {
 		#	factor = 1
 		#}
@@ -4970,6 +5416,7 @@ focus_tree = {
 	}
 	focus = {
 		id = USA_war_plan_white
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_focus_attack_soviet
 		prerequisite = { focus = USA_intervention_in_europe }
 		available = {
@@ -4982,17 +5429,6 @@ focus_tree = {
 		#ai_will_do = {
 		#	factor = 1
 		#}
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
 
 		available_if_capitulated = yes
 
@@ -5041,18 +5477,8 @@ focus_tree = {
 	}
 	focus = {
 		id = USA_war_plan_red
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_focus_attack_britain
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
 		prerequisite = { focus = USA_intervention_in_europe }
 		available = {
 			
@@ -5134,12 +5560,14 @@ focus_tree = {
 	}
 	focus = {
 		id = USA_intervention_in_asia
+		cost = 5
+		offset = { x = -3 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_goal_generic_major_war
-		x = 3
+		x = 6
 		y = 1
 		prerequisite = { focus = USA_war_plans_division }
 		relative_position_id = USA_war_plans_division
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -5163,6 +5591,8 @@ focus_tree = {
 	}
 	focus = {
 		id = USA_war_plan_orange
+		cost = 5
+		offset = { x = 1 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_focus_attack_japan
 		prerequisite = { focus = USA_intervention_in_asia }
 		available = {
@@ -5171,10 +5601,10 @@ focus_tree = {
 		continue_if_invalid = yes
 		available_if_capitulated = yes
 
-		x = 0
+		x = -1
 		y = 1
 		relative_position_id = USA_intervention_in_asia
-		cost = 5
+		
 		#ai_will_do = {
 		#	factor = 1
 		#}
@@ -5189,24 +5619,13 @@ focus_tree = {
 	}
 	focus = {
 		id = USA_war_plan_yellow
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_focus_attack_china
 		x = 1
 		y = 1
 		prerequisite = { focus = USA_intervention_in_asia }
 		relative_position_id = USA_intervention_in_asia
 		cost = 10
-
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
 
 		ai_will_do = {
 			factor = 1
@@ -5230,96 +5649,214 @@ focus_tree = {
 	}
 	focus = {
 		id = USA_defense_of_the_pacific
-		icon = GFX_goal_generic_occupy_states_coastal
 		prerequisite = { focus = USA_war_plan_orange }
+		cost = 5
+		icon = GFX_goal_generic_occupy_states_coastal
+		
+		
 		available = {
-			JAP = {
-				exists = yes
-				NOT = { has_government = ROOT }
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				JAP = {
+					exists = yes
+					NOT = { has_government = ROOT }
+				}
+				any_state_of = {
+					target = {650 631 532 638 642}
+
+					is_fully_controlled_by = ROOT
+				}
+
+				has_completed_focus = USA_war_plan_yellow
+			}
+			else = {
+				JAP = {
+					exists = yes
+					NOT = { has_government = ROOT }
+				}
 			}
 		}
 		will_lead_to_war_with = JAP
 		x = 0
 		y = 2
 		relative_position_id = USA_intervention_in_asia
-		cost = 5
+		
 		#ai_will_do = {
 		#	factor = 1
 		#}
 		completion_reward = {
-			650 = {
-				#Fortify naval bases
-				add_building_construction = {
-					type = coastal_bunker
-					province = 13067
-					level = 2
-					instant_build = yes
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				if = {
+					limit = { 650 = { is_fully_controlled_by = ROOT } }
+					650 = {
+						#Fortify naval bases
+						add_building_construction = {
+							type = coastal_bunker
+							province = 13067
+							level = 2
+							instant_build = yes
+						}
+						add_building_construction = {
+							type = naval_base
+							province = 13067
+							level = 2
+							instant_build = yes
+						}
+					}
 				}
-				add_building_construction = {
-					type = naval_base
-					province = 13067
-					level = 2
-					instant_build = yes
+
+				if = {
+					limit = { 631 = { is_fully_controlled_by = ROOT } }
+					631 = {
+						#Fortify naval bases
+						add_building_construction = {
+							type = coastal_bunker
+							province = 13052
+							level = 2
+							instant_build = yes
+						}
+						add_building_construction = {
+							type = naval_base
+							province = 13052
+							level = 2
+							instant_build = yes
+						}
+					}
+				}
+
+				if = {
+					limit = { 632 = {is_fully_controlled_by = ROOT}}
+					632 = {
+						#Fortify naval bases
+						add_building_construction = {
+							type = coastal_bunker
+							province = 13047
+							level = 2
+							instant_build = yes
+						}
+						add_building_construction = {
+							type = naval_base
+							province = 13047
+							level = 2
+							instant_build = yes
+						}
+					}
+				}
+
+				if = {
+					limit = { 638 = { is_fully_controlled_by = ROOT} }
+					638 = {
+						#Fortify naval bases
+						add_building_construction = {
+							type = coastal_bunker
+							province = 12140
+							level = 2
+							instant_build = yes
+						}
+						add_building_construction = {
+							type = naval_base
+							province = 12140
+							level = 2
+							instant_build = yes
+						}
+					}
+				}
+
+				if = {
+					limit = { 642 = { is_fully_controlled_by = ROOT}}
+					642 = {
+						#Fortify naval bases
+						add_building_construction = {
+							type = coastal_bunker
+							province = 13050
+							level = 2
+							instant_build = yes
+						}
+						add_building_construction = {
+							type = naval_base
+							province = 13050
+							level = 2
+							instant_build = yes
+						}
+					}
 				}
 			}
-			631 = {
-				#Fortify naval bases
-				add_building_construction = {
-					type = coastal_bunker
-					province = 13052
-					level = 2
-					instant_build = yes
+			else = {
+				650 = {
+					#Fortify naval bases
+					add_building_construction = {
+						type = coastal_bunker
+						province = 13067
+						level = 2
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = naval_base
+						province = 13067
+						level = 2
+						instant_build = yes
+					}
 				}
-				add_building_construction = {
-					type = naval_base
-					province = 13052
-					level = 2
-					instant_build = yes
+				631 = {
+					#Fortify naval bases
+					add_building_construction = {
+						type = coastal_bunker
+						province = 13052
+						level = 2
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = naval_base
+						province = 13052
+						level = 2
+						instant_build = yes
+					}
 				}
-			}
-			632 = {
-				#Fortify naval bases
-				add_building_construction = {
-					type = coastal_bunker
-					province = 13047
-					level = 2
-					instant_build = yes
+				632 = {
+					#Fortify naval bases
+					add_building_construction = {
+						type = coastal_bunker
+						province = 13047
+						level = 2
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = naval_base
+						province = 13047
+						level = 2
+						instant_build = yes
+					}
 				}
-				add_building_construction = {
-					type = naval_base
-					province = 13047
-					level = 2
-					instant_build = yes
+				638 = {
+					#Fortify naval bases
+					add_building_construction = {
+						type = coastal_bunker
+						province = 12140
+						level = 2
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = naval_base
+						province = 12140
+						level = 2
+						instant_build = yes
+					}
 				}
-			}
-			638 = {
-				#Fortify naval bases
-				add_building_construction = {
-					type = coastal_bunker
-					province = 12140
-					level = 2
-					instant_build = yes
-				}
-				add_building_construction = {
-					type = naval_base
-					province = 12140
-					level = 2
-					instant_build = yes
-				}
-			}
-			642 = {
-				#Fortify naval bases
-				add_building_construction = {
-					type = coastal_bunker
-					province = 13050
-					level = 2
-					instant_build = yes
-				}
-				add_building_construction = {
-					type = naval_base
-					province = 13050
-					level = 2
-					instant_build = yes
+				642 = {
+					#Fortify naval bases
+					add_building_construction = {
+						type = coastal_bunker
+						province = 13050
+						level = 2
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = naval_base
+						province = 13050
+						level = 2
+						instant_build = yes
+					}
 				}
 			}
 		}
@@ -5334,8 +5871,9 @@ focus_tree = {
 
 	focus = {
 		id = USA_war_department
+		offset = { x = -4 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_goal_generic_army_doctrines
-		x = 12
+		x = 16
 		y = 0
 		relative_position_id = USA_war_plans_division
 		
@@ -5424,12 +5962,13 @@ focus_tree = {
 	}
 	focus = {
 		id = USA_first_special_service_force
+		cost = 5
 		icon = GFX_goal_generic_special_forces
 		prerequisite = { focus = USA_selective_training_act }
 		x = -2
 		y = 1
 		relative_position_id = USA_selective_training_act
-		cost = 5
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -5457,12 +5996,13 @@ focus_tree = {
 	}
 	focus = {
 		id = USA_louisiana_maneuvers
+		cost = 5
 		icon = GFX_goal_generic_cavalry
 		x = 0
 		y = 1
 		prerequisite = { focus = USA_selective_training_act }
 		relative_position_id = USA_selective_training_act
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -5496,12 +6036,13 @@ focus_tree = {
 	}
 	focus = {
 		id = USA_airborne_divisions
+		cost = 5
 		icon = GFX_focus_generic_paratrooper
 		x = -2
 		y = 2
 		prerequisite = { focus = USA_louisiana_maneuvers }
 		relative_position_id = USA_selective_training_act
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -5537,12 +6078,13 @@ focus_tree = {
 	}
 	focus = {
 		id = USA_army_of_the_united_states
+		cost = 5
 		icon = GFX_focus_generic_little_entente
 		x = 0
 		y = 2
 		prerequisite = { focus = USA_louisiana_maneuvers }
 		relative_position_id = USA_selective_training_act
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -5573,12 +6115,13 @@ focus_tree = {
 	}
 	focus = {
 		id = USA_womens_armed_service_integration_act
+		cost = 5
 		icon = GFX_focus_generic_treaty
 		x = 0
 		y = 3
 		prerequisite = { focus = USA_army_of_the_united_states }
 		relative_position_id = USA_selective_training_act
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -5603,11 +6146,12 @@ focus_tree = {
 	
 	focus = {
 		id = USA_support_rock_island
+		cost = 5
 		icon = GFX_goal_generic_army_artillery
 		x = 2
 		y = 1
 		relative_position_id = USA_selective_training_act
-		cost = 5
+		
 		prerequisite = { focus = USA_selective_training_act }
 		ai_will_do = {
 			factor = 5
@@ -5628,12 +6172,13 @@ focus_tree = {
 
 	focus = {
 		id = USA_tank_experiments
+		cost = 5
 		icon = GFX_goal_generic_army_tanks
 		x = 2
 		y = 2
 		prerequisite = { focus = USA_support_rock_island }
 		relative_position_id = USA_selective_training_act
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -5754,19 +6299,28 @@ focus_tree = {
 	}
 	focus = {
 		id = USA_armored_infantry
-		icon = GFX_goal_generic_build_tank
-		x = -3
-		y = 1
-		prerequisite = { focus = USA_war_department }
-		relative_position_id = USA_war_department
+		prerequisite = { focus = USA_main_battle_tanks focus = USA_tank_destroyer_doctrine focus = USA_war_department }
 		cost = 5
+		offset = { x = -1 y = -4 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
+		icon = GFX_goal_generic_build_tank
+		x = 3
+		y = 4
+		
+		relative_position_id = USA_selective_training_act
+		
 
 		ai_will_do = {
 			factor = 1
 		}
 
 		available = {
-
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				OR = { has_completed_focus = USA_main_battle_tanks has_completed_focus = USA_tank_destroyer_doctrine }
+			}
+			else = {
+				has_completed_focus = USA_war_department
+			}
 		}
 		
 		bypass = {
@@ -5788,12 +6342,13 @@ focus_tree = {
 	}
 	focus = {
 		id = USA_build_the_pentagon
+		cost = 5
 		icon = GFX_focus_usa_build_the_pentagon
 		x = -1
 		y = 1
 		prerequisite = { focus = USA_war_department }
 		relative_position_id = USA_war_department
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -5817,12 +6372,13 @@ focus_tree = {
 	}
 	focus = {
 		id = USA_department_of_defense
+		cost = 5
 		icon = GFX_goal_generic_military_sphere
 		x = -1
 		y = 2
 		prerequisite = { focus = USA_build_the_pentagon }
 		relative_position_id = USA_war_department
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -6014,7 +6570,7 @@ focus_tree = {
 	}
 	focus = {
 		id = USA_escort_fighters
-		icon = GFX_focus_SMB_purchase_aircraft
+		icon = GFX_focus_usa_escort_fighters
 		x = 0
 		y = 2
 		prerequisite = { focus = USA_air_support focus = USA_strategic_bombing }
@@ -6039,11 +6595,22 @@ focus_tree = {
 		search_filters = {FOCUS_FILTER_RESEARCH}
 
 		completion_reward = {
-			add_tech_bonus = {
-				name = USA_escort_fighters
-				bonus = 3
-				uses = 1
-				category = light_air
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				add_tech_bonus = {
+					name = USA_escort_fighters
+					bonus = 3.0
+					uses = 1
+					category = cat_heavy_fighter
+				}
+			}
+			else = {
+				add_tech_bonus = {
+					name = USA_escort_fighters
+					bonus = 3
+					uses = 1
+					category = light_air
+				}
 			}
 		}
 	}
@@ -6121,7 +6688,7 @@ focus_tree = {
 
 	focus = {
 		id = USA_two_ocean_navy_act
-		icon = GFX_focus_NORDIC_dem_selector_navy
+		icon = GFX_focus_generic_navy_battleship2
 		x = 8
 		y = 1
 		prerequisite = { focus = USA_war_department }
@@ -6133,8 +6700,25 @@ focus_tree = {
 		}
 
 		available = {
-			controls_state = 378
-			controls_state = 358
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				if = {
+					limit = {
+						threat < 0.5
+						has_war = no
+					}
+					congress_high_support_trigger = yes
+				}
+				else = {
+					congress_low_support_trigger = yes
+				}
+				controls_state = 378
+				controls_state = 358
+			}
+			else = {
+				controls_state = 378
+				controls_state = 358
+			}
 		}
 		
 		bypass = {
@@ -6165,65 +6749,118 @@ focus_tree = {
 		}
 		search_filters = {FOCUS_FILTER_USA_CONGRESS}
 		completion_reward = {
-			IF = {
-				limit = {
-					has_idea = MTG_naval_treaty_adherent
-				}
-				remove_ideas = MTG_naval_treaty_adherent
-			}
-			IF = {
-				limit = {
-					has_idea = MTG_naval_treaty_adherent_reduced
-				}
-				remove_ideas = MTG_naval_treaty_adherent_reduced
-			}
 			if = {
-				limit = {
-					 has_war_support < 0.4 
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				if = {
+					limit = {
+						 has_war_support < 0.4
+					}
+					USA_congress_medium_opposition = yes
 				}
-				USA_congress_medium_opposition = yes
-			}
-			if = { 
-				limit = { 
+				if = {
+					limit = {
+						378 = {
+							free_building_slots = {
+								building = dockyard
+								size > 4
+								include_locked = yes
+							}
+						}
+					}
 					378 = {
-						free_building_slots = {
-							building = dockyard
-							size > 4
-							include_locked = yes
+						add_extra_state_shared_building_slots = 5
+						add_building_construction = {
+							type = dockyard
+							level = 5
+							instant_build = yes
 						}
 					}
 				}
-				378 = { 
-					add_extra_state_shared_building_slots = 5
-					add_building_construction = {
-						type = dockyard
-						level = 5
-						instant_build = yes
+				if = {
+					limit = {
+						358 = {
+							free_building_slots = {
+								building = dockyard
+								size > 4
+								include_locked = yes
+							}
+						}
 					}
-				}
-			}
-			if = { 
-				limit = { 
 					358 = {
-						free_building_slots = {
-							building = dockyard
-							size > 4
-							include_locked = yes
+						add_extra_state_shared_building_slots = 5
+						add_building_construction = {
+							type = dockyard
+							level = 5
+							instant_build = yes
 						}
 					}
 				}
-				358 = { 
-					add_extra_state_shared_building_slots = 5
-					add_building_construction = {
-						type = dockyard
-						level = 5
-						instant_build = yes
-					}
+				custom_effect_tooltip = generic_skip_one_line_tt
+				USA_ernest_king = {
+					add_skill_level = 1
 				}
 			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			USA_ernest_king = {
-				add_skill_level = 1
+			else = {
+				IF = {
+					limit = {
+						has_idea = MTG_naval_treaty_adherent
+					}
+					remove_ideas = MTG_naval_treaty_adherent
+				}
+				IF = {
+					limit = {
+						has_idea = MTG_naval_treaty_adherent_reduced
+					}
+					remove_ideas = MTG_naval_treaty_adherent_reduced
+				}
+				if = {
+					limit = {
+						 has_war_support < 0.4
+					}
+					USA_congress_medium_opposition = yes
+				}
+				if = {
+					limit = {
+						378 = {
+							free_building_slots = {
+								building = dockyard
+								size > 4
+								include_locked = yes
+							}
+						}
+					}
+					378 = {
+						add_extra_state_shared_building_slots = 5
+						add_building_construction = {
+							type = dockyard
+							level = 5
+							instant_build = yes
+						}
+					}
+				}
+				if = {
+					limit = {
+						358 = {
+							free_building_slots = {
+								building = dockyard
+								size > 4
+								include_locked = yes
+							}
+						}
+					}
+					358 = {
+						add_extra_state_shared_building_slots = 5
+						add_building_construction = {
+							type = dockyard
+							level = 5
+							instant_build = yes
+						}
+					}
+				}
+				custom_effect_tooltip = generic_skip_one_line_tt
+				USA_ernest_king = {
+					add_skill_level = 1
+				}
 			}
 		}
 	}
@@ -6352,12 +6989,22 @@ focus_tree = {
 
 		search_filters = {FOCUS_FILTER_RESEARCH}
 		completion_reward = {
-
-			add_mastery_bonus = {
-				name = USA_advanced_mahanian_doctrine
-				bonus = 0.1
-				days = 180
-				grand_doctrine = new_base_strike
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				add_mastery_bonus = {
+					name = USA_advanced_mahanian_doctrine
+					bonus = 0.1
+					days = 180
+					track = capital_ships
+				}
+			}
+			else = {
+				add_mastery_bonus = {
+					name = USA_advanced_mahanian_doctrine
+					bonus = 0.1
+					days = 180
+					grand_doctrine = new_base_strike
+				}
 			}
 		}
 	}
@@ -6433,15 +7080,47 @@ focus_tree = {
 
 		search_filters = {FOCUS_FILTER_RESEARCH}
 		completion_reward = {
-			add_breakthrough_progress = {
-				specialization = specialization_naval
-				value = 0.25
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				add_breakthrough_progress = {
+					specialization = specialization_naval
+					value = 0.25
+				}
+				add_tech_bonus = {
+					name = USA_carrier_primacy
+					bonus = 1.0
+					uses = 2
+					category = cv_tech
+				}
+
+				create_equipment_variant = {
+					name = "Essex Class"
+					name_group = USA_CV_HISTORICAL
+					type = ship_hull_carrier_2
+					allow_without_tech = no
+					modules = {
+						fixed_ship_deck_slot_1 = ship_deck_space
+						fixed_ship_deck_slot_2 = ship_deck_space
+						fixed_ship_anti_air_slot = ship_anti_air_2
+						fixed_ship_engine_slot = carrier_ship_engine_3
+						fixed_ship_secondaries_slot = empty
+						front_1_custom_slot = ship_deck_space
+						mid_1_custom_slot = ship_armor_carrier_deck
+					}
+					design_team = mio:USA_newport_news_shipbuilding_organization
+				}
 			}
-			add_tech_bonus = {
-				name = USA_carrier_primacy
-				bonus = 1.0
-				uses = 2
-				category = cv_tech
+			else = {
+				add_breakthrough_progress = {
+					specialization = specialization_naval
+					value = 0.25
+				}
+				add_tech_bonus = {
+					name = USA_carrier_primacy
+					bonus = 1.0
+					uses = 2
+					category = cv_tech
+				}
 			}
 		}
 	}
@@ -6535,7 +7214,6 @@ focus_tree = {
 
 		completion_reward = {
 			add_ideas = escort_effort_focus
-			
 		}
 	}
 
@@ -6555,16 +7233,58 @@ focus_tree = {
 
 		search_filters = {FOCUS_FILTER_RESEARCH}
 		completion_reward = {
-			navy_experience = 25
-			add_mastery = {
-				amount = 50
-				track = screens
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				navy_experience = 25
+				add_mastery = {
+					amount = 50
+					track = screens
+				}
+				add_mastery_bonus = {
+					name = USA_convoy_tactics
+					bonus = 0.1
+					days = 180
+					track = screens
+				}
+
+				custom_effect_tooltip = generic_skip_one_line_tt
+
+				if = {
+					limit = {
+						has_dlc = "No Compromise, No Surrender"
+					}
+					create_equipment_variant = {
+						name = "Casablanca Class"
+						allow_without_tech = no
+						type = ship_hull_escort_carrier
+						modules = {
+							fixed_ship_engine_slot = carrier_ship_engine_1
+							fixed_ship_deck_slot_1 = ship_escort_deck_space
+							fixed_ship_deck_slot_2 = ship_escort_deck_space
+							front_1_custom_slot = empty
+							mid_1_custom_slot = empty
+							fixed_ship_radar_slot = empty
+							fixed_ship_secondaries_slot = empty
+							fixed_ship_armor_slot = empty
+							fixed_ship_anti_air_slot = ship_anti_air_1
+						}
+						design_team = mio:USA_newport_news_shipbuilding_organization
+						name_group = USA_CVL_HISTORICAL
+					}
+				}
 			}
-			add_mastery_bonus = {
-				name = USA_convoy_tactics
-				bonus = 0.1
-				days = 180
-				track = screens
+			else = {
+				navy_experience = 25
+				add_mastery = {
+					amount = 50
+					track = screens
+				}
+				add_mastery_bonus = {
+					name = USA_convoy_tactics
+					bonus = 0.1
+					days = 180
+					track = screens
+				}
 			}
 		}
 	}
@@ -6647,11 +7367,12 @@ focus_tree = {
 
 	focus = {
 		id = USA_fund_the_navy
+		cost = 10
 		icon = GFX_goal_generic_construct_naval_dockyard
 		x = 7
 		y = 1
 		relative_position_id = USA_two_ocean_navy_act
-		cost = 10
+		
 		prerequisite = { focus = USA_two_ocean_navy_act }
 		ai_will_do = {
 			factor = 1

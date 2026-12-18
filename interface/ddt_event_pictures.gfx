@@ -1,0 +1,66 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_ddt_bon_match"
+		texturefile = "gfx/event_pictures/ddt_bon_match.dds"
+	}
+	spriteType = {
+		name = "GFX_ddt_chapeau"
+		texturefile = "gfx/event_pictures/ddt_chapeau.dds"
+	}
+	spriteType = {
+		name = "GFX_ddt_rouge_vs_bleu"
+		texturefile = "gfx/event_pictures/ddt_rouge_vs_bleu.dds"
+	}
+	spriteType = {
+		name = "GFX_ddt_equipe_bleue"
+		texturefile = "gfx/event_pictures/ddt_equipe_bleue.dds"
+	}
+	spriteType = {
+		name = "GFX_ddt_equipe_rouge"
+		texturefile = "gfx/event_pictures/ddt_equipe_rouge.dds"
+	}
+	spriteType = {
+		name = "GFX_ddt_parachutiste"
+		texturefile = "gfx/event_pictures/ddt_parachutiste.dds"
+	}
+	spriteType = {
+		name = "GFX_ddt_roue"
+		texturefile = "gfx/event_pictures/ddt_roue.dds"
+	}
+	spriteType = {
+		name = "GFX_ddt_renforts"
+		texturefile = "gfx/event_pictures/ddt_renforts.dds"
+	}
+	spriteType = {
+		name = "GFX_ddt_news_poignee"
+		texturefile = "gfx/event_pictures/ddt_news_poignee.dds"
+	}
+	spriteType = {
+		name = "GFX_ddt_news_portrait"
+		texturefile = "gfx/event_pictures/ddt_news_portrait.dds"
+	}
+	spriteType = {
+		name = "GFX_ddt_news_tirage"
+		texturefile = "gfx/event_pictures/ddt_news_tirage.dds"
+	}
+	spriteType = {
+		name = "GFX_ddt_news_pile"
+		texturefile = "gfx/event_pictures/ddt_news_pile.dds"
+	}
+	spriteType = {
+		name = "GFX_ddt_news_face"
+		texturefile = "gfx/event_pictures/ddt_news_face.dds"
+	}
+	spriteType = {
+		name = "GFX_ddt_news_renforts"
+		texturefile = "gfx/event_pictures/ddt_news_renforts.dds"
+	}
+	spriteType = {
+		name = "GFX_ddt_news_roue"
+		texturefile = "gfx/event_pictures/ddt_news_roue.dds"
+	}
+	spriteType = {
+		name = "GFX_ddt_news_allie"
+		texturefile = "gfx/event_pictures/ddt_news_allie.dds"
+	}
+}
