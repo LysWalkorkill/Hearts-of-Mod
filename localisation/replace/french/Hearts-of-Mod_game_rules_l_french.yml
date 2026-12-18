@@ -102,6 +102,9 @@
     RULE_HEARTS_OF_MOD_NEW_FOCUS_JOR:0 "@JOR Jordanie - Nouvel arbre de priorité"
 
     # Annexion de l'Irak
+    RULE_HEARTS_OF_MOD_ANNEX_ETHIOPIA:0 "@ITA Italie - Annexion de l'Éthiopie"
+    RULE_OPTION_RULE_HEARTS_OF_MOD_ANNEX_ETHIOPIA_ENABLED_DESC:0 "L'Italie annexe l'Éthiopie."
+    RULE_OPTION_RULE_HEARTS_OF_MOD_ANNEX_ETHIOPIA_DISABLED_DESC:0 "L'Italie n'annexe pas automatiquement l'Éthiopie."
     RULE_HEARTS_OF_MOD_ANNEX_IRAQ:0 "@ENG Royaume-Uni - Annexion de l'Irak"
     RULE_OPTION_HEARTS_OF_MOD_ANNEX_IRAQ_ENABLED_DESC:0 "Le Royaume-Uni annexe l'Irak."
     RULE_OPTION_HEARTS_OF_MOD_ANNEX_IRAQ_DISABLED_DESC:0 "Le Royaume-Uni n'annexe pas automatiquement l'Irak."
