@@ -27,23 +27,31 @@ on_actions = {
             ### EUROPE
             ## England
             ENG = {
-                # Mode non historique : aucune annexion au depart
                 if = {
-                    limit = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } }
+                    limit = {
+                        has_game_rule = {
+                            rule = hearts_of_mod_annex_middle_east
+                            option = ENABLED
+                        }
+                    }
                     annex_country = { target = PAL transfer_troops = no }
                     454 = { add_compliance = 70 }
                     annex_country = { target = JOR transfer_troops = no }
                     455 = { add_compliance = 70 }
                     annex_country = { target = KUW transfer_troops = no }
                     656 = { add_compliance = 70 }
-                    # Regle Emirats : Oman existe (necessaire a leur arbre)
-                    if = {
-                        limit = { NOT = { has_game_rule = { rule = hearts_of_mod_new_focus_uae option = ENABLED } } }
-                        annex_country = { target = OMA transfer_troops = no }
-                        1013 = { add_compliance = 70 }
-                        1015 = { add_compliance = 70 }
-                        294 = { add_compliance = 70 }
-                        1016 = { add_compliance = 70 }
+                    annex_country = { target = OMA transfer_troops = no }
+                    1013 = { add_compliance = 70 }
+                    1015 = { add_compliance = 70 }
+                    294 = { add_compliance = 70 }
+                    1016 = { add_compliance = 70 }
+                }
+                if = {
+                    limit = {
+                        has_game_rule = {
+                            rule = hearts_of_mod_annex_malaysia
+                            option = ENABLED
+                        }
                     }
                     annex_country = { target = MAL transfer_troops = no }
                     1061 = { add_compliance = 70 }
@@ -53,22 +61,30 @@ on_actions = {
                     336 = { add_compliance = 70 }
                     1063 = { add_compliance = 70 }
                     1060 = { add_compliance = 70 }
+                }
+                if = {
+                    limit = {
+                        has_game_rule = {
+                            rule = hearts_of_mod_annex_azores
+                            option = ENABLED
+                        }
+                    }
                     transfer_state = 698
                     698 = { add_compliance = 70 }
-                    if = {
-                        limit = {
-                            has_game_rule = {
-                                rule = hearts_of_mod_annex_iraq
-                                option = ENABLED
-                            }
+                }
+                if = {
+                    limit = {
+                        has_game_rule = {
+                            rule = hearts_of_mod_annex_iraq
+                            option = ENABLED
                         }
-                        annex_country = { target = IRQ transfer_troops = no }
-                        1010 = { add_compliance = 70 }
-                        676 = { add_compliance = 70 }
-                        291 = { add_compliance = 70 }
-                        675 = { add_compliance = 70 }
-                        1011 = { add_compliance = 70 }
                     }
+                    annex_country = { target = IRQ transfer_troops = no }
+                    1010 = { add_compliance = 70 }
+                    676 = { add_compliance = 70 }
+                    291 = { add_compliance = 70 }
+                    675 = { add_compliance = 70 }
+                    1011 = { add_compliance = 70 }
                 }
                 
                 # Ideas
@@ -99,9 +115,13 @@ on_actions = {
             }
             ## India
             RAJ = {
-                # Mode non historique : la Birmanie existe
                 if = {
-                    limit = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } }
+                    limit = {
+                        has_game_rule = {
+                            rule = hearts_of_mod_annex_burma
+                            option = ENABLED
+                        }
+                    }
                     annex_country = { target = BRM transfer_troops = no }
                     add_state_core = 998
                     add_state_core = 288
@@ -126,9 +146,13 @@ on_actions = {
             }
             ## Australia
             AST = { 
-                # Mode non historique : la Nouvelle-Zelande existe
                 if = {
-                    limit = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } }
+                    limit = {
+                        has_game_rule = {
+                            rule = hearts_of_mod_annex_new_zealand
+                            option = ENABLED
+                        }
+                    }
                     annex_country = { target = NZL transfer_troops = no }
                     add_state_core = 1081
                     add_state_core = 723
@@ -165,9 +189,13 @@ on_actions = {
                 add_ideas = MIN_peacetime_training
                 add_ideas = FRA_hold_maginot
                 
-                # Mode non historique : Syrie, Liban et Congo existent
                 if = {
-                    limit = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } }
+                    limit = {
+                        has_game_rule = {
+                            rule = hearts_of_mod_annex_middle_east
+                            option = ENABLED
+                        }
+                    }
                     annex_country = { target = SYR transfer_troops = no }
                     799 = { add_compliance = 70 }
                     677 = { add_compliance = 70 }
@@ -175,15 +203,6 @@ on_actions = {
                     680 = { add_compliance = 70 }
                     annex_country = { target = LEB transfer_troops = no }
                     553 = { add_compliance = 70 }
-                    annex_country = { target = COG transfer_troops = no }
-                    538 = { add_compliance = 70 }
-                    718 = { add_compliance = 70 }
-                    295 = { add_compliance = 70 }
-                    888 = { add_compliance = 70 }
-                    889 = { add_compliance = 70 }
-                    890 = { add_compliance = 70 }
-                    769 = { add_compliance = 70 }
-                    768 = { add_compliance = 70 }
                 }
                 
                 country_event = { 
@@ -236,10 +255,35 @@ on_actions = {
                     add_extra_state_shared_building_slots = 12
                 }
             }
+            ## Belgium
+            BEL = {
+                if = {
+                    limit = {
+                        has_game_rule = {
+                            rule = hearts_of_mod_annex_congo
+                            option = ENABLED
+                        }
+                    }
+                    annex_country = { target = COG transfer_troops = no }
+                    538 = { add_compliance = 70 }
+                    718 = { add_compliance = 70 }
+                    295 = { add_compliance = 70 }
+                    888 = { add_compliance = 70 }
+                    889 = { add_compliance = 70 }
+                    890 = { add_compliance = 70 }
+                    769 = { add_compliance = 70 }
+                    768 = { add_compliance = 70 }
+                }
+            }
             ## USA 
             USA = {
                 if = {
-                    limit = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } }
+                    limit = {
+                        has_game_rule = {
+                            rule = hearts_of_mod_annex_panama
+                            option = ENABLED
+                        }
+                    }
                     annex_country = { target = PAN transfer_troops = no }
                     304 = { add_compliance = 70 }
                 }
@@ -374,9 +418,13 @@ on_actions = {
             }
             ## Italia
             ITA = {
-                # Mode non historique : la guerre d'Ethiopie se joue normalement
                 if = {
-                    limit = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } }
+                    limit = {
+                        has_game_rule = {
+                            rule = hearts_of_mod_annex_ethiopia
+                            option = ENABLED
+                        }
+                    }
                     annex_country = { target = ETH transfer_troops = no }
                     842 = { add_compliance = 20 }
                     841 = { add_compliance = 20 }
@@ -889,36 +937,37 @@ on_actions = {
                 set_faction_rule = goals_only_faction_leader
             }
             ## China
-            CHI = {
-                # Mode non historique : les seigneurs de guerre existent
-                if = {
-                    limit = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } }
+            if = {
+                limit = {
+                    has_game_rule = {
+                        rule = hearts_of_mod_annex_china
+                        option = ENABLED
+                    }
+                }
+                CHI = {
                     annex_country = { target = SND transfer_troops = no }
                     annex_country = { target = HBC transfer_troops = no }
-                    annex_country = { target = SHX transfer_troops = no }
-                    # Mode non historique : la Chine communiste garde son territoire, ses divisions et son arbre
-                    if = {
-                        limit = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } }
-                        annex_country = { target = PRC transfer_troops = no }
-                    }
-                    annex_country = { target = XIC transfer_troops = no }
-                    annex_country = { target = NXM transfer_troops = no }
-                    annex_country = { target = GSM transfer_troops = no }
-                    annex_country = { target = XSM transfer_troops = no }
                     annex_country = { target = SIC transfer_troops = no }
                     annex_country = { target = YUN transfer_troops = no }
                     annex_country = { target = GXC transfer_troops = no }
                     annex_country = { target = GDC transfer_troops = no }
                     annex_country = { target = KHM transfer_troops = no }
+                }
+                PRC = {
+                    annex_country = { target = SHX transfer_troops = no }
+                    annex_country = { target = XSM transfer_troops = no }
+                    annex_country = { target = NXM transfer_troops = no }
+                    annex_country = { target = XIC transfer_troops = no }
+                    annex_country = { target = GSM transfer_troops = no }
                     annex_country = { target = SIK transfer_troops = no }
-                
+                    
                     transfer_state = 1043
                     add_state_core = 1043
                 }
-                #transfer_state = 331
-                #add_state_core = 726
-                
+            }
+            CHI = {
                 create_faction_from_template = faction_template_wang_front
+                add_to_faction = PRC
                 
                 add_resource = {
                     type = coal
@@ -946,11 +995,32 @@ on_actions = {
                     state = 608
                 }
             }
-            LIB = {
-                if = {
-                    limit = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } }
+            ## Tibet
+            TIB = {
+                every_core_state = {
+                    add_core_of = CHI
+                    add_core_of = PRC
+                }
+            }
+            if = {
+                limit = {
+                    has_game_rule = {
+                        rule = hearts_of_mod_annex_spanish_morocco
+                        option = ENABLED
+                    }
+                }
+                RIF = {
                     transfer_state = 290
                     add_state_core = 290
+                    if = {
+                        limit = {
+                            has_game_rule = {
+                                rule = hearts_of_mod_disabled_nations
+                                option = ENABLED
+                            }
+                        }
+                        add_ideas = MIN_AI_disabled
+                    }
                 }
             }
             POR = {
@@ -1032,6 +1102,16 @@ on_actions = {
                 set_country_flag = HOF_formation_paix
             }
         }
+        # Remove temp demilitarized zone
+        effect = {
+            every_state = {
+                limit = {
+                    has_state_flag = startup_temp_demilitarized_zone
+                    is_demilitarized_zone = yes
+                }
+                set_demilitarized_zone = no
+            }
+        }
     }
     on_monthly = {
         effect = {
@@ -1054,7 +1134,7 @@ on_actions = {
                 limit = {
                     original_tag = GER
                     date > 1936.11.13
-                     has_game_rule = {
+                    has_game_rule = {
                         rule = hearts_of_mod_auto_decisions_bonus
                         option = ENABLED
                     } NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
@@ -1069,7 +1149,7 @@ on_actions = {
                 limit = {
                     original_tag = GER
                     date > 1936.12.11
-                     has_game_rule = {
+                    has_game_rule = {
                         rule = hearts_of_mod_auto_decisions_bonus
                         option = ENABLED
                     } NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
@@ -1084,7 +1164,7 @@ on_actions = {
                 limit = {
                     original_tag = GER
                     date > 1937.01.24
-                     has_game_rule = {
+                    has_game_rule = {
                         rule = hearts_of_mod_auto_decisions_bonus
                         option = ENABLED
                     } NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
@@ -1099,7 +1179,7 @@ on_actions = {
                 limit = {
                     original_tag = GER
                     date > 1938.12.31
-                     has_game_rule = {
+                    has_game_rule = {
                         rule = hearts_of_mod_auto_decisions_bonus
                         option = ENABLED
                     } NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
@@ -1206,30 +1286,6 @@ on_actions = {
     }
     on_declare_war = {
         effect = {
-            # Formation en guerre de Chine : seulement si la guerre oppose le Japon ou le Mandchoukouo a un pays chinois
-            # (ROOT = attaquant, FROM = defenseur ; l'autre la recoit si le Mandchoukouo est sujet du Japon)
-            if = {
-                limit = {
-                    country_exists = JAP
-                    JAP = {
-                        NOT = { has_idea = MIN_chinatime_training }
-                        NOT = { has_war_with = USA }
-                    }
-                    OR = {
-                        AND = { tag = JAP FROM = { OR = { original_tag = CHI original_tag = PRC original_tag = SHX original_tag = XSM original_tag = GXC original_tag = YUN original_tag = SIK original_tag = SND original_tag = HBC original_tag = XIC original_tag = NXM original_tag = GSM original_tag = SIC original_tag = GDC original_tag = KHM } } }
-                        AND = { FROM = { tag = JAP } OR = { original_tag = CHI original_tag = PRC original_tag = SHX original_tag = XSM original_tag = GXC original_tag = YUN original_tag = SIK original_tag = SND original_tag = HBC original_tag = XIC original_tag = NXM original_tag = GSM original_tag = SIC original_tag = GDC original_tag = KHM } }
-                        AND = {
-                            country_exists = MAN
-                            MAN = { is_subject_of = JAP }
-                            OR = {
-                                AND = { tag = MAN FROM = { OR = { original_tag = CHI original_tag = PRC original_tag = SHX original_tag = XSM original_tag = GXC original_tag = YUN original_tag = SIK original_tag = SND original_tag = HBC original_tag = XIC original_tag = NXM original_tag = GSM original_tag = SIC original_tag = GDC original_tag = KHM } } }
-                                AND = { FROM = { tag = MAN } OR = { original_tag = CHI original_tag = PRC original_tag = SHX original_tag = XSM original_tag = GXC original_tag = YUN original_tag = SIK original_tag = SND original_tag = HBC original_tag = XIC original_tag = NXM original_tag = GSM original_tag = SIC original_tag = GDC original_tag = KHM } }
-                            }
-                        }
-                    }
-                }
-                JAP = { add_ideas = MIN_chinatime_training }
-            }
             if = {
                 limit = {
                     country_exists = MAN
@@ -1250,10 +1306,41 @@ on_actions = {
                         }
                     }
                 }
-                MAN = { add_ideas = MIN_chinatime_training }
+                MAN = {
+                    # Ideas
+                    add_ideas = MIN_chinatime_training
+                }
             }
             if = {
                 limit = {
+                    country_exists = JAP
+                    JAP = {
+                        NOT = { has_idea = MIN_chinatime_training }
+                        NOT = { has_war_with = USA }
+                    }
+                    OR = {
+                        AND = { tag = JAP FROM = { OR = { original_tag = CHI original_tag = PRC original_tag = SHX original_tag = XSM original_tag = GXC original_tag = YUN original_tag = SIK original_tag = SND original_tag = HBC original_tag = XIC original_tag = NXM original_tag = GSM original_tag = SIC original_tag = GDC original_tag = KHM } } }
+                        AND = { FROM = { tag = JAP } OR = { original_tag = CHI original_tag = PRC original_tag = SHX original_tag = XSM original_tag = GXC original_tag = YUN original_tag = SIK original_tag = SND original_tag = HBC original_tag = XIC original_tag = NXM original_tag = GSM original_tag = SIC original_tag = GDC original_tag = KHM } }
+                        AND = {
+                            country_exists = MAN
+                            MAN = { is_subject_of = JAP }
+                            OR = {
+                                AND = { tag = MAN FROM = { OR = { original_tag = CHI original_tag = PRC original_tag = SHX original_tag = XSM original_tag = GXC original_tag = YUN original_tag = SIK original_tag = SND original_tag = HBC original_tag = XIC original_tag = NXM original_tag = GSM original_tag = SIC original_tag = GDC original_tag = KHM } } }
+                                AND = { FROM = { tag = MAN } OR = { original_tag = CHI original_tag = PRC original_tag = SHX original_tag = XSM original_tag = GXC original_tag = YUN original_tag = SIK original_tag = SND original_tag = HBC original_tag = XIC original_tag = NXM original_tag = GSM original_tag = SIC original_tag = GDC original_tag = KHM } }
+                            }
+                        }
+                    }
+                }
+                JAP = {
+                    # Ideas
+                    add_ideas = MIN_chinatime_training
+                }
+            }
+            if = {
+                limit = {
+                    NOT = {
+                        has_global_flag = ALLIES_pls_wake_up
+                    }
                     tag = JAP
                     FROM = {
                         OR = {
@@ -1268,6 +1355,7 @@ on_actions = {
                         }
                     }
                 }
+                set_global_flag = ALLIES_pls_wake_up
                 ENG = { 
                     add_timed_idea = { idea = ALLIES_pls_wake_up days = 365 }
                 }
@@ -1298,6 +1386,9 @@ on_actions = {
             }
             if = {
                 limit = {
+                    NOT = {
+                        has_global_flag = GER_start_WW2
+                    }
                     tag = GER
                     FROM = {
                         OR = {
@@ -1309,6 +1400,7 @@ on_actions = {
                         }
                     }
                 }
+                set_global_flag = GER_start_WW2
                 GER = { 
                     add_ideas = GER_start_WW2
                 }

@@ -3,6 +3,11 @@
     RULE_OPTION_ENABLED:0 "Activé"
 
     RULE_GROUP_HEARTS_OF_MOD:0 "Heart of Mod Francophone"
+    RULE_GROUP_HOF_CONFIGURATION:0 "HoF - Configuration"
+    RULE_GROUP_HOF_NEW_FOCUS:0 "HoF - Nouvel arbre de priorité"
+    RULE_GROUP_HOF_BETTER_AI:0 "HoF - IA améliorés"
+    RULE_GROUP_HOF_BONUS_AI:0 "HoF - Bonus & IA"
+    RULE_GROUP_HOF_GAME_MODES:0 "HoF - Modes de jeu"
 
     RULE_HEARTS_OF_MOD_FALL_OF_MOSCOW:0 "Chute de Moscou"
 
@@ -69,14 +74,13 @@
     RULE_HOM_RAJ_BONUS_AI:0 "@RAJ Raj britannique - Bonus & IA"
 
     # Affichage des objectifs nationaux historiques et non historiques
-    RULE_ALLOW_AHISTORICAL:0 "Affichage des objectifs nationaux"
+    RULE_ALLOW_AHISTORICAL:0 "Activer le Non-Historique"
     RULE_OPTION_HISTORICAL_ONLY:0 "Objectifs historiques uniquement"
     RULE_ALLOW_HISTORICAL_ONLY_DESC:0 "Seuls les objectifs nationaux historiques sont affichés. Les objectifs non historiques sont masqués."
     RULE_OPTION_AHISTORICAL_ENABLED:0 "Inclure les objectifs non historiques"
     RULE_ALLOW_AHISTORICAL_ENABLED_DESC:0 "Les objectifs nationaux non historiques sont également affichés, en complément des objectifs historiques."
 
     
-    # Modes de jeu
     # Modes de jeu
     RULE_HEARTS_OF_MOD_GAME_MODE_FUHRER_CONQUEST:0 "@GER Conquête du Führer"
     RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_FUHRER_CONQUEST_ENABLED_DESC:0 "Les États contrôlés par l'Allemagne deviennent automatiquement des cœurs nationaux."
@@ -88,7 +92,7 @@
     RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_DRAW_ENABLED_DESC:0 "À intervalles réguliers, deux pays appartenant à des factions ennemies peuvent accéder à des décisions de tirage pour obtenir des récompenses."
     RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_DRAW_DISABLED_DESC:0 "Désactive le système de tirages et ses décisions de récompense."
 
-# Nouveaux arbres de priorités nationales
+    # Nouveaux arbres de priorités nationales
     RULE_HEARTS_OF_MOD_NEW_FOCUS_CUB:0 "@CUB Cuba - Nouvel arbre de priorité"
     RULE_OPTION_HEARTS_OF_MOD_NEW_FOCUS_ENABLED_DESC:0 "Permet d'utiliser un nouvel arbre de priorités nationales pour le pays concerné."
     RULE_OPTION_HEARTS_OF_MOD_NEW_FOCUS_DISABLED_DESC:0 "Le pays concerné conserve son arbre de priorités nationales habituel."
@@ -96,10 +100,49 @@
     RULE_HEARTS_OF_MOD_NEW_FOCUS_TAH:0 "@TAH Tahiti - Nouvel arbre de priorité"
     RULE_HEARTS_OF_MOD_NEW_FOCUS_JOR:0 "@JOR Jordanie - Nouvel arbre de priorité"
 
-    # Annexion de l'Irak
-    RULE_HEARTS_OF_MOD_ANNEX_IRAQ:0 "@ENG Royaume-Uni - Annexion de l'Irak"
+    # Annexion
+    RULE_HEARTS_OF_MOD_ANNEX_ETHIOPIA:0 "@ITA - Annexion de l'Éthiopie"
+    RULE_OPTION_RULE_HEARTS_OF_MOD_ANNEX_ETHIOPIA_ENABLED_DESC:0 "L'Italie annexe l'Éthiopie."
+    RULE_OPTION_RULE_HEARTS_OF_MOD_ANNEX_ETHIOPIA_DISABLED_DESC:0 "L'Italie n'annexe pas automatiquement l'Éthiopie."
+    RULE_HEARTS_OF_MOD_ANNEX_IRAQ:0 "@ENG - Annexion de l'Irak"
     RULE_OPTION_HEARTS_OF_MOD_ANNEX_IRAQ_ENABLED_DESC:0 "Le Royaume-Uni annexe l'Irak."
     RULE_OPTION_HEARTS_OF_MOD_ANNEX_IRAQ_DISABLED_DESC:0 "Le Royaume-Uni n'annexe pas automatiquement l'Irak."
+
+    RULE_HEARTS_OF_MOD_ANNEX_PANAMA:0 "@USA - Annexion du Panama"
+    RULE_OPTION_HEARTS_OF_MOD_ANNEX_PANAMA_ENABLED_DESC:0 "Les États-Unis annexent le Panama."
+    RULE_OPTION_HEARTS_OF_MOD_ANNEX_PANAMA_DISABLED_DESC:0 "Les États-Unis n'annexent pas automatiquement le Panama."
+
+    RULE_HEARTS_OF_MOD_ANNEX_MIDDLE_EAST:0 "@FRA @ENG - Annexion du Moyen-Orient"
+    RULE_OPTION_HEARTS_OF_MOD_ANNEX_MIDDLE_EAST_ENABLED_DESC:0 "La France et le Royaume-Uni se partagent le Moyen-Orient."
+    RULE_OPTION_HEARTS_OF_MOD_ANNEX_MIDDLE_EAST_DISABLED_DESC:0 "Le Moyen-Orient n'est pas automatiquement partagé entre la France et le Royaume-Uni."
+
+    RULE_HEARTS_OF_MOD_ANNEX_CONGO:0 "@BEL - Annexion du Congo"
+    RULE_OPTION_HEARTS_OF_MOD_ANNEX_CONGO_ENABLED_DESC:0 "La Belgique annexe le Congo."
+    RULE_OPTION_HEARTS_OF_MOD_ANNEX_CONGO_DISABLED_DESC:0 "La Belgique n'annexe pas automatiquement le Congo."
+
+    RULE_HEARTS_OF_MOD_ANNEX_AZORES:0 "@ENG - Annexion des Açores"
+    RULE_OPTION_HEARTS_OF_MOD_ANNEX_AZORES_ENABLED_DESC:0 "Le Royaume-Uni annexe les Açores."
+    RULE_OPTION_HEARTS_OF_MOD_ANNEX_AZORES_DISABLED_DESC:0 "Le Royaume-Uni n'annexe pas automatiquement les Açores."
+
+    RULE_HEARTS_OF_MOD_ANNEX_SPANISH_MOROCCO:0 "@RIF - Annexion du Maroc espagnol"
+    RULE_OPTION_HEARTS_OF_MOD_ANNEX_SPANISH_MOROCCO_ENABLED_DESC:0 "Le Rif annexe le Maroc espagnol."
+    RULE_OPTION_HEARTS_OF_MOD_ANNEX_SPANISH_MOROCCO_DISABLED_DESC:0 "Le Rif n'annexe pas automatiquement le Maroc espagnol."
+
+    RULE_HEARTS_OF_MOD_ANNEX_CHINA:0 "@PRC @CHI - Annexion de la Chine"
+    RULE_OPTION_HEARTS_OF_MOD_ANNEX_CHINA_ENABLED_DESC:0 "La Chine est répartie entre la République populaire de Chine (@PRC) et la Chine nationaliste (@CHI)."
+    RULE_OPTION_HEARTS_OF_MOD_ANNEX_CHINA_DISABLED_DESC:0 "La Chine n'est pas automatiquement répartie entre la République populaire de Chine et la Chine nationaliste."
+
+    RULE_HEARTS_OF_MOD_ANNEX_BURMA:0 "@RAJ - Annexion de la Birmanie"
+    RULE_OPTION_HEARTS_OF_MOD_ANNEX_BURMA_ENABLED_DESC:0 "L'Inde britannique annexe la Birmanie."
+    RULE_OPTION_HEARTS_OF_MOD_ANNEX_BURMA_DISABLED_DESC:0 "L'Inde britannique n'annexe pas automatiquement la Birmanie."
+
+    RULE_HEARTS_OF_MOD_ANNEX_MALAYSIA:0 "@ENG - Annexion de la Malaisie"
+    RULE_OPTION_HEARTS_OF_MOD_ANNEX_MALAYSIA_ENABLED_DESC:0 "Le Royaume-Uni annexe la Malaisie."
+    RULE_OPTION_HEARTS_OF_MOD_ANNEX_MALAYSIA_DISABLED_DESC:0 "Le Royaume-Uni n'annexe pas automatiquement la Malaisie."
+
+    RULE_HEARTS_OF_MOD_ANNEX_NEW_ZEALAND:0 "@AST - Annexion de la Nouvelle-Zélande"
+    RULE_OPTION_HEARTS_OF_MOD_ANNEX_NEW_ZEALAND_ENABLED_DESC:0 "L'Australie annexe la Nouvelle-Zélande."
+    RULE_OPTION_HEARTS_OF_MOD_ANNEX_NEW_ZEALAND_DISABLED_DESC:0 "L'Australie n'annexe pas automatiquement la Nouvelle-Zélande."
 
     # Désactivation des nations
     RULE_HEARTS_OF_MOD_DISABLED_NATIONS:0 "Désactivation des nations"
