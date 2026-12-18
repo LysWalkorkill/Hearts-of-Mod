@@ -1,0 +1,85 @@
+# Battle Royal Claude - armee de depart
+	division_template = {
+		name = "Equipage pirate"
+		regiments = {
+			infantry = { x = 0 y = 0 }
+			infantry = { x = 0 y = 1 }
+			infantry = { x = 0 y = 2 }
+			infantry = { x = 0 y = 3 }
+			infantry = { x = 0 y = 4 }
+			infantry = { x = 1 y = 0 }
+		}
+	}
+
+units = {
+	division = {
+		name = "1e Equipage pirate"
+		location = 177
+		division_template = "Equipage pirate"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2e Equipage pirate"
+		location = 9377
+		division_template = "Equipage pirate"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3e Equipage pirate"
+		location = 13084
+		division_template = "Equipage pirate"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4e Equipage pirate"
+		location = 379
+		division_template = "Equipage pirate"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "5e Equipage pirate"
+		location = 11106
+		division_template = "Equipage pirate"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "6e Equipage pirate"
+		location = 11350
+		division_template = "Equipage pirate"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "7e Equipage pirate"
+		location = 13009
+		division_template = "Equipage pirate"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "8e Equipage pirate"
+		location = 177
+		division_template = "Equipage pirate"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9e Equipage pirate"
+		location = 9377
+		division_template = "Equipage pirate"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "10e Equipage pirate"
+		location = 13084
+		division_template = "Equipage pirate"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+}

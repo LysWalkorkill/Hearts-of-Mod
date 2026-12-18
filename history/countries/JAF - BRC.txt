@@ -1,0 +1,90 @@
+﻿# Jafar - Battle Royal Claude (tier C)
+
+capital = 293
+# oob charge par le script de demarrage Battle Royale (gamerule)
+
+set_technology = {
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_recon = 1
+	tech_mountaineers = 1
+	gw_artillery = 1
+	early_fighter = 1
+}
+
+set_research_slots = 3
+set_stability = 0.6
+set_war_support = 0.6
+
+set_politics = {
+	ruling_party = fascism
+	last_election = "1932.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	democratic = 10
+	communism = 10
+	fascism = 70
+	neutrality = 10
+}
+
+add_ideas = JAF_genie_desert
+
+recruit_character = JAF_jafar
+
+### HOF : généraux, amiraux et espions (distribution aléatoire) ###
+recruit_character = BRC_HOF_JAF_SAF_le_bachelor
+recruit_character = BRC_HOF_JAF_ROM_cyprien_iov
+recruit_character = BRC_HOF_JAF_GER_general_krebs
+recruit_character = BRC_HOF_JAF_KAZ_marina_devyatova
+recruit_character = BRC_HOF_JAF_ROM_albus_dumbledore
+recruit_character = BRC_HOF_JAF_USA_alexander_superarme
+recruit_character = BRC_HOF_JAF_SAF_gary_player
+
+if = {
+	limit = { has_dlc = "La Resistance" }
+	create_operative_leader = {
+		name = "Jean Moulin"
+		GFX = GFX_portrait_fra_jean_moulin_large
+		traits = { operative_commando }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { JAF }
+	}
+	create_operative_leader = {
+		name = "Mandy"
+		GFX = GFX_portrait_ast_mandy_large
+		traits = { operative_escape_artist }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		female = yes
+		nationalities = { JAF }
+	}
+	create_operative_leader = {
+		name = "Luka Modrić"
+		GFX = GFX_portrait_yug_luka_modric_large
+		traits = { operative_infiltrator }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { JAF }
+	}
+	create_operative_leader = {
+		name = "Mads Mikkelsen"
+		GFX = GFX_portrait_bul_mads_mikkelsen_large
+		traits = { operative_natural_orator }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { JAF }
+	}
+	create_operative_leader = {
+		name = "Bad Bunny"
+		GFX = GFX_portrait_mex_bad_bunny_large
+		traits = { operative_demolition_expert }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { JAF }
+	}
+}

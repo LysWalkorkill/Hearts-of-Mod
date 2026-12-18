@@ -1,0 +1,261 @@
+# Battle Royal Claude - copie de FRA_1936_naval_mtg.txt
+units= {
+
+	##### NAVAL UNITS #####
+	### METRPOLITAN FRANCE ###
+	fleet = {
+		name = "Flotte des Tenebres 1"
+		naval_base = 271 # Dunkerque
+		task_force = {				
+			name = "1ère Région Navale"			
+			location = 271 # Dunkerque			
+			# 8e Division des Contre-Torpilleurs
+			ship = { name = "Harry Potter" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = FRA version_name = "Le Fantasque Class" } } }
+			ship = { name = "Hermione Granger" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = FRA version_name = "Le Fantasque Class" } } }
+		}
+		task_force = {				
+			name = "Sous-Marins Force du Nord"			
+			location = 271 # Dunkerque	
+			# 16e Division des Sous-Marins
+			ship = { name = "Ron Weasley" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			ship = { name = "Albus Dumbledore" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			ship = { name = "Severus Rogue" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			ship = { name = "Minerva McGonagall" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+		}				
+	}
+		
+	fleet = {
+		name = "Flotte des Tenebres 2"
+		naval_base = 271 # Brest
+		task_force = {
+			name = "2ème Région Navale"
+			location = 271 # Brest			
+			ship = { name = "Rubeus Hagrid" definition = carrier equipment = { ship_hull_carrier_conversion_bb = { amount = 1 owner = FRA version_name = "Béarn Class" } } 
+			}
+			# 2e Division des Contre-Torpilleurs
+			ship = { name = "Sirius Black" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			ship = { name = "Remus Lupin" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			ship = { name = "Neville Londubat" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			ship = { name = "Luna Lovegood" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			# 2e Légère Division des Contre-Torpilleurs
+			ship = { name = "Ginny Weasley" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = FRA version_name = "Bourrasque Class" } } }	
+			ship = { name = "Fred Weasley" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = FRA version_name = "Bourrasque Class" } } }	
+			ship = { name = "George Weasley" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = FRA version_name = "Bourrasque Class" } } }	
+			# 4e Légère Division des Contre-Torpilleurs
+			ship = { name = "Percy Weasley" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = FRA version_name = "Bourrasque Class" } } }	
+			ship = { name = "Bill Weasley" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = FRA version_name = "Bourrasque Class" } } }
+			ship = { name = "Charlie Weasley" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = FRA version_name = "Bourrasque Class" } } }	
+			# 5e Légère Division des Contre-Torpilleurs
+			ship = { name = "Molly Weasley" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = FRA version_name = "Bourrasque Class" } } }	
+			ship = { name = "Arthur Weasley" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = FRA version_name = "Bourrasque Class" } } }	
+			ship = { name = "Drago Malefoy" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = FRA version_name = "Bourrasque Class" } } }	
+			# 6e Légère Division des Contre-Torpilleurs
+			ship = { name = "Lucius Malefoy" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = FRA version_name = "Bourrasque Class" } } }
+			ship = { name = "Narcissa Malefoy" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = FRA version_name = "Bourrasque Class" } } }	
+			ship = { name = "Bellatrix Lestrange" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = FRA version_name = "Bourrasque Class" } } }	
+		}				
+		task_force = {				
+			name = "4ème Escadron Sous-Marins"			
+			location = 271 # Brest			
+			# 2e Division des Sous-Marins
+			ship = { name = "Lord Voldemort" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Tom Jedusor" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			# 6e Division des Sous-Marins
+			ship = { name = "Peter Pettigrow" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Fenrir Greyback" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Barty Croupton" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Dolores Ombrage" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			# 8e Division des Sous-Marins
+			ship = { name = "Cornelius Fudge" definition = submarine equipment = { ship_hull_cruiser_submarine = { amount = 1 owner = FRA version_name = "Surcouf Class" } } }
+			ship = { name = "Rufus Scrimgeour" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+		}				
+	}
+
+	fleet = {
+		name = "Flotte des Tenebres 3"			
+		naval_base = 271 # Toulon
+		task_force = {				
+			name = "3ème Région Navale"			
+			location = 271 # Toulon	
+			ship = { name = "Kingsley Shacklebolt" definition = battleship equipment = { ship_hull_heavy_1 = { amount = 1 owner = FRA version_name = "Courbet Class" } } }        
+			ship = { name = "Nymphadora Tonks" definition = battleship equipment = { ship_hull_heavy_1 = { amount = 1 owner = FRA version_name = "Courbet Class" } } }
+			ship = { name = "Alastor Maugrey" definition = heavy_cruiser equipment = { ship_hull_cruiser_1 = { amount = 1 owner = FRA version_name = "Algérie Class" } } }			
+			ship = { name = "Gellert Grindelwald" definition = heavy_cruiser equipment = { ship_hull_cruiser_1 = { amount = 1 owner = FRA version_name = "Suffren Class" } } }
+			ship = { name = "Newt Scamander" definition = heavy_cruiser equipment = { ship_hull_cruiser_1 = { amount = 1 owner = FRA version_name = "Suffren Class" } } }
+			ship = { name = "Horace Slughorn" definition = heavy_cruiser equipment = { ship_hull_cruiser_1 = { amount = 1 owner = FRA version_name = "Suffren Class" } } }
+			ship = { name = "Filius Flitwick" definition = heavy_cruiser equipment = { ship_hull_cruiser_1 = { amount = 1 owner = FRA version_name = "Suffren Class" } } }
+			ship = { name = "Pomona Chourave" definition = heavy_cruiser equipment = { ship_hull_cruiser_1 = { amount = 1 owner = FRA version_name = "Suffren Class" } } }
+			# 4e Division des Contre-Torpilleurs
+			ship = { name = "Sibylle Trelawney" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			ship = { name = "Gilderoy Lockhart" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			# 5e Division des Contre-Torpilleurs
+			ship = { name = "Quirinus Quirrell" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			ship = { name = "Argus Rusard" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			ship = { name = "Mimi Geignarde" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			# 7e Division des Contre-Torpilleurs
+			ship = { name = "Nick Quasi-Sans-Tete" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			ship = { name = "Le Baron Sanglant" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			ship = { name = "Dobby" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			# 9e Division des Contre-Torpilleurs
+			ship = { name = "Kreattur" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			ship = { name = "Buck" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			ship = { name = "Hedwige" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+		}				
+		task_force = {				
+			name = "3ème Escadron Sous-Marins"			
+			location = 271 # Toulon			
+			# 1e Division des Sous-Marins
+			ship = { name = "Fumseck" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			# 3 Division des Sous-Marins
+			ship = { name = "Crockdur" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Nagini" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Aragog" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Graup" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			# 5e Division des Sous-Marins
+			ship = { name = "Cedric Diggory" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Viktor Krum" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Fleur Delacour" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+		}				
+		task_force = {				
+			name = "5ème Escadron Sous-Marins"			
+			location = 271 # Toulon			
+			# 7e Division des Sous-Marins
+			ship = { name = "Cho Chang" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Olivier Dubois" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			# 13e Division des Sous-Marins
+			ship = { name = "Lee Jordan" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = FRA version_name = "600 Series" } } }				
+			ship = { name = "Dean Thomas" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = FRA version_name = "600 Series" } } }				
+			ship = { name = "Seamus Finnigan" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = FRA version_name = "600 Series" } } }				
+			ship = { name = "Lavande Brown" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = FRA version_name = "600 Series" } } }				
+			# 15e Division des Sous-Marins
+			ship = { name = "Parvati Patil" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			ship = { name = "Padma Patil" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = FRA version_name = "600 Series" } } }				
+			ship = { name = "Vincent Crabbe" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = FRA version_name = "600 Series" } } }				
+			ship = { name = "Gregory Goyle" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = FRA version_name = "600 Series" } } }				
+			# 21e Division des Sous-Marins
+			ship = { name = "Pansy Parkinson" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = FRA version_name = "Saphir Class" } } }
+			ship = { name = "Blaise Zabini" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = FRA version_name = "Saphir Class" } } }
+		}				
+	}
+
+	### NORTH AFRICA ###				
+	fleet = {
+		name = "Flotte des Tenebres 4"			
+		naval_base = 271 # Oran
+		task_force = {				
+			name = "Flottille de Haute Mers"			
+			location = 271 # Oran			
+			ship = { name = "Theodore Nott" pride_of_the_fleet = yes definition = battleship equipment = { ship_hull_heavy_1 = { amount = 1 owner = FRA version_name = "Bretagne Class" } } }			
+			ship = { name = "Regulus Black" definition = battleship equipment = { ship_hull_heavy_1 = { amount = 1 owner = FRA version_name = "Bretagne Class" } } }			
+			ship = { name = "Andromeda Tonks" definition = battleship equipment = { ship_hull_heavy_1 = { amount = 1 owner = FRA version_name = "Bretagne Class" } } }			
+			ship = { name = "Teddy Lupin" definition = light_cruiser equipment = { ship_hull_cruiser_1 = { amount = 1 owner = FRA version_name = "Duguay-Trouin Class" } } }
+			# 1e Légère Division des Contre-Torpilleurs
+			ship = { name = "Aberforth Dumbledore" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = FRA version_name = "Bourrasque Class" } } }	
+			ship = { name = "Ariana Dumbledore" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = FRA version_name = "Bourrasque Class" } } }	
+			ship = { name = "Godric Gryffondor" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = FRA version_name = "Bourrasque Class" } } }	
+			# 3e Légère Division des Contre-Torpilleurs
+			ship = { name = "Salazar Serpentard" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = FRA version_name = "Bourrasque Class" } } }	
+			ship = { name = "Rowena Serdaigle" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = FRA version_name = "Bourrasque Class" } } }	
+			ship = { name = "Helga Poufsouffle" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = FRA version_name = "Bourrasque Class" } } }
+			# 7e Légère Division des Contre-Torpilleurs
+			ship = { name = "Nicolas Flamel" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = FRA version_name = "Bourrasque Class" } } }
+			ship = { name = "Ollivander" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = FRA version_name = "Bourrasque Class" } } }
+			ship = { name = "Garrick Ollivander" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = FRA version_name = "Bourrasque Class" } } }	
+			# 8e Légère Division des Contre-Torpilleurs
+			ship = { name = "Mondingus Fletcher" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = FRA version_name = "Bourrasque Class" } } }	
+			ship = { name = "Xenophilius Lovegood" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = FRA version_name = "Bourrasque Class" } } }	
+			ship = { name = "Arabella Figg" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = FRA version_name = "Bourrasque Class" } } }	
+			# 9e Légère Division des Contre-Torpilleurs
+			ship = { name = "Bathilda Tourdesac" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = FRA version_name = "Bourrasque Class" } } }	
+			ship = { name = "Igor Karkaroff" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = FRA version_name = "Bourrasque Class" } } }	
+		}				
+		task_force = {				
+			name = "Force d'Attaque Légère"			
+			location = 271 # Bizerte, Tunisia	
+			ship = { name = "Olympe Maxime" definition = light_cruiser equipment = { ship_hull_cruiser_1 = { amount = 1 owner = FRA version_name = "La Galissonnière Class" } } }
+			ship = { name = "Ludo Verpey" definition = light_cruiser equipment = { ship_hull_cruiser_1 = { amount = 1 owner = FRA version_name = "Émile Bertin Class" } } }
+			# 1e Division des Contre-Torpilleurs
+			ship = { name = "Rita Skeeter" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			ship = { name = "Antonin Dolohov" definition = destroyer  equipment = { ship_hull_light_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } } #Fenard commanded the Vauban in the interwar, closest we can get.
+			ship = { name = "Rodolphus Lestrange" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			# 3e Division des Contre-Torpilleurs
+			ship = { name = "Augustus Rookwood" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			ship = { name = "Walden Macnair" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			ship = { name = "Yaxley" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			# 6e Division des Contre-Torpilleurs
+			ship = { name = "Alecto Carrow" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			ship = { name = "Amycus Carrow" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			ship = { name = "Lily Potter" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+		}				
+		task_force = {				
+			name = "Flotte d'Afrique de l'Ouest"			
+			location = 271 # Dakar			
+			ship = { name = "James Potter" definition = light_cruiser equipment = { ship_hull_cruiser_1 = { amount = 1 owner = FRA version_name = "Duguay-Trouin Class" } } }
+			ship = { name = "Albus Severus Potter" definition = light_cruiser equipment = { ship_hull_cruiser_1 = { amount = 1 owner = FRA version_name = "Duguay-Trouin Class" } } }
+			ship = { name = "Scorpius Malefoy" definition = light_cruiser equipment = { ship_hull_cruiser_1 = { amount = 1 owner = FRA version_name = "Duguay-Trouin Class" } } }
+		}
+		task_force = {				
+			name = "2ème Escadron Sous-Marins" 			
+			location = 271 # Oran			
+			# 4e Division des Sous-Marins
+			ship = { name = "Hippogriffe" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Le Choixpeau" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Le Magicobus" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Poudlard" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			# 12e Division des Sous-Marins
+			ship = { name = "Pre-au-Lard" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			ship = { name = "Azkaban" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			ship = { name = "Gringotts" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			ship = { name = "Le Terrier" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			ship = { name = "Square Grimmaurd" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			ship = { name = "Godric's Hollow" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			# 14e Division des Sous-Marins
+			ship = { name = "Harry Potter II" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			ship = { name = "Hermione Granger II" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = FRA version_name = "600 Series" } } }				
+			ship = { name = "Ron Weasley II" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = FRA version_name = "600 Series" } } }				
+			ship = { name = "Albus Dumbledore II" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = FRA version_name = "600 Series" } } }				
+		}				
+		task_force = {				
+			name = "6ème Escadron Sous-Marins"			
+			location = 271 # Bizerte, Tunisia	
+			# 9e Division des Sous-Marins
+			ship = { name = "Severus Rogue II" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = FRA version_name = "600 Series" } } }				
+			ship = { name = "Minerva McGonagall II" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = FRA version_name = "600 Series" } } }				
+			ship = { name = "Rubeus Hagrid II" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = FRA version_name = "600 Series" } } }				
+			# 10e Division des Sous-Marins
+			ship = { name = "Sirius Black II" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = FRA version_name = "600 Series" } } }				
+			ship = { name = "Remus Lupin II" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = FRA version_name = "600 Series" } } }				
+			ship = { name = "Neville Londubat II" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = FRA version_name = "600 Series" } } }				
+			# 17e Division des Sous-Marins
+			ship = { name = "Luna Lovegood II" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			ship = { name = "Ginny Weasley II" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			ship = { name = "Fred Weasley II" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			ship = { name = "George Weasley II" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			# 20e Division des Sous-Marins
+			ship = { name = "Percy Weasley II" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = FRA version_name = "Saphir Class" } } }
+			ship = { name = "Bill Weasley II" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = FRA version_name = "Saphir Class" } } }
+			ship = { name = "Charlie Weasley II" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = FRA version_name = "Saphir Class" } } }
+			ship = { name = "Molly Weasley II" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = FRA version_name = "Saphir Class" } } }
+		}				
+		task_force = {				
+			name = "Sous-Marins Force de Levant"			
+			location = 271 # Beirut			
+			# 11e Division des Sous-Marins
+			ship = { name = "Arthur Weasley II" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = FRA version_name = "600 Series" } } }				
+			ship = { name = "Drago Malefoy II" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = FRA version_name = "600 Series" } } }				
+			ship = { name = "Lucius Malefoy II" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = FRA version_name = "600 Series" } } }				
+		}				
+	}
+
+	### FAR EAST ###				
+	fleet = {
+		name = "Flotte des Tenebres 5"
+		naval_base = 271 # Saigon
+		task_force = {
+			name = "Flotte d'Extrême Orient"
+			location = 271 # Saigon			
+			ship = { name = "Narcissa Malefoy II" definition = heavy_cruiser equipment = { ship_hull_cruiser_1 = { amount = 1 owner = FRA version_name = "Suffren Class" } } }
+			ship = { name = "Bellatrix Lestrange II" definition = light_cruiser equipment = { ship_hull_cruiser_1 = { amount = 1 owner = FRA version_name = "Duguay-Trouin Class" } } }
+		}
+	}
+}

@@ -1,0 +1,427 @@
+﻿# Battle Royal Claude - copie de USA_1936_naval_legacy.txt
+units= {
+
+	##### NAVAL UNITS #####
+	##### PACIFIC FLEET #####
+	### BATTLE FLEET ###
+	### Split between San Pedro (Los Angeles) and San Diego ###
+	fleet = {
+		name = "Armée de l'Arène 1"			
+		naval_base = 4056 # San Diego
+		task_force = {				
+			name = "Battleships, Battle Force"
+			location = 4056 # San Diego
+			### Battleship Division 1 ###			
+			ship = { name = "Tour du Roi" definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA version_name = "Pennsylvania Class" } } }				
+			ship = { name = "Golem" definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA version_name = "Pennsylvania Class" } } }				
+			ship = { name = "P.E.K.K.A" pride_of_the_fleet = yes definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA version_name = "Pennsylvania Class" } } }				
+			### Battleship Division 2 ###			
+			ship = { name = "Méga Chevalier" definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA version_name = "Pennsylvania Class" } } }				
+			ship = { name = "Géant Royal" definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA version_name = "New Mexico Class" } } }				
+			ship = { name = "Géant" definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA version_name = "New Mexico Class" } } }				
+			### Battleship Division 3 ###			
+			ship = { name = "Molosse de Lave" definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA version_name = "New Mexico Class" } } }				
+			ship = { name = "Géant Électrique" definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA version_name = "New Mexico Class" } } }				
+			ship = { name = "Géant Squelette" definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA version_name = "New Mexico Class" } } }				
+			### Battleship Division 4 ###			
+			ship = { name = "Gobelin Géant" definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA version_name = "Colorado Class" } } }				
+			ship = { name = "Roi Squelette" definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA version_name = "Colorado Class" } } }				
+			ship = { name = "Chevalier Doré" definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA version_name = "Colorado Class" } } }				
+		}				
+		task_force = {					
+			name = "Carrier Division, Battle Force"		
+			location = 4056 # San Diego
+			ship = { name = "Cabane des Gobelins" definition = carrier equipment = { carrier_2 = { amount = 1 owner = USA } } 
+				
+			}
+			ship = { name = "Cabane des Barbares" definition = carrier equipment = { carrier_1 = { amount = 1 owner = USA } } 
+				
+			}
+			ship = { name = "Fourneau" definition = carrier equipment = { carrier_1 = { amount = 1 owner = USA } } 
+				
+			}
+		}					
+		task_force = {					
+			name = "Cruisers, Battle Force"
+			location = 4056 # Los Angeles
+			# Cruiser Division 2 #			
+			ship = { name = "Archère Magique" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = USA } } }				
+			ship = { name = "Dragon de l'Enfer" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = USA } } }				
+			ship = { name = "Bébé Dragon" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = USA } } }				
+			# Cruiser Division 6 #		
+			ship = { name = "Chevalier" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA version_name = "Portland Class" } } }				
+			ship = { name = "Mousquetaire" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA version_name = "Portland Class" } } }				
+			ship = { name = "Sorcier" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA version_name = "Portland Class" } } }				
+			ship = { name = "Valkyrie" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA version_name = "Portland Class" } } }				
+		}					
+		task_force = {					
+			name = "Cruiser Division 3"				
+			base = 1562
+			location = 4056 # San Diego
+			ship = { name = "Dragon Électrique" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = USA } } }				
+			ship = { name = "Ballon" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = USA } } }				
+		}					
+		### Destroyer Flotilla 1 ###				
+		task_force = {					
+			name = "Destroyer Flotilla 1"				
+			location = 4056 # San Diego
+			ship = { name = "Bûcheron" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = USA } } }				
+			### Destroyer Squadron 1 ###				
+			# 1st Destroyer Division				
+			ship = { name = "Archères" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA version_name = "Farragut Class" } } }
+			ship = { name = "Gobelins" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA version_name = "Farragut Class" } } }
+			ship = { name = "Gobelins à Lances" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA version_name = "Farragut Class" } } }
+			ship = { name = "Gang de Gobelins" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA version_name = "Farragut Class" } } }
+			# 2nd Destroyer Division				
+			ship = { name = "Squelettes" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA version_name = "Farragut Class" } } }
+			ship = { name = "Armée de Squelettes" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA version_name = "Farragut Class" } } }
+			ship = { name = "Barbares" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA version_name = "Farragut Class" } } }
+			ship = { name = "Barbares d'Élite" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA version_name = "Farragut Class" } } }
+			### Destroyer Squadron 9 ###				
+			# 17th Destroyer Division				
+			ship = { name = "Gargouilles" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Horde de Gargouilles" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Chauves-souris" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Gardes" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			# 19th Destroyer Division		
+			ship = { name = "Esprit de Feu" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Esprit de Glace" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Esprit Électrique" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Esprit Guérisseur" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			### Destroyer Squadron 11 ###				
+			ship = { name = "Chevaucheur de Cochon" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			# 25th Destroyer Division				
+			ship = { name = "Recrues Royales" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Gobelin à Sarbacane" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Charrette à Canon" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Zappeurs" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			# 26th Destroyer Division				
+			ship = { name = "Golem de Glace" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Bélier de Combat" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Machine Volante" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Démolisseur" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+		}					
+		### Destroyer Flotilla 2 ###				
+		task_force = {					
+			name = "Destroyer Flotilla 2"				
+			location = 4056 # Los Angeles
+			ship = { name = "Bandit" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = USA } } }				
+			### Destroyer Squadron 7 ###
+			# 24th Destroyer Division			
+			ship = { name = "Archères II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Gobelins II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Gobelins à Lances II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Gang de Gobelins II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			# 28th Destroyer Division				
+			ship = { name = "Squelettes II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Armée de Squelettes II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Barbares II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Barbares d'Élite II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			### Destroyer Squadron 8 ###
+			ship = { name = "Gargouilles II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			# 9th Destroyer Division				
+			ship = { name = "Horde de Gargouilles II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Chauves-souris II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Gardes II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Esprit de Feu II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			# 10th Destroyer Division				
+			ship = { name = "Esprit de Glace II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Esprit Électrique II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Esprit Guérisseur II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Chevaucheur de Cochon II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+		}	
+		# Separate DESRONS #
+		task_force = {					
+			name = "Destroyer Division 20"				
+			location = 4056 # San Francisco
+			# 20th Destroyer Division				
+			ship = { name = "Recrues Royales II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Gobelin à Sarbacane II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Charrette à Canon II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Zappeurs II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+		}					
+	}
+	
+	### SCOUTING FLEET ###
+	fleet = {
+		name = "Armée de l'Arène 2"			
+		naval_base = 4056 # Los Angeles
+		task_force = {				
+			name = "Scouting Force"				
+			location = 4056 # Los Angeles
+			### Battleship Division 4 ###			
+			ship = { name = "Reine des Archers" definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA } } }				
+			ship = { name = "Moine" definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA } } }				
+			ship = { name = "Puissant Mineur" definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA } } }				
+			### Cruisers ###				
+			ship = { name = "Fantôme Royal" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = USA } } }				
+			# Cruiser Division 4 #		
+			ship = { name = "Prince" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA } } }				
+			ship = { name = "Prince Ténébreux" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA } } }				
+			ship = { name = "Bourreau" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA } } }				
+			ship = { name = "Bouliste" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA } } }				
+			# Cruiser Division 5 #		
+			ship = { name = "Mini P.E.K.K.A" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA } } }				
+			ship = { name = "Sorcier de Glace" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA } } }				
+			ship = { name = "Sorcier Électrique" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA } } }					
+			# Cruiser Division 7 #
+			ship = { name = "Sorcière" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA version_name = "Portland Class" } } }				
+			ship = { name = "Sorcière de la Nuit" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA version_name = "Portland Class" } } }				
+			ship = { name = "Méga Gargouille" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA version_name = "Portland Class" } } }				
+			### Destroyer Squadron 10 ###
+			ship = { name = "Golem de Glace II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			# 22nd Destroyer Division				
+			ship = { name = "Bélier de Combat II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Machine Volante II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Démolisseur II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Archères III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			# 23rd Destroyer Division				
+			ship = { name = "Gobelins III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Gobelins à Lances III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Gang de Gobelins III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+		}					
+	}
+	
+	### SUBMARINE FORCE ###
+	fleet = {
+		name = "Armée de l'Arène 3"			
+		naval_base = 4056 # San Diego
+		task_force = {				
+			name = "Submarine Base Force"			
+			location = 4056 # San Diego
+			ship = { name = "Mineur" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = USA } } }				
+			ship = { name = "Squelettes III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+		}
+		task_force = {					
+			name = "4th Submarine Squadron"			
+			location = 4056 # Pearl Harbor, HI
+			ship = { name = "Boule de Feu" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA version_name = "Barracuda Class" } } }
+			# 7th Submarine Division				
+			ship = { name = "Flèches" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Foudre" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Fusée" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Poison" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Gel" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Rage" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Clone" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			# 16th Submarine Division			
+			ship = { name = "Tornade" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Séisme" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Bûche" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+		}
+		task_force = {					
+			name = "6th Submarine Squadron"			
+			location = 4056 # San Diego
+			# 12th Submarine Division				
+			ship = { name = "Zap" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA version_name = "Barracuda Class" } } }
+			ship = { name = "Boule de Neige" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA version_name = "Barracuda Class" } } }
+			ship = { name = "Miroir" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA version_name = "Barracuda Class" } } }
+			ship = { name = "Cimetière" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA version_name = "Barracuda Class" } } }
+			ship = { name = "Baril de Gobelins" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA version_name = "Barracuda Class" } } }
+			# 13th Submarine Division				
+			ship = { name = "Baril de Barbares" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA version_name = "Barracuda Class" } } }
+			ship = { name = "Livraison Royale" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA version_name = "Barracuda Class" } } }
+			ship = { name = "Électrochoc" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA version_name = "Barracuda Class" } } }
+			ship = { name = "Malédiction de Gobelin" definition = submarine equipment = { submarine_2 = { amount = 1 owner = USA } } }
+			ship = { name = "Boule de Feu II" definition = submarine equipment = { submarine_2 = { amount = 1 owner = USA } } }
+			ship = { name = "Flèches II" definition = submarine equipment = { submarine_2 = { amount = 1 owner = USA } } }
+		}					
+	}
+	
+	### PACIFIC RESERVES ###
+	fleet = {
+		name = "Armée de l'Arène 4"			
+		naval_base = 4056 # San Diego
+		task_force = {					
+			name = "Pacific Reserve Destroyers"			# Decommissioned ships docked in San Diego				
+			location = 4056 # San Diego
+			ship = { name = "Armée de Squelettes III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Barbares III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Barbares d'Élite III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Gargouilles III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Horde de Gargouilles III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Chauves-souris III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Gardes III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Esprit de Feu III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Esprit de Glace III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Esprit Électrique III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Esprit Guérisseur III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Chevaucheur de Cochon III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Recrues Royales III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Gobelin à Sarbacane III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			# Mobile Target Division 1 #
+			ship = { name = "Charrette à Canon III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Zappeurs III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Golem de Glace III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+		}					
+	}
+
+	##### ATLANTIC FLEET #####
+	fleet = {
+		name = "Armée de l'Arène 5"			
+		naval_base = 4056 # Norfolk
+		# Independent Squadron #
+		task_force = {					
+			name = "Destroyer Squadron 12"				
+			location = 4056 # New York
+			### Destroyer Squadron 12 ###
+			ship = { name = "Bélier de Combat III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			# 21st Destroyer Division				
+			ship = { name = "Machine Volante III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Démolisseur III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Archères IV" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Gobelins IV" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			# 27th Destroyer Division				
+			ship = { name = "Gobelins à Lances IV" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Gang de Gobelins IV" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Squelettes IV" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+		}					
+		# ATLANTIC SUBMARINES #
+		task_force = {					
+			name = "2nd Submarine Squadron"		
+			location = 4056 # New London, CT
+			# 1st Experimental Division			
+			ship = { name = "Foudre II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Fusée II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			# 4th Submarine Division			
+			ship = { name = "Poison II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Gel II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Rage II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Clone II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Tornade II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Séisme II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			# 8th Submarine Division			
+			ship = { name = "Bûche II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Zap II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Boule de Neige II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Miroir II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Cimetière II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Baril de Gobelins II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+		}	
+		# ATLANTIC RESERVES #
+		task_force = {					
+			name = "Atlantic Reserve Destroyers"		# Decommissioned ships docked in Philadelphia					
+			location = 4056 # Philadelphia
+			ship = { name = "Armée de Squelettes IV" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }	
+			ship = { name = "Barbares IV" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Barbares d'Élite IV" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Gargouilles IV" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Horde de Gargouilles IV" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Chauves-souris IV" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Gardes IV" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Esprit de Feu IV" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Esprit de Glace IV" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Esprit Électrique IV" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Esprit Guérisseur IV" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Chevaucheur de Cochon IV" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Recrues Royales IV" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Gobelin à Sarbacane IV" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Charrette à Canon IV" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+		}					
+		task_force = {					
+			name = "Atlantic Reserve Submarines"		# Decommissioned ships docked in Philadelphia	
+			location = 4056 # Philadelphia
+			ship = { name = "Baril de Barbares II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Livraison Royale II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Électrochoc II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Malédiction de Gobelin II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Boule de Feu III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Flèches III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Foudre III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Fusée III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Poison III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Gel III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Rage III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Clone III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Tornade III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Séisme III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Bûche III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Zap III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Boule de Neige III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Miroir III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Cimetière III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Baril de Gobelins III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Baril de Barbares III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Livraison Royale III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Électrochoc III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Malédiction de Gobelin III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Boule de Feu IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Flèches IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Foudre IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Fusée IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Poison IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Gel IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Rage IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+		}					
+	}
+	
+	### CARIBBEAN AND FOREIGN DEPLOYMENTS ###
+	fleet = {
+		name = "Armée de l'Arène 6"			
+		naval_base = 4056 # Canal Zone
+		task_force = {					
+			name = "Naval Detachment Atlantic"			# Historically based in France	
+			location = 4056 # Boston
+			ship = { name = "Zappeurs IV" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Golem de Glace IV" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Bélier de Combat IV" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+		}		
+		task_force = {							
+			name = "Special Service Squadron"
+			location = 4056 # Canal Zone
+			ship = { name = "Machine Volante IV" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Démolisseur IV" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+		}
+		task_force = {					
+			name = "3rd Submarine Squadron"	
+			location = 4056 # Canal Zone
+			# 11th Submarine Division			
+			ship = { name = "Clone IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Tornade IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Séisme IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Bûche IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Zap IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Boule de Neige IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+		}					
+	}
+	
+	##### ASIATIC FLEET #####
+	fleet = {
+		name = "Armée de l'Arène 7"			
+		naval_base = 4056 # Manilla
+		task_force = {					
+			name = "Asiatic Fleet"				
+			location = 4056 # Manilla
+			ship = { name = "Chasseur" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA } } }				
+			ship = { name = "Cochons Royaux" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = USA } } }
+			### Destroyer Squadron 5 ###				
+			ship = { name = "Archères V" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			# 13th Destroyer Division				
+			ship = { name = "Gobelins V" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Gobelins à Lances V" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Gang de Gobelins V" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Squelettes V" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			# 14th Destroyer Division				
+			ship = { name = "Armée de Squelettes V" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Barbares V" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Barbares d'Élite V" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Gargouilles V" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			# 15th Destroyer Division				
+			ship = { name = "Horde de Gargouilles V" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Chauves-souris V" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Gardes V" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Esprit de Feu V" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+		}					
+		task_force = {					
+			name = "5th Submarine Squadron"				
+			location = 4056 # Manilla
+			# 10th Submarine Division				
+			ship = { name = "Miroir IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Cimetière IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Baril de Gobelins IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Baril de Barbares IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Livraison Royale IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Électrochoc IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+		}					
+	}
+}

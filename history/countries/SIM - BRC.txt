@@ -1,0 +1,90 @@
+﻿# Les Sims - Battle Royal Claude (tier C)
+
+capital = 385
+# oob charge par le script de demarrage Battle Royale (gamerule)
+
+set_technology = {
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_recon = 1
+	tech_mountaineers = 1
+	gw_artillery = 1
+	early_fighter = 1
+}
+
+set_research_slots = 3
+set_stability = 0.6
+set_war_support = 0.6
+
+set_politics = {
+	ruling_party = democratic
+	last_election = "1932.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	democratic = 70
+	communism = 10
+	fascism = 10
+	neutrality = 10
+}
+
+add_ideas = SIM_famille_sims
+
+recruit_character = SIM_nick_alto
+
+### HOF : généraux, amiraux et espions (distribution aléatoire) ###
+recruit_character = BRC_HOF_SIM_SOV_piotr_fiodorov
+recruit_character = BRC_HOF_SIM_JAP_general_uop
+recruit_character = BRC_HOF_SIM_SOV_roza_shanina
+recruit_character = BRC_HOF_SIM_CAN_ariane_lachance
+recruit_character = BRC_HOF_SIM_AST_herr_magniez
+recruit_character = BRC_HOF_SIM_SAF_gary_player
+recruit_character = BRC_HOF_SIM_RAJ_prince_de_bombay
+
+if = {
+	limit = { has_dlc = "La Resistance" }
+	create_operative_leader = {
+		name = "Robert Baratheon"
+		GFX = GFX_portrait_bul_robert_baratheon_large
+		traits = { operative_tough }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { SIM }
+	}
+	create_operative_leader = {
+		name = "Enrique Iglesias"
+		GFX = GFX_portrait_spr_enrique_iglesi_large
+		traits = { operative_linguist }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { SIM }
+	}
+	create_operative_leader = {
+		name = "Lino Ventura"
+		GFX = GFX_portrait_ita_lino_ventura_large
+		traits = { operative_tough }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { SIM }
+	}
+	create_operative_leader = {
+		name = "Zlata Ivana"
+		GFX = GFX_portrait_kaz_zlata_ivana_large
+		traits = { operative_escape_artist }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		female = yes
+		nationalities = { SIM }
+	}
+	create_operative_leader = {
+		name = "Johnny Clegg"
+		GFX = GFX_portrait_saf_johnny_clegg_large
+		traits = { operative_demolition_expert }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { SIM }
+	}
+}

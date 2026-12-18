@@ -1,0 +1,25 @@
+# Options du Battle Royale pour les joueurs (genere par scripts/villes_gen.py)
+brc_categorie_options = {
+	brc_masquer_items = {
+		icon = generic_operation
+		allowed = { always = yes }
+		visible = { NOT = { has_country_flag = brc_masquer_items } }
+		available = { always = yes }
+		cost = 0
+		complete_effect = {
+			set_country_flag = brc_masquer_items
+		}
+		ai_will_do = { factor = 0 }
+	}
+	brc_afficher_items = {
+		icon = generic_operation
+		allowed = { always = yes }
+		visible = { has_country_flag = brc_masquer_items }
+		available = { always = yes }
+		cost = 0
+		complete_effect = {
+			clr_country_flag = brc_masquer_items
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

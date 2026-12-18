@@ -1,0 +1,89 @@
+# ===== Jeton de Pirate Legendaire (genere par scripts/pirate_gen.py) =====
+
+# Le pays (scope) recoit le jeton
+brc_pirate_recevoir = {
+	set_country_flag = brc_jeton_pirate
+	add_ideas = brc_jeton_pirate
+	save_global_event_target_as = brc_pirate_detenteur
+	log = "BRC : [This.GetTag] recoit le Jeton de Pirate"
+}
+
+# Le pays (scope) perd le jeton
+brc_pirate_perdre = {
+	clr_country_flag = brc_jeton_pirate
+	remove_ideas = brc_jeton_pirate
+	save_global_event_target_as = brc_pirate_ancien
+}
+
+# Verification quotidienne (une fois par jour pour toute la carte)
+brc_pirate_verif = {
+	if = {
+		# Minuteur de l'annonce, lance a l'ouverture du Battle Royale
+		limit = {
+			has_global_flag = brc_palier_A
+			NOT = { has_global_flag = brc_pirate_minuteur }
+		}
+		set_global_flag = brc_pirate_minuteur
+		random_list = {
+			33 = { set_global_flag = { flag = brc_attente_pirate_annonce value = 1 days = 90 } log = "BRC : annonce du Jeton de Pirate dans 90 jours" }
+			33 = { set_global_flag = { flag = brc_attente_pirate_annonce value = 1 days = 130 } log = "BRC : annonce du Jeton de Pirate dans 130 jours" }
+			34 = { set_global_flag = { flag = brc_attente_pirate_annonce value = 1 days = 200 } log = "BRC : annonce du Jeton de Pirate dans 200 jours" }
+		}
+	}
+	else_if = {
+		# Annonce de Gol D. Roger
+		limit = {
+			has_global_flag = brc_pirate_minuteur
+			NOT = { has_global_flag = brc_attente_pirate_annonce }
+			NOT = { has_global_flag = brc_pirate_annonce }
+		}
+		set_global_flag = brc_pirate_annonce
+		set_global_flag = { flag = brc_attente_pirate_don value = 1 days = 32 }
+		random_country = {
+			limit = { exists = yes }
+			news_event = { id = brc_pirate.1 }
+		}
+		log = "BRC : annonce du Jeton de Pirate"
+	}
+	else_if = {
+		# 32 jours apres : un pays en vie tire au sort recoit le jeton
+		limit = {
+			has_global_flag = brc_pirate_annonce
+			NOT = { has_global_flag = brc_attente_pirate_don }
+			NOT = { has_global_flag = brc_pirate_donne }
+		}
+		set_global_flag = brc_pirate_donne
+		random_country = {
+			limit = { exists = yes num_of_controlled_states > 0 }
+			brc_pirate_recevoir = yes
+			news_event = { id = brc_pirate.2 }
+		}
+	}
+	else_if = {
+		# Filet de securite : le detenteur a disparu sans capituler (annexion...) : un autre pays recupere le jeton
+		limit = {
+			has_global_flag = brc_pirate_donne
+			NOT = { any_country = { exists = yes has_country_flag = brc_jeton_pirate } }
+		}
+		event_target:brc_pirate_detenteur = { save_global_event_target_as = brc_pirate_ancien }
+		random_country = {
+			limit = { exists = yes num_of_controlled_states > 0 }
+			brc_pirate_recevoir = yes
+			set_variable_to_random = { var = global.brc_pirate_vol min = 0 max = 3 integer = yes }
+			news_event = { id = brc_pirate.3 }
+		}
+	}
+}
+
+# Appele dans on_capitulation (ROOT = pays qui capitule, brc_vainqueur = celui qui tient sa capitale)
+brc_pirate_capitulation = {
+	if = {
+		limit = { has_country_flag = brc_jeton_pirate }
+		brc_pirate_perdre = yes
+		event_target:brc_vainqueur = {
+			brc_pirate_recevoir = yes
+			set_variable_to_random = { var = global.brc_pirate_vol min = 0 max = 3 integer = yes }
+			news_event = { id = brc_pirate.3 }
+		}
+	}
+}

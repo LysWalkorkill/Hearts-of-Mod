@@ -1,0 +1,159 @@
+# Battle Royal Claude - armee de depart
+	division_template = {
+		name = "Escouade Top 1"
+		regiments = {
+			infantry = { x = 0 y = 0 }
+			infantry = { x = 0 y = 1 }
+			infantry = { x = 0 y = 2 }
+			infantry = { x = 0 y = 3 }
+			infantry = { x = 0 y = 4 }
+			infantry = { x = 1 y = 0 }
+			infantry = { x = 1 y = 1 }
+			infantry = { x = 1 y = 2 }
+			infantry = { x = 1 y = 3 }
+			infantry = { x = 1 y = 4 }
+		}
+	}
+
+units = {
+	division = {
+		name = "1e Escouade Top 1"
+		location = 514
+		division_template = "Escouade Top 1"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2e Escouade Top 1"
+		location = 573
+		division_template = "Escouade Top 1"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3e Escouade Top 1"
+		location = 3514
+		division_template = "Escouade Top 1"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4e Escouade Top 1"
+		location = 3535
+		division_template = "Escouade Top 1"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "5e Escouade Top 1"
+		location = 6441
+		division_template = "Escouade Top 1"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "6e Escouade Top 1"
+		location = 6559
+		division_template = "Escouade Top 1"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "7e Escouade Top 1"
+		location = 9441
+		division_template = "Escouade Top 1"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "8e Escouade Top 1"
+		location = 9471
+		division_template = "Escouade Top 1"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9e Escouade Top 1"
+		location = 9535
+		division_template = "Escouade Top 1"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "10e Escouade Top 1"
+		location = 11481
+		division_template = "Escouade Top 1"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "11e Escouade Top 1"
+		location = 11545
+		division_template = "Escouade Top 1"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "12e Escouade Top 1"
+		location = 514
+		division_template = "Escouade Top 1"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "13e Escouade Top 1"
+		location = 573
+		division_template = "Escouade Top 1"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "14e Escouade Top 1"
+		location = 3514
+		division_template = "Escouade Top 1"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "15e Escouade Top 1"
+		location = 3535
+		division_template = "Escouade Top 1"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "16e Escouade Top 1"
+		location = 6441
+		division_template = "Escouade Top 1"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "17e Escouade Top 1"
+		location = 6559
+		division_template = "Escouade Top 1"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "18e Escouade Top 1"
+		location = 9441
+		division_template = "Escouade Top 1"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "19e Escouade Top 1"
+		location = 9471
+		division_template = "Escouade Top 1"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "20e Escouade Top 1"
+		location = 9535
+		division_template = "Escouade Top 1"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+}

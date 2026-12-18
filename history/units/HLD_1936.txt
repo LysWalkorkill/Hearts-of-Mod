@@ -1,0 +1,96 @@
+# Battle Royal Claude - armee de depart
+	division_template = {
+		name = "Escouade Helldiver"
+		regiments = {
+			infantry = { x = 0 y = 0 }
+			infantry = { x = 0 y = 1 }
+			infantry = { x = 0 y = 2 }
+			infantry = { x = 0 y = 3 }
+			infantry = { x = 0 y = 4 }
+			infantry = { x = 1 y = 0 }
+			infantry = { x = 1 y = 1 }
+			infantry = { x = 1 y = 2 }
+			infantry = { x = 1 y = 3 }
+			infantry = { x = 1 y = 4 }
+			infantry = { x = 2 y = 0 }
+			infantry = { x = 2 y = 1 }
+			infantry = { x = 2 y = 2 }
+			infantry = { x = 2 y = 3 }
+			infantry = { x = 2 y = 4 }
+			infantry = { x = 3 y = 0 }
+			artillery_brigade = { x = 4 y = 0 }
+		}
+	}
+
+units = {
+	division = {
+		name = "1e Escouade Helldiver"
+		location = 4199
+		division_template = "Escouade Helldiver"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2e Escouade Helldiver"
+		location = 7215
+		division_template = "Escouade Helldiver"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3e Escouade Helldiver"
+		location = 9945
+		division_template = "Escouade Helldiver"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4e Escouade Helldiver"
+		location = 10113
+		division_template = "Escouade Helldiver"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "5e Escouade Helldiver"
+		location = 12087
+		division_template = "Escouade Helldiver"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "6e Escouade Helldiver"
+		location = 12100
+		division_template = "Escouade Helldiver"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "7e Escouade Helldiver"
+		location = 4199
+		division_template = "Escouade Helldiver"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "8e Escouade Helldiver"
+		location = 7215
+		division_template = "Escouade Helldiver"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9e Escouade Helldiver"
+		location = 9945
+		division_template = "Escouade Helldiver"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "10e Escouade Helldiver"
+		location = 10113
+		division_template = "Escouade Helldiver"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+}

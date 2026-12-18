@@ -1,0 +1,91 @@
+﻿# Cartel de Drogue - Battle Royal Claude (tier C)
+
+capital = 478
+# oob charge par le script de demarrage Battle Royale (gamerule)
+
+set_technology = {
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_recon = 1
+	tech_mountaineers = 1
+	gw_artillery = 1
+	early_fighter = 1
+}
+
+set_research_slots = 3
+set_stability = 0.6
+set_war_support = 0.6
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1932.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	democratic = 10
+	communism = 10
+	fascism = 10
+	neutrality = 70
+}
+
+add_ideas = CRT_poudre_blanche
+
+recruit_character = CRT_el_chapeau
+
+### HOF : généraux, amiraux et espions (distribution aléatoire) ###
+recruit_character = BRC_HOF_CRT_HUN_john_snow
+recruit_character = BRC_HOF_CRT_GER_traudl_junge
+recruit_character = BRC_HOF_CRT_BUL_morgane_berry
+recruit_character = BRC_HOF_CRT_SPR_felipe_vi
+recruit_character = BRC_HOF_CRT_ROM_cyprien_iov
+recruit_character = BRC_HOF_CRT_AST_shanina_shaik
+recruit_character = BRC_HOF_CRT_FRA_coeur_pirate
+
+if = {
+	limit = { has_dlc = "La Resistance" }
+	create_operative_leader = {
+		name = "Ambra Sarajeva"
+		GFX = GFX_portrait_yug_ambra_sarajeva_large
+		traits = { operative_natural_orator }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		female = yes
+		nationalities = { CRT }
+	}
+	create_operative_leader = {
+		name = "Samantha Simpson"
+		GFX = GFX_portrait_ast_samantha_simpson_large
+		traits = { operative_tough }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		female = yes
+		nationalities = { CRT }
+	}
+	create_operative_leader = {
+		name = "Mads Mikkelsen"
+		GFX = GFX_portrait_bul_mads_mikkelsen_large
+		traits = { operative_infiltrator }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { CRT }
+	}
+	create_operative_leader = {
+		name = "Fox Mulder"
+		GFX = GFX_portrait_usa_fox_mulder_large
+		traits = { operative_demolition_expert }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { CRT }
+	}
+	create_operative_leader = {
+		name = "Xi Jinping"
+		GFX = GFX_portrait_man_xi_jinping_large
+		traits = { operative_demolition_expert }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { CRT }
+	}
+}

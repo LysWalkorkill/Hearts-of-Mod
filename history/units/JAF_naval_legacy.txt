@@ -1,0 +1,341 @@
+# Battle Royal Claude - copie de ITA_1936_naval_legacy.txt
+units = {
+	### ITALY ###
+	fleet = {
+		name = "Flotte du Sultan 1"
+		naval_base = 10840 # Taranto, Italy
+
+		task_force = {
+			name = "I Squadra Navale" # Dipartimento Militare Marittimo 'Ionio e Basso Adriatico' / I Squadra
+			location = 10840 # Taranto, Italy
+
+			# V Divisione Corazzate
+			ship = { name = "Vipere a cornes" pride_of_the_fleet = yes definition = battleship equipment = { battleship_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Cobra egyptien" definition = battleship equipment = { battleship_1 = { amount = 1 owner = ITA } } }
+			# I Divisione Incrociatori
+			ship = { name = "Vipere des sables" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ITA version_name = "Zara Class" } } }
+			ship = { name = "Echide carenee" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ITA version_name = "Zara Class" } } }
+			ship = { name = "Cobra cracheur" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ITA version_name = "Zara Class" } } }
+			# IV Divisione Incrociatori
+			ship = { name = "Vipere heurtante" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ITA version_name = "Giussano Class" } } }
+			ship = { name = "Mamba noir" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ITA version_name = "Giussano Class" } } }
+			ship = { name = "Vipere de Russell" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ITA version_name = "Giussano Class" } } }
+			ship = { name = "Couleuvre de Moila" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ITA version_name = "Giussano Class" } } }
+			# Gruppo Incrociatori (Obsoleti)
+			ship = { name = "Vipere persane" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Cerastes" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Naja haje" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ITA } } }
+			# Gruppo Esploratori Leggeri (Obsoleti)
+			ship = { name = "Boa des sables" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Vipere du Sahara" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			# II Squadriglia Cacciatorpediniere
+			ship = { name = "Couleuvre a capuchon" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+			ship = { name = "Vipere a queue d'araignee" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+			ship = { name = "Taipan" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+			ship = { name = "Crotale cornu" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+			# VI Squadriglia Cacciatorpediniere
+			ship = { name = "Serpent des pyramides" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Basilic" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			# VI Squadriglia Torpediniere
+			ship = { name = "Vipere a cornes II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Cobra egyptien II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Vipere des sables II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Echide carenee II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			# VII Squadriglia Cacciatorpediniere
+			ship = { name = "Cobra cracheur II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+			ship = { name = "Vipere heurtante II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+			ship = { name = "Mamba noir II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+			ship = { name = "Vipere de Russell II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+			# VII Squadriglia Torpediniere
+			ship = { name = "Couleuvre de Moila II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Vipere persane II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Cerastes II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Naja haje II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			# VIII Squadriglia Cacciatorpediniere
+			ship = { name = "Boa des sables II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+			ship = { name = "Vipere du Sahara II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+			ship = { name = "Couleuvre a capuchon II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+			ship = { name = "Vipere a queue d'araignee II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+			# IX Squadriglia Cacciatorpediniere
+			ship = { name = "Taipan II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+			ship = { name = "Crotale cornu II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+			ship = { name = "Serpent des pyramides II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+			ship = { name = "Basilic II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+		}
+
+		task_force = {
+			name = "IV Gruppo Sommergibili"
+			location = 10840 # Taranto, Italy
+
+			# XLI Squadriglia Sommergibili
+			ship = { name = "Vipere a cornes III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Cobra egyptien III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Vipere des sables III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Echide carenee III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA } } }
+		}
+	}
+
+	fleet = {
+		name = "Flotte du Sultan 2"
+		naval_base = 10840 # La Spezia, Italy
+
+		task_force = {
+			name = "II Squadra Navale" # Dipartimento Militare Marittimo 'Alto Tirreno' / II Squadra
+			location = 10840 # La Spezia, Italy
+
+			# Comando di Squadra
+			ship = { name = "Cobra cracheur III" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ITA version_name = "Zara Class" } } }
+			# II Divisione Incrociatori
+			ship = { name = "Vipere heurtante III" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ITA version_name = "Giussano Class" } } }
+			ship = { name = "Mamba noir III" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ITA version_name = "Giussano Class" } } }
+			# III Divisione Incrociatori
+			ship = { name = "Vipere de Russell III" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ITA version_name = "Zara Class" } } }
+			ship = { name = "Couleuvre de Moila III" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Vipere persane III" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ITA } } }
+			# VI Divisione Incrociatori
+			ship = { name = "Cerastes III" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ITA version_name = "Montecuccoli Class" } } }
+			ship = { name = "Naja haje III" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ITA version_name = "Montecuccoli Class" } } }
+			ship = { name = "Boa des sables III" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ITA version_name = "Montecuccoli Class" } } }
+			# X Squadriglia Cacciatorpediniere
+			ship = { name = "Vipere du Sahara III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Maestrale Class" } } }
+			ship = { name = "Couleuvre a capuchon III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Maestrale Class" } } }
+			ship = { name = "Vipere a queue d'araignee III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Maestrale Class" } } }
+			ship = { name = "Taipan III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Maestrale Class" } } }
+			# XI Squadriglia Cacciatorpediniere
+			ship = { name = "Crotale cornu III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+			ship = { name = "Serpent des pyramides III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+			ship = { name = "Basilic III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+			ship = { name = "Vipere a cornes IV" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+			# XII Squadriglia Cacciatorpediniere
+			ship = { name = "Cobra egyptien IV" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+			ship = { name = "Vipere des sables IV" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+			ship = { name = "Echide carenee IV" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+			ship = { name = "Cobra cracheur IV" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+		}
+
+		task_force = {
+			name = "I Gruppo Sommergibili"
+			location = 10840 # La Spezia, Italy
+
+			# XI Squadriglia Sommergibili
+			ship = { name = "Vipere heurtante IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Sirena Class" } } }
+			ship = { name = "Mamba noir IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Sirena Class" } } }
+			ship = { name = "Vipere de Russell IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Bandiera Class" } } }
+			# XII Squadriglia Sommergibili
+			ship = { name = "Couleuvre de Moila IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Sirena Class" } } }
+			ship = { name = "Vipere persane IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Sirena Class" } } }
+			# XIII Squadriglia Sommergibili
+			ship = { name = "Cerastes IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Sirena Class" } } }
+			ship = { name = "Naja haje IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Sirena Class" } } }
+			# XIV Squadriglia Sommergibili
+			ship = { name = "Boa des sables IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Vipere du Sahara IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Couleuvre a capuchon IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Vipere a queue d'araignee IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Taipan IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA } } }
+		}
+	}
+
+	fleet = {
+		name = "Flotte du Sultan 3"
+		naval_base = 10840 # Naples, Italy
+
+		task_force = {
+			name = "Squadra di Napoli" # Dipartimento Militare Marittimo 'Basso Tirreno'
+			location = 10840 # Naples, Italy
+
+			# III Squadriglia Torpediniere
+			ship = { name = "Crotale cornu IV" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Serpent des pyramides IV" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Basilic IV" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Vipere a cornes V" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			# IV Squadriglia Torpediniere
+			ship = { name = "Cobra egyptien V" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Vipere des sables V" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Echide carenee V" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Cobra cracheur V" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+		}
+
+		task_force = {
+			name = "II Gruppo Sommergibili"
+			location = 10840 # Naples, Italy
+
+			# XXI Squadriglia Sommergibili
+			ship = { name = "Vipere heurtante V" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Sirena Class" } } }
+			ship = { name = "Mamba noir V" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Sirena Class" } } }
+			ship = { name = "Vipere de Russell V" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Sirena Class" } } }
+			ship = { name = "Couleuvre de Moila V" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Sirena Class" } } }
+			# XXII Squadriglia Sommergibili
+			ship = { name = "Vipere persane V" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Sirena Class" } } }
+			ship = { name = "Cerastes V" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Sirena Class" } } }
+			ship = { name = "Naja haje V" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Sirena Class" } } }
+			ship = { name = "Boa des sables V" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Sirena Class" } } }
+		}
+	}
+
+	fleet = {
+		name = "Flotte du Sultan 4"
+		naval_base = 10840 # La Maddalena, Sardinia
+
+		task_force = {
+			name = "Squadra di Sardegna" # Comando Militare Marittimo 'Sardegna'
+			location = 10840 # La Maddalena, Sardinia
+
+			# II Squadriglia Torpediniere
+			ship = { name = "Vipere du Sahara V" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Couleuvre a capuchon V" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Vipere a queue d'araignee V" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Taipan V" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			# IX Squadriglia Torpediniere
+			ship = { name = "Crotale cornu V" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Serpent des pyramides V" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Basilic V" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			# Aquila-Class DDs (Esploratori Leggeri) (Transferred to Spain in 1937)
+			ship = { name = "Vipere a cornes VI" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+			ship = { name = "Cobra egyptien VI" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+		}
+
+		task_force = {
+			name = "VII Gruppo Sommergibili"
+			location = 10840 # La Maddalena, Sardinia
+
+			# LXXI Squadriglia Sommergibili
+			ship = { name = "Vipere des sables VI" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Sirena Class" } } }
+			ship = { name = "Echide carenee VI" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Sirena Class" } } }
+		}
+	}
+
+	fleet = {
+		name = "Flotte du Sultan 5"
+		naval_base = 10840 # Messina, Sicily
+
+		task_force = {
+			name = "Squadra di Sicilia" # Comando Militare Marittimo 'Sicilia'
+			location = 10840 # Messina, Sicily
+
+			# I Squadriglia Torpediniere
+			ship = { name = "Cobra cracheur VI" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Vipere heurtante VI" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Mamba noir VI" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Vipere de Russell VI" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			# V Squadriglia Torpediniere
+			ship = { name = "Couleuvre de Moila VI" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Vipere persane VI" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Cerastes VI" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Naja haje VI" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+		}
+
+		task_force = {
+			name = "III Gruppo Sommergibili"
+			location = 10840 # Messina, Sicily
+
+			# XXXI Squadriglia Sommergibili
+			ship = { name = "Boa des sables VI" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Vipere du Sahara VI" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Couleuvre a capuchon VI" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Vipere a queue d'araignee VI" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA } } }
+			# XXXII Squadriglia Sommergibili
+			ship = { name = "Taipan VI" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Bandiera Class" } } }
+			ship = { name = "Crotale cornu VI" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Bandiera Class" } } }
+			ship = { name = "Serpent des pyramides VI" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Bandiera Class" } } }
+			ship = { name = "Basilic VI" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Bandiera Class" } } }
+			# XXXIII Squadriglia Sommergibili
+			ship = { name = "Vipere a cornes VII" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Cobra egyptien VII" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Vipere des sables VII" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Echide carenee VII" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA } } }
+		}
+	}
+
+	### EAGEAN SEA ###
+	fleet = {
+		name = "Flotte du Sultan 6"
+		naval_base = 10840 # Rhodes, Greece
+
+		task_force = {
+			name = "Squadra del Mar Egeo"
+			location = 10840 # Rhodes, Greece
+
+			# IV Squadriglia Cacciatorpediniere
+			ship = { name = "Cobra cracheur VII" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Vipere heurtante VII" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			# VIII Squadriglia Torpediniere
+			ship = { name = "Mamba noir VII" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Maestrale Class" } } }
+			ship = { name = "Vipere de Russell VII" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Maestrale Class" } } }
+		}
+
+		task_force = {
+			name = "VI Gruppo Sommergibili"
+			location = 10840 # Rhodes, Greece
+
+			# LXI Squadriglia Sommergibili
+			ship = { name = "Couleuvre de Moila VII" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Sirena Class" } } }
+			ship = { name = "Vipere persane VII" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Sirena Class" } } }
+			ship = { name = "Cerastes VII" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Sirena Class" } } }
+			ship = { name = "Naja haje VII" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Sirena Class" } } }
+			ship = { name = "Boa des sables VII" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Sirena Class" } } }
+		}
+	}
+
+	### AFRICA ###
+	fleet = {
+		name = "Flotte du Sultan 7"
+		naval_base = 10840 # Tobruk, Libya
+
+		task_force = {
+			name = "Squadra di Libia"
+			location = 10840 # Tobruk, Libya
+
+			# I Squadriglia Cacciatorpediniere
+			ship = { name = "Vipere du Sahara VII" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+			ship = { name = "Couleuvre a capuchon VII" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+			ship = { name = "Vipere a queue d'araignee VII" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+			ship = { name = "Taipan VII" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+		}
+
+		task_force = {
+			name = "V Gruppo Sommergibili"
+			location = 10840 # Tobruk, Libya
+
+			# LI Squadriglia Sommergibili
+			ship = { name = "Crotale cornu VII" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Bandiera Class" } } }
+			ship = { name = "Serpent des pyramides VII" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Bandiera Class" } } }
+			ship = { name = "Basilic VII" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Bandiera Class" } } }
+			ship = { name = "Vipere a cornes VIII" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Bandiera Class" } } }
+		}
+	}
+
+	fleet = {
+		name = "Flotte du Sultan 8"
+		naval_base = 10840 # Massawa, Eritrea
+
+		task_force = {
+			name = "Squadra del Mar Rosso"
+			location = 10840 # Massawa, Eritrea
+
+			# III Squadriglia Cacciatorpediniere
+			ship = { name = "Cobra egyptien VIII" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Vipere des sables VIII" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Echide carenee VIII" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Cobra cracheur VIII" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			# V Squadriglia Cacciatorpediniere
+			ship = { name = "Vipere heurtante VIII" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Mamba noir VIII" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Vipere de Russell VIII" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			# V Squadriglia Torpediniere del Mar Rosso
+			ship = { name = "Couleuvre de Moila VIII" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Vipere persane VIII" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+		}
+
+		task_force = {
+			name = "VIII Gruppo Sommergibili"
+			location = 10840 # Massawa, Eritrea
+
+			# LXXXI Squadriglia Sommergibili
+			ship = { name = "Cerastes VIII" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Bandiera Class" } } }
+			ship = { name = "Naja haje VIII" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Bandiera Class" } } }
+			ship = { name = "Boa des sables VIII" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Sirena Class" } } }
+			ship = { name = "Vipere du Sahara VIII" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Sirena Class" } } }
+		}
+	}
+}

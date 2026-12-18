@@ -1,0 +1,13 @@
+# Battle Royal Claude - idees cachees (invisibles dans l'interface)
+ideas = {
+	hidden_ideas = {
+		# Garanties d'independance hors de prix
+		brc_idee_sans_garanties = {
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				guarantee_cost = 100000
+			}
+		}
+	}
+}

@@ -1,0 +1,427 @@
+# Battle Royal Claude - copie de USA_1936_naval_legacy.txt
+units= {
+
+	##### NAVAL UNITS #####
+	##### PACIFIC FLEET #####
+	### BATTLE FLEET ###
+	### Split between San Pedro (Los Angeles) and San Diego ###
+	fleet = {
+		name = "Flotte Enchantee 1"			
+		naval_base = 1562 # San Diego
+		task_force = {				
+			name = "Battleships, Battle Force"
+			location = 1562 # San Diego
+			### Battleship Division 1 ###			
+			ship = { name = "Blanche-Neige" definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA version_name = "Pennsylvania Class" } } }				
+			ship = { name = "Cendrillon" definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA version_name = "Pennsylvania Class" } } }				
+			ship = { name = "Aurore" pride_of_the_fleet = yes definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA version_name = "Pennsylvania Class" } } }				
+			### Battleship Division 2 ###			
+			ship = { name = "Ariel" definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA version_name = "Pennsylvania Class" } } }				
+			ship = { name = "Belle" definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA version_name = "New Mexico Class" } } }				
+			ship = { name = "Jasmine" definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA version_name = "New Mexico Class" } } }				
+			### Battleship Division 3 ###			
+			ship = { name = "Pocahontas" definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA version_name = "New Mexico Class" } } }				
+			ship = { name = "Mulan" definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA version_name = "New Mexico Class" } } }				
+			ship = { name = "Tiana" definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA version_name = "New Mexico Class" } } }				
+			### Battleship Division 4 ###			
+			ship = { name = "Raiponce" definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA version_name = "Colorado Class" } } }				
+			ship = { name = "Merida" definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA version_name = "Colorado Class" } } }				
+			ship = { name = "Elsa" definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA version_name = "Colorado Class" } } }				
+		}				
+		task_force = {					
+			name = "Carrier Division, Battle Force"		
+			location = 1562 # San Diego
+			ship = { name = "Anna" definition = carrier equipment = { carrier_2 = { amount = 1 owner = USA } } 
+				
+			}
+			ship = { name = "Vaiana" definition = carrier equipment = { carrier_1 = { amount = 1 owner = USA } } 
+				
+			}
+			ship = { name = "Raya" definition = carrier equipment = { carrier_1 = { amount = 1 owner = USA } } 
+				
+			}
+		}					
+		task_force = {					
+			name = "Cruisers, Battle Force"
+			location = 1562 # Los Angeles
+			# Cruiser Division 2 #			
+			ship = { name = "Asha" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = USA } } }				
+			ship = { name = "Mirabel" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = USA } } }				
+			ship = { name = "Esmeralda" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = USA } } }				
+			# Cruiser Division 6 #		
+			ship = { name = "Megara" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA version_name = "Portland Class" } } }				
+			ship = { name = "Jane Porter" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA version_name = "Portland Class" } } }				
+			ship = { name = "Alice" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA version_name = "Portland Class" } } }				
+			ship = { name = "Wendy" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA version_name = "Portland Class" } } }				
+		}					
+		task_force = {					
+			name = "Cruiser Division 3"				
+			base = 1562
+			location = 1562 # San Diego
+			ship = { name = "Kida" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = USA } } }				
+			ship = { name = "Nala" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = USA } } }				
+		}					
+		### Destroyer Flotilla 1 ###				
+		task_force = {					
+			name = "Destroyer Flotilla 1"				
+			location = 1562 # San Diego
+			ship = { name = "Giselle" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = USA } } }				
+			### Destroyer Squadron 1 ###				
+			# 1st Destroyer Division				
+			ship = { name = "Aladdin" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA version_name = "Farragut Class" } } }
+			ship = { name = "Hercule" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA version_name = "Farragut Class" } } }
+			ship = { name = "Tarzan" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA version_name = "Farragut Class" } } }
+			ship = { name = "Simba" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA version_name = "Farragut Class" } } }
+			# 2nd Destroyer Division				
+			ship = { name = "Peter Pan" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA version_name = "Farragut Class" } } }
+			ship = { name = "Robin des Bois" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA version_name = "Farragut Class" } } }
+			ship = { name = "Le Prince Philippe" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA version_name = "Farragut Class" } } }
+			ship = { name = "Le Prince Eric" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA version_name = "Farragut Class" } } }
+			### Destroyer Squadron 9 ###				
+			# 17th Destroyer Division				
+			ship = { name = "La Bete" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Flynn Rider" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Kristoff" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Maui" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			# 19th Destroyer Division		
+			ship = { name = "Mowgli" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Pinocchio" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Dumbo" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Bambi" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			### Destroyer Squadron 11 ###				
+			ship = { name = "Quasimodo" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			# 25th Destroyer Division				
+			ship = { name = "Kuzco" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Lilo" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Stitch" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Milo Thatch" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			# 26th Destroyer Division				
+			ship = { name = "Naveen" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Shang" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Mushu" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Ralph" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+		}					
+		### Destroyer Flotilla 2 ###				
+		task_force = {					
+			name = "Destroyer Flotilla 2"				
+			location = 1562 # Los Angeles
+			ship = { name = "Vanellope" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = USA } } }				
+			### Destroyer Squadron 7 ###
+			# 24th Destroyer Division			
+			ship = { name = "Judy Hopps" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Nick Wilde" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Baymax" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Hiro" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			# 28th Destroyer Division				
+			ship = { name = "Bolt" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Mickey" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Minnie" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Donald" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			### Destroyer Squadron 8 ###
+			ship = { name = "Daisy" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			# 9th Destroyer Division				
+			ship = { name = "Dingo" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Pluto" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Picsou" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Woody" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			# 10th Destroyer Division				
+			ship = { name = "Buzz l'Eclair" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Jessie" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Flash McQueen" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Nemo" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+		}	
+		# Separate DESRONS #
+		task_force = {					
+			name = "Destroyer Division 20"				
+			location = 1562 # San Francisco
+			# 20th Destroyer Division				
+			ship = { name = "Dory" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Marin" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Sulli" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Bob Razowski" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+		}					
+	}
+	
+	### SCOUTING FLEET ###
+	fleet = {
+		name = "Flotte Enchantee 2"			
+		naval_base = 1562 # Los Angeles
+		task_force = {				
+			name = "Scouting Force"				
+			location = 1562 # Los Angeles
+			### Battleship Division 4 ###			
+			ship = { name = "Wall-E" definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA } } }				
+			ship = { name = "Eve" definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA } } }				
+			ship = { name = "Mr Indestructible" definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA } } }				
+			### Cruisers ###				
+			ship = { name = "Elastigirl" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = USA } } }				
+			# Cruiser Division 4 #		
+			ship = { name = "Flash" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA } } }				
+			ship = { name = "Violette" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA } } }				
+			ship = { name = "Frozone" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA } } }				
+			ship = { name = "Remy" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA } } }				
+			# Cruiser Division 5 #		
+			ship = { name = "Carl Fredricksen" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA } } }				
+			ship = { name = "Russell" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA } } }				
+			ship = { name = "Joy" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA } } }					
+			# Cruiser Division 7 #
+			ship = { name = "Miguel" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA version_name = "Portland Class" } } }				
+			ship = { name = "Coco" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA version_name = "Portland Class" } } }				
+			ship = { name = "Luca" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA version_name = "Portland Class" } } }				
+			### Destroyer Squadron 10 ###
+			ship = { name = "Mei" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			# 22nd Destroyer Division				
+			ship = { name = "Ian Lightfoot" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Joe Gardner" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Fee Clochette" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Le Genie" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			# 23rd Destroyer Division				
+			ship = { name = "Timon" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Pumbaa" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Baloo" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+		}					
+	}
+	
+	### SUBMARINE FORCE ###
+	fleet = {
+		name = "Flotte Enchantee 3"			
+		naval_base = 1562 # San Diego
+		task_force = {				
+			name = "Submarine Base Force"			
+			location = 1562 # San Diego
+			ship = { name = "Olaf" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = USA } } }				
+			ship = { name = "Sven" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+		}
+		task_force = {					
+			name = "4th Submarine Squadron"			
+			location = 1562 # Pearl Harbor, HI
+			ship = { name = "Pascal" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA version_name = "Barracuda Class" } } }
+			# 7th Submarine Division				
+			ship = { name = "Abu" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Rajah" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Sebastien" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Polochon" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Lumiere" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Big Ben" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Zazu" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			# 16th Submarine Division			
+			ship = { name = "Rafiki" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Jiminy Cricket" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Panpan" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+		}
+		task_force = {					
+			name = "6th Submarine Squadron"			
+			location = 1562 # San Diego
+			# 12th Submarine Division				
+			ship = { name = "Tic" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA version_name = "Barracuda Class" } } }
+			ship = { name = "Tac" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA version_name = "Barracuda Class" } } }
+			ship = { name = "Blanche-Neige II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA version_name = "Barracuda Class" } } }
+			ship = { name = "Cendrillon II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA version_name = "Barracuda Class" } } }
+			ship = { name = "Aurore II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA version_name = "Barracuda Class" } } }
+			# 13th Submarine Division				
+			ship = { name = "Ariel II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA version_name = "Barracuda Class" } } }
+			ship = { name = "Belle II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA version_name = "Barracuda Class" } } }
+			ship = { name = "Jasmine II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA version_name = "Barracuda Class" } } }
+			ship = { name = "Pocahontas II" definition = submarine equipment = { submarine_2 = { amount = 1 owner = USA } } }
+			ship = { name = "Mulan II" definition = submarine equipment = { submarine_2 = { amount = 1 owner = USA } } }
+			ship = { name = "Tiana II" definition = submarine equipment = { submarine_2 = { amount = 1 owner = USA } } }
+		}					
+	}
+	
+	### PACIFIC RESERVES ###
+	fleet = {
+		name = "Flotte Enchantee 4"			
+		naval_base = 1562 # San Diego
+		task_force = {					
+			name = "Pacific Reserve Destroyers"			# Decommissioned ships docked in San Diego				
+			location = 1562 # San Diego
+			ship = { name = "Raiponce II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Merida II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Elsa II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Anna II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Vaiana II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Raya II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Asha II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Mirabel II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Esmeralda II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Megara II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Jane Porter II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Alice II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Wendy II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Kida II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			# Mobile Target Division 1 #
+			ship = { name = "Nala II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Giselle II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Aladdin II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+		}					
+	}
+
+	##### ATLANTIC FLEET #####
+	fleet = {
+		name = "Flotte Enchantee 5"			
+		naval_base = 1562 # Norfolk
+		# Independent Squadron #
+		task_force = {					
+			name = "Destroyer Squadron 12"				
+			location = 1562 # New York
+			### Destroyer Squadron 12 ###
+			ship = { name = "Hercule II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			# 21st Destroyer Division				
+			ship = { name = "Tarzan II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Simba II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Peter Pan II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Robin des Bois II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			# 27th Destroyer Division				
+			ship = { name = "Le Prince Philippe II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Le Prince Eric II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "La Bete II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+		}					
+		# ATLANTIC SUBMARINES #
+		task_force = {					
+			name = "2nd Submarine Squadron"		
+			location = 1562 # New London, CT
+			# 1st Experimental Division			
+			ship = { name = "Flynn Rider II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Kristoff II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			# 4th Submarine Division			
+			ship = { name = "Maui II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Mowgli II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Pinocchio II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Dumbo II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Bambi II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Quasimodo II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			# 8th Submarine Division			
+			ship = { name = "Kuzco II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Lilo II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Stitch II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Milo Thatch II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Naveen II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Shang II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+		}	
+		# ATLANTIC RESERVES #
+		task_force = {					
+			name = "Atlantic Reserve Destroyers"		# Decommissioned ships docked in Philadelphia					
+			location = 1562 # Philadelphia
+			ship = { name = "Mushu II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }	
+			ship = { name = "Ralph II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Vanellope II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Judy Hopps II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Nick Wilde II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Baymax II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Hiro II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Bolt II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Mickey II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Minnie II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Donald II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Daisy II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Dingo II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Pluto II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Picsou II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+		}					
+		task_force = {					
+			name = "Atlantic Reserve Submarines"		# Decommissioned ships docked in Philadelphia	
+			location = 1562 # Philadelphia
+			ship = { name = "Woody II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Buzz l'Eclair II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Jessie II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Flash McQueen II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Nemo II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Dory II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Marin II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Sulli II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Bob Razowski II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Wall-E II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Eve II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Mr Indestructible II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Elastigirl II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Flash II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Violette II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Frozone II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Remy II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Carl Fredricksen II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Russell II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Joy II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Miguel II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Coco II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Luca II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Mei II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Ian Lightfoot II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Joe Gardner II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Fee Clochette II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Le Genie II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Timon II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Pumbaa II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Baloo II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+		}					
+	}
+	
+	### CARIBBEAN AND FOREIGN DEPLOYMENTS ###
+	fleet = {
+		name = "Flotte Enchantee 6"			
+		naval_base = 1562 # Canal Zone
+		task_force = {					
+			name = "Naval Detachment Atlantic"			# Historically based in France	
+			location = 1562 # Boston
+			ship = { name = "Olaf II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Sven II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Pascal II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+		}		
+		task_force = {							
+			name = "Special Service Squadron"
+			location = 1562 # Canal Zone
+			ship = { name = "Abu II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Rajah II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+		}
+		task_force = {					
+			name = "3rd Submarine Squadron"	
+			location = 1562 # Canal Zone
+			# 11th Submarine Division			
+			ship = { name = "Sebastien II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Polochon II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Lumiere II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Big Ben II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Zazu II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Rafiki II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+		}					
+	}
+	
+	##### ASIATIC FLEET #####
+	fleet = {
+		name = "Flotte Enchantee 7"			
+		naval_base = 1562 # Manilla
+		task_force = {					
+			name = "Asiatic Fleet"				
+			location = 1562 # Manilla
+			ship = { name = "Jiminy Cricket II" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA } } }				
+			ship = { name = "Panpan II" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = USA } } }
+			### Destroyer Squadron 5 ###				
+			ship = { name = "Tic II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			# 13th Destroyer Division				
+			ship = { name = "Tac II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Blanche-Neige III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Cendrillon III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Aurore III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			# 14th Destroyer Division				
+			ship = { name = "Ariel III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Belle III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Jasmine III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Pocahontas III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			# 15th Destroyer Division				
+			ship = { name = "Mulan III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Tiana III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Raiponce III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Merida III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+		}					
+		task_force = {					
+			name = "5th Submarine Squadron"				
+			location = 1562 # Manilla
+			# 10th Submarine Division				
+			ship = { name = "Elsa III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Anna III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Vaiana III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Raya III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Asha III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Mirabel III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+		}					
+	}
+}

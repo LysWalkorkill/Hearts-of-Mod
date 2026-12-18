@@ -1,0 +1,38 @@
+# Battle Royal Claude - copie de ARG_1936_naval_legacy.txt
+units= {
+
+	##### Naval OOB #####
+	fleet = {
+		name = "Flotte du Cartel 1"			
+		naval_base = 12746 # Buenos Aires
+		task_force = {
+			name = "Armada Argentina"
+			location = 12746 # Buenos Aires
+			ship = { name = "Cosa Nostra" pride_of_the_fleet = yes definition = battleship equipment = { battleship_1 = { amount = 1 owner = ARG } } }
+			ship = { name = "Yakuza" definition = battleship equipment = { battleship_1 = { amount = 1 owner = ARG } } }
+			ship = { name = "Triades" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ARG version_name = "Veinticinco de Mayo Class" } } }
+			ship = { name = "Bratva" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ARG version_name = "Veinticinco de Mayo Class" } } }
+			ship = { name = "MS-13" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ARG } } }
+			ship = { name = "Bloods" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ARG } } }
+			ship = { name = "Crips" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ARG } } }
+			# Flotilla de Destructores nro. 1
+			ship = { name = "Camorra" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ARG } } }
+			ship = { name = "Ndrangheta" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ARG } } }
+			ship = { name = "Cartel de Sinaloa" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ARG } } }
+			ship = { name = "Los Zetas" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ARG } } }
+			# Flotilla de Destructores nro. 2
+			ship = { name = "Hells Angels" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ARG version_name = "Cervantes Class" } } }
+			ship = { name = "Bandidos" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ARG version_name = "Cervantes Class" } } }
+			ship = { name = "Mongols" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ARG version_name = "Cervantes Class" } } }
+			ship = { name = "Latin Kings" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ARG version_name = "Cervantes Class" } } }
+			ship = { name = "Sacra Corona Unita" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ARG version_name = "Cervantes Class" } } }
+		}				
+		task_force = {				
+			name = "Flotilla de Submarinos"			
+			location = 12746 # Buenos Aires
+			ship = { name = "Barrio 18" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ARG } } }
+			ship = { name = "Primeiro Comando" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ARG } } }
+			ship = { name = "Comando Vermelho" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ARG } } }
+		}				
+	}
+}

@@ -1,0 +1,124 @@
+# Battle Royal Claude - armee de depart
+	division_template = {
+		name = "Chapitre de l Acier"
+		regiments = {
+			infantry = { x = 0 y = 0 }
+			infantry = { x = 0 y = 1 }
+			infantry = { x = 0 y = 2 }
+			infantry = { x = 0 y = 3 }
+			infantry = { x = 0 y = 4 }
+			infantry = { x = 1 y = 0 }
+			infantry = { x = 1 y = 1 }
+			infantry = { x = 1 y = 2 }
+			infantry = { x = 1 y = 3 }
+			infantry = { x = 1 y = 4 }
+		}
+	}
+
+units = {
+	division = {
+		name = "1e Chapitre de l Acier"
+		location = 715
+		division_template = "Chapitre de l Acier"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2e Chapitre de l Acier"
+		location = 718
+		division_template = "Chapitre de l Acier"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3e Chapitre de l Acier"
+		location = 733
+		division_template = "Chapitre de l Acier"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4e Chapitre de l Acier"
+		location = 905
+		division_template = "Chapitre de l Acier"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "5e Chapitre de l Acier"
+		location = 908
+		division_template = "Chapitre de l Acier"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "6e Chapitre de l Acier"
+		location = 1282
+		division_template = "Chapitre de l Acier"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "7e Chapitre de l Acier"
+		location = 1338
+		division_template = "Chapitre de l Acier"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "8e Chapitre de l Acier"
+		location = 1619
+		division_template = "Chapitre de l Acier"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9e Chapitre de l Acier"
+		location = 3710
+		division_template = "Chapitre de l Acier"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "10e Chapitre de l Acier"
+		location = 3712
+		division_template = "Chapitre de l Acier"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "11e Chapitre de l Acier"
+		location = 3715
+		division_template = "Chapitre de l Acier"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "12e Chapitre de l Acier"
+		location = 3732
+		division_template = "Chapitre de l Acier"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "13e Chapitre de l Acier"
+		location = 3906
+		division_template = "Chapitre de l Acier"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "14e Chapitre de l Acier"
+		location = 4287
+		division_template = "Chapitre de l Acier"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "15e Chapitre de l Acier"
+		location = 4445
+		division_template = "Chapitre de l Acier"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+}

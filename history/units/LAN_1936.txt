@@ -1,0 +1,124 @@
+# Battle Royal Claude - armee de depart
+	division_template = {
+		name = "Manteaux Rouges"
+		regiments = {
+			infantry = { x = 0 y = 0 }
+			infantry = { x = 0 y = 1 }
+			infantry = { x = 0 y = 2 }
+			infantry = { x = 0 y = 3 }
+			infantry = { x = 0 y = 4 }
+			infantry = { x = 1 y = 0 }
+			infantry = { x = 1 y = 1 }
+			infantry = { x = 1 y = 2 }
+			infantry = { x = 1 y = 3 }
+			infantry = { x = 1 y = 4 }
+		}
+	}
+
+units = {
+	division = {
+		name = "1e Manteaux Rouges"
+		location = 841
+		division_template = "Manteaux Rouges"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2e Manteaux Rouges"
+		location = 1106
+		division_template = "Manteaux Rouges"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3e Manteaux Rouges"
+		location = 1205
+		division_template = "Manteaux Rouges"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4e Manteaux Rouges"
+		location = 3914
+		division_template = "Manteaux Rouges"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "5e Manteaux Rouges"
+		location = 3980
+		division_template = "Manteaux Rouges"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "6e Manteaux Rouges"
+		location = 9805
+		division_template = "Manteaux Rouges"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "7e Manteaux Rouges"
+		location = 9837
+		division_template = "Manteaux Rouges"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "8e Manteaux Rouges"
+		location = 9916
+		division_template = "Manteaux Rouges"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9e Manteaux Rouges"
+		location = 10203
+		division_template = "Manteaux Rouges"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "10e Manteaux Rouges"
+		location = 11786
+		division_template = "Manteaux Rouges"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "11e Manteaux Rouges"
+		location = 11895
+		division_template = "Manteaux Rouges"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "12e Manteaux Rouges"
+		location = 12001
+		division_template = "Manteaux Rouges"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "13e Manteaux Rouges"
+		location = 841
+		division_template = "Manteaux Rouges"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "14e Manteaux Rouges"
+		location = 1106
+		division_template = "Manteaux Rouges"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "15e Manteaux Rouges"
+		location = 1205
+		division_template = "Manteaux Rouges"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+}

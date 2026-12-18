@@ -1,0 +1,91 @@
+﻿# SuperMario - Battle Royal Claude (tier C)
+
+capital = 529
+# oob charge par le script de demarrage Battle Royale (gamerule)
+
+set_technology = {
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_recon = 1
+	tech_mountaineers = 1
+	gw_artillery = 1
+	early_fighter = 1
+}
+
+set_research_slots = 3
+set_stability = 0.6
+set_war_support = 0.6
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1932.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	democratic = 10
+	communism = 10
+	fascism = 10
+	neutrality = 70
+}
+
+add_ideas = MAR_createur_de_monde
+
+recruit_character = MAR_super_mario
+
+### HOF : généraux, amiraux et espions (distribution aléatoire) ###
+recruit_character = BRC_HOF_MAR_YUG_aragon_ripenest
+recruit_character = BRC_HOF_MAR_SAF_nelson_mandela
+recruit_character = BRC_HOF_MAR_MEX_zhanna_bark
+recruit_character = BRC_HOF_MAR_KAZ_gennady_golovkin
+recruit_character = BRC_HOF_MAR_RAJ_shah_rukh_khan
+recruit_character = BRC_HOF_MAR_ENG_cutler_becket
+recruit_character = BRC_HOF_MAR_JAP_jungkook_bts
+
+if = {
+	limit = { has_dlc = "La Resistance" }
+	create_operative_leader = {
+		name = "Adrien Laurent"
+		GFX = GFX_portrait_rom_adrien_laurent_large
+		traits = { operative_tough }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { MAR }
+	}
+	create_operative_leader = {
+		name = "Cara Delevingne"
+		GFX = GFX_portrait_fin_cara_delevingne_large
+		traits = { operative_natural_orator }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		female = yes
+		nationalities = { MAR }
+	}
+	create_operative_leader = {
+		name = "Tiago Silva"
+		GFX = GFX_portrait_bra_tiago_silva_large
+		traits = { operative_well_groomed }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { MAR }
+	}
+	create_operative_leader = {
+		name = "Vladimir Poutine"
+		GFX = GFX_portrait_sov_vladimir_poutine_large
+		traits = { operative_well_groomed }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { MAR }
+	}
+	create_operative_leader = {
+		name = "Kelly-Anne"
+		GFX = GFX_portrait_can_kelly_anne_large
+		traits = { operative_demolition_expert }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		female = yes
+		nationalities = { MAR }
+	}
+}

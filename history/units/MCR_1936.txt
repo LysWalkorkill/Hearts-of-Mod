@@ -1,0 +1,159 @@
+# Battle Royal Claude - armee de depart
+	division_template = {
+		name = "Mineurs"
+		regiments = {
+			infantry = { x = 0 y = 0 }
+			infantry = { x = 0 y = 1 }
+			infantry = { x = 0 y = 2 }
+			infantry = { x = 0 y = 3 }
+			infantry = { x = 0 y = 4 }
+			infantry = { x = 1 y = 0 }
+			infantry = { x = 1 y = 1 }
+			infantry = { x = 1 y = 2 }
+			infantry = { x = 1 y = 3 }
+			infantry = { x = 1 y = 4 }
+		}
+	}
+
+units = {
+	division = {
+		name = "1e Mineurs"
+		location = 3194
+		division_template = "Mineurs"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2e Mineurs"
+		location = 3296
+		division_template = "Mineurs"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3e Mineurs"
+		location = 3319
+		division_template = "Mineurs"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4e Mineurs"
+		location = 6322
+		division_template = "Mineurs"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "5e Mineurs"
+		location = 9262
+		division_template = "Mineurs"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "6e Mineurs"
+		location = 11246
+		division_template = "Mineurs"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "7e Mineurs"
+		location = 3194
+		division_template = "Mineurs"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "8e Mineurs"
+		location = 3296
+		division_template = "Mineurs"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9e Mineurs"
+		location = 3319
+		division_template = "Mineurs"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "10e Mineurs"
+		location = 6322
+		division_template = "Mineurs"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "11e Mineurs"
+		location = 9262
+		division_template = "Mineurs"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "12e Mineurs"
+		location = 11246
+		division_template = "Mineurs"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "13e Mineurs"
+		location = 3194
+		division_template = "Mineurs"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "14e Mineurs"
+		location = 3296
+		division_template = "Mineurs"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "15e Mineurs"
+		location = 3319
+		division_template = "Mineurs"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "16e Mineurs"
+		location = 6322
+		division_template = "Mineurs"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "17e Mineurs"
+		location = 9262
+		division_template = "Mineurs"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "18e Mineurs"
+		location = 11246
+		division_template = "Mineurs"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "19e Mineurs"
+		location = 3194
+		division_template = "Mineurs"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "20e Mineurs"
+		location = 3296
+		division_template = "Mineurs"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+}

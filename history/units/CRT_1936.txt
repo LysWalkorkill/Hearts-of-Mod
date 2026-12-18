@@ -1,0 +1,124 @@
+# Battle Royal Claude - armee de depart
+	division_template = {
+		name = "Narcos"
+		regiments = {
+			infantry = { x = 0 y = 0 }
+			infantry = { x = 0 y = 1 }
+			infantry = { x = 0 y = 2 }
+			infantry = { x = 0 y = 3 }
+			infantry = { x = 0 y = 4 }
+			infantry = { x = 1 y = 0 }
+			infantry = { x = 1 y = 1 }
+			infantry = { x = 1 y = 2 }
+			infantry = { x = 1 y = 3 }
+			infantry = { x = 1 y = 4 }
+		}
+	}
+
+units = {
+	division = {
+		name = "1e Narcos"
+		location = 2051
+		division_template = "Narcos"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2e Narcos"
+		location = 5052
+		division_template = "Narcos"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3e Narcos"
+		location = 10172
+		division_template = "Narcos"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4e Narcos"
+		location = 12746
+		division_template = "Narcos"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "5e Narcos"
+		location = 12873
+		division_template = "Narcos"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "6e Narcos"
+		location = 13089
+		division_template = "Narcos"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "7e Narcos"
+		location = 2051
+		division_template = "Narcos"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "8e Narcos"
+		location = 5052
+		division_template = "Narcos"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9e Narcos"
+		location = 10172
+		division_template = "Narcos"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "10e Narcos"
+		location = 12746
+		division_template = "Narcos"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "11e Narcos"
+		location = 12873
+		division_template = "Narcos"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "12e Narcos"
+		location = 13089
+		division_template = "Narcos"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "13e Narcos"
+		location = 2051
+		division_template = "Narcos"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "14e Narcos"
+		location = 5052
+		division_template = "Narcos"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "15e Narcos"
+		location = 10172
+		division_template = "Narcos"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+}

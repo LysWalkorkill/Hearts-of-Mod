@@ -1,0 +1,134 @@
+# Battle Royal Claude - armee de depart
+	division_template = {
+		name = "Armure assistee"
+		regiments = {
+			infantry = { x = 0 y = 0 }
+			infantry = { x = 0 y = 1 }
+			infantry = { x = 0 y = 2 }
+			infantry = { x = 0 y = 3 }
+			infantry = { x = 0 y = 4 }
+			infantry = { x = 1 y = 0 }
+			infantry = { x = 1 y = 1 }
+			infantry = { x = 1 y = 2 }
+			infantry = { x = 1 y = 3 }
+			infantry = { x = 1 y = 4 }
+			infantry = { x = 2 y = 0 }
+			infantry = { x = 2 y = 1 }
+			infantry = { x = 2 y = 2 }
+			infantry = { x = 2 y = 3 }
+			infantry = { x = 2 y = 4 }
+			infantry = { x = 3 y = 0 }
+			infantry = { x = 3 y = 1 }
+			infantry = { x = 3 y = 2 }
+			infantry = { x = 3 y = 3 }
+			infantry = { x = 3 y = 4 }
+		}
+	}
+
+units = {
+	division = {
+		name = "1e Armure assistee"
+		location = 1862
+		division_template = "Armure assistee"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2e Armure assistee"
+		location = 4521
+		division_template = "Armure assistee"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3e Armure assistee"
+		location = 4607
+		division_template = "Armure assistee"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4e Armure assistee"
+		location = 4736
+		division_template = "Armure assistee"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "5e Armure assistee"
+		location = 4799
+		division_template = "Armure assistee"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "6e Armure assistee"
+		location = 4816
+		division_template = "Armure assistee"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "7e Armure assistee"
+		location = 7756
+		division_template = "Armure assistee"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "8e Armure assistee"
+		location = 7827
+		division_template = "Armure assistee"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9e Armure assistee"
+		location = 7879
+		division_template = "Armure assistee"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "10e Armure assistee"
+		location = 10422
+		division_template = "Armure assistee"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "11e Armure assistee"
+		location = 10591
+		division_template = "Armure assistee"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "12e Armure assistee"
+		location = 12134
+		division_template = "Armure assistee"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "13e Armure assistee"
+		location = 12399
+		division_template = "Armure assistee"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "14e Armure assistee"
+		location = 12425
+		division_template = "Armure assistee"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "15e Armure assistee"
+		location = 1862
+		division_template = "Armure assistee"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+}

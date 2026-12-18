@@ -1,0 +1,318 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_brc_ville_01"
+		texturefile = "gfx/event_pictures/brc_ville_01.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_02"
+		texturefile = "gfx/event_pictures/brc_ville_02.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_03"
+		texturefile = "gfx/event_pictures/brc_ville_03.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_04"
+		texturefile = "gfx/event_pictures/brc_ville_04.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_05"
+		texturefile = "gfx/event_pictures/brc_ville_05.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_06"
+		texturefile = "gfx/event_pictures/brc_ville_06.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_07"
+		texturefile = "gfx/event_pictures/brc_ville_07.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_08"
+		texturefile = "gfx/event_pictures/brc_ville_08.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_09"
+		texturefile = "gfx/event_pictures/brc_ville_09.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_10"
+		texturefile = "gfx/event_pictures/brc_ville_10.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_11"
+		texturefile = "gfx/event_pictures/brc_ville_11.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_12"
+		texturefile = "gfx/event_pictures/brc_ville_12.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_13"
+		texturefile = "gfx/event_pictures/brc_ville_13.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_14"
+		texturefile = "gfx/event_pictures/brc_ville_14.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_15"
+		texturefile = "gfx/event_pictures/brc_ville_15.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_16"
+		texturefile = "gfx/event_pictures/brc_ville_16.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_17"
+		texturefile = "gfx/event_pictures/brc_ville_17.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_18"
+		texturefile = "gfx/event_pictures/brc_ville_18.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_19"
+		texturefile = "gfx/event_pictures/brc_ville_19.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_20"
+		texturefile = "gfx/event_pictures/brc_ville_20.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_21"
+		texturefile = "gfx/event_pictures/brc_ville_21.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_22"
+		texturefile = "gfx/event_pictures/brc_ville_22.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_23"
+		texturefile = "gfx/event_pictures/brc_ville_23.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_24"
+		texturefile = "gfx/event_pictures/brc_ville_24.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_25"
+		texturefile = "gfx/event_pictures/brc_ville_25.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_26"
+		texturefile = "gfx/event_pictures/brc_ville_26.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_30"
+		texturefile = "gfx/event_pictures/brc_ville_30.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_31"
+		texturefile = "gfx/event_pictures/brc_ville_31.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_32"
+		texturefile = "gfx/event_pictures/brc_ville_32.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_33"
+		texturefile = "gfx/event_pictures/brc_ville_33.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_34"
+		texturefile = "gfx/event_pictures/brc_ville_34.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_35"
+		texturefile = "gfx/event_pictures/brc_ville_35.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_36"
+		texturefile = "gfx/event_pictures/brc_ville_36.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_37"
+		texturefile = "gfx/event_pictures/brc_ville_37.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_38"
+		texturefile = "gfx/event_pictures/brc_ville_38.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_39"
+		texturefile = "gfx/event_pictures/brc_ville_39.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_40"
+		texturefile = "gfx/event_pictures/brc_ville_40.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_41"
+		texturefile = "gfx/event_pictures/brc_ville_41.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_42"
+		texturefile = "gfx/event_pictures/brc_ville_42.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_43"
+		texturefile = "gfx/event_pictures/brc_ville_43.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_44"
+		texturefile = "gfx/event_pictures/brc_ville_44.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_45"
+		texturefile = "gfx/event_pictures/brc_ville_45.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_46"
+		texturefile = "gfx/event_pictures/brc_ville_46.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_47"
+		texturefile = "gfx/event_pictures/brc_ville_47.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_48"
+		texturefile = "gfx/event_pictures/brc_ville_48.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_49"
+		texturefile = "gfx/event_pictures/brc_ville_49.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_50"
+		texturefile = "gfx/event_pictures/brc_ville_50.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_51"
+		texturefile = "gfx/event_pictures/brc_ville_51.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_52"
+		texturefile = "gfx/event_pictures/brc_ville_52.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_53"
+		texturefile = "gfx/event_pictures/brc_ville_53.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_54"
+		texturefile = "gfx/event_pictures/brc_ville_54.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_55"
+		texturefile = "gfx/event_pictures/brc_ville_55.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_56"
+		texturefile = "gfx/event_pictures/brc_ville_56.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_57"
+		texturefile = "gfx/event_pictures/brc_ville_57.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_58"
+		texturefile = "gfx/event_pictures/brc_ville_58.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_59"
+		texturefile = "gfx/event_pictures/brc_ville_59.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_60"
+		texturefile = "gfx/event_pictures/brc_ville_60.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_61"
+		texturefile = "gfx/event_pictures/brc_ville_61.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_62"
+		texturefile = "gfx/event_pictures/brc_ville_62.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_63"
+		texturefile = "gfx/event_pictures/brc_ville_63.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_64"
+		texturefile = "gfx/event_pictures/brc_ville_64.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_65"
+		texturefile = "gfx/event_pictures/brc_ville_65.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_66"
+		texturefile = "gfx/event_pictures/brc_ville_66.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_67"
+		texturefile = "gfx/event_pictures/brc_ville_67.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_68"
+		texturefile = "gfx/event_pictures/brc_ville_68.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_69"
+		texturefile = "gfx/event_pictures/brc_ville_69.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_70"
+		texturefile = "gfx/event_pictures/brc_ville_70.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_71"
+		texturefile = "gfx/event_pictures/brc_ville_71.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_72"
+		texturefile = "gfx/event_pictures/brc_ville_72.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_73"
+		texturefile = "gfx/event_pictures/brc_ville_73.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_74"
+		texturefile = "gfx/event_pictures/brc_ville_74.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_75"
+		texturefile = "gfx/event_pictures/brc_ville_75.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_76"
+		texturefile = "gfx/event_pictures/brc_ville_76.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_77"
+		texturefile = "gfx/event_pictures/brc_ville_77.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_78"
+		texturefile = "gfx/event_pictures/brc_ville_78.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_101"
+		texturefile = "gfx/event_pictures/brc_ville_101.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_102"
+		texturefile = "gfx/event_pictures/brc_ville_102.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_103"
+		texturefile = "gfx/event_pictures/brc_ville_103.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_104"
+		texturefile = "gfx/event_pictures/brc_ville_104.dds"
+	}
+}

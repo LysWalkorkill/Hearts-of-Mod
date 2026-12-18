@@ -1,0 +1,90 @@
+﻿# Skibidi Roblox - Battle Royal Claude (tier C)
+
+capital = 797
+# oob charge par le script de demarrage Battle Royale (gamerule)
+
+set_technology = {
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_recon = 1
+	tech_mountaineers = 1
+	gw_artillery = 1
+	early_fighter = 1
+}
+
+set_research_slots = 3
+set_stability = 0.6
+set_war_support = 0.6
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1932.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	democratic = 10
+	communism = 10
+	fascism = 10
+	neutrality = 70
+}
+
+add_ideas = SKI_tasty_crousty
+
+recruit_character = SKI_brainrot_boy
+
+### HOF : généraux, amiraux et espions (distribution aléatoire) ###
+recruit_character = BRC_HOF_SKI_BRA_roi_pele
+recruit_character = BRC_HOF_SKI_ENG_sir_negan
+recruit_character = BRC_HOF_SKI_kaz_Alibi_Amanetev
+recruit_character = BRC_HOF_SKI_USA_brad_pitt
+recruit_character = BRC_HOF_SKI_KAZ_aruzhan_jazilbekova
+recruit_character = BRC_HOF_SKI_YUG_eragon_speleers
+recruit_character = BRC_HOF_SKI_AST_joel_parkinson
+
+if = {
+	limit = { has_dlc = "La Resistance" }
+	create_operative_leader = {
+		name = "Justin Bieber"
+		GFX = GFX_portrait_can_justin_bieber_large
+		traits = { operative_demolition_expert }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { SKI }
+	}
+	create_operative_leader = {
+		name = "OSS 117"
+		GFX = GFX_portrait_fra_oss_117_large
+		traits = { operative_infiltrator }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { SKI }
+	}
+	create_operative_leader = {
+		name = "Penélope Cruz"
+		GFX = GFX_portrait_spr_penelope_cruz_large
+		traits = { operative_infiltrator }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		female = yes
+		nationalities = { SKI }
+	}
+	create_operative_leader = {
+		name = "Daniel Craig"
+		GFX = GFX_portrait_eng_daniel_craig_large
+		traits = { operative_natural_orator }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { SKI }
+	}
+	create_operative_leader = {
+		name = "Robert Baratheon"
+		GFX = GFX_portrait_bul_robert_baratheon_large
+		traits = { operative_tough }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { SKI }
+	}
+}

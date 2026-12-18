@@ -1,0 +1,34 @@
+# Battle Royal Claude - copie de GRE_1936_naval_legacy.txt
+units= {
+
+	##### NAVAL UNITS #####
+	fleet = {
+		name = "Flotte Lannister 1"			
+		naval_base = 9805 # Athens
+		task_force = {				
+			name = "Vasilikós Stólos"				
+			location = 9805 # Athens
+			ship = { name = "Tywin Lannister" pride_of_the_fleet = yes definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = GRE } } }				
+			ship = { name = "Cersei Lannister" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = GRE } } }				
+			# Destroyer Flotilla
+			ship = { name = "Jaime Lannister" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = GRE } } }		
+			ship = { name = "Tyrion Lannister" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = GRE } } }		
+			ship = { name = "Kevan Lannister" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = GRE } } }		
+			ship = { name = "Lancel Lannister" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = GRE } } }		
+			ship = { name = "Joffrey Baratheon" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = GRE version_name =  "Hydra Class" } } }
+			ship = { name = "Myrcella Baratheon" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = GRE version_name =  "Hydra Class" } } }
+			ship = { name = "Tommen Baratheon" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = GRE version_name =  "Hydra Class" } } }
+			ship = { name = "Genna Lannister" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = GRE version_name =  "Hydra Class" } } }
+		}					
+		task_force = {					
+			name = "Stolískou Ypovrychíon"				
+			location = 9805 # Athens
+			ship = { name = "Gerion Lannister" definition = submarine equipment = { submarine_1 = { amount = 1 owner = GRE } } }		
+			ship = { name = "Tygett Lannister" definition = submarine equipment = { submarine_1 = { amount = 1 owner = GRE } } }		
+			ship = { name = "Willem Lannister" definition = submarine equipment = { submarine_1 = { amount = 1 owner = GRE } } }		
+			ship = { name = "Martyn Lannister" definition = submarine equipment = { submarine_1 = { amount = 1 owner = GRE } } }		 
+			ship = { name = "Daven Lannister" definition = submarine equipment = { submarine_1 = { amount = 1 owner = GRE } } }		
+			ship = { name = "Lann le Ruse" definition = submarine equipment = { submarine_1 = { amount = 1 owner = GRE } } }		
+		}					
+	}
+}

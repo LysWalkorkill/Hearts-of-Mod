@@ -1,0 +1,129 @@
+# Battle Royal Claude - armee de depart
+	division_template = {
+		name = "Mangemorts"
+		regiments = {
+			infantry = { x = 0 y = 0 }
+			infantry = { x = 0 y = 1 }
+			infantry = { x = 0 y = 2 }
+			infantry = { x = 0 y = 3 }
+			infantry = { x = 0 y = 4 }
+			infantry = { x = 1 y = 0 }
+			infantry = { x = 1 y = 1 }
+			infantry = { x = 1 y = 2 }
+			infantry = { x = 1 y = 3 }
+			infantry = { x = 1 y = 4 }
+			infantry = { x = 2 y = 0 }
+			infantry = { x = 2 y = 1 }
+			infantry = { x = 2 y = 2 }
+			infantry = { x = 2 y = 3 }
+			infantry = { x = 2 y = 4 }
+		}
+	}
+
+units = {
+	division = {
+		name = "1e Mangemorts"
+		location = 221
+		division_template = "Mangemorts"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2e Mangemorts"
+		location = 271
+		division_template = "Mangemorts"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3e Mangemorts"
+		location = 296
+		division_template = "Mangemorts"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4e Mangemorts"
+		location = 322
+		division_template = "Mangemorts"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "5e Mangemorts"
+		location = 3287
+		division_template = "Mangemorts"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "6e Mangemorts"
+		location = 11221
+		division_template = "Mangemorts"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "7e Mangemorts"
+		location = 11253
+		division_template = "Mangemorts"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "8e Mangemorts"
+		location = 221
+		division_template = "Mangemorts"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9e Mangemorts"
+		location = 271
+		division_template = "Mangemorts"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "10e Mangemorts"
+		location = 296
+		division_template = "Mangemorts"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "11e Mangemorts"
+		location = 322
+		division_template = "Mangemorts"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "12e Mangemorts"
+		location = 3287
+		division_template = "Mangemorts"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "13e Mangemorts"
+		location = 11221
+		division_template = "Mangemorts"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "14e Mangemorts"
+		location = 11253
+		division_template = "Mangemorts"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "15e Mangemorts"
+		location = 221
+		division_template = "Mangemorts"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+}

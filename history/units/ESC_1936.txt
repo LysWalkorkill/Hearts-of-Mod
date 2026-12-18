@@ -1,0 +1,124 @@
+# Battle Royal Claude - armee de depart
+	division_template = {
+		name = "Sicarios"
+		regiments = {
+			infantry = { x = 0 y = 0 }
+			infantry = { x = 0 y = 1 }
+			infantry = { x = 0 y = 2 }
+			infantry = { x = 0 y = 3 }
+			infantry = { x = 0 y = 4 }
+			infantry = { x = 1 y = 0 }
+			infantry = { x = 1 y = 1 }
+			infantry = { x = 1 y = 2 }
+			infantry = { x = 1 y = 3 }
+			infantry = { x = 1 y = 4 }
+		}
+	}
+
+units = {
+	division = {
+		name = "1e Sicarios"
+		location = 1937
+		division_template = "Sicarios"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2e Sicarios"
+		location = 2023
+		division_template = "Sicarios"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3e Sicarios"
+		location = 2085
+		division_template = "Sicarios"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4e Sicarios"
+		location = 4969
+		division_template = "Sicarios"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "5e Sicarios"
+		location = 8056
+		division_template = "Sicarios"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "6e Sicarios"
+		location = 10494
+		division_template = "Sicarios"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "7e Sicarios"
+		location = 10864
+		division_template = "Sicarios"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "8e Sicarios"
+		location = 12703
+		division_template = "Sicarios"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9e Sicarios"
+		location = 12790
+		division_template = "Sicarios"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "10e Sicarios"
+		location = 12845
+		division_template = "Sicarios"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "11e Sicarios"
+		location = 12872
+		division_template = "Sicarios"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "12e Sicarios"
+		location = 1937
+		division_template = "Sicarios"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "13e Sicarios"
+		location = 2023
+		division_template = "Sicarios"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "14e Sicarios"
+		location = 2085
+		division_template = "Sicarios"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "15e Sicarios"
+		location = 4969
+		division_template = "Sicarios"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+}

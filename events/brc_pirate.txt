@@ -1,0 +1,206 @@
+add_namespace = brc_pirate
+# Jeton de Pirate Legendaire (genere par scripts/pirate_gen.py)
+
+# 1) Annonce de Gol D. Roger
+news_event = {
+	id = brc_pirate.1
+	title = brc_pirate.1.t
+	desc = brc_pirate.1.d
+	picture = GFX_brc_pirate_annonce
+	major = yes
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = brc_pirate.1.a
+	}
+}
+
+# 2) Gol D. Roger donne le jeton
+news_event = {
+	id = brc_pirate.2
+	title = brc_pirate.2.t
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = AFG } } text = brc_pirate.2.d.AFG }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = AGE } } text = brc_pirate.2.d.AGE }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = ALB } } text = brc_pirate.2.d.ALB }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = ALG } } text = brc_pirate.2.d.ALG }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = ARG } } text = brc_pirate.2.d.ARG }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = ARM } } text = brc_pirate.2.d.ARM }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = AST } } text = brc_pirate.2.d.AST }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = AUS } } text = brc_pirate.2.d.AUS }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = AZR } } text = brc_pirate.2.d.AZR }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = AZT } } text = brc_pirate.2.d.AZT }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = BAN } } text = brc_pirate.2.d.BAN }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = BEL } } text = brc_pirate.2.d.BEL }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = BHU } } text = brc_pirate.2.d.BHU }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = BLR } } text = brc_pirate.2.d.BLR }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = BOL } } text = brc_pirate.2.d.BOL }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = BOS } } text = brc_pirate.2.d.BOS }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = BRA } } text = brc_pirate.2.d.BRA }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = BRI } } text = brc_pirate.2.d.BRI }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = BRM } } text = brc_pirate.2.d.BRM }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = BTS } } text = brc_pirate.2.d.BTS }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = BUL } } text = brc_pirate.2.d.BUL }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = CAN } } text = brc_pirate.2.d.CAN }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = CAR } } text = brc_pirate.2.d.CAR }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = CDA } } text = brc_pirate.2.d.CDA }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = CHA } } text = brc_pirate.2.d.CHA }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = CHI } } text = brc_pirate.2.d.CHI }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = CHL } } text = brc_pirate.2.d.CHL }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = CIA } } text = brc_pirate.2.d.CIA }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = CLR } } text = brc_pirate.2.d.CLR }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = CMR } } text = brc_pirate.2.d.CMR }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = COL } } text = brc_pirate.2.d.COL }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = COR } } text = brc_pirate.2.d.COR }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = COS } } text = brc_pirate.2.d.COS }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = CRO } } text = brc_pirate.2.d.CRO }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = CRT } } text = brc_pirate.2.d.CRT }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = CUB } } text = brc_pirate.2.d.CUB }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = CZE } } text = brc_pirate.2.d.CZE }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = DEN } } text = brc_pirate.2.d.DEN }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = DIS } } text = brc_pirate.2.d.DIS }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = DOM } } text = brc_pirate.2.d.DOM }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = DRG } } text = brc_pirate.2.d.DRG }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = ECU } } text = brc_pirate.2.d.ECU }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = EDN } } text = brc_pirate.2.d.EDN }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = EGY } } text = brc_pirate.2.d.EGY }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = ELS } } text = brc_pirate.2.d.ELS }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = EMP } } text = brc_pirate.2.d.EMP }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = ENC } } text = brc_pirate.2.d.ENC }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = ENG } } text = brc_pirate.2.d.ENG }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = ESC } } text = brc_pirate.2.d.ESC }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = EST } } text = brc_pirate.2.d.EST }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = ETH } } text = brc_pirate.2.d.ETH }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = FBI } } text = brc_pirate.2.d.FBI }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = FIN } } text = brc_pirate.2.d.FIN }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = FRA } } text = brc_pirate.2.d.FRA }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = FTN } } text = brc_pirate.2.d.FTN }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = GAB } } text = brc_pirate.2.d.GAB }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = GEO } } text = brc_pirate.2.d.GEO }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = GER } } text = brc_pirate.2.d.GER }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = GHA } } text = brc_pirate.2.d.GHA }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = GRE } } text = brc_pirate.2.d.GRE }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = GUA } } text = brc_pirate.2.d.GUA }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = GXC } } text = brc_pirate.2.d.GXC }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = HAI } } text = brc_pirate.2.d.HAI }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = HLD } } text = brc_pirate.2.d.HLD }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = HOL } } text = brc_pirate.2.d.HOL }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = HON } } text = brc_pirate.2.d.HON }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = HUN } } text = brc_pirate.2.d.HUN }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = HUR } } text = brc_pirate.2.d.HUR }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = ICE } } text = brc_pirate.2.d.ICE }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = IRE } } text = brc_pirate.2.d.IRE }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = IRO } } text = brc_pirate.2.d.IRO }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = IRQ } } text = brc_pirate.2.d.IRQ }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = ISR } } text = brc_pirate.2.d.ISR }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = ITA } } text = brc_pirate.2.d.ITA }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = JAF } } text = brc_pirate.2.d.JAF }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = JAP } } text = brc_pirate.2.d.JAP }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = JOR } } text = brc_pirate.2.d.JOR }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = JRS } } text = brc_pirate.2.d.JRS }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = KAZ } } text = brc_pirate.2.d.KAZ }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = KOR } } text = brc_pirate.2.d.KOR }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = LAN } } text = brc_pirate.2.d.LAN }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = LAT } } text = brc_pirate.2.d.LAT }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = LBA } } text = brc_pirate.2.d.LBA }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = LEB } } text = brc_pirate.2.d.LEB }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = LIB } } text = brc_pirate.2.d.LIB }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = LIT } } text = brc_pirate.2.d.LIT }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = LUX } } text = brc_pirate.2.d.LUX }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = MAN } } text = brc_pirate.2.d.MAN }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = MAR } } text = brc_pirate.2.d.MAR }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = MBL } } text = brc_pirate.2.d.MBL }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = MCR } } text = brc_pirate.2.d.MCR }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = MEN } } text = brc_pirate.2.d.MEN }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = MEX } } text = brc_pirate.2.d.MEX }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = MGM } } text = brc_pirate.2.d.MGM }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = MON } } text = brc_pirate.2.d.MON }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = MOR } } text = brc_pirate.2.d.MOR }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = MTM } } text = brc_pirate.2.d.MTM }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = MUL } } text = brc_pirate.2.d.MUL }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = MXK } } text = brc_pirate.2.d.MXK }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = NEP } } text = brc_pirate.2.d.NEP }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = NGA } } text = brc_pirate.2.d.NGA }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = NGR } } text = brc_pirate.2.d.NGR }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = NIC } } text = brc_pirate.2.d.NIC }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = NOR } } text = brc_pirate.2.d.NOR }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = NZL } } text = brc_pirate.2.d.NZL }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = OMA } } text = brc_pirate.2.d.OMA }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = PAK } } text = brc_pirate.2.d.PAK }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = PAL } } text = brc_pirate.2.d.PAL }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = PAN } } text = brc_pirate.2.d.PAN }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = PAP } } text = brc_pirate.2.d.PAP }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = PAR } } text = brc_pirate.2.d.PAR }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = PER } } text = brc_pirate.2.d.PER }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = PHI } } text = brc_pirate.2.d.PHI }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = PIR } } text = brc_pirate.2.d.PIR }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = POL } } text = brc_pirate.2.d.POL }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = POR } } text = brc_pirate.2.d.POR }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = PRC } } text = brc_pirate.2.d.PRC }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = PRE } } text = brc_pirate.2.d.PRE }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = PRU } } text = brc_pirate.2.d.PRU }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = QUE } } text = brc_pirate.2.d.QUE }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = RAJ } } text = brc_pirate.2.d.RAJ }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = REV } } text = brc_pirate.2.d.REV }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = ROM } } text = brc_pirate.2.d.ROM }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = SAF } } text = brc_pirate.2.d.SAF }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = SAU } } text = brc_pirate.2.d.SAU }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = SCO } } text = brc_pirate.2.d.SCO }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = SEN } } text = brc_pirate.2.d.SEN }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = SER } } text = brc_pirate.2.d.SER }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = SHX } } text = brc_pirate.2.d.SHX }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = SIA } } text = brc_pirate.2.d.SIA }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = SIC } } text = brc_pirate.2.d.SIC }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = SIM } } text = brc_pirate.2.d.SIM }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = SKI } } text = brc_pirate.2.d.SKI }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = SLO } } text = brc_pirate.2.d.SLO }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = SLV } } text = brc_pirate.2.d.SLV }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = SOV } } text = brc_pirate.2.d.SOV }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = SPR } } text = brc_pirate.2.d.SPR }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = SRG } } text = brc_pirate.2.d.SRG }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = STK } } text = brc_pirate.2.d.STK }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = SWE } } text = brc_pirate.2.d.SWE }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = SWF } } text = brc_pirate.2.d.SWF }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = SWI } } text = brc_pirate.2.d.SWI }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = SYR } } text = brc_pirate.2.d.SYR }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = TAN } } text = brc_pirate.2.d.TAN }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = TIB } } text = brc_pirate.2.d.TIB }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = TNY } } text = brc_pirate.2.d.TNY }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = TUN } } text = brc_pirate.2.d.TUN }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = TUR } } text = brc_pirate.2.d.TUR }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = UKR } } text = brc_pirate.2.d.UKR }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = UNC } } text = brc_pirate.2.d.UNC }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = URG } } text = brc_pirate.2.d.URG }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = USA } } text = brc_pirate.2.d.USA }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = UZB } } text = brc_pirate.2.d.UZB }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = VCE } } text = brc_pirate.2.d.VCE }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = VEN } } text = brc_pirate.2.d.VEN }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = VLT } } text = brc_pirate.2.d.VLT }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = XSM } } text = brc_pirate.2.d.XSM }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = YEM } } text = brc_pirate.2.d.YEM }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = YUG } } text = brc_pirate.2.d.YUG }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { tag = YUN } } text = brc_pirate.2.d.YUN }
+	desc = { trigger = { event_target:brc_pirate_detenteur = { NOT = { OR = { tag = AFG tag = AGE tag = ALB tag = ALG tag = ARG tag = ARM tag = AST tag = AUS tag = AZR tag = AZT tag = BAN tag = BEL tag = BHU tag = BLR tag = BOL tag = BOS tag = BRA tag = BRI tag = BRM tag = BTS tag = BUL tag = CAN tag = CAR tag = CDA tag = CHA tag = CHI tag = CHL tag = CIA tag = CLR tag = CMR tag = COL tag = COR tag = COS tag = CRO tag = CRT tag = CUB tag = CZE tag = DEN tag = DIS tag = DOM tag = DRG tag = ECU tag = EDN tag = EGY tag = ELS tag = EMP tag = ENC tag = ENG tag = ESC tag = EST tag = ETH tag = FBI tag = FIN tag = FRA tag = FTN tag = GAB tag = GEO tag = GER tag = GHA tag = GRE tag = GUA tag = GXC tag = HAI tag = HLD tag = HOL tag = HON tag = HUN tag = HUR tag = ICE tag = IRE tag = IRO tag = IRQ tag = ISR tag = ITA tag = JAF tag = JAP tag = JOR tag = JRS tag = KAZ tag = KOR tag = LAN tag = LAT tag = LBA tag = LEB tag = LIB tag = LIT tag = LUX tag = MAN tag = MAR tag = MBL tag = MCR tag = MEN tag = MEX tag = MGM tag = MON tag = MOR tag = MTM tag = MUL tag = MXK tag = NEP tag = NGA tag = NGR tag = NIC tag = NOR tag = NZL tag = OMA tag = PAK tag = PAL tag = PAN tag = PAP tag = PAR tag = PER tag = PHI tag = PIR tag = POL tag = POR tag = PRC tag = PRE tag = PRU tag = QUE tag = RAJ tag = REV tag = ROM tag = SAF tag = SAU tag = SCO tag = SEN tag = SER tag = SHX tag = SIA tag = SIC tag = SIM tag = SKI tag = SLO tag = SLV tag = SOV tag = SPR tag = SRG tag = STK tag = SWE tag = SWF tag = SWI tag = SYR tag = TAN tag = TIB tag = TNY tag = TUN tag = TUR tag = UKR tag = UNC tag = URG tag = USA tag = UZB tag = VCE tag = VEN tag = VLT tag = XSM tag = YEM tag = YUG tag = YUN } } } } text = brc_pirate.2.d.generique }
+	picture = GFX_brc_pirate_don
+	major = yes
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = brc_pirate.2.a
+	}
+}
+
+# 3) Le jeton est vole (capitale prise)
+news_event = {
+	id = brc_pirate.3
+	title = brc_pirate.3.t
+	desc = { trigger = { check_variable = { global.brc_pirate_vol < 1 } } text = brc_pirate.3.d1 }
+	desc = { trigger = { check_variable = { global.brc_pirate_vol > 0.99 } check_variable = { global.brc_pirate_vol < 2 } } text = brc_pirate.3.d2 }
+	desc = { trigger = { check_variable = { global.brc_pirate_vol > 1.99 } } text = brc_pirate.3.d3 }
+	picture = GFX_brc_pirate_don
+	major = yes
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = brc_pirate.3.a
+	}
+}

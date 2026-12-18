@@ -1,0 +1,245 @@
+# Battle Royal Claude - effets scriptes
+# Difficulte Normale : chaque province de la carte devient territoire national pour tout le monde
+brc_cores_partout = {
+	every_country = {
+		every_state = {
+			add_core_of = PREV
+		}
+	}
+}
+
+# ===== Guerres du Battle Royale =====
+# Ouverture : apres 15/75/100/150 jours, un pays en paix tire au sort declare la guerre a tous ses voisins (world news).
+# Ensuite, tous les 14 jours, un autre pays en paix declare la guerre a tous ses voisins (sans news).
+# Un pays qui a ete en guerre est "engage" pour toujours (drapeau brc_engage).
+# Contact : un pays engage declare la guerre (5 jours apres) a tout voisin qui est :
+#   - engage lui aussi et pas en guerre avec lui (ce qui annule aussi les paix blanches), ou
+#   - un nouveau voisin (frontiere apparue apres son engagement).
+# Sans aucun voisin : 2 nouveaux ennemis tous les 30 jours.
+# Guerre totale : quand tous les pays sont engages et qu'il en reste 20 ou moins, tous contre tous.
+
+# Le pays (scope) devient engage : il retient ses voisins actuels (pas de guerre contre eux, sauf s'ils sont engages)
+brc_engager = {
+	set_country_flag = brc_engage
+	save_event_target_as = brc_engage_pays
+	every_neighbor_country = {
+		event_target:brc_engage_pays = { add_to_array = { brc_voisins_connus = PREV } }
+	}
+	log = "BRC : [This.GetTag] est engage dans le Battle Royale"
+}
+
+# Le pays (scope) declare la guerre a tous ses voisins
+brc_ouvrir_effet = {
+	save_event_target_as = brc_ouvreur
+	if = {
+		limit = { NOT = { has_country_flag = brc_engage } }
+		brc_engager = yes
+	}
+	every_neighbor_country = {
+		limit = { NOT = { has_war_with = event_target:brc_ouvreur } }
+		event_target:brc_ouvreur = { declare_war_on = { target = PREV type = annex_everything } }
+		log = "BRC : [brc_ouvreur.GetTag] declare la guerre a [This.GetTag] (ouverture)"
+	}
+}
+
+# Verification quotidienne globale (ouvertures + guerre totale)
+brc_verif_paliers = {
+	if = {
+		# Premiere ouverture : world news
+		limit = {
+			NOT = { has_global_flag = brc_palier_A }
+			NOT = { has_global_flag = brc_attente_palier_A }
+		}
+		set_global_flag = brc_palier_A
+		set_global_flag = { flag = brc_attente_ouverture value = 1 days = 14 }
+		random_country = {
+			limit = {
+				exists = yes
+				has_war = no
+				any_neighbor_country = { exists = yes }
+			}
+			save_global_event_target_as = brc_ouvreur_A
+			log = "BRC : [This.GetTag] ouvre le Battle Royale"
+			brc_ouvrir_effet = yes
+			set_variable_to_random = { var = global.brc_histoire min = 0 max = 3 integer = yes }
+			news_event = { id = brc_jeu.41 }
+		}
+	}
+	else_if = {
+		# Ouvertures suivantes, tous les 14 jours
+		limit = {
+			has_global_flag = brc_palier_A
+			NOT = { has_global_flag = brc_attente_ouverture }
+		}
+		set_global_flag = { flag = brc_attente_ouverture value = 1 days = 14 }
+		random_country = {
+			limit = {
+				exists = yes
+				has_war = no
+				any_neighbor_country = { exists = yes }
+			}
+			log = "BRC : [This.GetTag] declare la guerre a tous ses voisins (ouverture tous les 14 jours)"
+			brc_ouvrir_effet = yes
+		}
+	}
+	# News du nooby : 5 jours apres le premier elimine
+	if = {
+		limit = {
+			has_global_flag = brc_premier_elimine
+			NOT = { has_global_flag = brc_attente_nooby }
+			NOT = { has_global_flag = brc_nooby_annonce }
+		}
+		set_global_flag = brc_nooby_annonce
+		random_country = {
+			limit = { exists = yes }
+			news_event = { id = brc_jeu.42 }
+		}
+	}
+	# Paix Italie-Ethiopie, 10 jours apres le lancement
+	if = {
+		limit = {
+			NOT = { has_global_flag = brc_attente_paix_ita_eth }
+			NOT = { has_global_flag = brc_paix_ita_eth_faite }
+		}
+		set_global_flag = brc_paix_ita_eth_faite
+		if = {
+			limit = {
+				country_exists = ITA
+				country_exists = ETH
+				ITA = { has_war_with = ETH }
+			}
+			ITA = { white_peace = { tag = ETH message = brc_paix_ita_eth } }
+			log = "BRC : paix blanche Italie-Ethiopie"
+		}
+	}
+	# Guerre totale : tous les pays sont engages et il en reste 20 ou moins
+	if = {
+		limit = {
+			has_global_flag = brc_palier_A
+			NOT = { has_global_flag = brc_guerre_totale }
+			NOT = { any_country = { exists = yes NOT = { has_country_flag = brc_engage } } }
+		}
+		set_temp_variable = { brc_nb_engages = 0 }
+		every_country = {
+			limit = { has_country_flag = brc_engage }
+			add_to_temp_variable = { brc_nb_engages = 1 }
+		}
+		if = {
+			limit = { check_variable = { brc_nb_engages < 21 } }
+			set_global_flag = brc_guerre_totale
+			log = "BRC : guerre totale, tous contre tous ([?brc_nb_engages] pays)"
+		}
+	}
+}
+
+# Verification quotidienne pour chaque pays (scope = le pays)
+brc_quotidien_pays = {
+	save_event_target_as = brc_ce_pays
+	# --- Pays apparu en cours de partie (libere par focus, evenement...) : annexe aussitot ---
+	if = {
+		limit = { NOT = { has_country_flag = brc_existait } }
+		set_country_flag = brc_existait
+		if = {
+			# Camp d'une guerre civile : laisse tranquille (la guerre civile se finit normalement)
+			limit = { has_civil_war = yes }
+		}
+		else_if = {
+			limit = { is_subject = yes }
+			log = "BRC : [This.GetTag] libere puis annexe par son suzerain"
+			overlord = { annex_country = { target = event_target:brc_ce_pays transfer_troops = yes } }
+		}
+		else_if = {
+			limit = { any_neighbor_country = { has_country_flag = brc_existait } }
+			random_neighbor_country = {
+				limit = { has_country_flag = brc_existait }
+				log = "BRC : [brc_ce_pays.GetTag] libere puis annexe par son voisin [This.GetTag]"
+				annex_country = { target = event_target:brc_ce_pays transfer_troops = yes }
+			}
+		}
+	}
+	# --- Engagement : un pays en guerre apres l'ouverture devient engage pour toujours ---
+	if = {
+		limit = {
+			exists = yes
+			has_global_flag = brc_palier_A
+			has_war = yes
+			NOT = { has_country_flag = brc_engage }
+		}
+		brc_engager = yes
+	}
+	# --- Contacts (pays engages, hors guerre totale) ---
+	if = {
+		limit = {
+			exists = yes
+			has_country_flag = brc_engage
+			NOT = { has_global_flag = brc_guerre_totale }
+		}
+		if = {
+			# Un voisin a attaquer vient d'apparaitre : guerre dans 5 jours
+			limit = {
+				NOT = { has_country_flag = brc_contact_prevu }
+				any_neighbor_country = {
+					NOT = { has_war_with = event_target:brc_ce_pays }
+					OR = {
+						has_country_flag = brc_engage
+						event_target:brc_ce_pays = { NOT = { is_in_array = { brc_voisins_connus = PREV } } }
+					}
+				}
+			}
+			set_country_flag = brc_contact_prevu
+			set_country_flag = { flag = brc_contact_attente value = 1 days = 5 }
+		}
+		else_if = {
+			# Les 5 jours sont passes : guerre a tous ces voisins
+			limit = {
+				has_country_flag = brc_contact_prevu
+				NOT = { has_country_flag = brc_contact_attente }
+			}
+			clr_country_flag = brc_contact_prevu
+			every_neighbor_country = {
+				limit = {
+					NOT = { has_war_with = event_target:brc_ce_pays }
+					OR = {
+						has_country_flag = brc_engage
+						event_target:brc_ce_pays = { NOT = { is_in_array = { brc_voisins_connus = PREV } } }
+					}
+				}
+				event_target:brc_ce_pays = {
+					declare_war_on = { target = PREV type = annex_everything }
+					add_to_array = { brc_voisins_connus = PREV }
+				}
+				log = "BRC : contact, [brc_ce_pays.GetTag] declare la guerre a [This.GetTag]"
+			}
+		}
+		# --- Aucun voisin : 2 nouveaux ennemis tous les 30 jours ---
+		if = {
+			limit = {
+				NOT = { any_neighbor_country = { exists = yes } }
+				NOT = { has_country_flag = brc_attente_isole }
+			}
+			set_country_flag = { flag = brc_attente_isole value = 1 days = 30 }
+			brc_isole_un_ennemi = yes
+			brc_isole_un_ennemi = yes
+		}
+	}
+}
+
+# Un pays sans voisin (scope) se trouve un ennemi : de preference un pays engage
+brc_isole_un_ennemi = {
+	save_event_target_as = brc_isole
+	if = {
+		limit = { any_other_country = { exists = yes has_country_flag = brc_engage NOT = { has_war_with = event_target:brc_isole } } }
+		random_other_country = {
+			limit = { exists = yes has_country_flag = brc_engage NOT = { has_war_with = event_target:brc_isole } }
+			event_target:brc_isole = { declare_war_on = { target = PREV type = annex_everything } }
+			log = "BRC : sans voisin, [brc_isole.GetTag] declare la guerre a [This.GetTag]"
+		}
+	}
+	else = {
+		random_other_country = {
+			limit = { exists = yes NOT = { has_war_with = event_target:brc_isole } }
+			event_target:brc_isole = { declare_war_on = { target = PREV type = annex_everything } }
+			log = "BRC : sans voisin, [brc_isole.GetTag] declare la guerre a [This.GetTag]"
+		}
+	}
+}

@@ -1,0 +1,124 @@
+# Battle Royal Claude - armee de depart
+	division_template = {
+		name = "Garde Presidentielle"
+		regiments = {
+			infantry = { x = 0 y = 0 }
+			infantry = { x = 0 y = 1 }
+			infantry = { x = 0 y = 2 }
+			infantry = { x = 0 y = 3 }
+			infantry = { x = 0 y = 4 }
+			infantry = { x = 1 y = 0 }
+			infantry = { x = 1 y = 1 }
+			infantry = { x = 1 y = 2 }
+			infantry = { x = 1 y = 3 }
+			infantry = { x = 1 y = 4 }
+		}
+	}
+
+units = {
+	division = {
+		name = "1e Garde Presidentielle"
+		location = 697
+		division_template = "Garde Presidentielle"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2e Garde Presidentielle"
+		location = 7872
+		division_template = "Garde Presidentielle"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3e Garde Presidentielle"
+		location = 10538
+		division_template = "Garde Presidentielle"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4e Garde Presidentielle"
+		location = 12677
+		division_template = "Garde Presidentielle"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "5e Garde Presidentielle"
+		location = 1552
+		division_template = "Garde Presidentielle"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "6e Garde Presidentielle"
+		location = 2126
+		division_template = "Garde Presidentielle"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "7e Garde Presidentielle"
+		location = 4735
+		division_template = "Garde Presidentielle"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "8e Garde Presidentielle"
+		location = 8054
+		division_template = "Garde Presidentielle"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9e Garde Presidentielle"
+		location = 13372
+		division_template = "Garde Presidentielle"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "10e Garde Presidentielle"
+		location = 8138
+		division_template = "Garde Presidentielle"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "11e Garde Presidentielle"
+		location = 8202
+		division_template = "Garde Presidentielle"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "12e Garde Presidentielle"
+		location = 10966
+		division_template = "Garde Presidentielle"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "13e Garde Presidentielle"
+		location = 12391
+		division_template = "Garde Presidentielle"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "14e Garde Presidentielle"
+		location = 12958
+		division_template = "Garde Presidentielle"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "15e Garde Presidentielle"
+		location = 12985
+		division_template = "Garde Presidentielle"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+}

@@ -1,0 +1,146 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_brc_evt_battle_bus"
+		texturefile = "gfx/event_pictures/brc_battle_bus.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_evt_pioche"
+		texturefile = "gfx/event_pictures/brc_soldat_pioche.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_evt_chute"
+		texturefile = "gfx/event_pictures/brc_chute_battle_bus.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_evt_apocalypse"
+		texturefile = "gfx/event_pictures/brc_soldat_apocalypse.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_evt_lama"
+		texturefile = "gfx/event_pictures/brc_soldat_lama.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_killfeed_01"
+		texturefile = "gfx/event_pictures/brc_killfeed_01.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_killfeed_02"
+		texturefile = "gfx/event_pictures/brc_killfeed_02.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_killfeed_03"
+		texturefile = "gfx/event_pictures/brc_killfeed_03.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_killfeed_04"
+		texturefile = "gfx/event_pictures/brc_killfeed_04.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_killfeed_05"
+		texturefile = "gfx/event_pictures/brc_killfeed_05.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_killfeed_06"
+		texturefile = "gfx/event_pictures/brc_killfeed_06.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_killfeed_07"
+		texturefile = "gfx/event_pictures/brc_killfeed_07.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_killfeed_08"
+		texturefile = "gfx/event_pictures/brc_killfeed_08.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_killfeed_09"
+		texturefile = "gfx/event_pictures/brc_killfeed_09.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_killfeed_10"
+		texturefile = "gfx/event_pictures/brc_killfeed_10.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_killfeed_11"
+		texturefile = "gfx/event_pictures/brc_killfeed_11.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_killfeed_12"
+		texturefile = "gfx/event_pictures/brc_killfeed_12.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_killfeed_13"
+		texturefile = "gfx/event_pictures/brc_killfeed_13.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_killfeed_14"
+		texturefile = "gfx/event_pictures/brc_killfeed_14.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_killfeed_15"
+		texturefile = "gfx/event_pictures/brc_killfeed_15.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_killfeed_16"
+		texturefile = "gfx/event_pictures/brc_killfeed_16.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_killfeed_17"
+		texturefile = "gfx/event_pictures/brc_killfeed_17.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_killfeed_18"
+		texturefile = "gfx/event_pictures/brc_killfeed_18.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_killfeed_19"
+		texturefile = "gfx/event_pictures/brc_killfeed_19.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_killfeed_20"
+		texturefile = "gfx/event_pictures/brc_killfeed_20.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_killfeed_21"
+		texturefile = "gfx/event_pictures/brc_killfeed_21.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_killfeed_22"
+		texturefile = "gfx/event_pictures/brc_killfeed_22.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_killfeed_23"
+		texturefile = "gfx/event_pictures/brc_killfeed_23.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_killfeed_24"
+		texturefile = "gfx/event_pictures/brc_killfeed_24.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_killfeed_25"
+		texturefile = "gfx/event_pictures/brc_killfeed_25.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_killfeed_26"
+		texturefile = "gfx/event_pictures/brc_killfeed_26.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_killfeed_27"
+		texturefile = "gfx/event_pictures/brc_killfeed_27.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_killfeed_28"
+		texturefile = "gfx/event_pictures/brc_killfeed_28.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_killfeed_29"
+		texturefile = "gfx/event_pictures/brc_killfeed_29.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_news_debut_br"
+		texturefile = "gfx/event_pictures/brc_news_debut_br.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_news_nooby"
+		texturefile = "gfx/event_pictures/brc_news_nooby.dds"
+	}
+}

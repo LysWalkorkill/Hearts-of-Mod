@@ -1,0 +1,124 @@
+# Battle Royal Claude - armee de depart
+	division_template = {
+		name = "Guerriers Hurons"
+		regiments = {
+			infantry = { x = 0 y = 0 }
+			infantry = { x = 0 y = 1 }
+			infantry = { x = 0 y = 2 }
+			infantry = { x = 0 y = 3 }
+			infantry = { x = 0 y = 4 }
+			infantry = { x = 1 y = 0 }
+			infantry = { x = 1 y = 1 }
+			infantry = { x = 1 y = 2 }
+			infantry = { x = 1 y = 3 }
+			infantry = { x = 1 y = 4 }
+		}
+	}
+
+units = {
+	division = {
+		name = "1e Guerriers Hurons"
+		location = 602
+		division_template = "Guerriers Hurons"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2e Guerriers Hurons"
+		location = 777
+		division_template = "Guerriers Hurons"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3e Guerriers Hurons"
+		location = 1299
+		division_template = "Guerriers Hurons"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4e Guerriers Hurons"
+		location = 1769
+		division_template = "Guerriers Hurons"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "5e Guerriers Hurons"
+		location = 1782
+		division_template = "Guerriers Hurons"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "6e Guerriers Hurons"
+		location = 4775
+		division_template = "Guerriers Hurons"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "7e Guerriers Hurons"
+		location = 4784
+		division_template = "Guerriers Hurons"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "8e Guerriers Hurons"
+		location = 4869
+		division_template = "Guerriers Hurons"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9e Guerriers Hurons"
+		location = 4875
+		division_template = "Guerriers Hurons"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "10e Guerriers Hurons"
+		location = 6510
+		division_template = "Guerriers Hurons"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "11e Guerriers Hurons"
+		location = 7366
+		division_template = "Guerriers Hurons"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "12e Guerriers Hurons"
+		location = 7794
+		division_template = "Guerriers Hurons"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "13e Guerriers Hurons"
+		location = 7899
+		division_template = "Guerriers Hurons"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "14e Guerriers Hurons"
+		location = 9467
+		division_template = "Guerriers Hurons"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "15e Guerriers Hurons"
+		location = 9480
+		division_template = "Guerriers Hurons"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+}

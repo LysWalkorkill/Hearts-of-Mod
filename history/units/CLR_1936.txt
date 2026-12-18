@@ -1,0 +1,124 @@
+# Battle Royal Claude - armee de depart
+	division_template = {
+		name = "Chevaliers de la Couronne"
+		regiments = {
+			infantry = { x = 0 y = 0 }
+			infantry = { x = 0 y = 1 }
+			infantry = { x = 0 y = 2 }
+			infantry = { x = 0 y = 3 }
+			infantry = { x = 0 y = 4 }
+			infantry = { x = 1 y = 0 }
+			infantry = { x = 1 y = 1 }
+			infantry = { x = 1 y = 2 }
+			infantry = { x = 1 y = 3 }
+			infantry = { x = 1 y = 4 }
+		}
+	}
+
+units = {
+	division = {
+		name = "1e Chevaliers de la Couronne"
+		location = 1054
+		division_template = "Chevaliers de la Couronne"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2e Chevaliers de la Couronne"
+		location = 1081
+		division_template = "Chevaliers de la Couronne"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3e Chevaliers de la Couronne"
+		location = 4056
+		division_template = "Chevaliers de la Couronne"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4e Chevaliers de la Couronne"
+		location = 4086
+		division_template = "Chevaliers de la Couronne"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "5e Chevaliers de la Couronne"
+		location = 7121
+		division_template = "Chevaliers de la Couronne"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "6e Chevaliers de la Couronne"
+		location = 10085
+		division_template = "Chevaliers de la Couronne"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "7e Chevaliers de la Couronne"
+		location = 12060
+		division_template = "Chevaliers de la Couronne"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "8e Chevaliers de la Couronne"
+		location = 12089
+		division_template = "Chevaliers de la Couronne"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9e Chevaliers de la Couronne"
+		location = 1177
+		division_template = "Chevaliers de la Couronne"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "10e Chevaliers de la Couronne"
+		location = 4126
+		division_template = "Chevaliers de la Couronne"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "11e Chevaliers de la Couronne"
+		location = 7175
+		division_template = "Chevaliers de la Couronne"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "12e Chevaliers de la Couronne"
+		location = 7204
+		division_template = "Chevaliers de la Couronne"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "13e Chevaliers de la Couronne"
+		location = 10110
+		division_template = "Chevaliers de la Couronne"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "14e Chevaliers de la Couronne"
+		location = 10115
+		division_template = "Chevaliers de la Couronne"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "15e Chevaliers de la Couronne"
+		location = 11948
+		division_template = "Chevaliers de la Couronne"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+}

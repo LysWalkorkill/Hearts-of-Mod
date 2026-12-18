@@ -1,0 +1,93 @@
+﻿# Botswanga - Battle Royal Claude (tier D)
+
+capital = 981
+# oob charge par le script de demarrage Battle Royale (gamerule)
+
+set_technology = {
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_recon = 1
+	tech_mountaineers = 1
+	gw_artillery = 1
+	early_fighter = 1
+}
+
+set_research_slots = 3
+set_stability = 0.6
+set_war_support = 0.6
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1932.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	democratic = 10
+	communism = 10
+	fascism = 10
+	neutrality = 70
+}
+
+add_ideas = BTS_president_bobo
+
+recruit_character = BTS_thibault_bambini
+
+### HOF : généraux, amiraux et espions (distribution aléatoire) ###
+recruit_character = BRC_HOF_BTS_FIN_liisa_sevsonn
+recruit_character = BRC_HOF_BTS_ENG_anna_popplewell
+recruit_character = BRC_HOF_BTS_CAN_emily_vancamp
+recruit_character = BRC_HOF_BTS_ENG_mia_mckenna_bruce
+recruit_character = BRC_HOF_BTS_JAP_mizuki_yamashita
+recruit_character = BRC_HOF_BTS_GER_herr_schulz
+recruit_character = BRC_HOF_BTS_MEX_sara_ramirez
+
+if = {
+	limit = { has_dlc = "La Resistance" }
+	create_operative_leader = {
+		name = "Frau Engel"
+		GFX = GFX_portrait_ger_frau_engel_large
+		traits = { operative_escape_artist }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		female = yes
+		nationalities = { BTS }
+	}
+	create_operative_leader = {
+		name = "Johnny Clegg"
+		GFX = GFX_portrait_saf_johnny_clegg_large
+		traits = { operative_escape_artist }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { BTS }
+	}
+	create_operative_leader = {
+		name = "Alexandra Casoy"
+		GFX = GFX_portrait_ast_alexandra_casoy_large
+		traits = { operative_well_groomed }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		female = yes
+		nationalities = { BTS }
+	}
+	create_operative_leader = {
+		name = "Liisa Auteil"
+		GFX = GFX_portrait_fra_liisa_hauteville_large
+		traits = { operative_escape_artist }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		female = yes
+		nationalities = { BTS }
+	}
+	create_operative_leader = {
+		name = "Tatiana Kurtukova"
+		GFX = GFX_portrait_sov_tatiana_kurtukova_large
+		traits = { operative_natural_orator }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		female = yes
+		nationalities = { BTS }
+	}
+}

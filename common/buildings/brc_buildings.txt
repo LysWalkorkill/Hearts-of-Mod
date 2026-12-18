@@ -1,0 +1,184 @@
+# Battle Royal Claude - decor 3D (construit uniquement en mode Battle Royale)
+buildings = {
+	brc_ville_1 = {
+		show_on_map = 80
+		base_cost = 1000
+		icon_frame = 7
+		value = 1
+		is_buildable = no
+		only_display_if_exists = yes
+		disable_grow_animation = yes
+		damage_factor = 0
+		level_cap = {
+			province_max = 80
+		}
+	}
+	brc_ville_2 = {
+		show_on_map = 80
+		base_cost = 1000
+		icon_frame = 7
+		value = 1
+		is_buildable = no
+		only_display_if_exists = yes
+		disable_grow_animation = yes
+		damage_factor = 0
+		level_cap = {
+			province_max = 80
+		}
+	}
+	brc_ville_3 = {
+		show_on_map = 80
+		base_cost = 1000
+		icon_frame = 7
+		value = 1
+		is_buildable = no
+		only_display_if_exists = yes
+		disable_grow_animation = yes
+		damage_factor = 0
+		level_cap = {
+			province_max = 80
+		}
+	}
+	brc_ville_4 = {
+		show_on_map = 80
+		base_cost = 1000
+		icon_frame = 7
+		value = 1
+		is_buildable = no
+		only_display_if_exists = yes
+		disable_grow_animation = yes
+		damage_factor = 0
+		level_cap = {
+			province_max = 80
+		}
+	}
+	brc_bois_1 = {
+		show_on_map = 80
+		base_cost = 1000
+		icon_frame = 7
+		value = 1
+		is_buildable = no
+		only_display_if_exists = yes
+		disable_grow_animation = yes
+		damage_factor = 0
+		level_cap = {
+			province_max = 80
+		}
+	}
+	brc_bois_2 = {
+		show_on_map = 80
+		base_cost = 1000
+		icon_frame = 7
+		value = 1
+		is_buildable = no
+		only_display_if_exists = yes
+		disable_grow_animation = yes
+		damage_factor = 0
+		level_cap = {
+			province_max = 80
+		}
+	}
+	brc_bois_3 = {
+		show_on_map = 80
+		base_cost = 1000
+		icon_frame = 7
+		value = 1
+		is_buildable = no
+		only_display_if_exists = yes
+		disable_grow_animation = yes
+		damage_factor = 0
+		level_cap = {
+			province_max = 80
+		}
+	}
+	brc_bois_4 = {
+		show_on_map = 80
+		base_cost = 1000
+		icon_frame = 7
+		value = 1
+		is_buildable = no
+		only_display_if_exists = yes
+		disable_grow_animation = yes
+		damage_factor = 0
+		level_cap = {
+			province_max = 80
+		}
+	}
+	brc_clair_1 = {
+		show_on_map = 80
+		base_cost = 1000
+		icon_frame = 7
+		value = 1
+		is_buildable = no
+		only_display_if_exists = yes
+		disable_grow_animation = yes
+		damage_factor = 0
+		level_cap = {
+			province_max = 80
+		}
+	}
+	brc_clair_2 = {
+		show_on_map = 80
+		base_cost = 1000
+		icon_frame = 7
+		value = 1
+		is_buildable = no
+		only_display_if_exists = yes
+		disable_grow_animation = yes
+		damage_factor = 0
+		level_cap = {
+			province_max = 80
+		}
+	}
+	brc_clair_3 = {
+		show_on_map = 80
+		base_cost = 1000
+		icon_frame = 7
+		value = 1
+		is_buildable = no
+		only_display_if_exists = yes
+		disable_grow_animation = yes
+		damage_factor = 0
+		level_cap = {
+			province_max = 80
+		}
+	}
+	brc_clair_4 = {
+		show_on_map = 80
+		base_cost = 1000
+		icon_frame = 7
+		value = 1
+		is_buildable = no
+		only_display_if_exists = yes
+		disable_grow_animation = yes
+		damage_factor = 0
+		level_cap = {
+			province_max = 80
+		}
+	}
+	# Effets de terrain invisibles : 1 niveau = 1 niveau de fort
+	brc_terrain_urbain = {
+		base_cost = 1000
+		icon_frame = 7
+		value = 1
+		is_buildable = no
+		only_display_if_exists = yes
+		land_fort = 1
+		damage_factor = 0
+		level_cap = {
+			province_max = 3
+		}
+	}
+	brc_terrain_foret = {
+		base_cost = 1000
+		icon_frame = 7
+		value = 1
+		is_buildable = no
+		only_display_if_exists = yes
+		land_fort = 1
+		damage_factor = 0
+		level_cap = {
+			province_max = 3
+		}
+	}
+}

@@ -1,0 +1,124 @@
+# Battle Royal Claude - armee de depart
+	division_template = {
+		name = "Hommes du Nord"
+		regiments = {
+			infantry = { x = 0 y = 0 }
+			infantry = { x = 0 y = 1 }
+			infantry = { x = 0 y = 2 }
+			infantry = { x = 0 y = 3 }
+			infantry = { x = 0 y = 4 }
+			infantry = { x = 1 y = 0 }
+			infantry = { x = 1 y = 1 }
+			infantry = { x = 1 y = 2 }
+			infantry = { x = 1 y = 3 }
+			infantry = { x = 1 y = 4 }
+		}
+	}
+
+units = {
+	division = {
+		name = "1e Hommes du Nord"
+		location = 69
+		division_template = "Hommes du Nord"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2e Hommes du Nord"
+		location = 147
+		division_template = "Hommes du Nord"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3e Hommes du Nord"
+		location = 3128
+		division_template = "Hommes du Nord"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4e Hommes du Nord"
+		location = 3141
+		division_template = "Hommes du Nord"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "5e Hommes du Nord"
+		location = 6028
+		division_template = "Hommes du Nord"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "6e Hommes du Nord"
+		location = 6195
+		division_template = "Hommes du Nord"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "7e Hommes du Nord"
+		location = 9054
+		division_template = "Hommes du Nord"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "8e Hommes du Nord"
+		location = 9138
+		division_template = "Hommes du Nord"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9e Hommes du Nord"
+		location = 9218
+		division_template = "Hommes du Nord"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "10e Hommes du Nord"
+		location = 11114
+		division_template = "Hommes du Nord"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "11e Hommes du Nord"
+		location = 69
+		division_template = "Hommes du Nord"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "12e Hommes du Nord"
+		location = 147
+		division_template = "Hommes du Nord"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "13e Hommes du Nord"
+		location = 3128
+		division_template = "Hommes du Nord"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "14e Hommes du Nord"
+		location = 3141
+		division_template = "Hommes du Nord"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "15e Hommes du Nord"
+		location = 6028
+		division_template = "Hommes du Nord"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+}

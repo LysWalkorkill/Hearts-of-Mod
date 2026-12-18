@@ -1,0 +1,427 @@
+# Battle Royal Claude - copie de USA_1936_naval_legacy.txt
+units= {
+
+	##### NAVAL UNITS #####
+	##### PACIFIC FLEET #####
+	### BATTLE FLEET ###
+	### Split between San Pedro (Los Angeles) and San Diego ###
+	fleet = {
+		name = "Flotte du Dragon 1"			
+		naval_base = 4196 # San Diego
+		task_force = {				
+			name = "Battleships, Battle Force"
+			location = 4196 # San Diego
+			### Battleship Division 1 ###			
+			ship = { name = "Po" definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA version_name = "Pennsylvania Class" } } }				
+			ship = { name = "Maitre Shifu" definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA version_name = "Pennsylvania Class" } } }				
+			ship = { name = "Tigresse" pride_of_the_fleet = yes definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA version_name = "Pennsylvania Class" } } }				
+			### Battleship Division 2 ###			
+			ship = { name = "Singe" definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA version_name = "Pennsylvania Class" } } }				
+			ship = { name = "Mante" definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA version_name = "New Mexico Class" } } }				
+			ship = { name = "Vipere" definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA version_name = "New Mexico Class" } } }				
+			### Battleship Division 3 ###			
+			ship = { name = "Grue" definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA version_name = "New Mexico Class" } } }				
+			ship = { name = "Maitre Oogway" definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA version_name = "New Mexico Class" } } }				
+			ship = { name = "Tai Lung" definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA version_name = "New Mexico Class" } } }				
+			### Battleship Division 4 ###			
+			ship = { name = "Shen" definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA version_name = "Colorado Class" } } }				
+			ship = { name = "Kai" definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA version_name = "Colorado Class" } } }				
+			ship = { name = "Mr Ping" definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA version_name = "Colorado Class" } } }				
+		}				
+		task_force = {					
+			name = "Carrier Division, Battle Force"		
+			location = 4196 # San Diego
+			ship = { name = "Li Shan" definition = carrier equipment = { carrier_2 = { amount = 1 owner = USA } } 
+				
+			}
+			ship = { name = "Mei Mei" definition = carrier equipment = { carrier_1 = { amount = 1 owner = USA } } 
+				
+			}
+			ship = { name = "Zhen" definition = carrier equipment = { carrier_1 = { amount = 1 owner = USA } } 
+				
+			}
+		}					
+		task_force = {					
+			name = "Cruisers, Battle Force"
+			location = 4196 # Los Angeles
+			# Cruiser Division 2 #			
+			ship = { name = "Le Cameleon" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = USA } } }				
+			ship = { name = "Maitre Rhino" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = USA } } }				
+			ship = { name = "Maitre Croc" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = USA } } }				
+			# Cruiser Division 6 #		
+			ship = { name = "Maitre Boeuf" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA version_name = "Portland Class" } } }				
+			ship = { name = "Maitre Tonnerre" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA version_name = "Portland Class" } } }				
+			ship = { name = "Commandant Vachir" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA version_name = "Portland Class" } } }				
+			ship = { name = "Zeng" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA version_name = "Portland Class" } } }				
+		}					
+		task_force = {					
+			name = "Cruiser Division 3"				
+			base = 1562
+			location = 4196 # San Diego
+			ship = { name = "Vieille Chevre" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = USA } } }				
+			ship = { name = "Loup Boss" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = USA } } }				
+		}					
+		### Destroyer Flotilla 1 ###				
+		task_force = {					
+			name = "Destroyer Flotilla 1"				
+			location = 4196 # San Diego
+			ship = { name = "Dragon Guerrier" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = USA } } }				
+			### Destroyer Squadron 1 ###				
+			# 1st Destroyer Division				
+			ship = { name = "Parchemin du Dragon" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA version_name = "Farragut Class" } } }
+			ship = { name = "Palais de Jade" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA version_name = "Farragut Class" } } }
+			ship = { name = "Vallee de la Paix" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA version_name = "Farragut Class" } } }
+			ship = { name = "Peche Sacree" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA version_name = "Farragut Class" } } }
+			# 2nd Destroyer Division				
+			ship = { name = "Nouilles de Mr Ping" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA version_name = "Farragut Class" } } }
+			ship = { name = "Po II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA version_name = "Farragut Class" } } }
+			ship = { name = "Maitre Shifu II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA version_name = "Farragut Class" } } }
+			ship = { name = "Tigresse II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA version_name = "Farragut Class" } } }
+			### Destroyer Squadron 9 ###				
+			# 17th Destroyer Division				
+			ship = { name = "Singe II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Mante II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Vipere II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Grue II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			# 19th Destroyer Division		
+			ship = { name = "Maitre Oogway II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Tai Lung II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Shen II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Kai II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			### Destroyer Squadron 11 ###				
+			ship = { name = "Mr Ping II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			# 25th Destroyer Division				
+			ship = { name = "Li Shan II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Mei Mei II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Zhen II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Le Cameleon II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			# 26th Destroyer Division				
+			ship = { name = "Maitre Rhino II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Maitre Croc II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Maitre Boeuf II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Maitre Tonnerre II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+		}					
+		### Destroyer Flotilla 2 ###				
+		task_force = {					
+			name = "Destroyer Flotilla 2"				
+			location = 4196 # Los Angeles
+			ship = { name = "Commandant Vachir II" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = USA } } }				
+			### Destroyer Squadron 7 ###
+			# 24th Destroyer Division			
+			ship = { name = "Zeng II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Vieille Chevre II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Loup Boss II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Dragon Guerrier II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			# 28th Destroyer Division				
+			ship = { name = "Parchemin du Dragon II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Palais de Jade II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Vallee de la Paix II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Peche Sacree II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			### Destroyer Squadron 8 ###
+			ship = { name = "Nouilles de Mr Ping II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			# 9th Destroyer Division				
+			ship = { name = "Po III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Maitre Shifu III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Tigresse III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Singe III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			# 10th Destroyer Division				
+			ship = { name = "Mante III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Vipere III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Grue III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Maitre Oogway III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+		}	
+		# Separate DESRONS #
+		task_force = {					
+			name = "Destroyer Division 20"				
+			location = 4196 # San Francisco
+			# 20th Destroyer Division				
+			ship = { name = "Tai Lung III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Shen III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Kai III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Mr Ping III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+		}					
+	}
+	
+	### SCOUTING FLEET ###
+	fleet = {
+		name = "Flotte du Dragon 2"			
+		naval_base = 4196 # Los Angeles
+		task_force = {				
+			name = "Scouting Force"				
+			location = 4196 # Los Angeles
+			### Battleship Division 4 ###			
+			ship = { name = "Li Shan III" definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA } } }				
+			ship = { name = "Mei Mei III" definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA } } }				
+			ship = { name = "Zhen III" definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA } } }				
+			### Cruisers ###				
+			ship = { name = "Le Cameleon III" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = USA } } }				
+			# Cruiser Division 4 #		
+			ship = { name = "Maitre Rhino III" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA } } }				
+			ship = { name = "Maitre Croc III" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA } } }				
+			ship = { name = "Maitre Boeuf III" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA } } }				
+			ship = { name = "Maitre Tonnerre III" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA } } }				
+			# Cruiser Division 5 #		
+			ship = { name = "Commandant Vachir III" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA } } }				
+			ship = { name = "Zeng III" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA } } }				
+			ship = { name = "Vieille Chevre III" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA } } }					
+			# Cruiser Division 7 #
+			ship = { name = "Loup Boss III" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA version_name = "Portland Class" } } }				
+			ship = { name = "Dragon Guerrier III" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA version_name = "Portland Class" } } }				
+			ship = { name = "Parchemin du Dragon III" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA version_name = "Portland Class" } } }				
+			### Destroyer Squadron 10 ###
+			ship = { name = "Palais de Jade III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			# 22nd Destroyer Division				
+			ship = { name = "Vallee de la Paix III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Peche Sacree III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Nouilles de Mr Ping III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Po IV" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			# 23rd Destroyer Division				
+			ship = { name = "Maitre Shifu IV" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Tigresse IV" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Singe IV" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+		}					
+	}
+	
+	### SUBMARINE FORCE ###
+	fleet = {
+		name = "Flotte du Dragon 3"			
+		naval_base = 4196 # San Diego
+		task_force = {				
+			name = "Submarine Base Force"			
+			location = 4196 # San Diego
+			ship = { name = "Mante IV" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = USA } } }				
+			ship = { name = "Vipere IV" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+		}
+		task_force = {					
+			name = "4th Submarine Squadron"			
+			location = 4196 # Pearl Harbor, HI
+			ship = { name = "Grue IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA version_name = "Barracuda Class" } } }
+			# 7th Submarine Division				
+			ship = { name = "Maitre Oogway IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Tai Lung IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Shen IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Kai IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Mr Ping IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Li Shan IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Mei Mei IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			# 16th Submarine Division			
+			ship = { name = "Zhen IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Le Cameleon IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Maitre Rhino IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+		}
+		task_force = {					
+			name = "6th Submarine Squadron"			
+			location = 4196 # San Diego
+			# 12th Submarine Division				
+			ship = { name = "Maitre Croc IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA version_name = "Barracuda Class" } } }
+			ship = { name = "Maitre Boeuf IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA version_name = "Barracuda Class" } } }
+			ship = { name = "Maitre Tonnerre IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA version_name = "Barracuda Class" } } }
+			ship = { name = "Commandant Vachir IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA version_name = "Barracuda Class" } } }
+			ship = { name = "Zeng IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA version_name = "Barracuda Class" } } }
+			# 13th Submarine Division				
+			ship = { name = "Vieille Chevre IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA version_name = "Barracuda Class" } } }
+			ship = { name = "Loup Boss IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA version_name = "Barracuda Class" } } }
+			ship = { name = "Dragon Guerrier IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA version_name = "Barracuda Class" } } }
+			ship = { name = "Parchemin du Dragon IV" definition = submarine equipment = { submarine_2 = { amount = 1 owner = USA } } }
+			ship = { name = "Palais de Jade IV" definition = submarine equipment = { submarine_2 = { amount = 1 owner = USA } } }
+			ship = { name = "Vallee de la Paix IV" definition = submarine equipment = { submarine_2 = { amount = 1 owner = USA } } }
+		}					
+	}
+	
+	### PACIFIC RESERVES ###
+	fleet = {
+		name = "Flotte du Dragon 4"			
+		naval_base = 4196 # San Diego
+		task_force = {					
+			name = "Pacific Reserve Destroyers"			# Decommissioned ships docked in San Diego				
+			location = 4196 # San Diego
+			ship = { name = "Peche Sacree IV" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Nouilles de Mr Ping IV" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Po V" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Maitre Shifu V" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Tigresse V" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Singe V" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Mante V" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Vipere V" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Grue V" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Maitre Oogway V" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Tai Lung V" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Shen V" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Kai V" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Mr Ping V" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			# Mobile Target Division 1 #
+			ship = { name = "Li Shan V" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Mei Mei V" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Zhen V" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+		}					
+	}
+
+	##### ATLANTIC FLEET #####
+	fleet = {
+		name = "Flotte du Dragon 5"			
+		naval_base = 4196 # Norfolk
+		# Independent Squadron #
+		task_force = {					
+			name = "Destroyer Squadron 12"				
+			location = 4196 # New York
+			### Destroyer Squadron 12 ###
+			ship = { name = "Le Cameleon V" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			# 21st Destroyer Division				
+			ship = { name = "Maitre Rhino V" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Maitre Croc V" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Maitre Boeuf V" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Maitre Tonnerre V" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			# 27th Destroyer Division				
+			ship = { name = "Commandant Vachir V" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Zeng V" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Vieille Chevre V" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+		}					
+		# ATLANTIC SUBMARINES #
+		task_force = {					
+			name = "2nd Submarine Squadron"		
+			location = 4196 # New London, CT
+			# 1st Experimental Division			
+			ship = { name = "Loup Boss V" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Dragon Guerrier V" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			# 4th Submarine Division			
+			ship = { name = "Parchemin du Dragon V" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Palais de Jade V" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Vallee de la Paix V" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Peche Sacree V" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Nouilles de Mr Ping V" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Po VI" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			# 8th Submarine Division			
+			ship = { name = "Maitre Shifu VI" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Tigresse VI" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Singe VI" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Mante VI" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Vipere VI" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Grue VI" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+		}	
+		# ATLANTIC RESERVES #
+		task_force = {					
+			name = "Atlantic Reserve Destroyers"		# Decommissioned ships docked in Philadelphia					
+			location = 4196 # Philadelphia
+			ship = { name = "Maitre Oogway VI" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }	
+			ship = { name = "Tai Lung VI" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Shen VI" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Kai VI" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Mr Ping VI" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Li Shan VI" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Mei Mei VI" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Zhen VI" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Le Cameleon VI" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Maitre Rhino VI" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Maitre Croc VI" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Maitre Boeuf VI" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Maitre Tonnerre VI" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Commandant Vachir VI" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Zeng VI" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+		}					
+		task_force = {					
+			name = "Atlantic Reserve Submarines"		# Decommissioned ships docked in Philadelphia	
+			location = 4196 # Philadelphia
+			ship = { name = "Vieille Chevre VI" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Loup Boss VI" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Dragon Guerrier VI" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Parchemin du Dragon VI" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Palais de Jade VI" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Vallee de la Paix VI" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Peche Sacree VI" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Nouilles de Mr Ping VI" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Po VII" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Maitre Shifu VII" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Tigresse VII" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Singe VII" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Mante VII" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Vipere VII" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Grue VII" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Maitre Oogway VII" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Tai Lung VII" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Shen VII" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Kai VII" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Mr Ping VII" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Li Shan VII" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Mei Mei VII" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Zhen VII" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Le Cameleon VII" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Maitre Rhino VII" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Maitre Croc VII" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Maitre Boeuf VII" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Maitre Tonnerre VII" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Commandant Vachir VII" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Zeng VII" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Vieille Chevre VII" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+		}					
+	}
+	
+	### CARIBBEAN AND FOREIGN DEPLOYMENTS ###
+	fleet = {
+		name = "Flotte du Dragon 6"			
+		naval_base = 4196 # Canal Zone
+		task_force = {					
+			name = "Naval Detachment Atlantic"			# Historically based in France	
+			location = 4196 # Boston
+			ship = { name = "Loup Boss VII" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Dragon Guerrier VII" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Parchemin du Dragon VII" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+		}		
+		task_force = {							
+			name = "Special Service Squadron"
+			location = 4196 # Canal Zone
+			ship = { name = "Palais de Jade VII" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Vallee de la Paix VII" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+		}
+		task_force = {					
+			name = "3rd Submarine Squadron"	
+			location = 4196 # Canal Zone
+			# 11th Submarine Division			
+			ship = { name = "Peche Sacree VII" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Nouilles de Mr Ping VII" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Po VIII" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Maitre Shifu VIII" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Tigresse VIII" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Singe VIII" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+		}					
+	}
+	
+	##### ASIATIC FLEET #####
+	fleet = {
+		name = "Flotte du Dragon 7"			
+		naval_base = 4196 # Manilla
+		task_force = {					
+			name = "Asiatic Fleet"				
+			location = 4196 # Manilla
+			ship = { name = "Mante VIII" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA } } }				
+			ship = { name = "Vipere VIII" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = USA } } }
+			### Destroyer Squadron 5 ###				
+			ship = { name = "Grue VIII" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			# 13th Destroyer Division				
+			ship = { name = "Maitre Oogway VIII" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Tai Lung VIII" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Shen VIII" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Kai VIII" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			# 14th Destroyer Division				
+			ship = { name = "Mr Ping VIII" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Li Shan VIII" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Mei Mei VIII" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Zhen VIII" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			# 15th Destroyer Division				
+			ship = { name = "Le Cameleon VIII" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Maitre Rhino VIII" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Maitre Croc VIII" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Maitre Boeuf VIII" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+		}					
+		task_force = {					
+			name = "5th Submarine Squadron"				
+			location = 4196 # Manilla
+			# 10th Submarine Division				
+			ship = { name = "Maitre Tonnerre VIII" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Commandant Vachir VIII" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Zeng VIII" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Vieille Chevre VIII" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Loup Boss VIII" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Dragon Guerrier VIII" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+		}					
+	}
+}

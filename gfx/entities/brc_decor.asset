@@ -1,0 +1,61 @@
+# Battle Royal Claude - decor 3D
+entity = {
+	name = "building_brc_ville_1"
+	pdxmesh = "westerngfx_house_1_1"
+	scale = 1.4
+}
+entity = {
+	name = "building_brc_ville_2"
+	pdxmesh = "westerngfx_house_1_2"
+	scale = 1.8
+}
+entity = {
+	name = "building_brc_ville_3"
+	pdxmesh = "westerngfx_house_1_3"
+	scale = 1.8
+}
+entity = {
+	name = "building_brc_ville_4"
+	pdxmesh = "westerngfx_house_1_4"
+	scale = 2.0
+}
+entity = {
+	name = "building_brc_bois_1"
+	pdxmesh = "brc_foret_mesh"
+	scale = 1.0
+}
+entity = {
+	name = "building_brc_bois_2"
+	pdxmesh = "brc_hetre_mesh"
+	scale = 1.0
+}
+entity = {
+	name = "building_brc_bois_3"
+	pdxmesh = "brc_foret_mesh"
+	scale = 1.0
+}
+entity = {
+	name = "building_brc_bois_4"
+	pdxmesh = "brc_hetre_mesh"
+	scale = 1.0
+}
+entity = {
+	name = "building_brc_clair_1"
+	pdxmesh = "brc_hetre_mesh"
+	scale = 1.0
+}
+entity = {
+	name = "building_brc_clair_2"
+	pdxmesh = "brc_hetre_mesh"
+	scale = 1.0
+}
+entity = {
+	name = "building_brc_clair_3"
+	pdxmesh = "brc_hetre_mesh"
+	scale = 1.0
+}
+entity = {
+	name = "building_brc_clair_4"
+	pdxmesh = "brc_hetre_mesh"
+	scale = 1.0
+}

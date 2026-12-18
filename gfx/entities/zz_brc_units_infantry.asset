@@ -1,0 +1,441 @@
+# Battle Royal Claude - skins des soldats (genere par scripts/skins.py)
+
+# ---- SKI : SOV ----
+entity = { clone = "SOV_infantry_entity" name = "SKI_infantry_entity" }
+entity = { clone = "SOV_infantry_entity_snow" name = "SKI_infantry_entity_snow" }
+entity = { clone = "SOV_infantry_entity" name = "SKI_infantry_entity_desert" }
+entity = { clone = "SOV_infantry_2_entity" name = "SKI_infantry_2_entity" }
+entity = { clone = "SOV_infantry_2_entity_snow" name = "SKI_infantry_2_entity_snow" }
+entity = { clone = "SOV_infantry_2_entity" name = "SKI_infantry_2_entity_desert" }
+entity = { clone = "SOV_infantry_3_entity" name = "SKI_infantry_3_entity" }
+entity = { clone = "SOV_infantry_3_entity_snow" name = "SKI_infantry_3_entity_snow" }
+entity = { clone = "SOV_infantry_3_entity" name = "SKI_infantry_3_entity_desert" }
+
+# ---- AGE : ARG ----
+entity = { clone = "ARG_infantry_entity" name = "AGE_infantry_entity" }
+entity = { clone = "ARG_infantry_entity_snow" name = "AGE_infantry_entity_snow" }
+entity = { clone = "ARG_infantry_entity_desert" name = "AGE_infantry_entity_desert" }
+entity = { clone = "ARG_infantry_2_entity" name = "AGE_infantry_2_entity" }
+entity = { clone = "ARG_infantry_2_entity_snow" name = "AGE_infantry_2_entity_snow" }
+entity = { clone = "ARG_infantry_2_entity_desert" name = "AGE_infantry_2_entity_desert" }
+entity = { clone = "ARG_infantry_3_entity" name = "AGE_infantry_3_entity" }
+entity = { clone = "ARG_infantry_3_entity_snow" name = "AGE_infantry_3_entity_snow" }
+entity = { clone = "ARG_infantry_3_entity_desert" name = "AGE_infantry_3_entity_desert" }
+
+# ---- MBL : GERSNOW ----
+entity = { clone = "GER_infantry_entity_snow" name = "MBL_infantry_entity" }
+entity = { clone = "GER_infantry_entity_snow" name = "MBL_infantry_entity_snow" }
+entity = { clone = "GER_infantry_entity_snow" name = "MBL_infantry_entity_desert" }
+entity = { clone = "GER_infantry_2_entity_snow" name = "MBL_infantry_2_entity" }
+entity = { clone = "GER_infantry_2_entity_snow" name = "MBL_infantry_2_entity_snow" }
+entity = { clone = "GER_infantry_2_entity_snow" name = "MBL_infantry_2_entity_desert" }
+entity = { clone = "GER_infantry_3_entity_snow" name = "MBL_infantry_3_entity" }
+entity = { clone = "GER_infantry_3_entity_snow" name = "MBL_infantry_3_entity_snow" }
+entity = { clone = "GER_infantry_3_entity_snow" name = "MBL_infantry_3_entity_desert" }
+
+# ---- PIR : Z21 ----
+entity = { clone = "RAJ_infantry_alt_0_entity" name = "PIR_infantry_entity" pdxmesh = "BRC_Z21_RAJ_infantry_alt_0_rifle_mesh" }
+entity = { clone = "RAJ_infantry_alt_0_entity" name = "PIR_infantry_entity_snow" pdxmesh = "BRC_Z21_RAJ_infantry_alt_0_rifle_mesh" }
+entity = { clone = "RAJ_infantry_alt_0_entity" name = "PIR_infantry_entity_desert" pdxmesh = "BRC_Z21_RAJ_infantry_alt_0_rifle_mesh" }
+entity = { clone = "RAJ_infantry_2_alt_0_entity" name = "PIR_infantry_2_entity" pdxmesh = "BRC_Z21_RAJ_infantry_alt_0_mg_mesh" }
+entity = { clone = "RAJ_infantry_2_alt_0_entity" name = "PIR_infantry_2_entity_snow" pdxmesh = "BRC_Z21_RAJ_infantry_alt_0_mg_mesh" }
+entity = { clone = "RAJ_infantry_2_alt_0_entity" name = "PIR_infantry_2_entity_desert" pdxmesh = "BRC_Z21_RAJ_infantry_alt_0_mg_mesh" }
+entity = { clone = "RAJ_infantry_3_alt_0_entity" name = "PIR_infantry_3_entity" pdxmesh = "BRC_Z21_RAJ_infantry_alt_0_mg_mesh" }
+entity = { clone = "RAJ_infantry_3_alt_0_entity" name = "PIR_infantry_3_entity_snow" pdxmesh = "BRC_Z21_RAJ_infantry_alt_0_mg_mesh" }
+entity = { clone = "RAJ_infantry_3_alt_0_entity" name = "PIR_infantry_3_entity_desert" pdxmesh = "BRC_Z21_RAJ_infantry_alt_0_mg_mesh" }
+
+# ---- DIS : USA ----
+entity = { clone = "USA_infantry_entity" name = "DIS_infantry_entity" }
+entity = { clone = "USA_infantry_entity" name = "DIS_infantry_entity_snow" }
+entity = { clone = "USA_infantry_entity" name = "DIS_infantry_entity_desert" }
+entity = { clone = "USA_infantry_2_entity" name = "DIS_infantry_2_entity" }
+entity = { clone = "USA_infantry_2_entity" name = "DIS_infantry_2_entity_snow" }
+entity = { clone = "USA_infantry_2_entity" name = "DIS_infantry_2_entity_desert" }
+entity = { clone = "USA_infantry_3_entity" name = "DIS_infantry_3_entity" }
+entity = { clone = "USA_infantry_3_entity" name = "DIS_infantry_3_entity_snow" }
+entity = { clone = "USA_infantry_3_entity" name = "DIS_infantry_3_entity_desert" }
+
+# ---- VLT : GER ----
+entity = { clone = "GER_infantry_entity" name = "VLT_infantry_entity" }
+entity = { clone = "GER_infantry_entity_snow" name = "VLT_infantry_entity_snow" }
+entity = { clone = "GER_infantry_entity_desert" name = "VLT_infantry_entity_desert" }
+entity = { clone = "GER_infantry_2_entity" name = "VLT_infantry_2_entity" }
+entity = { clone = "GER_infantry_2_entity_snow" name = "VLT_infantry_2_entity_snow" }
+entity = { clone = "GER_infantry_2_entity_desert" name = "VLT_infantry_2_entity_desert" }
+entity = { clone = "GER_infantry_3_entity" name = "VLT_infantry_3_entity" }
+entity = { clone = "GER_infantry_3_entity_snow" name = "VLT_infantry_3_entity_snow" }
+entity = { clone = "GER_infantry_3_entity_desert" name = "VLT_infantry_3_entity_desert" }
+
+# ---- SRG : Z01 ----
+entity = { clone = "FRA_infantry_entity" name = "SRG_infantry_entity" pdxmesh = "BRC_Z01_FRA_infantry_rifle_mesh" }
+entity = { clone = "FRA_infantry_entity" name = "SRG_infantry_entity_snow" pdxmesh = "BRC_Z01_FRA_infantry_rifle_mesh" }
+entity = { clone = "FRA_infantry_entity" name = "SRG_infantry_entity_desert" pdxmesh = "BRC_Z01_FRA_infantry_rifle_mesh" }
+entity = { clone = "FRA_infantry_2_entity" name = "SRG_infantry_2_entity" pdxmesh = "BRC_Z01_FRA_infantry_mg_mesh" }
+entity = { clone = "FRA_infantry_2_entity" name = "SRG_infantry_2_entity_snow" pdxmesh = "BRC_Z01_FRA_infantry_mg_mesh" }
+entity = { clone = "FRA_infantry_2_entity" name = "SRG_infantry_2_entity_desert" pdxmesh = "BRC_Z01_FRA_infantry_mg_mesh" }
+entity = { clone = "FRA_infantry_3_entity" name = "SRG_infantry_3_entity" pdxmesh = "BRC_Z01_FRA_infantry_mg_mesh" }
+entity = { clone = "FRA_infantry_3_entity" name = "SRG_infantry_3_entity_snow" pdxmesh = "BRC_Z01_FRA_infantry_mg_mesh" }
+entity = { clone = "FRA_infantry_3_entity" name = "SRG_infantry_3_entity_desert" pdxmesh = "BRC_Z01_FRA_infantry_mg_mesh" }
+
+# ---- CLR : GEN ----
+entity = { clone = "infantry_entity" name = "CLR_infantry_entity" }
+entity = { clone = "infantry_entity" name = "CLR_infantry_entity_snow" }
+entity = { clone = "infantry_entity" name = "CLR_infantry_entity_desert" }
+entity = { clone = "infantry_2_entity" name = "CLR_infantry_2_entity" }
+entity = { clone = "infantry_2_entity" name = "CLR_infantry_2_entity_snow" }
+entity = { clone = "infantry_2_entity" name = "CLR_infantry_2_entity_desert" }
+entity = { clone = "infantry_3_entity" name = "CLR_infantry_3_entity" }
+entity = { clone = "infantry_3_entity" name = "CLR_infantry_3_entity_snow" }
+entity = { clone = "infantry_3_entity" name = "CLR_infantry_3_entity_desert" }
+
+# ---- SIM : GRE ----
+entity = { clone = "GRE_infantry_entity" name = "SIM_infantry_entity" }
+entity = { clone = "GRE_infantry_entity" name = "SIM_infantry_entity_snow" }
+entity = { clone = "GRE_infantry_entity" name = "SIM_infantry_entity_desert" }
+entity = { clone = "GRE_infantry_entity" name = "SIM_infantry_2_entity" }
+entity = { clone = "GRE_infantry_entity" name = "SIM_infantry_2_entity_snow" }
+entity = { clone = "GRE_infantry_entity" name = "SIM_infantry_2_entity_desert" }
+entity = { clone = "GRE_infantry_entity" name = "SIM_infantry_3_entity" }
+entity = { clone = "GRE_infantry_entity" name = "SIM_infantry_3_entity_snow" }
+entity = { clone = "GRE_infantry_entity" name = "SIM_infantry_3_entity_desert" }
+
+# ---- MGM : Z02 ----
+entity = { clone = "GRE_infantry_entity" name = "MGM_infantry_entity" pdxmesh = "BRC_Z02_bfb_GRE_infantry_rifle_mesh" }
+entity = { clone = "GRE_infantry_entity" name = "MGM_infantry_entity_snow" pdxmesh = "BRC_Z02_bfb_GRE_infantry_rifle_mesh" }
+entity = { clone = "GRE_infantry_entity" name = "MGM_infantry_entity_desert" pdxmesh = "BRC_Z02_bfb_GRE_infantry_rifle_mesh" }
+entity = { clone = "GRE_infantry_entity" name = "MGM_infantry_2_entity" pdxmesh = "BRC_Z02_bfb_GRE_infantry_rifle_mesh" }
+entity = { clone = "GRE_infantry_entity" name = "MGM_infantry_2_entity_snow" pdxmesh = "BRC_Z02_bfb_GRE_infantry_rifle_mesh" }
+entity = { clone = "GRE_infantry_entity" name = "MGM_infantry_2_entity_desert" pdxmesh = "BRC_Z02_bfb_GRE_infantry_rifle_mesh" }
+entity = { clone = "GRE_infantry_entity" name = "MGM_infantry_3_entity" pdxmesh = "BRC_Z02_bfb_GRE_infantry_rifle_mesh" }
+entity = { clone = "GRE_infantry_entity" name = "MGM_infantry_3_entity_snow" pdxmesh = "BRC_Z02_bfb_GRE_infantry_rifle_mesh" }
+entity = { clone = "GRE_infantry_entity" name = "MGM_infantry_3_entity_desert" pdxmesh = "BRC_Z02_bfb_GRE_infantry_rifle_mesh" }
+
+# ---- EMP : Z03 ----
+entity = { clone = "ARG_infantry_entity" name = "EMP_infantry_entity" pdxmesh = "BRC_Z03_ARG_infantry_rifle_mesh" }
+entity = { clone = "ARG_infantry_entity" name = "EMP_infantry_entity_snow" pdxmesh = "BRC_Z03_ARG_infantry_rifle_mesh" }
+entity = { clone = "ARG_infantry_entity" name = "EMP_infantry_entity_desert" pdxmesh = "BRC_Z03_ARG_infantry_rifle_mesh" }
+entity = { clone = "ARG_infantry_2_entity" name = "EMP_infantry_2_entity" pdxmesh = "BRC_Z03_ARG_infantry_mg_mesh" }
+entity = { clone = "ARG_infantry_2_entity" name = "EMP_infantry_2_entity_snow" pdxmesh = "BRC_Z03_ARG_infantry_mg_mesh" }
+entity = { clone = "ARG_infantry_2_entity" name = "EMP_infantry_2_entity_desert" pdxmesh = "BRC_Z03_ARG_infantry_mg_mesh" }
+entity = { clone = "ARG_infantry_3_entity" name = "EMP_infantry_3_entity" pdxmesh = "BRC_Z03_ARG_infantry_mg_mesh" }
+entity = { clone = "ARG_infantry_3_entity" name = "EMP_infantry_3_entity_snow" pdxmesh = "BRC_Z03_ARG_infantry_mg_mesh" }
+entity = { clone = "ARG_infantry_3_entity" name = "EMP_infantry_3_entity_desert" pdxmesh = "BRC_Z03_ARG_infantry_mg_mesh" }
+
+# ---- EDN : MEX ----
+entity = { clone = "southamerican_gfx_infantry_entity" name = "EDN_infantry_entity" }
+entity = { clone = "southamerican_gfx_infantry_entity" name = "EDN_infantry_entity_snow" }
+entity = { clone = "southamerican_gfx_infantry_entity" name = "EDN_infantry_entity_desert" }
+entity = { clone = "southamerican_gfx_infantry_2_entity" name = "EDN_infantry_2_entity" }
+entity = { clone = "southamerican_gfx_infantry_2_entity" name = "EDN_infantry_2_entity_snow" }
+entity = { clone = "southamerican_gfx_infantry_2_entity" name = "EDN_infantry_2_entity_desert" }
+entity = { clone = "southamerican_gfx_infantry_3_entity" name = "EDN_infantry_3_entity" }
+entity = { clone = "southamerican_gfx_infantry_3_entity" name = "EDN_infantry_3_entity_snow" }
+entity = { clone = "southamerican_gfx_infantry_3_entity" name = "EDN_infantry_3_entity_desert" }
+
+# ---- VCE : ASTR ----
+entity = { clone = "AST_ranger_battalion_entity" name = "VCE_infantry_entity" }
+entity = { clone = "AST_ranger_battalion_entity" name = "VCE_infantry_entity_snow" }
+entity = { clone = "AST_ranger_battalion_entity" name = "VCE_infantry_entity_desert" }
+entity = { clone = "AST_ranger_battalion_2_entity" name = "VCE_infantry_2_entity" }
+entity = { clone = "AST_ranger_battalion_2_entity" name = "VCE_infantry_2_entity_snow" }
+entity = { clone = "AST_ranger_battalion_2_entity" name = "VCE_infantry_2_entity_desert" }
+entity = { clone = "AST_ranger_battalion_entity" name = "VCE_infantry_3_entity" }
+entity = { clone = "AST_ranger_battalion_entity" name = "VCE_infantry_3_entity_snow" }
+entity = { clone = "AST_ranger_battalion_entity" name = "VCE_infantry_3_entity_desert" }
+
+# ---- REV : GEN ----
+entity = { clone = "infantry_entity" name = "REV_infantry_entity" }
+entity = { clone = "infantry_entity" name = "REV_infantry_entity_snow" }
+entity = { clone = "infantry_entity" name = "REV_infantry_entity_desert" }
+entity = { clone = "infantry_2_entity" name = "REV_infantry_2_entity" }
+entity = { clone = "infantry_2_entity" name = "REV_infantry_2_entity_snow" }
+entity = { clone = "infantry_2_entity" name = "REV_infantry_2_entity_desert" }
+entity = { clone = "infantry_3_entity" name = "REV_infantry_3_entity" }
+entity = { clone = "infantry_3_entity" name = "REV_infantry_3_entity_snow" }
+entity = { clone = "infantry_3_entity" name = "REV_infantry_3_entity_desert" }
+
+# ---- ENC : Z04 ----
+entity = { clone = "USA_infantry_entity" name = "ENC_infantry_entity" pdxmesh = "BRC_Z04_USA_infantry_mesh" }
+entity = { clone = "USA_infantry_entity" name = "ENC_infantry_entity_snow" pdxmesh = "BRC_Z04_USA_infantry_mesh" }
+entity = { clone = "USA_infantry_entity" name = "ENC_infantry_entity_desert" pdxmesh = "BRC_Z04_USA_infantry_mesh" }
+entity = { clone = "USA_infantry_2_entity" name = "ENC_infantry_2_entity" pdxmesh = "BRC_Z04_USA_infantry_mg_mesh" }
+entity = { clone = "USA_infantry_2_entity" name = "ENC_infantry_2_entity_snow" pdxmesh = "BRC_Z04_USA_infantry_mg_mesh" }
+entity = { clone = "USA_infantry_2_entity" name = "ENC_infantry_2_entity_desert" pdxmesh = "BRC_Z04_USA_infantry_mg_mesh" }
+entity = { clone = "USA_infantry_3_entity" name = "ENC_infantry_3_entity" pdxmesh = "BRC_Z04_USA_infantry_mg_mesh" }
+entity = { clone = "USA_infantry_3_entity" name = "ENC_infantry_3_entity_snow" pdxmesh = "BRC_Z04_USA_infantry_mg_mesh" }
+entity = { clone = "USA_infantry_3_entity" name = "ENC_infantry_3_entity_desert" pdxmesh = "BRC_Z04_USA_infantry_mg_mesh" }
+
+# ---- CDA : Z05 ----
+entity = { clone = "USA_infantry_entity" name = "CDA_infantry_entity" pdxmesh = "BRC_Z05_USA_infantry_mesh" }
+entity = { clone = "USA_infantry_entity" name = "CDA_infantry_entity_snow" pdxmesh = "BRC_Z05_USA_infantry_mesh" }
+entity = { clone = "USA_infantry_entity" name = "CDA_infantry_entity_desert" pdxmesh = "BRC_Z05_USA_infantry_mesh" }
+entity = { clone = "USA_infantry_2_entity" name = "CDA_infantry_2_entity" pdxmesh = "BRC_Z05_USA_infantry_mg_mesh" }
+entity = { clone = "USA_infantry_2_entity" name = "CDA_infantry_2_entity_snow" pdxmesh = "BRC_Z05_USA_infantry_mg_mesh" }
+entity = { clone = "USA_infantry_2_entity" name = "CDA_infantry_2_entity_desert" pdxmesh = "BRC_Z05_USA_infantry_mg_mesh" }
+entity = { clone = "USA_infantry_3_entity" name = "CDA_infantry_3_entity" pdxmesh = "BRC_Z05_USA_infantry_mg_mesh" }
+entity = { clone = "USA_infantry_3_entity" name = "CDA_infantry_3_entity_snow" pdxmesh = "BRC_Z05_USA_infantry_mg_mesh" }
+entity = { clone = "USA_infantry_3_entity" name = "CDA_infantry_3_entity_desert" pdxmesh = "BRC_Z05_USA_infantry_mg_mesh" }
+
+# ---- UNC : GRE ----
+entity = { clone = "GRE_infantry_entity" name = "UNC_infantry_entity" }
+entity = { clone = "GRE_infantry_entity" name = "UNC_infantry_entity_snow" }
+entity = { clone = "GRE_infantry_entity" name = "UNC_infantry_entity_desert" }
+entity = { clone = "GRE_infantry_entity" name = "UNC_infantry_2_entity" }
+entity = { clone = "GRE_infantry_entity" name = "UNC_infantry_2_entity_snow" }
+entity = { clone = "GRE_infantry_entity" name = "UNC_infantry_2_entity_desert" }
+entity = { clone = "GRE_infantry_entity" name = "UNC_infantry_3_entity" }
+entity = { clone = "GRE_infantry_entity" name = "UNC_infantry_3_entity_snow" }
+entity = { clone = "GRE_infantry_entity" name = "UNC_infantry_3_entity_desert" }
+
+# ---- HLD : Z06 ----
+entity = { clone = "GER_infantry_entity" name = "HLD_infantry_entity" pdxmesh = "BRC_Z06_GER_infantry_rifle_mesh" }
+entity = { clone = "GER_infantry_entity" name = "HLD_infantry_entity_snow" pdxmesh = "BRC_Z06_GER_infantry_rifle_mesh" }
+entity = { clone = "GER_infantry_entity" name = "HLD_infantry_entity_desert" pdxmesh = "BRC_Z06_GER_infantry_rifle_mesh" }
+entity = { clone = "GER_infantry_2_entity" name = "HLD_infantry_2_entity" pdxmesh = "BRC_Z06_GER_infantry_mg_mesh" }
+entity = { clone = "GER_infantry_2_entity" name = "HLD_infantry_2_entity_snow" pdxmesh = "BRC_Z06_GER_infantry_mg_mesh" }
+entity = { clone = "GER_infantry_2_entity" name = "HLD_infantry_2_entity_desert" pdxmesh = "BRC_Z06_GER_infantry_mg_mesh" }
+entity = { clone = "GER_infantry_3_entity" name = "HLD_infantry_3_entity" pdxmesh = "BRC_Z06_GER_infantry_mg_2_mesh" }
+entity = { clone = "GER_infantry_3_entity" name = "HLD_infantry_3_entity_snow" pdxmesh = "BRC_Z06_GER_infantry_mg_2_mesh" }
+entity = { clone = "GER_infantry_3_entity" name = "HLD_infantry_3_entity_desert" pdxmesh = "BRC_Z06_GER_infantry_mg_2_mesh" }
+
+# ---- MAR : Z07 ----
+entity = { clone = "JAP_infantry_entity" name = "MAR_infantry_entity" pdxmesh = "BRC_Z07_JAP_infantry_rifle_mesh" }
+entity = { clone = "JAP_infantry_entity" name = "MAR_infantry_entity_snow" pdxmesh = "BRC_Z07_JAP_infantry_rifle_mesh" }
+entity = { clone = "JAP_infantry_entity" name = "MAR_infantry_entity_desert" pdxmesh = "BRC_Z07_JAP_infantry_rifle_mesh" }
+entity = { clone = "JAP_infantry_2_entity" name = "MAR_infantry_2_entity" pdxmesh = "BRC_Z07_JAP_infantry_mg_mesh" }
+entity = { clone = "JAP_infantry_2_entity" name = "MAR_infantry_2_entity_snow" pdxmesh = "BRC_Z07_JAP_infantry_mg_mesh" }
+entity = { clone = "JAP_infantry_2_entity" name = "MAR_infantry_2_entity_desert" pdxmesh = "BRC_Z07_JAP_infantry_mg_mesh" }
+entity = { clone = "JAP_infantry_3_entity" name = "MAR_infantry_3_entity" pdxmesh = "BRC_Z07_JAP_infantry_mg_mesh" }
+entity = { clone = "JAP_infantry_3_entity" name = "MAR_infantry_3_entity_snow" pdxmesh = "BRC_Z07_JAP_infantry_mg_mesh" }
+entity = { clone = "JAP_infantry_3_entity" name = "MAR_infantry_3_entity_desert" pdxmesh = "BRC_Z07_JAP_infantry_mg_mesh" }
+
+# ---- MXK : Z08 ----
+entity = { clone = "infantry_entity" name = "MXK_infantry_entity" pdxmesh = "BRC_Z08_generic_western_european_rifle_infantry_mesh" }
+entity = { clone = "infantry_entity" name = "MXK_infantry_entity_snow" pdxmesh = "BRC_Z08_generic_western_european_rifle_infantry_mesh" }
+entity = { clone = "infantry_entity" name = "MXK_infantry_entity_desert" pdxmesh = "BRC_Z08_generic_western_european_rifle_infantry_mesh" }
+entity = { clone = "infantry_2_entity" name = "MXK_infantry_2_entity" pdxmesh = "BRC_Z08_generic_western_european_mg_infantry_mesh" }
+entity = { clone = "infantry_2_entity" name = "MXK_infantry_2_entity_snow" pdxmesh = "BRC_Z08_generic_western_european_mg_infantry_mesh" }
+entity = { clone = "infantry_2_entity" name = "MXK_infantry_2_entity_desert" pdxmesh = "BRC_Z08_generic_western_european_mg_infantry_mesh" }
+entity = { clone = "infantry_3_entity" name = "MXK_infantry_3_entity" pdxmesh = "BRC_Z08_generic_western_european_mg_infantry_mesh" }
+entity = { clone = "infantry_3_entity" name = "MXK_infantry_3_entity_snow" pdxmesh = "BRC_Z08_generic_western_european_mg_infantry_mesh" }
+entity = { clone = "infantry_3_entity" name = "MXK_infantry_3_entity_desert" pdxmesh = "BRC_Z08_generic_western_european_mg_infantry_mesh" }
+
+# ---- CIA : Z09 ----
+entity = { clone = "USA_infantry_entity" name = "CIA_infantry_entity" pdxmesh = "BRC_Z09_USA_infantry_mesh" }
+entity = { clone = "USA_infantry_entity" name = "CIA_infantry_entity_snow" pdxmesh = "BRC_Z09_USA_infantry_mesh" }
+entity = { clone = "USA_infantry_entity" name = "CIA_infantry_entity_desert" pdxmesh = "BRC_Z09_USA_infantry_mesh" }
+entity = { clone = "USA_infantry_2_entity" name = "CIA_infantry_2_entity" pdxmesh = "BRC_Z09_USA_infantry_mg_mesh" }
+entity = { clone = "USA_infantry_2_entity" name = "CIA_infantry_2_entity_snow" pdxmesh = "BRC_Z09_USA_infantry_mg_mesh" }
+entity = { clone = "USA_infantry_2_entity" name = "CIA_infantry_2_entity_desert" pdxmesh = "BRC_Z09_USA_infantry_mg_mesh" }
+entity = { clone = "USA_infantry_3_entity" name = "CIA_infantry_3_entity" pdxmesh = "BRC_Z09_USA_infantry_mg_mesh" }
+entity = { clone = "USA_infantry_3_entity" name = "CIA_infantry_3_entity_snow" pdxmesh = "BRC_Z09_USA_infantry_mg_mesh" }
+entity = { clone = "USA_infantry_3_entity" name = "CIA_infantry_3_entity_desert" pdxmesh = "BRC_Z09_USA_infantry_mg_mesh" }
+
+# ---- FBI : Z10 ----
+entity = { clone = "USA_infantry_entity" name = "FBI_infantry_entity" pdxmesh = "BRC_Z10_USA_infantry_mesh" }
+entity = { clone = "USA_infantry_entity" name = "FBI_infantry_entity_snow" pdxmesh = "BRC_Z10_USA_infantry_mesh" }
+entity = { clone = "USA_infantry_entity" name = "FBI_infantry_entity_desert" pdxmesh = "BRC_Z10_USA_infantry_mesh" }
+entity = { clone = "USA_infantry_2_entity" name = "FBI_infantry_2_entity" pdxmesh = "BRC_Z10_USA_infantry_mg_mesh" }
+entity = { clone = "USA_infantry_2_entity" name = "FBI_infantry_2_entity_snow" pdxmesh = "BRC_Z10_USA_infantry_mg_mesh" }
+entity = { clone = "USA_infantry_2_entity" name = "FBI_infantry_2_entity_desert" pdxmesh = "BRC_Z10_USA_infantry_mg_mesh" }
+entity = { clone = "USA_infantry_3_entity" name = "FBI_infantry_3_entity" pdxmesh = "BRC_Z10_USA_infantry_mg_mesh" }
+entity = { clone = "USA_infantry_3_entity" name = "FBI_infantry_3_entity_snow" pdxmesh = "BRC_Z10_USA_infantry_mg_mesh" }
+entity = { clone = "USA_infantry_3_entity" name = "FBI_infantry_3_entity_desert" pdxmesh = "BRC_Z10_USA_infantry_mg_mesh" }
+
+# ---- ESC : MEX ----
+entity = { clone = "southamerican_gfx_infantry_entity" name = "ESC_infantry_entity" }
+entity = { clone = "southamerican_gfx_infantry_entity" name = "ESC_infantry_entity_snow" }
+entity = { clone = "southamerican_gfx_infantry_entity" name = "ESC_infantry_entity_desert" }
+entity = { clone = "southamerican_gfx_infantry_2_entity" name = "ESC_infantry_2_entity" }
+entity = { clone = "southamerican_gfx_infantry_2_entity" name = "ESC_infantry_2_entity_snow" }
+entity = { clone = "southamerican_gfx_infantry_2_entity" name = "ESC_infantry_2_entity_desert" }
+entity = { clone = "southamerican_gfx_infantry_3_entity" name = "ESC_infantry_3_entity" }
+entity = { clone = "southamerican_gfx_infantry_3_entity" name = "ESC_infantry_3_entity_snow" }
+entity = { clone = "southamerican_gfx_infantry_3_entity" name = "ESC_infantry_3_entity_desert" }
+
+# ---- CRT : RAJ ----
+entity = { clone = "RAJ_infantry_alt_0_entity" name = "CRT_infantry_entity" }
+entity = { clone = "RAJ_infantry_alt_0_entity" name = "CRT_infantry_entity_snow" }
+entity = { clone = "RAJ_infantry_alt_0_entity_desert" name = "CRT_infantry_entity_desert" }
+entity = { clone = "RAJ_infantry_2_alt_0_entity" name = "CRT_infantry_2_entity" }
+entity = { clone = "RAJ_infantry_2_alt_0_entity" name = "CRT_infantry_2_entity_snow" }
+entity = { clone = "RAJ_infantry_2_alt_0_entity_desert" name = "CRT_infantry_2_entity_desert" }
+entity = { clone = "RAJ_infantry_3_alt_0_entity" name = "CRT_infantry_3_entity" }
+entity = { clone = "RAJ_infantry_3_alt_0_entity" name = "CRT_infantry_3_entity_snow" }
+entity = { clone = "RAJ_infantry_3_alt_0_entity_desert" name = "CRT_infantry_3_entity_desert" }
+
+# ---- HUR : ITAI ----
+entity = { clone = "ITA_irregular_infantry_entity" name = "HUR_infantry_entity" }
+entity = { clone = "ITA_irregular_infantry_entity" name = "HUR_infantry_entity_snow" }
+entity = { clone = "ITA_irregular_infantry_entity" name = "HUR_infantry_entity_desert" }
+entity = { clone = "ITA_irregular_infantry_2_entity" name = "HUR_infantry_2_entity" }
+entity = { clone = "ITA_irregular_infantry_2_entity" name = "HUR_infantry_2_entity_snow" }
+entity = { clone = "ITA_irregular_infantry_2_entity" name = "HUR_infantry_2_entity_desert" }
+entity = { clone = "ITA_irregular_infantry_3_entity" name = "HUR_infantry_3_entity" }
+entity = { clone = "ITA_irregular_infantry_3_entity" name = "HUR_infantry_3_entity_snow" }
+entity = { clone = "ITA_irregular_infantry_3_entity" name = "HUR_infantry_3_entity_desert" }
+
+# ---- IRO : ITAI ----
+entity = { clone = "ITA_irregular_infantry_entity" name = "IRO_infantry_entity" }
+entity = { clone = "ITA_irregular_infantry_entity" name = "IRO_infantry_entity_snow" }
+entity = { clone = "ITA_irregular_infantry_entity" name = "IRO_infantry_entity_desert" }
+entity = { clone = "ITA_irregular_infantry_2_entity" name = "IRO_infantry_2_entity" }
+entity = { clone = "ITA_irregular_infantry_2_entity" name = "IRO_infantry_2_entity_snow" }
+entity = { clone = "ITA_irregular_infantry_2_entity" name = "IRO_infantry_2_entity_desert" }
+entity = { clone = "ITA_irregular_infantry_3_entity" name = "IRO_infantry_3_entity" }
+entity = { clone = "ITA_irregular_infantry_3_entity" name = "IRO_infantry_3_entity_snow" }
+entity = { clone = "ITA_irregular_infantry_3_entity" name = "IRO_infantry_3_entity_desert" }
+
+# ---- AZT : Z11 ----
+entity = { clone = "southamerican_gfx_infantry_entity" name = "AZT_infantry_entity" pdxmesh = "BRC_Z11_SPA_infantry_rifle_mesh" }
+entity = { clone = "southamerican_gfx_infantry_entity" name = "AZT_infantry_entity_snow" pdxmesh = "BRC_Z11_SPA_infantry_rifle_mesh" }
+entity = { clone = "southamerican_gfx_infantry_entity" name = "AZT_infantry_entity_desert" pdxmesh = "BRC_Z11_SPA_infantry_rifle_mesh" }
+entity = { clone = "southamerican_gfx_infantry_2_entity" name = "AZT_infantry_2_entity" pdxmesh = "BRC_Z11_SPA_infantry_mg_mesh" }
+entity = { clone = "southamerican_gfx_infantry_2_entity" name = "AZT_infantry_2_entity_snow" pdxmesh = "BRC_Z11_SPA_infantry_mg_mesh" }
+entity = { clone = "southamerican_gfx_infantry_2_entity" name = "AZT_infantry_2_entity_desert" pdxmesh = "BRC_Z11_SPA_infantry_mg_mesh" }
+entity = { clone = "southamerican_gfx_infantry_3_entity" name = "AZT_infantry_3_entity" pdxmesh = "BRC_Z11_SPA_infantry_mg_mesh" }
+entity = { clone = "southamerican_gfx_infantry_3_entity" name = "AZT_infantry_3_entity_snow" pdxmesh = "BRC_Z11_SPA_infantry_mg_mesh" }
+entity = { clone = "southamerican_gfx_infantry_3_entity" name = "AZT_infantry_3_entity_desert" pdxmesh = "BRC_Z11_SPA_infantry_mg_mesh" }
+
+# ---- BTS : Z12 ----
+entity = { clone = "commonwealth_gfx_infantry_entity" name = "BTS_infantry_entity" pdxmesh = "BRC_Z12_ENG_infantry_rifle_mesh" }
+entity = { clone = "commonwealth_gfx_infantry_entity" name = "BTS_infantry_entity_snow" pdxmesh = "BRC_Z12_ENG_infantry_rifle_mesh" }
+entity = { clone = "commonwealth_gfx_infantry_entity" name = "BTS_infantry_entity_desert" pdxmesh = "BRC_Z12_ENG_infantry_rifle_mesh" }
+entity = { clone = "commonwealth_gfx_infantry_2_entity" name = "BTS_infantry_2_entity" pdxmesh = "BRC_Z12_ENG_infantry_mg_mesh" }
+entity = { clone = "commonwealth_gfx_infantry_2_entity" name = "BTS_infantry_2_entity_snow" pdxmesh = "BRC_Z12_ENG_infantry_mg_mesh" }
+entity = { clone = "commonwealth_gfx_infantry_2_entity" name = "BTS_infantry_2_entity_desert" pdxmesh = "BRC_Z12_ENG_infantry_mg_mesh" }
+entity = { clone = "commonwealth_gfx_infantry_3_entity" name = "BTS_infantry_3_entity" pdxmesh = "BRC_Z12_ENG_infantry_mg_mesh" }
+entity = { clone = "commonwealth_gfx_infantry_3_entity" name = "BTS_infantry_3_entity_snow" pdxmesh = "BRC_Z12_ENG_infantry_mg_mesh" }
+entity = { clone = "commonwealth_gfx_infantry_3_entity" name = "BTS_infantry_3_entity_desert" pdxmesh = "BRC_Z12_ENG_infantry_mg_mesh" }
+
+# ---- STK : SWE ----
+entity = { clone = "SWE_infantry_entity" name = "STK_infantry_entity" }
+entity = { clone = "SWE_infantry_entity" name = "STK_infantry_entity_snow" }
+entity = { clone = "SWE_infantry_entity" name = "STK_infantry_entity_desert" }
+entity = { clone = "SWE_infantry_2_entity" name = "STK_infantry_2_entity" }
+entity = { clone = "SWE_infantry_2_entity" name = "STK_infantry_2_entity_snow" }
+entity = { clone = "SWE_infantry_2_entity" name = "STK_infantry_2_entity_desert" }
+entity = { clone = "SWE_infantry_3_entity" name = "STK_infantry_3_entity" }
+entity = { clone = "SWE_infantry_3_entity" name = "STK_infantry_3_entity_snow" }
+entity = { clone = "SWE_infantry_3_entity" name = "STK_infantry_3_entity_desert" }
+
+# ---- LAN : Z13 ----
+entity = { clone = "GER_infantry_entity" name = "LAN_infantry_entity" pdxmesh = "BRC_Z13_GER_infantry_rifle_mesh" }
+entity = { clone = "GER_infantry_entity" name = "LAN_infantry_entity_snow" pdxmesh = "BRC_Z13_GER_infantry_rifle_mesh" }
+entity = { clone = "GER_infantry_entity" name = "LAN_infantry_entity_desert" pdxmesh = "BRC_Z13_GER_infantry_rifle_mesh" }
+entity = { clone = "GER_infantry_2_entity" name = "LAN_infantry_2_entity" pdxmesh = "BRC_Z13_GER_infantry_mg_mesh" }
+entity = { clone = "GER_infantry_2_entity" name = "LAN_infantry_2_entity_snow" pdxmesh = "BRC_Z13_GER_infantry_mg_mesh" }
+entity = { clone = "GER_infantry_2_entity" name = "LAN_infantry_2_entity_desert" pdxmesh = "BRC_Z13_GER_infantry_mg_mesh" }
+entity = { clone = "GER_infantry_3_entity" name = "LAN_infantry_3_entity" pdxmesh = "BRC_Z13_GER_infantry_mg_2_mesh" }
+entity = { clone = "GER_infantry_3_entity" name = "LAN_infantry_3_entity_snow" pdxmesh = "BRC_Z13_GER_infantry_mg_2_mesh" }
+entity = { clone = "GER_infantry_3_entity" name = "LAN_infantry_3_entity_desert" pdxmesh = "BRC_Z13_GER_infantry_mg_2_mesh" }
+
+# ---- MTM : Z14 ----
+entity = { clone = "FRA_infantry_entity" name = "MTM_infantry_entity" pdxmesh = "BRC_Z14_FRA_infantry_rifle_mesh" }
+entity = { clone = "FRA_infantry_entity" name = "MTM_infantry_entity_snow" pdxmesh = "BRC_Z14_FRA_infantry_rifle_mesh" }
+entity = { clone = "FRA_infantry_entity" name = "MTM_infantry_entity_desert" pdxmesh = "BRC_Z14_FRA_infantry_rifle_mesh" }
+entity = { clone = "FRA_infantry_2_entity" name = "MTM_infantry_2_entity" pdxmesh = "BRC_Z14_FRA_infantry_mg_mesh" }
+entity = { clone = "FRA_infantry_2_entity" name = "MTM_infantry_2_entity_snow" pdxmesh = "BRC_Z14_FRA_infantry_mg_mesh" }
+entity = { clone = "FRA_infantry_2_entity" name = "MTM_infantry_2_entity_desert" pdxmesh = "BRC_Z14_FRA_infantry_mg_mesh" }
+entity = { clone = "FRA_infantry_3_entity" name = "MTM_infantry_3_entity" pdxmesh = "BRC_Z14_FRA_infantry_mg_mesh" }
+entity = { clone = "FRA_infantry_3_entity" name = "MTM_infantry_3_entity_snow" pdxmesh = "BRC_Z14_FRA_infantry_mg_mesh" }
+entity = { clone = "FRA_infantry_3_entity" name = "MTM_infantry_3_entity_desert" pdxmesh = "BRC_Z14_FRA_infantry_mg_mesh" }
+
+# ---- FTN : Z15 ----
+entity = { clone = "USA_infantry_entity" name = "FTN_infantry_entity" pdxmesh = "BRC_Z15_USA_infantry_mesh" }
+entity = { clone = "USA_infantry_entity" name = "FTN_infantry_entity_snow" pdxmesh = "BRC_Z15_USA_infantry_mesh" }
+entity = { clone = "USA_infantry_entity" name = "FTN_infantry_entity_desert" pdxmesh = "BRC_Z15_USA_infantry_mesh" }
+entity = { clone = "USA_infantry_2_entity" name = "FTN_infantry_2_entity" pdxmesh = "BRC_Z15_USA_infantry_mg_mesh" }
+entity = { clone = "USA_infantry_2_entity" name = "FTN_infantry_2_entity_snow" pdxmesh = "BRC_Z15_USA_infantry_mg_mesh" }
+entity = { clone = "USA_infantry_2_entity" name = "FTN_infantry_2_entity_desert" pdxmesh = "BRC_Z15_USA_infantry_mg_mesh" }
+entity = { clone = "USA_infantry_3_entity" name = "FTN_infantry_3_entity" pdxmesh = "BRC_Z15_USA_infantry_mg_mesh" }
+entity = { clone = "USA_infantry_3_entity" name = "FTN_infantry_3_entity_snow" pdxmesh = "BRC_Z15_USA_infantry_mg_mesh" }
+entity = { clone = "USA_infantry_3_entity" name = "FTN_infantry_3_entity_desert" pdxmesh = "BRC_Z15_USA_infantry_mg_mesh" }
+
+# ---- MCR : Z16 ----
+entity = { clone = "GER_infantry_entity" name = "MCR_infantry_entity" pdxmesh = "BRC_Z16_GER_infantry_rifle_mesh" }
+entity = { clone = "GER_infantry_entity" name = "MCR_infantry_entity_snow" pdxmesh = "BRC_Z16_GER_infantry_rifle_mesh" }
+entity = { clone = "GER_infantry_entity" name = "MCR_infantry_entity_desert" pdxmesh = "BRC_Z16_GER_infantry_rifle_mesh" }
+entity = { clone = "GER_infantry_2_entity" name = "MCR_infantry_2_entity" pdxmesh = "BRC_Z16_GER_infantry_mg_mesh" }
+entity = { clone = "GER_infantry_2_entity" name = "MCR_infantry_2_entity_snow" pdxmesh = "BRC_Z16_GER_infantry_mg_mesh" }
+entity = { clone = "GER_infantry_2_entity" name = "MCR_infantry_2_entity_desert" pdxmesh = "BRC_Z16_GER_infantry_mg_mesh" }
+entity = { clone = "GER_infantry_3_entity" name = "MCR_infantry_3_entity" pdxmesh = "BRC_Z16_GER_infantry_mg_2_mesh" }
+entity = { clone = "GER_infantry_3_entity" name = "MCR_infantry_3_entity_snow" pdxmesh = "BRC_Z16_GER_infantry_mg_2_mesh" }
+entity = { clone = "GER_infantry_3_entity" name = "MCR_infantry_3_entity_desert" pdxmesh = "BRC_Z16_GER_infantry_mg_2_mesh" }
+
+# ---- SWF : Z17 ----
+entity = { clone = "USA_infantry_entity" name = "SWF_infantry_entity" pdxmesh = "BRC_Z17_USA_infantry_mesh" }
+entity = { clone = "USA_infantry_entity" name = "SWF_infantry_entity_snow" pdxmesh = "BRC_Z17_USA_infantry_mesh" }
+entity = { clone = "USA_infantry_entity" name = "SWF_infantry_entity_desert" pdxmesh = "BRC_Z17_USA_infantry_mesh" }
+entity = { clone = "USA_infantry_2_entity" name = "SWF_infantry_2_entity" pdxmesh = "BRC_Z17_USA_infantry_mg_mesh" }
+entity = { clone = "USA_infantry_2_entity" name = "SWF_infantry_2_entity_snow" pdxmesh = "BRC_Z17_USA_infantry_mg_mesh" }
+entity = { clone = "USA_infantry_2_entity" name = "SWF_infantry_2_entity_desert" pdxmesh = "BRC_Z17_USA_infantry_mg_mesh" }
+entity = { clone = "USA_infantry_3_entity" name = "SWF_infantry_3_entity" pdxmesh = "BRC_Z17_USA_infantry_mg_mesh" }
+entity = { clone = "USA_infantry_3_entity" name = "SWF_infantry_3_entity_snow" pdxmesh = "BRC_Z17_USA_infantry_mg_mesh" }
+entity = { clone = "USA_infantry_3_entity" name = "SWF_infantry_3_entity_desert" pdxmesh = "BRC_Z17_USA_infantry_mg_mesh" }
+
+# ---- DRG : Z18 ----
+entity = { clone = "JAP_infantry_entity" name = "DRG_infantry_entity" pdxmesh = "BRC_Z18_JAP_infantry_rifle_mesh" }
+entity = { clone = "JAP_infantry_entity" name = "DRG_infantry_entity_snow" pdxmesh = "BRC_Z18_JAP_infantry_rifle_mesh" }
+entity = { clone = "JAP_infantry_entity" name = "DRG_infantry_entity_desert" pdxmesh = "BRC_Z18_JAP_infantry_rifle_mesh" }
+entity = { clone = "JAP_infantry_2_entity" name = "DRG_infantry_2_entity" pdxmesh = "BRC_Z18_JAP_infantry_mg_mesh" }
+entity = { clone = "JAP_infantry_2_entity" name = "DRG_infantry_2_entity_snow" pdxmesh = "BRC_Z18_JAP_infantry_mg_mesh" }
+entity = { clone = "JAP_infantry_2_entity" name = "DRG_infantry_2_entity_desert" pdxmesh = "BRC_Z18_JAP_infantry_mg_mesh" }
+entity = { clone = "JAP_infantry_3_entity" name = "DRG_infantry_3_entity" pdxmesh = "BRC_Z18_JAP_infantry_mg_mesh" }
+entity = { clone = "JAP_infantry_3_entity" name = "DRG_infantry_3_entity_snow" pdxmesh = "BRC_Z18_JAP_infantry_mg_mesh" }
+entity = { clone = "JAP_infantry_3_entity" name = "DRG_infantry_3_entity_desert" pdxmesh = "BRC_Z18_JAP_infantry_mg_mesh" }
+
+# ---- MUL : CHI ----
+entity = { clone = "asian_gfx_infantry_entity" name = "MUL_infantry_entity" }
+entity = { clone = "asian_gfx_infantry_entity" name = "MUL_infantry_entity_snow" }
+entity = { clone = "asian_gfx_infantry_entity" name = "MUL_infantry_entity_desert" }
+entity = { clone = "asian_gfx_infantry_2_entity" name = "MUL_infantry_2_entity" }
+entity = { clone = "asian_gfx_infantry_2_entity" name = "MUL_infantry_2_entity_snow" }
+entity = { clone = "asian_gfx_infantry_2_entity" name = "MUL_infantry_2_entity_desert" }
+entity = { clone = "asian_gfx_infantry_3_entity" name = "MUL_infantry_3_entity" }
+entity = { clone = "asian_gfx_infantry_3_entity" name = "MUL_infantry_3_entity_snow" }
+entity = { clone = "asian_gfx_infantry_3_entity" name = "MUL_infantry_3_entity_desert" }
+
+# ---- JRS : Z19 ----
+entity = { clone = "RAJ_infantry_alt_0_entity" name = "JRS_infantry_entity" pdxmesh = "BRC_Z19_RAJ_infantry_alt_0_rifle_mesh" }
+entity = { clone = "RAJ_infantry_alt_0_entity" name = "JRS_infantry_entity_snow" pdxmesh = "BRC_Z19_RAJ_infantry_alt_0_rifle_mesh" }
+entity = { clone = "RAJ_infantry_alt_0_entity" name = "JRS_infantry_entity_desert" pdxmesh = "BRC_Z19_RAJ_infantry_alt_0_rifle_mesh" }
+entity = { clone = "RAJ_infantry_2_alt_0_entity" name = "JRS_infantry_2_entity" pdxmesh = "BRC_Z19_RAJ_infantry_alt_0_mg_mesh" }
+entity = { clone = "RAJ_infantry_2_alt_0_entity" name = "JRS_infantry_2_entity_snow" pdxmesh = "BRC_Z19_RAJ_infantry_alt_0_mg_mesh" }
+entity = { clone = "RAJ_infantry_2_alt_0_entity" name = "JRS_infantry_2_entity_desert" pdxmesh = "BRC_Z19_RAJ_infantry_alt_0_mg_mesh" }
+entity = { clone = "RAJ_infantry_3_alt_0_entity" name = "JRS_infantry_3_entity" pdxmesh = "BRC_Z19_RAJ_infantry_alt_0_mg_mesh" }
+entity = { clone = "RAJ_infantry_3_alt_0_entity" name = "JRS_infantry_3_entity_snow" pdxmesh = "BRC_Z19_RAJ_infantry_alt_0_mg_mesh" }
+entity = { clone = "RAJ_infantry_3_alt_0_entity" name = "JRS_infantry_3_entity_desert" pdxmesh = "BRC_Z19_RAJ_infantry_alt_0_mg_mesh" }
+
+# ---- JAF : RAJ ----
+entity = { clone = "RAJ_infantry_alt_0_entity" name = "JAF_infantry_entity" }
+entity = { clone = "RAJ_infantry_alt_0_entity" name = "JAF_infantry_entity_snow" }
+entity = { clone = "RAJ_infantry_alt_0_entity_desert" name = "JAF_infantry_entity_desert" }
+entity = { clone = "RAJ_infantry_2_alt_0_entity" name = "JAF_infantry_2_entity" }
+entity = { clone = "RAJ_infantry_2_alt_0_entity" name = "JAF_infantry_2_entity_snow" }
+entity = { clone = "RAJ_infantry_2_alt_0_entity_desert" name = "JAF_infantry_2_entity_desert" }
+entity = { clone = "RAJ_infantry_3_alt_0_entity" name = "JAF_infantry_3_entity" }
+entity = { clone = "RAJ_infantry_3_alt_0_entity" name = "JAF_infantry_3_entity_snow" }
+entity = { clone = "RAJ_infantry_3_alt_0_entity_desert" name = "JAF_infantry_3_entity_desert" }
+
+# ---- TNY : Z20 ----
+entity = { clone = "BEL_infantry_entity" name = "TNY_infantry_entity" pdxmesh = "BRC_Z20_BEL_infantry_rifle_mesh" }
+entity = { clone = "BEL_infantry_entity" name = "TNY_infantry_entity_snow" pdxmesh = "BRC_Z20_BEL_infantry_rifle_mesh" }
+entity = { clone = "BEL_infantry_entity" name = "TNY_infantry_entity_desert" pdxmesh = "BRC_Z20_BEL_infantry_rifle_mesh" }
+entity = { clone = "BEL_infantry_2_entity" name = "TNY_infantry_2_entity" pdxmesh = "BRC_Z20_BEL_infantry_mg_mesh" }
+entity = { clone = "BEL_infantry_2_entity" name = "TNY_infantry_2_entity_snow" pdxmesh = "BRC_Z20_BEL_infantry_mg_mesh" }
+entity = { clone = "BEL_infantry_2_entity" name = "TNY_infantry_2_entity_desert" pdxmesh = "BRC_Z20_BEL_infantry_mg_mesh" }
+entity = { clone = "BEL_infantry_3_entity" name = "TNY_infantry_3_entity" pdxmesh = "BRC_Z20_BEL_infantry_mg_2_mesh" }
+entity = { clone = "BEL_infantry_3_entity" name = "TNY_infantry_3_entity_snow" pdxmesh = "BRC_Z20_BEL_infantry_mg_2_mesh" }
+entity = { clone = "BEL_infantry_3_entity" name = "TNY_infantry_3_entity_desert" pdxmesh = "BRC_Z20_BEL_infantry_mg_2_mesh" }
+
+# ---- PRE : KAI ----
+entity = { clone = "GER_german_kaiserreich_infantry_entity" name = "PRE_infantry_entity" }
+entity = { clone = "GER_german_kaiserreich_infantry_entity_snow" name = "PRE_infantry_entity_snow" }
+entity = { clone = "GER_german_kaiserreich_infantry_entity_desert" name = "PRE_infantry_entity_desert" }
+entity = { clone = "GER_german_kaiserreich_infantry_2_entity" name = "PRE_infantry_2_entity" }
+entity = { clone = "GER_german_kaiserreich_infantry_2_entity_snow" name = "PRE_infantry_2_entity_snow" }
+entity = { clone = "GER_german_kaiserreich_infantry_2_entity_desert" name = "PRE_infantry_2_entity_desert" }
+entity = { clone = "GER_german_kaiserreich_infantry_3_entity" name = "PRE_infantry_3_entity" }
+entity = { clone = "GER_german_kaiserreich_infantry_3_entity_snow" name = "PRE_infantry_3_entity_snow" }
+entity = { clone = "GER_german_kaiserreich_infantry_3_entity_desert" name = "PRE_infantry_3_entity_desert" }

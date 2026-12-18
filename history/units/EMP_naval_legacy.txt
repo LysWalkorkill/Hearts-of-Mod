@@ -1,0 +1,344 @@
+# Battle Royal Claude - copie de JAP_1936_naval_legacy.txt
+units = {
+### IJN ###
+	#Yokosuka (Tokyo)
+	fleet = {
+		name = "Flotte Imperiale 1"			
+		naval_base = 13288  #Yokosuka
+		task_force = {
+			name = "1 Kantai"
+			location = 13288  #Yokosuka
+			#Dai 1 Sentai
+			ship = { name = "Dark Vador"  pride_of_the_fleet = yes definition = battleship equipment = { battleship_1 = {amount = 1 owner = JAP version_name = "Nagato Class" } } }
+			ship = { name = "Empereur Palpatine" definition = battleship equipment = { battleship_2 = {amount = 1 owner = JAP} } }
+			ship = { name = "Dark Sidious" definition = battleship equipment = { battleship_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Dark Maul" definition = battleship equipment = { battleship_1 = {amount = 1 owner = JAP} } }
+			#Dai 8 Sentai
+			ship = { name = "Dark Tyranus" definition = light_cruiser equipment = { light_cruiser_1 = {amount = 1 owner = JAP version_name = "Sendai Class"} } }
+			ship = { name = "Comte Dooku" definition = light_cruiser equipment = { light_cruiser_1 = {amount = 1 owner = JAP version_name = "Sendai Class"} } }
+			ship = { name = "Dark Plagueis" definition = light_cruiser equipment = { light_cruiser_1 = {amount = 1 owner = JAP version_name = "Kuma Class"} } }
+		}
+		task_force = {
+			name = "1 Suirai Sentai" #A part of "Dai 1 Kantai"
+			location = 13288  #Yokosuka
+			#Flagship
+			ship = { name = "Dark Bane" definition = light_cruiser equipment = { light_cruiser_1 = {amount = 1 owner = JAP version_name = "Kuma Class"} } }
+			#Dai 9 Kuchikutai
+			ship = { name = "Dark Revan" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }
+			ship = { name = "Dark Malak" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }
+			#Dai 21 Kuchikutai
+			ship = { name = "Dark Nihilus" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }
+			ship = { name = "Dark Sion" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }	
+			ship = { name = "Dark Zannah" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }		
+			ship = { name = "Dark Krayt" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }
+			#Dai 30 Kuchikutai
+			ship = { name = "Dark Caedus" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Dark Talon" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Kylo Ren" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Snoke" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+		}
+		task_force = {
+			name = "1 Sensui Sentai" # A part of "Dai 1 Kantai"
+			location = 13288  #Yokosuka
+			#Kaidai-class Submarines
+			ship = { name = "Grand Moff Tarkin" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }
+			ship = { name = "Grand Amiral Thrawn" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }		
+			ship = { name = "Amiral Piett" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }			
+			ship = { name = "Amiral Ozzel" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }	
+			ship = { name = "General Veers" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }	
+			ship = { name = "Moff Gideon" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }
+			ship = { name = "Directeur Krennic" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }	
+			ship = { name = "Grand Inquisiteur" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }
+			ship = { name = "Septieme Soeur" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }
+			ship = { name = "Cinquieme Frere" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }
+			ship = { name = "Huitieme Frere" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }
+			ship = { name = "Reva" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }	
+			ship = { name = "Starkiller" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }	
+			ship = { name = "Boba Fett" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }
+			ship = { name = "General Grievous" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }	
+			ship = { name = "Asajj Ventress" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }	
+			ship = { name = "Savage Opress" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }
+			ship = { name = "Mere Talzin" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }
+			ship = { name = "Capitaine Phasma" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }
+			ship = { name = "General Hux" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }
+			ship = { name = "Agent Kallus" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }
+		}
+		task_force = {
+			name = "1 Koku Sentai" # A part of "Dai 1 Kantai"
+			location = 13288  #Yokosuka
+			ship = { name = "Ministre Tua" definition = carrier equipment = { carrier_1 = {amount = 1 owner = JAP} } 				
+				
+			}
+			#Dai 5 Kuchikutai
+			ship = { name = "Gouverneur Pryce" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Grand Moff Tarkin II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Amiral Sloane" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Amiral Daala" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+		}
+		task_force = {
+			name = "Yokosuka Yobikantai" # Patrol and reserve fleet, including ships under modernization
+			location = 13288  #Yokosuka
+			ship = { name = "Mara Jade" definition = battleship equipment = { battleship_1 = {amount = 1 owner = JAP version_name = "Nagato Class" } } }
+			ship = { name = "Ysalamiri" definition = heavy_cruiser equipment = { heavy_cruiser_1 = {amount = 1 owner = JAP version_name = "Myoko Class"} } }
+			ship = { name = "Executor" definition = heavy_cruiser equipment = { heavy_cruiser_1 = {amount = 1 owner = JAP version_name = "Myoko Class"} } }
+			ship = { name = "Devastator" definition = heavy_cruiser equipment = { heavy_cruiser_1 = {amount = 1 owner = JAP version_name = "Myoko Class"} } }
+			ship = { name = "Chimaera" definition = light_cruiser equipment = { light_cruiser_1 = {amount = 1 owner = JAP version_name = "Kuma Class"} } }
+			ship = { name = "Avenger" definition = light_cruiser equipment = { light_cruiser_1 = {amount = 1 owner = JAP version_name = "Kuma Class"} } }
+			# Dai 3 Kuchikutai
+			ship = { name = "Tyrant" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Conquest" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Accuser" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Relentless" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			# Dai 10 Kuchikutai
+			ship = { name = "Stalker" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }	
+			ship = { name = "Vengeance" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }		
+		}
+	}
+	
+	#Sasebo (Nagasaki)
+	fleet = {
+		name = "Flotte Imperiale 2"			
+		naval_base = 13288  #Sasebo
+		task_force = {	
+			name = "2 Kantai"
+			location = 13288  #Sasebo
+			#Dai 5 Sentai
+			ship = { name = "Judicator" definition = heavy_cruiser equipment = { heavy_cruiser_1 = {amount = 1 owner = JAP version_name = "Myoko Class"} } }	
+			ship = { name = "Exactor" definition = heavy_cruiser equipment = { heavy_cruiser_1 = {amount = 1 owner = JAP version_name = "Myoko Class"} } }
+			ship = { name = "Dominator" definition = heavy_cruiser equipment = { heavy_cruiser_1 = {amount = 1 owner = JAP version_name = "Myoko Class"} } }
+			ship = { name = "Intimidator" definition = heavy_cruiser equipment = { heavy_cruiser_1 = {amount = 1 owner = JAP version_name = "Myoko Class"} } }
+			ship = { name = "Inflictor" definition = heavy_cruiser equipment = { heavy_cruiser_1 = {amount = 1 owner = JAP version_name = "Myoko Class"} } }
+			#Dai 7 Sentai
+			ship = { name = "Steadfast" definition = heavy_cruiser equipment = { heavy_cruiser_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Eclipse" definition = heavy_cruiser equipment = { heavy_cruiser_1 = {amount = 1 owner = JAP} } }
+			# Dai 2 Koku Sentai
+			ship = { name = "Annihilator" definition = carrier equipment = { carrier_1 = {amount = 1 owner = JAP version_name = "Akagi Class"} } 			
+				
+			}
+		}
+		task_force = {	
+			name = "2 Suirai Sentai" #A part of "Dai 2 Kantai"
+			location = 13288  #Sasebo
+			#Flagship
+			ship = { name = "Ravager" definition = light_cruiser equipment = { light_cruiser_1 = {amount = 1 owner = JAP version_name = "Sendai Class"} } }
+			#Dai 6 Kuchikutai, Type III Fubuki-class destroyers
+			ship = { name = "Supremacy" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }
+			ship = { name = "Finalizer" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }		
+			ship = { name = "Imperator" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }	
+			ship = { name = "Etoile de la Mort" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }		
+			#Dai 8 Kuchikutai
+			ship = { name = "Starkiller Base" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }			
+			ship = { name = "Mustafar" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }	
+			#Dai 19 Kuchikutai
+			ship = { name = "Korriban" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }	
+			ship = { name = "Exegol" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }	
+			ship = { name = "Moraband" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }
+			#Dai 20 Kuchikutai
+			ship = { name = "Dromund Kaas" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }		
+			ship = { name = "Ziost" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }
+			ship = { name = "TIE Fighter" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }
+			#Dai 28 Kuchikutai
+			ship = { name = "TIE Interceptor" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "TIE Bomber" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+		}
+		task_force = {	
+			name = "2 Sensui Sentai" #A part of "Dai 2 Kantai"
+			location = 13288  #Sasebo
+			#Flagship
+			ship = { name = "Stormtrooper" definition = light_cruiser equipment = { light_cruiser_1 = {amount = 1 owner = JAP version_name = "Kuma Class"} } }	
+			#Junsen-class Submarines
+			ship = { name = "Snowtrooper" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }	
+			ship = { name = "Scout Trooper" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }		
+			ship = { name = "Death Trooper" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }	
+			ship = { name = "Garde Royal" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }		
+			ship = { name = "Purge Trooper" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }	
+			ship = { name = "Darktrooper" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }	
+		}
+		task_force = {
+			name = "Sasebo Yobikantai" # Patrol and reserve fleet, including ships under modernization
+			location = 13288  #Sasebo
+			ship = { name = "AT-AT" definition = battleship equipment = { battleship_2 = {amount = 1 owner = JAP} } }
+			ship = { name = "AT-ST" definition = battleship equipment = { battleship_2 = {amount = 1 owner = JAP} } }
+			ship = { name = "Ordre 66" definition = carrier equipment = { carrier_1 = {amount = 1 owner = JAP version_name = "Akagi Class"} } 				
+				
+			}	
+			ship = { name = "Coruscant" definition = light_cruiser equipment = { light_cruiser_1 = {amount = 1 owner = JAP version_name = "Kuma Class"} } }
+			ship = { name = "Scarif" definition = light_cruiser equipment = { light_cruiser_1 = {amount = 1 owner = JAP version_name = "Kuma Class"} } }
+			ship = { name = "Kamino" definition = light_cruiser equipment = { light_cruiser_1 = {amount = 1 owner = JAP version_name = "Kuma Class"} } }
+			ship = { name = "Byss" definition = light_cruiser equipment = { light_cruiser_1 = {amount = 1 owner = JAP} } }
+			#Dai 22 Kuchikutai
+			ship = { name = "Carida" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Kessel" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Dark Vador II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Empereur Palpatine II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			# Dai 23 Kuchikutai 
+			ship = { name = "Dark Sidious II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Dark Maul II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Dark Tyranus II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Comte Dooku II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+		}
+	}
+	
+	#Taiwan (Goaxing)
+	fleet = {
+		name = "Flotte Imperiale 3"			
+		naval_base = 13288	# Taiwan
+		task_force = {
+			name = "3 Kantai" #Later assigned for the Chinese theater
+			location = 13288	# Taiwan
+			#Dai 10 Sentai
+			ship = { name = "Dark Plagueis II" definition = heavy_cruiser equipment = { heavy_cruiser_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Dark Bane II" definition = light_cruiser equipment = { light_cruiser_1 = {amount = 1 owner = JAP version_name = "Kuma Class" } } }
+			#Dai 11 Sentai, Momi-class destroyers
+			#Dai 25 Kuchikutai
+			ship = { name = "Dark Revan II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Dark Malak II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Dark Nihilus II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			#Dai 26 Kuchikutai
+			ship = { name = "Dark Sion II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Dark Zannah II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Dark Krayt II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Dark Caedus II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			#Dai 27 Kuchikutai
+			ship = { name = "Dark Talon II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Kylo Ren II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Snoke II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			#Former Dai 28 Kuchikutai
+			ship = { name = "Grand Moff Tarkin II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Grand Amiral Thrawn II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Amiral Piett II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			#Other Momi-Class destroyers
+			ship = { name = "Amiral Ozzel II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "General Veers II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Moff Gideon II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Directeur Krennic II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Grand Inquisiteur II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Septieme Soeur II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+		}
+		task_force = {
+			name = "5 Suirai Sentai" #A part of "Dai 3 Kantai"
+			location = 13288	# Taiwan
+			#Flagship
+			ship = { name = "Cinquieme Frere II" definition = light_cruiser equipment = { light_cruiser_1 = {amount = 1 owner = JAP version_name = "Kuma Class"} } }
+			##Dai 13 Kuchikutai
+			ship = { name = "Huitieme Frere II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Reva II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Starkiller II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			##Dai 16 Kuchikutai
+			ship = { name = "Boba Fett II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "General Grievous II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }		
+			ship = { name = "Asajj Ventress II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }		
+		}
+		task_force = {
+			name = "Makou Keibi Sentai"
+			location = 13288	# Taiwan
+			#Dai 4 Kuchikutai
+			ship = { name = "Savage Opress II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Mere Talzin II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Capitaine Phasma II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "General Hux II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+		}
+	}
+
+	#Hiroshima (Kure)
+	fleet = {
+		name = "Flotte Imperiale 4"			
+		naval_base = 13288  # Hiroshima
+		task_force = {
+			name = "Kure Yobikantai" # Patrol and reserve fleet, including ships under modernization
+			location = 13288  # Hiroshima
+			ship = { name = "Agent Kallus II" definition = battleship equipment = { battleship_1 = {amount = 1 owner = JAP version_name = "Ise Class"} } }		
+			ship = { name = "Ministre Tua II" definition = battleship equipment = { battleship_1 = {amount = 1 owner = JAP version_name = "Ise Class"} } }
+			ship = { name = "Gouverneur Pryce II" definition = heavy_cruiser equipment = { heavy_cruiser_2 = {amount = 1 owner = JAP} } }
+			ship = { name = "Grand Moff Tarkin II II" definition = heavy_cruiser equipment = { heavy_cruiser_2 = {amount = 1 owner = JAP} } }
+			ship = { name = "Amiral Sloane II" definition = heavy_cruiser equipment = { heavy_cruiser_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Amiral Daala II" definition = heavy_cruiser equipment = { heavy_cruiser_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Mara Jade II" definition = light_cruiser equipment = { light_cruiser_1 = {amount = 1 owner = JAP version_name = "Kuma Class"} } }
+			ship = { name = "Ysalamiri II" definition = light_cruiser equipment = { light_cruiser_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Executor II" definition = light_cruiser equipment = { light_cruiser_1 = {amount = 1 owner = JAP version_name = "Kuma Class"} } } # at Maizuru
+			# Dai 11 Kuchikutai
+			ship = { name = "Devastator II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }
+			ship = { name = "Chimaera II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }
+			# Dai 12 Kuchikutai
+			ship = { name = "Avenger II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }		
+			ship = { name = "Tyrant II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }	
+			ship = { name = "Conquest II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }
+			# Dai 7 Kuchikutai
+			ship = { name = "Accuser II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }	
+			ship = { name = "Relentless II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }	
+			ship = { name = "Stalker II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }
+			ship = { name = "Vengeance II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }
+		}
+		task_force = {
+			name = "3 Sensui Kantai"
+			location = 13288  # Hiroshima
+			#Kaichu-class Submarines
+			ship = { name = "Judicator II" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Exactor II" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Dominator II" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Intimidator II" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Inflictor II" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Steadfast II" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Eclipse II" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP} } }
+			#Type L-class Submarines
+			ship = { name = "Annihilator II" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Ravager II" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Supremacy II" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Finalizer II" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Imperator II" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Etoile de la Mort II" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Starkiller Base II" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Mustafar II" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Korriban II" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Exegol II" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Moraband II" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Dromund Kaas II" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Ziost II" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "TIE Fighter II" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP} } }	
+		}
+	}
+
+	# Naval District Forces #
+	fleet = {
+		name = "Flotte Imperiale 5"
+		naval_base = 13288  #Ominato
+		#Ominato
+		task_force = {
+			name = "Ominato Keibi Sentai"
+			location = 13288  #Ominato
+			#Dai 1 Kuchikutai
+			ship = { name = "TIE Interceptor II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "TIE Bomber II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Stormtrooper II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Snowtrooper II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }	
+		}
+		#Pusan
+		task_force = {
+			name = "Bogojunyokan Kantai"
+			location = 13288  # Pusan
+			#Mutsuki-class destroyers
+			ship = { name = "Scout Trooper II" definition = heavy_cruiser equipment = { heavy_cruiser_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Death Trooper II" definition = light_cruiser equipment = { light_cruiser_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Garde Royal II" definition = light_cruiser equipment = { light_cruiser_1 = {amount = 1 owner = JAP} } }	
+		}
+	}
+	
+	### Pacific Forces ###
+	fleet = {
+		name = "Flotte Imperiale 6"			
+		naval_base = 13288  # Truk
+		#Truk
+		task_force = {
+			name = "Nanpo Yuso Sendan"
+			location = 13288  # Truk
+			ship = { name = "Purge Trooper II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Darktrooper II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "AT-AT II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			#Former Dai 2 Kuchikutai
+			ship = { name = "AT-ST II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Ordre 66 II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Coruscant II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Scarif II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+		}
+	}
+}

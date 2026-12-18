@@ -1,0 +1,91 @@
+﻿# L'Agence - Battle Royal Claude (tier B)
+
+capital = 119
+# oob charge par le script de demarrage Battle Royale (gamerule)
+
+set_technology = {
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_recon = 1
+	tech_mountaineers = 1
+	gw_artillery = 1
+	early_fighter = 1
+}
+
+set_research_slots = 3
+set_stability = 0.6
+set_war_support = 0.6
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1932.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	democratic = 10
+	communism = 10
+	fascism = 10
+	neutrality = 70
+}
+
+add_ideas = AGE_midas_prime
+
+recruit_character = AGE_midas
+
+### HOF : généraux, amiraux et espions (distribution aléatoire) ###
+recruit_character = BRC_HOF_AGE_SPR_sergent_garcia
+recruit_character = BRC_HOF_AGE_SOV_yuliya_snigir
+recruit_character = BRC_HOF_AGE_SPR_general_mobutu
+recruit_character = BRC_HOF_AGE_JAP_akira_toriyama
+recruit_character = BRC_HOF_AGE_GER_claus_von_stauffenberg
+recruit_character = BRC_HOF_AGE_SAF_gary_player
+recruit_character = BRC_HOF_AGE_HUN_han_solo
+
+if = {
+	limit = { has_dlc = "La Resistance" }
+	create_operative_leader = {
+		name = "Romy Schneider"
+		GFX = GFX_portrait_ger_romy_schneider_large
+		traits = { operative_linguist }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		female = yes
+		nationalities = { AGE }
+	}
+	create_operative_leader = {
+		name = "Naomia Brejnev"
+		GFX = GFX_portrait_sov_naomia_brejnev_large
+		traits = { operative_linguist }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		female = yes
+		nationalities = { AGE }
+	}
+	create_operative_leader = {
+		name = "Yann Hawke"
+		GFX = GFX_portrait_bra_yann_hawke_large
+		traits = { operative_demolition_expert }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { AGE }
+	}
+	create_operative_leader = {
+		name = "Jackie Chan"
+		GFX = GFX_portrait_man_jackie_chan_large
+		traits = { operative_demolition_expert }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { AGE }
+	}
+	create_operative_leader = {
+		name = "Agent Ragnarok"
+		GFX = GFX_portrait_fin_agent_ragnarok_large
+		traits = { operative_escape_artist }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { AGE }
+	}
+}

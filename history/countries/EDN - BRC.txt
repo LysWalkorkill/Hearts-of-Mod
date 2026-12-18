@@ -1,0 +1,89 @@
+﻿# Eden's Gate - Battle Royal Claude (tier C)
+
+capital = 388
+# oob charge par le script de demarrage Battle Royale (gamerule)
+
+set_technology = {
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_recon = 1
+	tech_mountaineers = 1
+	gw_artillery = 1
+	early_fighter = 1
+}
+
+set_research_slots = 3
+set_stability = 0.6
+set_war_support = 0.6
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1932.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	democratic = 10
+	communism = 10
+	fascism = 10
+	neutrality = 70
+}
+
+add_ideas = EDN_culte_secte
+
+recruit_character = EDN_joseph_seed
+
+### HOF : généraux, amiraux et espions (distribution aléatoire) ###
+recruit_character = BRC_HOF_EDN_USA_sabrina_carpenter
+recruit_character = BRC_HOF_EDN_FRA_jacques_bellec
+recruit_character = BRC_HOF_EDN_USA_clint_eastwood
+recruit_character = BRC_HOF_EDN_BUL_alexandre_astier
+recruit_character = BRC_HOF_EDN_SOV_Mita
+recruit_character = BRC_HOF_EDN_JAP_jungkook_bts
+recruit_character = BRC_HOF_EDN_ITA_giorgio_armani
+
+if = {
+	limit = { has_dlc = "La Resistance" }
+	create_operative_leader = {
+		name = "Thibault Garcia"
+		GFX = GFX_portrait_rom_thibault_garcia_large
+		traits = { operative_linguist }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { EDN }
+	}
+	create_operative_leader = {
+		name = "DJ Snake"
+		GFX = GFX_portrait_raj_dj_snake_large
+		traits = { operative_well_groomed }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { EDN }
+	}
+	create_operative_leader = {
+		name = "Lamine Yamal"
+		GFX = GFX_portrait_spr_lamine_yamal_large
+		traits = { operative_natural_orator }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { EDN }
+	}
+	create_operative_leader = {
+		name = "Seigneur Sidious"
+		GFX = GFX_portrait_hun_seigneur_sidious_large
+		traits = { operative_linguist }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { EDN }
+	}
+	create_operative_leader = {
+		name = "Ezra Bridger"
+		GFX = GFX_portrait_raj_ezra_bridger_large
+		traits = { operative_linguist }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { EDN }
+	}
+}

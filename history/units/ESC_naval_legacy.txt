@@ -1,0 +1,38 @@
+# Battle Royal Claude - copie de ARG_1936_naval_legacy.txt
+units= {
+
+	##### Naval OOB #####
+	fleet = {
+		name = "Flotte Escobar 1"			
+		naval_base = 12790 # Buenos Aires
+		task_force = {
+			name = "Armada Argentina"
+			location = 12790 # Buenos Aires
+			ship = { name = "Cocaine" pride_of_the_fleet = yes definition = battleship equipment = { battleship_1 = { amount = 1 owner = ARG } } }
+			ship = { name = "Heroine" definition = battleship equipment = { battleship_1 = { amount = 1 owner = ARG } } }
+			ship = { name = "Cannabis" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ARG version_name = "Veinticinco de Mayo Class" } } }
+			ship = { name = "LSD" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ARG version_name = "Veinticinco de Mayo Class" } } }
+			ship = { name = "Ecstasy" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ARG } } }
+			ship = { name = "Crack" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ARG } } }
+			ship = { name = "Morphine" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ARG } } }
+			# Flotilla de Destructores nro. 1
+			ship = { name = "Opium" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ARG } } }
+			ship = { name = "Methamphetamine" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ARG } } }
+			ship = { name = "Ketamine" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ARG } } }
+			ship = { name = "Amphetamine" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ARG } } }
+			# Flotilla de Destructores nro. 2
+			ship = { name = "Crystal" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ARG version_name = "Cervantes Class" } } }
+			ship = { name = "Peyotl" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ARG version_name = "Cervantes Class" } } }
+			ship = { name = "Mescaline" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ARG version_name = "Cervantes Class" } } }
+			ship = { name = "Champignons" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ARG version_name = "Cervantes Class" } } }
+			ship = { name = "GHB" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ARG version_name = "Cervantes Class" } } }
+		}				
+		task_force = {				
+			name = "Flotilla de Submarinos"			
+			location = 12790 # Buenos Aires
+			ship = { name = "Speed" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ARG } } }
+			ship = { name = "Haschich" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ARG } } }
+			ship = { name = "Skunk" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ARG } } }
+		}				
+	}
+}

@@ -1,0 +1,15 @@
+brc_categorie_battle_royale = {
+	icon = generic_operation
+	allowed = { always = yes }
+	visible = {
+		NOT = { has_country_flag = brc_lore_vu }
+		OR = {
+			has_country_flag = brc_joueur_dingooo
+			AND = {
+				has_global_flag = brc_difficulte_normale
+				NOT = { has_global_flag = brc_lore_fini }
+				is_ai = no
+			}
+		}
+	}
+}

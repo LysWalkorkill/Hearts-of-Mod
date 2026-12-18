@@ -1,0 +1,121 @@
+# Battle Royal Claude - armee de depart
+	division_template = {
+		name = "Famille Sims"
+		regiments = {
+			infantry = { x = 0 y = 0 }
+			infantry = { x = 0 y = 1 }
+			infantry = { x = 0 y = 2 }
+			infantry = { x = 0 y = 3 }
+			infantry = { x = 0 y = 4 }
+			infantry = { x = 1 y = 0 }
+			artillery_brigade = { x = 2 y = 0 }
+		}
+	}
+
+units = {
+	division = {
+		name = "1e Famille Sims"
+		location = 505
+		division_template = "Famille Sims"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2e Famille Sims"
+		location = 528
+		division_template = "Famille Sims"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3e Famille Sims"
+		location = 1414
+		division_template = "Famille Sims"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4e Famille Sims"
+		location = 3471
+		division_template = "Famille Sims"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "5e Famille Sims"
+		location = 3513
+		division_template = "Famille Sims"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "6e Famille Sims"
+		location = 4274
+		division_template = "Famille Sims"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "7e Famille Sims"
+		location = 4328
+		division_template = "Famille Sims"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "8e Famille Sims"
+		location = 4347
+		division_template = "Famille Sims"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9e Famille Sims"
+		location = 4380
+		division_template = "Famille Sims"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "10e Famille Sims"
+		location = 4826
+		division_template = "Famille Sims"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "11e Famille Sims"
+		location = 7398
+		division_template = "Famille Sims"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "12e Famille Sims"
+		location = 7721
+		division_template = "Famille Sims"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "13e Famille Sims"
+		location = 7865
+		division_template = "Famille Sims"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "14e Famille Sims"
+		location = 10151
+		division_template = "Famille Sims"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "15e Famille Sims"
+		location = 10183
+		division_template = "Famille Sims"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+}

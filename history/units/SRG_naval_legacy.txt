@@ -1,0 +1,253 @@
+﻿# Battle Royal Claude - copie de FRA_1936_naval_legacy.txt
+units= {
+
+	##### NAVAL UNITS #####
+	### METRPOLITAN FRANCE ###
+	fleet = {
+		name = "Flotte du Sargistan 1"
+		naval_base = 9909 # Dunkerque
+		task_force = {				
+			name = "1ère Région Navale"			
+			location = 9909 # Dunkerque			
+			# 8e Division des Contre-Torpilleurs
+			ship = { name = "Spaghetti" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = FRA } } }
+			ship = { name = "Toge" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = FRA } } }
+		}
+		task_force = {				
+			name = "Sous-Marins Force du Nord"			
+			location = 9909 # Dunkerque	
+			# 16e Division des Sous-Marins
+			ship = { name = "Abonné 38" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			ship = { name = "Abonné 39" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			ship = { name = "Abonné 40" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			ship = { name = "Abonné 41" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+		}				
+	}
+		
+	fleet = {
+		name = "Flotte du Sargistan 2"
+		naval_base = 9909 # Brest
+		task_force = {
+			name = "2ème Région Navale"
+			location = 9909 # Brest			
+			ship = { name = "Ambre" definition = carrier equipment = { carrier_1 = { amount = 1 owner = FRA } } 
+			}
+			# 2e Division des Contre-Torpilleurs
+			ship = { name = "FreboFranz" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			ship = { name = "Chtaline" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			ship = { name = "Théopok" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			ship = { name = "Luludolf" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			# 2e Légère Division des Contre-Torpilleurs
+			ship = { name = "Yarix" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			ship = { name = "Demetrios" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			ship = { name = "Lucas Suisse" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			# 4e Légère Division des Contre-Torpilleurs
+			ship = { name = "Korry Fox" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			ship = { name = "Thyno" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }
+			ship = { name = "Elypse" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			# 5e Légère Division des Contre-Torpilleurs
+			ship = { name = "Shelly" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			ship = { name = "Lilou" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			ship = { name = "Marina" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			# 6e Légère Division des Contre-Torpilleurs
+			ship = { name = "Abonné 1" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }
+			ship = { name = "Abonné 2" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			ship = { name = "Abonné 3" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+		}				
+		task_force = {				
+			name = "4ème Escadron Sous-Marins"			
+			location = 9909 # Brest			
+			# 2e Division des Sous-Marins
+			ship = { name = "Abonné 42" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Abonné 43" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			# 6e Division des Sous-Marins
+			ship = { name = "Abonné 44" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Abonné 45" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Abonné 46" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Abonné 47" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			# 8e Division des Sous-Marins
+			ship = { name = "Abonné 48" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Abonné 49" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+		}				
+	}
+
+	fleet = {
+		name = "Flotte du Sargistan 3"			
+		naval_base = 9909 # Toulon
+		task_force = {				
+			name = "3ème Région Navale"			
+			location = 9909 # Toulon	
+			ship = { name = "Sarge le chef" definition = battleship equipment = { battleship_1 = { amount = 1 owner = FRA } } }       
+			ship = { name = "Christophe" definition = battleship equipment = { battleship_1 = { amount = 1 owner = FRA } } }		
+			ship = { name = "Xiwan" definition = heavy_cruiser equipment = { heavy_cruiser_2 = { amount = 1 owner = FRA } }	}	# Algerie variant		
+			ship = { name = "Quarior" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = FRA } } }
+			ship = { name = "Minao" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = FRA } } }
+			ship = { name = "Jenhig" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = FRA } } }
+			ship = { name = "Nero" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = FRA } } }
+			ship = { name = "Sowkorn" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = FRA } } }
+			# 4e Division des Contre-Torpilleurs
+			ship = { name = "Abonné 4" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			ship = { name = "Abonné 5" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			# 5e Division des Contre-Torpilleurs
+			ship = { name = "Abonné 6" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Aigle & Vauquelin Class" } } }
+			ship = { name = "Abonné 7" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Aigle & Vauquelin Class" } } }
+			ship = { name = "Abonné 8" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Aigle & Vauquelin Class" } } }
+			# 7e Division des Contre-Torpilleurs
+			ship = { name = "Abonné 9" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Aigle & Vauquelin Class" } } }
+			ship = { name = "Abonné 10" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Aigle & Vauquelin Class" } } }
+			ship = { name = "Abonné 11" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Aigle & Vauquelin Class" } } }
+			# 9e Division des Contre-Torpilleurs
+			ship = { name = "Abonné 12" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Aigle & Vauquelin Class" } } }
+			ship = { name = "Abonné 13" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Aigle & Vauquelin Class" } } }
+			ship = { name = "Abonné 14" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Aigle & Vauquelin Class" } } }
+		}				
+		task_force = {				
+			name = "3ème Escadron Sous-Marins"			
+			location = 9909 # Toulon			
+			# 1e Division des Sous-Marins
+			ship = { name = "Abonné 50" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			# 3 Division des Sous-Marins
+			ship = { name = "Abonné 51" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Abonné 52" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Abonné 53" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Abonné 54" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			# 5e Division des Sous-Marins
+			ship = { name = "Abonné 55" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Abonné 56" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Abonné 57" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+		}				
+		task_force = {				
+			name = "5ème Escadron Sous-Marins"			
+			location = 9909 # Toulon			
+			# 7e Division des Sous-Marins
+			ship = { name = "Abonné 58" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Abonné 59" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			# 13e Division des Sous-Marins
+			ship = { name = "Abonné 60" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+			ship = { name = "Abonné 61" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+			ship = { name = "Abonné 62" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+			ship = { name = "Abonné 63" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+			# 15e Division des Sous-Marins
+			ship = { name = "Abonné 64" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			ship = { name = "Abonné 65" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+			ship = { name = "Abonné 66" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+			ship = { name = "Abonné 67" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+		}				
+	}
+
+	### NORTH AFRICA ###				
+	fleet = {
+		name = "Flotte du Sargistan 4"			
+		naval_base = 9909 # Oran
+		task_force = {				
+			name = "Flottille de Haute Mers"			
+			location = 9909 # Oran			
+			ship = { name = "Vendore" definition = battleship equipment = { battleship_1 = { amount = 1 owner = FRA version_name = "Bretagne Class" } } }			
+			ship = { name = "Abaddon" definition = battleship equipment = { battleship_1 = { amount = 1 owner = FRA version_name = "Bretagne Class" } } }			
+			ship = { name = "Liisa" pride_of_the_fleet = yes definition = battleship equipment = { battleship_1 = { amount = 1 owner = FRA version_name = "Bretagne Class" } } }			
+			ship = { name = "Yohann" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = FRA } } }
+			# 1e Légère Division des Contre-Torpilleurs
+			ship = { name = "Abonné 15" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			ship = { name = "Abonné 16" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			ship = { name = "Abonné 17" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			# 3e Légère Division des Contre-Torpilleurs
+			ship = { name = "Abonné 18" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			ship = { name = "Abonné 19" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			ship = { name = "Abonné 20" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }
+			# 7e Légère Division des Contre-Torpilleurs
+			ship = { name = "Abonné 21" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }
+			ship = { name = "Abonné 22" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }
+			ship = { name = "Abonné 23" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			# 8e Légère Division des Contre-Torpilleurs
+			ship = { name = "Abonné 24" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			ship = { name = "Abonné 25" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			ship = { name = "Abonné 26" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			# 9e Légère Division des Contre-Torpilleurs
+			ship = { name = "Abonné 27" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			ship = { name = "Abonné 28" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+		}				
+		task_force = {				
+			name = "Force d'Attaque Légère"			
+			location = 9909 # Bizerte, Tunisia	
+			ship = { name = "Darkchigau" definition = light_cruiser equipment = { light_cruiser_2 = { amount = 1 owner = FRA } } }	# La Galissonnière variant
+			ship = { name = "CobraThibok" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = FRA } } }
+			# 1e Division des Contre-Torpilleurs
+			ship = { name = "Abonné 29" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			ship = { name = "Abonné 30" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			ship = { name = "Abonné 31" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			# 3e Division des Contre-Torpilleurs
+			ship = { name = "Abonné 32" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			ship = { name = "Abonné 33" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			ship = { name = "Abonné 34" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			# 6e Division des Contre-Torpilleurs
+			ship = { name = "Abonné 35" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Aigle & Vauquelin Class" } } }
+			ship = { name = "Abonné 36" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Aigle & Vauquelin Class" } } }
+			ship = { name = "Abonné 37" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Aigle & Vauquelin Class" } } }
+		}				
+		task_force = {				
+			name = "Flotte d'Afrique de l'Ouest"			
+			location = 9909 # Dakar			
+			ship = { name = "Klov" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = FRA } } }
+			ship = { name = "Victoria" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = FRA } } }
+			ship = { name = "Clef" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = FRA } } }
+		}
+		task_force = {				
+			name = "2ème Escadron Sous-Marins" 			
+			location = 9909 # Oran			
+			# 4e Division des Sous-Marins
+			ship = { name = "Abonné 68" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Abonné 69" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Abonné 70" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Abonné 71" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			# 12e Division des Sous-Marins
+			ship = { name = "Abonné 72" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			ship = { name = "Abonné 73" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			ship = { name = "Abonné 74" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			ship = { name = "Abonné 75" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			ship = { name = "Abonné 76" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			ship = { name = "Abonné 77" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			# 14e Division des Sous-Marins
+			ship = { name = "Abonné 78" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			ship = { name = "Abonné 79" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+			ship = { name = "Abonné 80" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+			ship = { name = "Abonné 81" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+		}				
+		task_force = {				
+			name = "6ème Escadron Sous-Marins"			
+			location = 9909 # Bizerte, Tunisia	
+			# 9e Division des Sous-Marins
+			ship = { name = "Abonné 82" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+			ship = { name = "Abonné 83" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+			ship = { name = "Abonné 84" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+			# 10e Division des Sous-Marins
+			ship = { name = "Abonné 85" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+			ship = { name = "Abonné 86" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+			ship = { name = "Abonné 87" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+			# 17e Division des Sous-Marins
+			ship = { name = "Abonné 88" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			ship = { name = "Abonné 89" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			ship = { name = "Abonné 90" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			ship = { name = "Abonné 91" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+		}				
+		task_force = {				
+			name = "Sous-Marins Force de Levant"			
+			location = 9909 # Beirut			
+			# 11e Division des Sous-Marins
+			ship = { name = "Abonné 92" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+			ship = { name = "Abonné 93" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+			ship = { name = "Abonné 94" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+		}				
+	}
+
+	### FAR EAST ###				
+	fleet = {
+		name = "Flotte du Sargistan 5"
+		naval_base = 9909 # Saigon
+		task_force = {
+			name = "Flotte d'Extrême Orient"
+			location = 9909 # Saigon			
+			ship = { name = "Kitsune" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = FRA } } }
+			ship = { name = "Makayuth" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = FRA } } }
+		}
+	}
+}

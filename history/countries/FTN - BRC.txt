@@ -1,0 +1,91 @@
+﻿# Équipe Fortnite - Battle Royal Claude (tier C)
+
+capital = 65
+# oob charge par le script de demarrage Battle Royale (gamerule)
+
+set_technology = {
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_recon = 1
+	tech_mountaineers = 1
+	gw_artillery = 1
+	early_fighter = 1
+}
+
+set_research_slots = 3
+set_stability = 0.6
+set_war_support = 0.6
+
+set_politics = {
+	ruling_party = democratic
+	last_election = "1932.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	democratic = 70
+	communism = 10
+	fascism = 10
+	neutrality = 10
+}
+
+add_ideas = FTN_culte_top1
+
+recruit_character = FTN_noob_fortnite
+
+### HOF : généraux, amiraux et espions (distribution aléatoire) ###
+recruit_character = BRC_HOF_FTN_MAN_bd_wong
+recruit_character = BRC_HOF_FTN_KAZ_diana_saifullinai
+recruit_character = BRC_HOF_FTN_YUG_madame_fierpied
+recruit_character = BRC_HOF_FTN_CAN_james_cameron
+recruit_character = BRC_HOF_FTN_FRA_jacques_bellec
+recruit_character = BRC_HOF_FTN_ROM_mercredi_addams
+recruit_character = BRC_HOF_FTN_JAP_geisha_zhang
+
+if = {
+	limit = { has_dlc = "La Resistance" }
+	create_operative_leader = {
+		name = "Irfan Khan"
+		GFX = GFX_portrait_raj_irfan_khan_large
+		traits = { operative_tough }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { FTN }
+	}
+	create_operative_leader = {
+		name = "Jason Statham"
+		GFX = GFX_portrait_eng_jason_statham_large
+		traits = { operative_linguist }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { FTN }
+	}
+	create_operative_leader = {
+		name = "Camila Cabello"
+		GFX = GFX_portrait_mex_camila_cabello_large
+		traits = { operative_linguist }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		female = yes
+		nationalities = { FTN }
+	}
+	create_operative_leader = {
+		name = "Ruslana Korshunova"
+		GFX = GFX_portrait_kaz_ruslana_korshunova_large
+		traits = { operative_escape_artist }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		female = yes
+		nationalities = { FTN }
+	}
+	create_operative_leader = {
+		name = "Agent Gims"
+		GFX = GFX_portrait_saf_agent_gims_large
+		traits = { operative_tough }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { FTN }
+	}
+}

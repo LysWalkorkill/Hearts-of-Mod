@@ -1,0 +1,33 @@
+brc_categorie_battle_royale = {
+	# Mission automatique : se lance des que le joueur controle son pays (tire au sort en Dingooo,
+	# ou choisi apres le mode spectateur en Normale) et envoie le texte d'atterrissage 1 jour plus tard.
+	brc_mission_atterrissage = {
+		icon = generic_operation
+		allowed = { always = yes }
+		activation = {
+			NOT = { has_country_flag = brc_lore_vu }
+			OR = {
+				has_country_flag = brc_joueur_dingooo
+				AND = {
+					has_global_flag = brc_difficulte_normale
+					NOT = { has_global_flag = brc_lore_fini }
+					is_ai = no
+				}
+			}
+		}
+		available = { always = no }
+		selectable_mission = no
+		is_good = yes
+		days_mission_timeout = 1
+		timeout_effect = {
+			set_country_flag = brc_lore_vu
+			if = {
+				limit = { has_global_flag = brc_difficulte_normale }
+				set_global_flag = brc_lore_fini
+			}
+			log = "BRC : mission d'atterrissage terminee pour [Root.GetTag]"
+			country_event = { id = brc_jeu.5 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

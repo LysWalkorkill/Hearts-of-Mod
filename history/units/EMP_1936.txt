@@ -1,0 +1,124 @@
+# Battle Royal Claude - armee de depart
+	division_template = {
+		name = "Legion Imperiale"
+		regiments = {
+			infantry = { x = 0 y = 0 }
+			infantry = { x = 0 y = 1 }
+			infantry = { x = 0 y = 2 }
+			infantry = { x = 0 y = 3 }
+			infantry = { x = 0 y = 4 }
+			infantry = { x = 1 y = 0 }
+			infantry = { x = 1 y = 1 }
+			infantry = { x = 1 y = 2 }
+			infantry = { x = 1 y = 3 }
+			infantry = { x = 1 y = 4 }
+		}
+	}
+
+units = {
+	division = {
+		name = "1e Legion Imperiale"
+		location = 2182
+		division_template = "Legion Imperiale"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2e Legion Imperiale"
+		location = 2210
+		division_template = "Legion Imperiale"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3e Legion Imperiale"
+		location = 2225
+		division_template = "Legion Imperiale"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4e Legion Imperiale"
+		location = 5202
+		division_template = "Legion Imperiale"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "5e Legion Imperiale"
+		location = 12953
+		division_template = "Legion Imperiale"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "6e Legion Imperiale"
+		location = 13175
+		division_template = "Legion Imperiale"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "7e Legion Imperiale"
+		location = 13286
+		division_template = "Legion Imperiale"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "8e Legion Imperiale"
+		location = 13288
+		division_template = "Legion Imperiale"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9e Legion Imperiale"
+		location = 13086
+		division_template = "Legion Imperiale"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "10e Legion Imperiale"
+		location = 13287
+		division_template = "Legion Imperiale"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "11e Legion Imperiale"
+		location = 2182
+		division_template = "Legion Imperiale"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "12e Legion Imperiale"
+		location = 2210
+		division_template = "Legion Imperiale"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "13e Legion Imperiale"
+		location = 2225
+		division_template = "Legion Imperiale"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "14e Legion Imperiale"
+		location = 5202
+		division_template = "Legion Imperiale"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "15e Legion Imperiale"
+		location = 12953
+		division_template = "Legion Imperiale"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+}

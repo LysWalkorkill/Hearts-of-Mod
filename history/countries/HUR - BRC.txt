@@ -1,0 +1,92 @@
+﻿# Les Hurons - Battle Royal Claude (tier D)
+
+capital = 682
+# oob charge par le script de demarrage Battle Royale (gamerule)
+
+set_technology = {
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_recon = 1
+	tech_mountaineers = 1
+	gw_artillery = 1
+	early_fighter = 1
+}
+
+set_research_slots = 3
+set_stability = 0.6
+set_war_support = 0.6
+
+set_politics = {
+	ruling_party = communism
+	last_election = "1932.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	democratic = 10
+	communism = 70
+	fascism = 10
+	neutrality = 10
+}
+
+add_ideas = HUR_connecte_nature
+
+recruit_character = HUR_kondiaronk
+
+### HOF : généraux, amiraux et espions (distribution aléatoire) ###
+recruit_character = BRC_HOF_HUR_AST_sydney_sarge
+recruit_character = BRC_HOF_HUR_BUL_robin_des_bois
+recruit_character = BRC_HOF_HUR_SAF_minnie_dlamini
+recruit_character = BRC_HOF_HUR_KAZ_dmitry_balandin
+recruit_character = BRC_HOF_HUR_CAN_ariane_lachance
+recruit_character = BRC_HOF_HUR_BRA_fernand_de_magellan
+recruit_character = BRC_HOF_HUR_FIN_lotta_hintsa
+
+if = {
+	limit = { has_dlc = "La Resistance" }
+	create_operative_leader = {
+		name = "Léna Situation"
+		GFX = GFX_portrait_rom_lena_mahfouf_large
+		traits = { operative_infiltrator }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		female = yes
+		nationalities = { HUR }
+	}
+	create_operative_leader = {
+		name = "Billie Eilish"
+		GFX = GFX_portrait_usa_billie_eilish_large
+		traits = { operative_escape_artist }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		female = yes
+		nationalities = { HUR }
+	}
+	create_operative_leader = {
+		name = "Jean Reno"
+		GFX = GFX_portrait_fra_jean_reno_large
+		traits = { operative_commando }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { HUR }
+	}
+	create_operative_leader = {
+		name = "Cersei Lannister"
+		GFX = GFX_portrait_bul_cersei_lannister_large
+		traits = { operative_demolition_expert }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		female = yes
+		nationalities = { HUR }
+	}
+	create_operative_leader = {
+		name = "Michael Peña"
+		GFX = GFX_portrait_mex_michael_pena_large
+		traits = { operative_well_groomed }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { HUR }
+	}
+}

@@ -1,0 +1,352 @@
+ideas = {
+	country = {
+		SKI_tasty_crousty = {
+			picture = generic_infantry_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.3
+				army_defence_factor = 0.3
+				army_speed_factor = 0.2
+			}
+		}
+		AGE_midas_prime = {
+			picture = generic_research_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				research_speed_factor = 0.3
+			}
+		}
+		MBL_longue_nuit = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				weekly_manpower = 1000
+			}
+		}
+		PIR_age_or_piraterie = {
+			picture = MTG_naval_treaty_adherent
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				naval_damage_factor = 0.25
+				naval_defense_factor = 0.25
+			}
+		}
+		DIS_magie_disney = {
+			picture = generic_research_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				research_speed_factor = 0.0
+			}
+		}
+		VLT_armure_assistee = {
+			picture = generic_infantry_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.5
+				army_defence_factor = 0.5
+				army_speed_factor = -1.0
+			}
+		}
+		SRG_youtube_shorts = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				weekly_manpower = 500
+			}
+		}
+		CLR_victoire_royale = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				attrition = -2.0
+			}
+		}
+		SIM_famille_sims = {
+			picture = generic_pp_unity_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				political_power_gain = 2
+			}
+		}
+		MGM_magie_terrifiante = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_speed_factor = 0.3
+				army_attack_factor = 0.15
+				army_defence_factor = 0.15
+			}
+		}
+		EMP_etoile_noire = {
+			picture = generic_army_problems
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 1.0
+			}
+		}
+		EDN_culte_secte = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				max_dig_in_factor = 0.25
+				army_org_factor = 0.15
+				attrition = -0.5
+			}
+		}
+		VCE_hype_gta6 = {
+			picture = generic_infantry_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_speed_factor = 0.2
+				equipment_capture_factor = 0.8
+			}
+		}
+		REV_aucune_peur = {
+			picture = generic_research_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.2
+			}
+		}
+		ENC_la_purge = {
+			picture = generic_infantry_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.4
+				army_defence_factor = 0.2
+			}
+		}
+		CDA_suprematie_mecanique = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 1.0
+				industrial_capacity_dockyard = 1.0
+			}
+		}
+		UNC_esprit_de_feu = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.4
+				industrial_capacity_dockyard = 0.4
+				attrition = -0.4
+			}
+		}
+		HLD_sens_du_devoir = {
+			picture = generic_infantry_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_defence_factor = 0.6
+			}
+		}
+		MAR_createur_de_monde = {
+			picture = generic_infantry_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_speed_factor = 0.5
+				army_attack_factor = 0.2
+			}
+		}
+		MXK_stephane_becane = {
+			picture = generic_infantry_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_speed_factor = 1.0
+				attrition = -0.2
+			}
+		}
+		CIA_coups_foireux = {
+			picture = generic_intel_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				recon_factor = 1.0
+				max_planning_factor = 1.0
+			}
+		}
+		FBI_la_loi_cest_nous = {
+			picture = generic_intel_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				recon_factor = 1.0
+				political_power_gain = 2
+			}
+		}
+		ESC_plata_o_plomo = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				attrition = -0.5
+				army_attack_factor = 0.2
+			}
+		}
+		CRT_poudre_blanche = {
+			picture = generic_infantry_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_speed_factor = 0.3
+				equipment_capture_factor = 0.8
+			}
+		}
+		HUR_connecte_nature = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				acclimatization_cold_climate_gain_factor = 1.0
+				attrition = -0.8
+			}
+		}
+		IRO_societe_guerriere = {
+			picture = generic_infantry_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.4
+				army_defence_factor = 0.4
+			}
+		}
+		AZT_culte_sacrifice = {
+			picture = generic_army_problems
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.6
+				army_org_factor = -0.2
+			}
+		}
+		BTS_president_bobo = {
+			picture = generic_pp_unity_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				equipment_capture_factor = 1.0
+				attrition = -0.3
+			}
+		}
+		STK_nord_se_souvient = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				acclimatization_cold_climate_gain_factor = 0.5
+				max_dig_in_factor = 0.4
+			}
+		}
+		LAN_lion_or = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.3
+				army_org_factor = 0.25
+			}
+		}
+		MTM_je_trepasse = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.15
+				industrial_capacity_factory = 0.2
+			}
+		}
+		FTN_culte_top1 = {
+			picture = generic_infantry_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_speed_factor = 0.3
+				army_attack_factor = 0.2
+			}
+		}
+		MCR_a_jamais = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_org_factor = 0.45
+				max_dig_in_factor = 0.3
+			}
+		}
+		SWF_jet_taylor = {
+			picture = generic_infantry_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_speed_factor = 2.0
+			}
+		}
+		DRG_rouleau_guerrier = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_speed_factor = 0.5
+				attrition = -0.5
+			}
+		}
+		MUL_femme_soldat = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_org_factor = 0.5
+				max_planning_factor = 0.5
+				attrition = -0.5
+			}
+		}
+		JRS_sos_informatique = {
+			picture = generic_research_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.3
+				army_org_factor = 0.3
+			}
+		}
+		JAF_genie_desert = {
+			picture = generic_infantry_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				terrain_penalty_reduction = 1.0
+				attrition = -0.3
+			}
+		}
+		TNY_calin_du_matin = {
+			picture = generic_infantry_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_speed_factor = 0.4
+				army_attack_factor = 0.2
+				army_defence_factor = 0.2
+			}
+		}
+	}
+}

@@ -1,0 +1,1924 @@
+# Battle Royal Claude
+# S'execute une seule fois au debut de la partie (flag global pour ne pas
+# le relancer au chargement d'une sauvegarde).
+
+on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = { brc_mode_battle_royale = yes NOT = { has_global_flag = brc_all_cores_done } }
+				set_global_flag = brc_all_cores_done
+
+				# ===== Pays liberes (independants, sans dependance) =====
+				# Les 39 pays du mod sont proteges : on ne leur prend aucun etat.
+				SKI = { set_country_flag = brc_protected }
+				AGE = { set_country_flag = brc_protected }
+				MBL = { set_country_flag = brc_protected }
+				PIR = { set_country_flag = brc_protected }
+				DIS = { set_country_flag = brc_protected }
+				VLT = { set_country_flag = brc_protected }
+				SRG = { set_country_flag = brc_protected }
+				CLR = { set_country_flag = brc_protected }
+				SIM = { set_country_flag = brc_protected }
+				MGM = { set_country_flag = brc_protected }
+				EMP = { set_country_flag = brc_protected }
+				EDN = { set_country_flag = brc_protected }
+				VCE = { set_country_flag = brc_protected }
+				REV = { set_country_flag = brc_protected }
+				ENC = { set_country_flag = brc_protected }
+				CDA = { set_country_flag = brc_protected }
+				UNC = { set_country_flag = brc_protected }
+				HLD = { set_country_flag = brc_protected }
+				MAR = { set_country_flag = brc_protected }
+				MXK = { set_country_flag = brc_protected }
+				CIA = { set_country_flag = brc_protected }
+				FBI = { set_country_flag = brc_protected }
+				ESC = { set_country_flag = brc_protected }
+				CRT = { set_country_flag = brc_protected }
+				HUR = { set_country_flag = brc_protected }
+				IRO = { set_country_flag = brc_protected }
+				AZT = { set_country_flag = brc_protected }
+				BTS = { set_country_flag = brc_protected }
+				STK = { set_country_flag = brc_protected }
+				LAN = { set_country_flag = brc_protected }
+				MTM = { set_country_flag = brc_protected }
+				FTN = { set_country_flag = brc_protected }
+				MCR = { set_country_flag = brc_protected }
+				SWF = { set_country_flag = brc_protected }
+				DRG = { set_country_flag = brc_protected }
+				MUL = { set_country_flag = brc_protected }
+				JRS = { set_country_flag = brc_protected }
+				JAF = { set_country_flag = brc_protected }
+				TNY = { set_country_flag = brc_protected }
+				# Israel : uniquement le Sinai, en etat national
+				454 = { remove_core_of = ISR }
+				453 = { add_core_of = ISR }
+				# Prusse : seulement la Prusse-Orientale (Konigsberg 763 + Allenstein 5)
+				every_state = {
+					limit = { is_core_of = PRE }
+					remove_core_of = PRE
+				}
+				763 = { add_core_of = PRE }
+				5 = { add_core_of = PRE }
+				# Etats pontificaux : seulement Rome (Latium, etat 2)
+				every_state = {
+					limit = { is_core_of = PAP }
+					remove_core_of = PAP
+				}
+				2 = { add_core_of = PAP }
+				# Lituanie : recupere Wilno (etat 784)
+				LIT = { transfer_state = 784 }
+				# ISR
+				if = {
+					limit = { NOT = { country_exists = ISR } any_state = { is_core_of = ISR OWNER = { NOT = { has_country_flag = brc_protected } } } }
+					random_state = {
+						limit = { is_core_of = ISR OWNER = { NOT = { has_country_flag = brc_protected } } }
+						OWNER = { release = ISR }
+					}
+				}
+				if = {
+					limit = { country_exists = ISR }
+					ISR = { set_country_flag = brc_protected }
+					every_state = {
+						limit = { is_core_of = ISR OWNER = { NOT = { has_country_flag = brc_protected } } }
+						ISR = { transfer_state = PREV }
+					}
+				}
+				# BAN
+				if = {
+					limit = { NOT = { country_exists = BAN } any_state = { is_core_of = BAN OWNER = { NOT = { has_country_flag = brc_protected } } } }
+					random_state = {
+						limit = { is_core_of = BAN OWNER = { NOT = { has_country_flag = brc_protected } } }
+						OWNER = { release = BAN }
+					}
+				}
+				if = {
+					limit = { country_exists = BAN }
+					BAN = { set_country_flag = brc_protected }
+					every_state = {
+						limit = { is_core_of = BAN OWNER = { NOT = { has_country_flag = brc_protected } } }
+						BAN = { transfer_state = PREV }
+					}
+				}
+				# PAK
+				if = {
+					limit = { NOT = { country_exists = PAK } any_state = { is_core_of = PAK OWNER = { NOT = { has_country_flag = brc_protected } } } }
+					random_state = {
+						limit = { is_core_of = PAK OWNER = { NOT = { has_country_flag = brc_protected } } }
+						OWNER = { release = PAK }
+					}
+				}
+				if = {
+					limit = { country_exists = PAK }
+					PAK = { set_country_flag = brc_protected }
+					every_state = {
+						limit = { is_core_of = PAK OWNER = { NOT = { has_country_flag = brc_protected } } }
+						PAK = { transfer_state = PREV }
+					}
+				}
+				# QUE
+				if = {
+					limit = { NOT = { country_exists = QUE } any_state = { is_core_of = QUE OWNER = { NOT = { has_country_flag = brc_protected } } } }
+					random_state = {
+						limit = { is_core_of = QUE OWNER = { NOT = { has_country_flag = brc_protected } } }
+						OWNER = { release = QUE }
+					}
+				}
+				if = {
+					limit = { country_exists = QUE }
+					QUE = { set_country_flag = brc_protected }
+					every_state = {
+						limit = { is_core_of = QUE OWNER = { NOT = { has_country_flag = brc_protected } } }
+						QUE = { transfer_state = PREV }
+					}
+				}
+				# SCO
+				if = {
+					limit = { NOT = { country_exists = SCO } any_state = { is_core_of = SCO OWNER = { NOT = { has_country_flag = brc_protected } } } }
+					random_state = {
+						limit = { is_core_of = SCO OWNER = { NOT = { has_country_flag = brc_protected } } }
+						OWNER = { release = SCO }
+					}
+				}
+				if = {
+					limit = { country_exists = SCO }
+					SCO = { set_country_flag = brc_protected }
+					every_state = {
+						limit = { is_core_of = SCO OWNER = { NOT = { has_country_flag = brc_protected } } }
+						SCO = { transfer_state = PREV }
+					}
+				}
+				# PRE
+				if = {
+					limit = { NOT = { country_exists = PRE } any_state = { is_core_of = PRE OWNER = { NOT = { has_country_flag = brc_protected } } } }
+					random_state = {
+						limit = { is_core_of = PRE OWNER = { NOT = { has_country_flag = brc_protected } } }
+						OWNER = { release = PRE }
+					}
+				}
+				if = {
+					limit = { country_exists = PRE }
+					PRE = { set_country_flag = brc_protected }
+					every_state = {
+						limit = { is_core_of = PRE OWNER = { NOT = { has_country_flag = brc_protected } } }
+						PRE = { transfer_state = PREV }
+					}
+				}
+				# SLO
+				if = {
+					limit = { NOT = { country_exists = SLO } any_state = { is_core_of = SLO OWNER = { NOT = { has_country_flag = brc_protected } } } }
+					random_state = {
+						limit = { is_core_of = SLO OWNER = { NOT = { has_country_flag = brc_protected } } }
+						OWNER = { release = SLO }
+					}
+				}
+				if = {
+					limit = { country_exists = SLO }
+					SLO = { set_country_flag = brc_protected }
+					every_state = {
+						limit = { is_core_of = SLO OWNER = { NOT = { has_country_flag = brc_protected } } }
+						SLO = { transfer_state = PREV }
+					}
+				}
+				# UKR
+				if = {
+					limit = { NOT = { country_exists = UKR } any_state = { is_core_of = UKR OWNER = { NOT = { has_country_flag = brc_protected } } } }
+					random_state = {
+						limit = { is_core_of = UKR OWNER = { NOT = { has_country_flag = brc_protected } } }
+						OWNER = { release = UKR }
+					}
+				}
+				if = {
+					limit = { country_exists = UKR }
+					UKR = { set_country_flag = brc_protected }
+					every_state = {
+						limit = { is_core_of = UKR OWNER = { NOT = { has_country_flag = brc_protected } } }
+						UKR = { transfer_state = PREV }
+					}
+				}
+				# BLR
+				if = {
+					limit = { NOT = { country_exists = BLR } any_state = { is_core_of = BLR OWNER = { NOT = { has_country_flag = brc_protected } } } }
+					random_state = {
+						limit = { is_core_of = BLR OWNER = { NOT = { has_country_flag = brc_protected } } }
+						OWNER = { release = BLR }
+					}
+				}
+				if = {
+					limit = { country_exists = BLR }
+					BLR = { set_country_flag = brc_protected }
+					every_state = {
+						limit = { is_core_of = BLR OWNER = { NOT = { has_country_flag = brc_protected } } }
+						BLR = { transfer_state = PREV }
+					}
+				}
+				# CRO
+				if = {
+					limit = { NOT = { country_exists = CRO } any_state = { is_core_of = CRO OWNER = { NOT = { has_country_flag = brc_protected } } } }
+					random_state = {
+						limit = { is_core_of = CRO OWNER = { NOT = { has_country_flag = brc_protected } } }
+						OWNER = { release = CRO }
+					}
+				}
+				if = {
+					limit = { country_exists = CRO }
+					CRO = { set_country_flag = brc_protected }
+					every_state = {
+						limit = { is_core_of = CRO OWNER = { NOT = { has_country_flag = brc_protected } } }
+						CRO = { transfer_state = PREV }
+					}
+				}
+				# SLV
+				if = {
+					limit = { NOT = { country_exists = SLV } any_state = { is_core_of = SLV OWNER = { NOT = { has_country_flag = brc_protected } } } }
+					random_state = {
+						limit = { is_core_of = SLV OWNER = { NOT = { has_country_flag = brc_protected } } }
+						OWNER = { release = SLV }
+					}
+				}
+				if = {
+					limit = { country_exists = SLV }
+					SLV = { set_country_flag = brc_protected }
+					every_state = {
+						limit = { is_core_of = SLV OWNER = { NOT = { has_country_flag = brc_protected } } }
+						SLV = { transfer_state = PREV }
+					}
+				}
+				# BOS
+				if = {
+					limit = { NOT = { country_exists = BOS } any_state = { is_core_of = BOS OWNER = { NOT = { has_country_flag = brc_protected } } } }
+					random_state = {
+						limit = { is_core_of = BOS OWNER = { NOT = { has_country_flag = brc_protected } } }
+						OWNER = { release = BOS }
+					}
+				}
+				if = {
+					limit = { country_exists = BOS }
+					BOS = { set_country_flag = brc_protected }
+					every_state = {
+						limit = { is_core_of = BOS OWNER = { NOT = { has_country_flag = brc_protected } } }
+						BOS = { transfer_state = PREV }
+					}
+				}
+				# SER
+				if = {
+					limit = { NOT = { country_exists = SER } any_state = { is_core_of = SER OWNER = { NOT = { has_country_flag = brc_protected } } } }
+					random_state = {
+						limit = { is_core_of = SER OWNER = { NOT = { has_country_flag = brc_protected } } }
+						OWNER = { release = SER }
+					}
+				}
+				if = {
+					limit = { country_exists = SER }
+					SER = { set_country_flag = brc_protected }
+					every_state = {
+						limit = { is_core_of = SER OWNER = { NOT = { has_country_flag = brc_protected } } }
+						SER = { transfer_state = PREV }
+					}
+				}
+				# PAP
+				if = {
+					limit = { NOT = { country_exists = PAP } any_state = { is_core_of = PAP OWNER = { NOT = { has_country_flag = brc_protected } } } }
+					random_state = {
+						limit = { is_core_of = PAP OWNER = { NOT = { has_country_flag = brc_protected } } }
+						OWNER = { release = PAP }
+					}
+				}
+				if = {
+					limit = { country_exists = PAP }
+					PAP = { set_country_flag = brc_protected }
+					every_state = {
+						limit = { is_core_of = PAP OWNER = { NOT = { has_country_flag = brc_protected } } }
+						PAP = { transfer_state = PREV }
+					}
+				}
+				# ARM
+				if = {
+					limit = { NOT = { country_exists = ARM } any_state = { is_core_of = ARM OWNER = { NOT = { has_country_flag = brc_protected } } } }
+					random_state = {
+						limit = { is_core_of = ARM OWNER = { NOT = { has_country_flag = brc_protected } } }
+						OWNER = { release = ARM }
+					}
+				}
+				if = {
+					limit = { country_exists = ARM }
+					ARM = { set_country_flag = brc_protected }
+					every_state = {
+						limit = { is_core_of = ARM OWNER = { NOT = { has_country_flag = brc_protected } } }
+						ARM = { transfer_state = PREV }
+					}
+				}
+				# AZR
+				if = {
+					limit = { NOT = { country_exists = AZR } any_state = { is_core_of = AZR OWNER = { NOT = { has_country_flag = brc_protected } } } }
+					random_state = {
+						limit = { is_core_of = AZR OWNER = { NOT = { has_country_flag = brc_protected } } }
+						OWNER = { release = AZR }
+					}
+				}
+				if = {
+					limit = { country_exists = AZR }
+					AZR = { set_country_flag = brc_protected }
+					every_state = {
+						limit = { is_core_of = AZR OWNER = { NOT = { has_country_flag = brc_protected } } }
+						AZR = { transfer_state = PREV }
+					}
+				}
+				# ALG
+				if = {
+					limit = { NOT = { country_exists = ALG } any_state = { is_core_of = ALG OWNER = { NOT = { has_country_flag = brc_protected } } } }
+					random_state = {
+						limit = { is_core_of = ALG OWNER = { NOT = { has_country_flag = brc_protected } } }
+						OWNER = { release = ALG }
+					}
+				}
+				if = {
+					limit = { country_exists = ALG }
+					ALG = { set_country_flag = brc_protected }
+					every_state = {
+						limit = { is_core_of = ALG OWNER = { NOT = { has_country_flag = brc_protected } } }
+						ALG = { transfer_state = PREV }
+					}
+				}
+				# MOR
+				if = {
+					limit = { NOT = { country_exists = MOR } any_state = { is_core_of = MOR OWNER = { NOT = { has_country_flag = brc_protected } } } }
+					random_state = {
+						limit = { is_core_of = MOR OWNER = { NOT = { has_country_flag = brc_protected } } }
+						OWNER = { release = MOR }
+					}
+				}
+				if = {
+					limit = { country_exists = MOR }
+					MOR = { set_country_flag = brc_protected }
+					every_state = {
+						limit = { is_core_of = MOR OWNER = { NOT = { has_country_flag = brc_protected } } }
+						MOR = { transfer_state = PREV }
+					}
+				}
+				# TUN
+				if = {
+					limit = { NOT = { country_exists = TUN } any_state = { is_core_of = TUN OWNER = { NOT = { has_country_flag = brc_protected } } } }
+					random_state = {
+						limit = { is_core_of = TUN OWNER = { NOT = { has_country_flag = brc_protected } } }
+						OWNER = { release = TUN }
+					}
+				}
+				if = {
+					limit = { country_exists = TUN }
+					TUN = { set_country_flag = brc_protected }
+					every_state = {
+						limit = { is_core_of = TUN OWNER = { NOT = { has_country_flag = brc_protected } } }
+						TUN = { transfer_state = PREV }
+					}
+				}
+				# SEN
+				if = {
+					limit = { NOT = { country_exists = SEN } any_state = { is_core_of = SEN OWNER = { NOT = { has_country_flag = brc_protected } } } }
+					random_state = {
+						limit = { is_core_of = SEN OWNER = { NOT = { has_country_flag = brc_protected } } }
+						OWNER = { release = SEN }
+					}
+				}
+				if = {
+					limit = { country_exists = SEN }
+					SEN = { set_country_flag = brc_protected }
+					every_state = {
+						limit = { is_core_of = SEN OWNER = { NOT = { has_country_flag = brc_protected } } }
+						SEN = { transfer_state = PREV }
+					}
+				}
+				# EGY
+				if = {
+					limit = { NOT = { country_exists = EGY } any_state = { is_core_of = EGY OWNER = { NOT = { has_country_flag = brc_protected } } } }
+					random_state = {
+						limit = { is_core_of = EGY OWNER = { NOT = { has_country_flag = brc_protected } } }
+						OWNER = { release = EGY }
+					}
+				}
+				if = {
+					limit = { country_exists = EGY }
+					EGY = { set_country_flag = brc_protected }
+					every_state = {
+						limit = { is_core_of = EGY OWNER = { NOT = { has_country_flag = brc_protected } } }
+						EGY = { transfer_state = PREV }
+					}
+				}
+				# CHA
+				if = {
+					limit = { NOT = { country_exists = CHA } any_state = { is_core_of = CHA OWNER = { NOT = { has_country_flag = brc_protected } } } }
+					random_state = {
+						limit = { is_core_of = CHA OWNER = { NOT = { has_country_flag = brc_protected } } }
+						OWNER = { release = CHA }
+					}
+				}
+				if = {
+					limit = { country_exists = CHA }
+					CHA = { set_country_flag = brc_protected }
+					every_state = {
+						limit = { is_core_of = CHA OWNER = { NOT = { has_country_flag = brc_protected } } }
+						CHA = { transfer_state = PREV }
+					}
+				}
+				# NGR
+				if = {
+					limit = { NOT = { country_exists = NGR } any_state = { is_core_of = NGR OWNER = { NOT = { has_country_flag = brc_protected } } } }
+					random_state = {
+						limit = { is_core_of = NGR OWNER = { NOT = { has_country_flag = brc_protected } } }
+						OWNER = { release = NGR }
+					}
+				}
+				if = {
+					limit = { country_exists = NGR }
+					NGR = { set_country_flag = brc_protected }
+					every_state = {
+						limit = { is_core_of = NGR OWNER = { NOT = { has_country_flag = brc_protected } } }
+						NGR = { transfer_state = PREV }
+					}
+				}
+				# NGA
+				if = {
+					limit = { NOT = { country_exists = NGA } any_state = { is_core_of = NGA OWNER = { NOT = { has_country_flag = brc_protected } } } }
+					random_state = {
+						limit = { is_core_of = NGA OWNER = { NOT = { has_country_flag = brc_protected } } }
+						OWNER = { release = NGA }
+					}
+				}
+				if = {
+					limit = { country_exists = NGA }
+					NGA = { set_country_flag = brc_protected }
+					every_state = {
+						limit = { is_core_of = NGA OWNER = { NOT = { has_country_flag = brc_protected } } }
+						NGA = { transfer_state = PREV }
+					}
+				}
+				# CAR
+				if = {
+					limit = { NOT = { country_exists = CAR } any_state = { is_core_of = CAR OWNER = { NOT = { has_country_flag = brc_protected } } } }
+					random_state = {
+						limit = { is_core_of = CAR OWNER = { NOT = { has_country_flag = brc_protected } } }
+						OWNER = { release = CAR }
+					}
+				}
+				if = {
+					limit = { country_exists = CAR }
+					CAR = { set_country_flag = brc_protected }
+					every_state = {
+						limit = { is_core_of = CAR OWNER = { NOT = { has_country_flag = brc_protected } } }
+						CAR = { transfer_state = PREV }
+					}
+				}
+				# CMR
+				if = {
+					limit = { NOT = { country_exists = CMR } any_state = { is_core_of = CMR OWNER = { NOT = { has_country_flag = brc_protected } } } }
+					random_state = {
+						limit = { is_core_of = CMR OWNER = { NOT = { has_country_flag = brc_protected } } }
+						OWNER = { release = CMR }
+					}
+				}
+				if = {
+					limit = { country_exists = CMR }
+					CMR = { set_country_flag = brc_protected }
+					every_state = {
+						limit = { is_core_of = CMR OWNER = { NOT = { has_country_flag = brc_protected } } }
+						CMR = { transfer_state = PREV }
+					}
+				}
+				# GAB
+				if = {
+					limit = { NOT = { country_exists = GAB } any_state = { is_core_of = GAB OWNER = { NOT = { has_country_flag = brc_protected } } } }
+					random_state = {
+						limit = { is_core_of = GAB OWNER = { NOT = { has_country_flag = brc_protected } } }
+						OWNER = { release = GAB }
+					}
+				}
+				if = {
+					limit = { country_exists = GAB }
+					GAB = { set_country_flag = brc_protected }
+					every_state = {
+						limit = { is_core_of = GAB OWNER = { NOT = { has_country_flag = brc_protected } } }
+						GAB = { transfer_state = PREV }
+					}
+				}
+				# GHA
+				if = {
+					limit = { NOT = { country_exists = GHA } any_state = { is_core_of = GHA OWNER = { NOT = { has_country_flag = brc_protected } } } }
+					random_state = {
+						limit = { is_core_of = GHA OWNER = { NOT = { has_country_flag = brc_protected } } }
+						OWNER = { release = GHA }
+					}
+				}
+				if = {
+					limit = { country_exists = GHA }
+					GHA = { set_country_flag = brc_protected }
+					every_state = {
+						limit = { is_core_of = GHA OWNER = { NOT = { has_country_flag = brc_protected } } }
+						GHA = { transfer_state = PREV }
+					}
+				}
+				# COR
+				if = {
+					limit = { NOT = { country_exists = COR } any_state = { is_core_of = COR OWNER = { NOT = { has_country_flag = brc_protected } } } }
+					random_state = {
+						limit = { is_core_of = COR OWNER = { NOT = { has_country_flag = brc_protected } } }
+						OWNER = { release = COR }
+					}
+				}
+				if = {
+					limit = { country_exists = COR }
+					COR = { set_country_flag = brc_protected }
+					every_state = {
+						limit = { is_core_of = COR OWNER = { NOT = { has_country_flag = brc_protected } } }
+						COR = { transfer_state = PREV }
+					}
+				}
+				# BRI
+				if = {
+					limit = { NOT = { country_exists = BRI } any_state = { is_core_of = BRI OWNER = { NOT = { has_country_flag = brc_protected } } } }
+					random_state = {
+						limit = { is_core_of = BRI OWNER = { NOT = { has_country_flag = brc_protected } } }
+						OWNER = { release = BRI }
+					}
+				}
+				if = {
+					limit = { country_exists = BRI }
+					BRI = { set_country_flag = brc_protected }
+					every_state = {
+						limit = { is_core_of = BRI OWNER = { NOT = { has_country_flag = brc_protected } } }
+						BRI = { transfer_state = PREV }
+					}
+				}
+				# LBA
+				if = {
+					limit = { NOT = { country_exists = LBA } any_state = { is_core_of = LBA OWNER = { NOT = { has_country_flag = brc_protected } } } }
+					random_state = {
+						limit = { is_core_of = LBA OWNER = { NOT = { has_country_flag = brc_protected } } }
+						OWNER = { release = LBA }
+					}
+				}
+				if = {
+					limit = { country_exists = LBA }
+					LBA = { set_country_flag = brc_protected }
+					every_state = {
+						limit = { is_core_of = LBA OWNER = { NOT = { has_country_flag = brc_protected } } }
+						LBA = { transfer_state = PREV }
+					}
+				}
+				# UZB
+				if = {
+					limit = { NOT = { country_exists = UZB } any_state = { is_core_of = UZB OWNER = { NOT = { has_country_flag = brc_protected } } } }
+					random_state = {
+						limit = { is_core_of = UZB OWNER = { NOT = { has_country_flag = brc_protected } } }
+						OWNER = { release = UZB }
+					}
+				}
+				if = {
+					limit = { country_exists = UZB }
+					UZB = { set_country_flag = brc_protected }
+					every_state = {
+						limit = { is_core_of = UZB OWNER = { NOT = { has_country_flag = brc_protected } } }
+						UZB = { transfer_state = PREV }
+					}
+				}
+				# BRM
+				if = {
+					limit = { NOT = { country_exists = BRM } any_state = { is_core_of = BRM OWNER = { NOT = { has_country_flag = brc_protected } } } }
+					random_state = {
+						limit = { is_core_of = BRM OWNER = { NOT = { has_country_flag = brc_protected } } }
+						OWNER = { release = BRM }
+					}
+				}
+				if = {
+					limit = { country_exists = BRM }
+					BRM = { set_country_flag = brc_protected }
+					every_state = {
+						limit = { is_core_of = BRM OWNER = { NOT = { has_country_flag = brc_protected } } }
+						BRM = { transfer_state = PREV }
+					}
+				}
+
+
+
+				# Capitales : la capitale historique de la Prusse (Brandebourg) et d'Israel (Palestine)
+				# ne leur appartiennent pas -> on la place sur un etat qu'ils possedent
+				PRE = { set_capital = { state = 763 } }
+				ISR = { set_capital = { state = 453 } }
+				# Tous les autres : si la capitale n'est pas a eux, on la deplace sur un de leurs etats
+				every_country = {
+					limit = {
+						has_country_flag = brc_protected
+						NOT = { capital_scope = { is_owned_by = PREV } }
+					}
+					random_owned_controlled_state = {
+						PREV = { set_capital = { state = PREV } }
+					}
+				}
+
+				# ===== Bonus de depart : pays du mod + pays liberes + Syrie et Liban =====
+				SYR = { drop_cosmetic_tag = yes set_country_flag = brc_protected }
+				LEB = { drop_cosmetic_tag = yes set_country_flag = brc_protected }
+				every_country = {
+					limit = { has_country_flag = brc_protected }
+					capital_scope = {
+						add_extra_state_shared_building_slots = 10
+						add_building_construction = { type = industrial_complex level = 5 instant_build = yes }
+						add_building_construction = { type = arms_factory level = 5 instant_build = yes }
+					}
+					add_equipment_to_stockpile = { type = convoy_1 amount = 50 }
+					add_manpower = 125000
+					add_political_power = 500
+				}
+
+				# ===== Pays liberes : 7 divisions de depart (largeur 20) =====
+				every_country = {
+					limit = { OR = { tag = ISR tag = BAN tag = PAK tag = QUE tag = SCO tag = PRE tag = SLO tag = UKR tag = BLR tag = CRO tag = SLV tag = BOS tag = SER tag = PAP tag = ARM tag = AZR tag = ALG tag = MOR tag = TUN tag = SEN tag = EGY tag = CHA tag = NGR tag = NGA tag = CAR tag = CMR tag = GAB tag = GHA tag = COR tag = BRI tag = LBA tag = UZB tag = BRM } }
+					set_technology = { infantry_weapons = 1 tech_support = 1 }
+					division_template = {
+						name = "Armee de Liberation"
+						regiments = {
+							infantry = { x = 0 y = 0 }
+							infantry = { x = 0 y = 1 }
+							infantry = { x = 0 y = 2 }
+							infantry = { x = 0 y = 3 }
+							infantry = { x = 0 y = 4 }
+							infantry = { x = 1 y = 0 }
+							infantry = { x = 1 y = 1 }
+							infantry = { x = 1 y = 2 }
+							infantry = { x = 1 y = 3 }
+							infantry = { x = 1 y = 4 }
+						}
+					}
+					capital_scope = {
+						create_unit = {
+							division = "division_template = \"Armee de Liberation\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+							owner = PREV
+							count = 7
+						}
+					}
+				}
+
+				# Renforts : +30 divisions pour la Prusse (15 + 15), +5 pour Israel
+				PRE = {
+					capital_scope = {
+						create_unit = {
+							division = "division_template = \"Armee de Liberation\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+							owner = PREV
+							count = 30
+						}
+					}
+				}
+				ISR = {
+					capital_scope = {
+						create_unit = {
+							division = "division_template = \"Armee de Liberation\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+							owner = PREV
+							count = 5
+						}
+					}
+				}
+
+				# Proche-Orient : +7 divisions (largeur 20) pour la Palestine, la Jordanie, le Liban et la Syrie
+				every_country = {
+					limit = { OR = { tag = PAL tag = JOR tag = LEB tag = SYR } }
+					set_technology = { infantry_weapons = 1 tech_support = 1 }
+					division_template = {
+						name = "Armee de Liberation"
+						regiments = {
+							infantry = { x = 0 y = 0 }
+							infantry = { x = 0 y = 1 }
+							infantry = { x = 0 y = 2 }
+							infantry = { x = 0 y = 3 }
+							infantry = { x = 0 y = 4 }
+							infantry = { x = 1 y = 0 }
+							infantry = { x = 1 y = 1 }
+							infantry = { x = 1 y = 2 }
+							infantry = { x = 1 y = 3 }
+							infantry = { x = 1 y = 4 }
+						}
+					}
+					capital_scope = {
+						create_unit = {
+							division = "division_template = \"Armee de Liberation\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+							owner = PREV
+							count = 7
+						}
+					}
+				}
+
+				# Luxembourg : +20 divisions (largeur 20)
+				LUX = {
+					set_technology = { infantry_weapons = 1 tech_support = 1 }
+					division_template = {
+						name = "Garde Grand-Ducale"
+						regiments = {
+							infantry = { x = 0 y = 0 }
+							infantry = { x = 0 y = 1 }
+							infantry = { x = 0 y = 2 }
+							infantry = { x = 0 y = 3 }
+							infantry = { x = 0 y = 4 }
+							infantry = { x = 1 y = 0 }
+							infantry = { x = 1 y = 1 }
+							infantry = { x = 1 y = 2 }
+							infantry = { x = 1 y = 3 }
+							infantry = { x = 1 y = 4 }
+						}
+					}
+					capital_scope = {
+						create_unit = {
+							division = "division_template = \"Garde Grand-Ducale\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+							owner = PREV
+							count = 20
+						}
+					}
+				}
+
+				# Flottes de depart (chargees apres l'historique pour que les classes de navires USA/ENG existent)
+				AGE = {
+					if = {
+						limit = { has_dlc = "Man the Guns" }
+						load_oob = "AGE_naval_mtg"
+					}
+					else = { load_oob = "AGE_naval_legacy" }
+				}
+				PIR = {
+					if = {
+						limit = { has_dlc = "Man the Guns" }
+						load_oob = "PIR_naval_mtg"
+					}
+					else = { load_oob = "PIR_naval_legacy" }
+				}
+
+				DIS = {
+					if = {
+						limit = { has_dlc = "Man the Guns" }
+						load_oob = "DIS_naval_mtg"
+					}
+					else = { load_oob = "DIS_naval_legacy" }
+				}
+				MGM = {
+					if = {
+						limit = { has_dlc = "Man the Guns" }
+						load_oob = "MGM_naval_mtg"
+					}
+					else = { load_oob = "MGM_naval_legacy" }
+				}
+				EMP = {
+					if = {
+						limit = { has_dlc = "Man the Guns" }
+						load_oob = "EMP_naval_mtg"
+					}
+					else = { load_oob = "EMP_naval_legacy" }
+				}
+
+				CDA = {
+					if = {
+						limit = { has_dlc = "Man the Guns" }
+						load_oob = "CDA_naval_mtg"
+					}
+					else = { load_oob = "CDA_naval_legacy" }
+				}
+				HLD = {
+					if = {
+						limit = { has_dlc = "Man the Guns" }
+						load_oob = "HLD_naval_mtg"
+					}
+					else = { load_oob = "HLD_naval_legacy" }
+				}
+				MAR = {
+					if = {
+						limit = { has_dlc = "Man the Guns" }
+						load_oob = "MAR_naval_mtg"
+					}
+					else = { load_oob = "MAR_naval_legacy" }
+				}
+				ESC = {
+					if = {
+						limit = { has_dlc = "Man the Guns" }
+						load_oob = "ESC_naval_mtg"
+					}
+					else = { load_oob = "ESC_naval_legacy" }
+				}
+				CRT = {
+					if = {
+						limit = { has_dlc = "Man the Guns" }
+						load_oob = "CRT_naval_mtg"
+					}
+					else = { load_oob = "CRT_naval_legacy" }
+				}
+				LAN = {
+					if = {
+						limit = { has_dlc = "Man the Guns" }
+						load_oob = "LAN_naval_mtg"
+					}
+					else = { load_oob = "LAN_naval_legacy" }
+				}
+				DRG = {
+					if = {
+						limit = { has_dlc = "Man the Guns" }
+						load_oob = "DRG_naval_mtg"
+					}
+					else = { load_oob = "DRG_naval_legacy" }
+				}
+				JRS = {
+					if = {
+						limit = { has_dlc = "Man the Guns" }
+						load_oob = "JRS_naval_mtg"
+					}
+					else = { load_oob = "JRS_naval_legacy" }
+				}
+				TNY = {
+					if = {
+						limit = { has_dlc = "Man the Guns" }
+						load_oob = "TNY_naval_mtg"
+					}
+					else = { load_oob = "TNY_naval_legacy" }
+				}
+
+				UNC = {
+					if = {
+						limit = { has_dlc = "Man the Guns" }
+						load_oob = "UNC_naval_mtg"
+					}
+					else = { load_oob = "UNC_naval_legacy" }
+				}
+				BTS = {
+					if = {
+						limit = { has_dlc = "Man the Guns" }
+						load_oob = "BTS_naval_mtg"
+					}
+					else = { load_oob = "BTS_naval_legacy" }
+				}
+				JAF = {
+					if = {
+						limit = { has_dlc = "Man the Guns" }
+						load_oob = "JAF_naval_mtg"
+					}
+					else = { load_oob = "JAF_naval_legacy" }
+				}
+
+				SRG = {
+					if = {
+						limit = { has_dlc = "Man the Guns" }
+						load_oob = "SRG_naval_mtg"
+					}
+					else = { load_oob = "SRG_naval_legacy" }
+				}
+
+				CLR = {
+					if = {
+						limit = { has_dlc = "Man the Guns" }
+						load_oob = "CLR_naval_mtg"
+					}
+					else = { load_oob = "CLR_naval_legacy" }
+				}
+
+				MCR = {
+					if = {
+						limit = { has_dlc = "Man the Guns" }
+						load_oob = "MCR_naval_mtg"
+					}
+					else = { load_oob = "MCR_naval_legacy" }
+				}
+
+				# Cores partout : deplace dans la difficulte Normale (evenement brc_jeu.3, effet brc_cores_partout)
+			}
+		}
+	}
+
+	# Battle Royal : aucune faction, aucun sujet. Tout le monde est libre et seul.
+	on_startup = {
+		effect = {
+			if = {
+				limit = { brc_mode_battle_royale = yes NOT = { has_global_flag = brc_no_factions_done } }
+				set_global_flag = brc_no_factions_done
+
+				# 1) Liberer tous les sujets (puppets, dominions, colonies...)
+				every_country = {
+					limit = { is_subject = yes }
+					# Retire le nom/couleur colonial (ex. "British Burma", "British Raj")
+					drop_cosmetic_tag = yes
+					save_event_target_as = brc_subject
+					OVERLORD = {
+						set_autonomy = {
+							target = event_target:brc_subject
+							autonomous_state = autonomy_free
+						}
+					}
+				}
+
+				# 2) Dissoudre toutes les factions
+				every_country = {
+					limit = { is_faction_leader = yes }
+					dismantle_faction = yes
+				}
+				every_country = {
+					limit = { is_in_faction = yes }
+					leave_faction = yes
+				}
+
+				# 3) Interdire de creer ou rejoindre une faction pour le reste de la partie
+				every_country = {
+					set_rule = {
+						can_create_factions = no
+						can_join_factions = no
+					}
+				}
+			}
+		}
+	}
+
+	# ===== Battle Royale : evenement de bienvenue (choix de la difficulte) pour les joueurs humains =====
+	on_startup = {
+		effect = {
+			if = {
+				limit = {
+					any_country = { brc_mode_battle_royale = yes }
+					NOT = { has_global_flag = brc_bienvenue_done }
+				}
+				set_global_flag = brc_bienvenue_done
+				every_country = {
+					limit = { is_ai = no }
+					country_event = { id = brc_jeu.1 }
+				}
+			}
+		}
+	}
+
+	# ===== Battle Royale : pas de conference de paix, partage automatique =====
+	# Quand un pays capitule :
+	#  1) chaque pays en guerre contre lui recoit les etats qu'il occupe ;
+	#  2) le pays qui tient sa capitale (sinon le vainqueur designe par le jeu, FROM) recupere
+	#     sa flotte, ses troupes et tous les etats restants (annexion).
+	# Le pays n'existant plus, aucune conference de paix n'a lieu (donc aucun pays libere).
+	# Une annonce (news) previent tout le monde.
+	# ROOT = pays qui capitule, FROM = vainqueur designe par le jeu
+	on_capitulation = {
+		effect = {
+			if = {
+				# Une seule fois par pays : le jeu lance on_capitulation pour chaque guerre du pays (sinon kill feed en double)
+				limit = {
+					brc_mode_battle_royale = yes
+					NOT = { has_country_flag = brc_capitulation_traitee }
+				}
+				set_country_flag = brc_capitulation_traitee
+				save_event_target_as = brc_capitule
+				# Premier elimine : news du "nooby" 5 jours plus tard (verification quotidienne)
+				if = {
+					limit = { NOT = { has_global_flag = brc_premier_elimine } }
+					set_global_flag = brc_premier_elimine
+					save_global_event_target_as = brc_nooby
+					set_variable_to_random = { var = global.brc_nooby_texte min = 0 max = 5 integer = yes }
+					set_global_flag = { flag = brc_attente_nooby value = 1 days = 5 }
+					log = "BRC : premier elimine [This.GetTag], news du nooby dans 5 jours"
+				}
+				# Qui recupere la capitale, la flotte et le reste ?
+				if = {
+					limit = {
+						capital_scope = {
+							CONTROLLER = {
+								NOT = { tag = ROOT }
+								has_war_with = ROOT
+							}
+						}
+					}
+					capital_scope = { CONTROLLER = { save_event_target_as = brc_vainqueur } }
+				}
+				else = {
+					FROM = { save_event_target_as = brc_vainqueur }
+				}
+				# 0) Jeton de Pirate : celui qui tient la capitale le vole
+				brc_pirate_capitulation = yes
+				# 1) La flotte part d'abord au vainqueur
+				transfer_navy = { target = event_target:brc_vainqueur }
+				# 2) Chaque occupant en guerre contre lui recoit les etats qu'il occupe
+				#    (sauf la capitale : le pays doit garder un etat jusqu'a l'annexion)
+				every_owned_state = {
+					limit = {
+						is_capital = no
+						NOT = { is_controlled_by = ROOT }
+						CONTROLLER = { has_war_with = ROOT }
+					}
+					CONTROLLER = { transfer_state = PREV }
+				}
+				# 3) Troupes + capitale + etats restants pour le vainqueur
+				event_target:brc_vainqueur = {
+					# Kill feed : une des 17 images tiree au hasard
+					random_list = {
+						1 = { news_event = { id = brc_jeu.101 } }
+						1 = { news_event = { id = brc_jeu.102 } }
+						1 = { news_event = { id = brc_jeu.103 } }
+						1 = { news_event = { id = brc_jeu.104 } }
+						1 = { news_event = { id = brc_jeu.105 } }
+						1 = { news_event = { id = brc_jeu.106 } }
+						1 = { news_event = { id = brc_jeu.107 } }
+						1 = { news_event = { id = brc_jeu.108 } }
+						1 = { news_event = { id = brc_jeu.109 } }
+						1 = { news_event = { id = brc_jeu.110 } }
+						1 = { news_event = { id = brc_jeu.111 } }
+						1 = { news_event = { id = brc_jeu.112 } }
+						1 = { news_event = { id = brc_jeu.113 } }
+						1 = { news_event = { id = brc_jeu.114 } }
+						1 = { news_event = { id = brc_jeu.115 } }
+						1 = { news_event = { id = brc_jeu.116 } }
+						1 = { news_event = { id = brc_jeu.117 } }
+						1 = { news_event = { id = brc_jeu.118 } }
+						1 = { news_event = { id = brc_jeu.119 } }
+						1 = { news_event = { id = brc_jeu.120 } }
+						1 = { news_event = { id = brc_jeu.121 } }
+						1 = { news_event = { id = brc_jeu.122 } }
+						1 = { news_event = { id = brc_jeu.123 } }
+						1 = { news_event = { id = brc_jeu.124 } }
+						1 = { news_event = { id = brc_jeu.125 } }
+						1 = { news_event = { id = brc_jeu.126 } }
+						1 = { news_event = { id = brc_jeu.127 } }
+						1 = { news_event = { id = brc_jeu.128 } }
+						1 = { news_event = { id = brc_jeu.129 } }
+					}
+					annex_country = {
+						target = ROOT
+						transfer_troops = yes
+					}
+				}
+			}
+		}
+	}
+
+	# ===== Battle Royale : factions impossibles, meme via un focus ou un evenement =====
+	on_faction_formed = {
+		effect = {
+			if = {
+				limit = { brc_mode_battle_royale = yes }
+				country_event = { id = brc_jeu.20 days = 1 }
+			}
+		}
+	}
+	# Ajout force a une faction par effet (add_to_faction) : FROM = chef de faction
+	on_offer_join_faction = {
+		effect = {
+			if = {
+				limit = { brc_mode_battle_royale = yes }
+				country_event = { id = brc_jeu.20 days = 1 }
+				FROM = { country_event = { id = brc_jeu.20 days = 1 } }
+			}
+		}
+	}
+	on_join_faction = {
+		effect = {
+			if = {
+				limit = { brc_mode_battle_royale = yes }
+				country_event = { id = brc_jeu.20 days = 1 }
+				FROM = { country_event = { id = brc_jeu.20 days = 1 } }
+			}
+		}
+	}
+	# Filet de securite chaque semaine (pour chaque pays) : faction dissoute + interdiction reappliquee
+	on_weekly = {
+		effect = {
+			if = {
+				limit = { brc_mode_battle_royale = yes }
+				if = {
+					limit = { is_faction_leader = yes }
+					dismantle_faction = yes
+				}
+				else_if = {
+					limit = { is_in_faction = yes }
+					leave_faction = yes
+				}
+				set_rule = {
+					can_create_factions = no
+					can_join_factions = no
+					can_guarantee_other_ideologies = no
+				}
+				# Garanties hors de prix (aussi pour les pays apparus en cours de partie)
+				if = {
+					limit = { NOT = { has_idea = brc_idee_sans_garanties } }
+					add_ideas = brc_idee_sans_garanties
+				}
+				# Toute garantie donnee par ce pays est annulee
+				every_other_country = {
+					limit = { is_guaranteed_by = ROOT }
+					save_event_target_as = brc_garanti
+					ROOT = { diplomatic_relation = { country = event_target:brc_garanti relation = guarantee active = no } }
+				}
+				# Guerre totale (20 pays ou moins, tous engages) : guerre a tout pays engage pas encore ennemi
+				if = {
+					limit = {
+						has_global_flag = brc_guerre_totale
+						has_country_flag = brc_engage
+					}
+					every_other_country = {
+						limit = { has_country_flag = brc_engage NOT = { has_war_with = ROOT } }
+						ROOT = { declare_war_on = { target = PREV type = annex_everything } }
+						log = "BRC : guerre totale, [Root.GetTag] declare la guerre a [This.GetTag]"
+					}
+				}
+				# Traite naval : retire si un evenement le redonne
+				if = {
+					limit = {
+						OR = {
+							has_idea = MTG_naval_treaty_adherent
+							has_idea = MTG_naval_treaty_adherent_reduced
+							has_idea = MTG_naval_treaty_cheating
+							has_idea = MTG_naval_treaty_cheating_reduced
+						}
+					}
+					remove_ideas = MTG_naval_treaty_adherent
+					remove_ideas = MTG_naval_treaty_adherent_reduced
+					remove_ideas = MTG_naval_treaty_cheating
+					remove_ideas = MTG_naval_treaty_cheating_reduced
+				}
+			}
+		}
+	}
+
+	# ===== Battle Royale : garanties impossibles, traite naval retire, minuteur de l'ouverture =====
+	on_startup = {
+		effect = {
+			if = {
+				limit = {
+					any_country = { brc_mode_battle_royale = yes }
+					NOT = { has_global_flag = brc_paliers_lances }
+				}
+				set_global_flag = brc_paliers_lances
+				every_country = {
+					# Garanties : interdites entre ideologies differentes et hors de prix (idee cachee)
+					set_rule = { can_guarantee_other_ideologies = no }
+					add_ideas = brc_idee_sans_garanties
+					# Garanties de depart (historique) annulees
+					save_event_target_as = brc_garant
+					every_other_country = {
+						limit = { is_guaranteed_by = event_target:brc_garant }
+						save_event_target_as = brc_garanti
+						event_target:brc_garant = {
+							diplomatic_relation = { country = event_target:brc_garanti relation = guarantee active = no }
+						}
+					}
+					# Traite naval de Londres retire (plus de decisions de traite)
+					remove_ideas = MTG_naval_treaty_adherent
+					remove_ideas = MTG_naval_treaty_adherent_reduced
+					remove_ideas = MTG_naval_treaty_cheating
+					remove_ideas = MTG_naval_treaty_cheating_reduced
+				}
+				# Italie et Ethiopie : paix blanche dans 10 jours (le Battle Royale n'a pas encore commence)
+				set_global_flag = { flag = brc_attente_paix_ita_eth value = 1 days = 10 }
+				# Pays presents au lancement (apres les liberations du mod) : tout pays apparu ensuite sera annexe
+				every_country = { set_country_flag = brc_existait }
+				# Ouverture du Battle Royale apres 15, 75, 100 ou 150 jours (au hasard)
+				# (drapeau a duree limitee ; quand il expire, la verification quotidienne lance l'ouverture)
+				random_list = {
+					25 = { set_global_flag = { flag = brc_attente_palier_A value = 1 days = 15 } log = "BRC : ouverture dans 15 jours" }
+					25 = { set_global_flag = { flag = brc_attente_palier_A value = 1 days = 75 } log = "BRC : ouverture dans 75 jours" }
+					25 = { set_global_flag = { flag = brc_attente_palier_A value = 1 days = 100 } log = "BRC : ouverture dans 100 jours" }
+					25 = { set_global_flag = { flag = brc_attente_palier_A value = 1 days = 150 } log = "BRC : ouverture dans 150 jours" }
+				}
+			}
+		}
+	}
+
+	# ===== Battle Royale : verifications quotidiennes (ouvertures, contacts, pays isoles, pays liberes) =====
+	on_daily = {
+		effect = {
+			if = {
+				limit = { has_global_flag = brc_paliers_lances }
+				brc_verif_paliers = yes
+				brc_quotidien_pays = yes
+				# Bonus de conquete des villes : une verification par jour pour toute la carte
+				if = {
+					limit = { NOT = { has_global_flag = brc_villes_attente } }
+					set_global_flag = { flag = brc_villes_attente value = 1 days = 1 }
+					brc_villes_verif = yes
+					brc_pirate_verif = yes
+				}
+			}
+		}
+	}
+
+	# ===== Battle Royale : un pays libere (focus, evenement, menu) est aussitot annexe par celui qui l'a libere =====
+	on_release_as_free = {
+		effect = {
+			if = {
+				limit = {
+					has_global_flag = brc_paliers_lances
+					NOT = { has_country_flag = brc_existait }
+				}
+				set_country_flag = brc_existait
+				FROM = { annex_country = { target = ROOT transfer_troops = yes } }
+				log = "BRC : [Root.GetTag] libere puis annexe par [From.GetTag]"
+			}
+		}
+	}
+	on_release_as_puppet = {
+		effect = {
+			if = {
+				limit = {
+					has_global_flag = brc_paliers_lances
+					NOT = { has_country_flag = brc_existait }
+				}
+				set_country_flag = brc_existait
+				FROM = { annex_country = { target = ROOT transfer_troops = yes } }
+				log = "BRC : [Root.GetTag] libere (satellite) puis annexe par [From.GetTag]"
+			}
+		}
+	}
+
+	# ===== Battle Royale : debarquement naval debloque pour tous les pays =====
+	on_startup = {
+		effect = {
+			if = {
+				limit = { any_country = { brc_mode_battle_royale = yes } }
+				every_country = {
+					set_technology = { transport = 1 popup = no }		# sans Man the Guns
+					set_technology = { mtg_transport = 1 popup = no }	# avec Man the Guns
+				}
+			}
+		}
+	}
+
+	# ===== Decor Battle Royale : Tilted Towers (Munster), villes autour, Wailing Woods (Nord-Pas-de-Calais) =====
+	on_startup = {
+		effect = {
+			if = {
+				limit = {
+					any_country = { brc_mode_battle_royale = yes }
+					NOT = { has_global_flag = brc_decor_done }
+				}
+				set_global_flag = brc_decor_done
+				set_province_name = { id = 11388 name = BRC_TILTED_TOWERS }
+				set_province_name = { id = 11483 name = BRC_WAILING_WOODS }
+				set_province_name = { id = 3379 name = BRC_L_AGENCE }
+				set_province_name = { id = 9297 name = BRC_PLEASANT_PARK }
+				set_province_name = { id = 620 name = BRC_MOISTY_MIRE }
+				set_province_name = { id = 321 name = BRC_LOOK_LAKE }
+				set_province_name = { id = 636 name = BRC_POLAR_PEAK }
+				set_province_name = { id = 9660 name = BRC_TOMATO_TOWN }
+				set_province_name = { id = 9377 name = BRC_REPERE_PIRATES }
+				set_province_name = { id = 1145 name = BRC_SHIFTY_SHAFTS }
+				set_province_name = { id = 11050 name = BRC_REPERE_MARCHEURS }
+				set_province_name = { id = 6132 name = BRC_FORET_NOIRE }
+				set_province_name = { id = 6967 name = BRC_FATAL_FIELDS }
+				# Points de victoire (fixes, quel que soit le mod de base) : grandes villes a 20 (niveau Tilted Towers), Calais/Dunkerque/Courtrai retires
+				set_victory_points = { province = 11388 value = 20 }
+				set_victory_points = { province = 11483 value = 20 }
+				set_victory_points = { province = 3379 value = 20 }
+				set_victory_points = { province = 9297 value = 20 }
+				set_victory_points = { province = 321 value = 20 }
+				set_victory_points = { province = 636 value = 20 }
+				set_victory_points = { province = 9377 value = 20 }
+				set_victory_points = { province = 11050 value = 20 }
+				set_victory_points = { province = 6132 value = 20 }
+				set_victory_points = { province = 6967 value = 20 }
+				set_victory_points = { province = 11548 value = 0 }
+				set_victory_points = { province = 575 value = 0 }
+				set_victory_points = { province = 3576 value = 0 }
+				# Les Marcheurs Blancs : capitale au Repere (Troms)
+				MBL = { set_capital = { state = 924 } }
+				# ----- Lot 2 : nouveaux lieux -----
+				set_province_name = { id = 322 name = BRC_POUDLARD }
+				set_province_name = { id = 11465 name = BRC_MONTMIRAIL }
+				set_province_name = { id = 4135 name = BRC_BLACKWATER }
+				set_province_name = { id = 1149 name = BRC_MOS_EISLEY }
+				set_province_name = { id = 2046 name = BRC_TEMPLE_MOMIE }
+				set_province_name = { id = 7930 name = BRC_TERRE_PREMIERS }
+				set_province_name = { id = 2096 name = BRC_NOUVELLE_ALEXANDRIE }
+				set_province_name = { id = 2216 name = BRC_JUMANJI }
+				set_province_name = { id = 12768 name = BRC_CAVERNE }
+				set_province_name = { id = 10744 name = BRC_QUARANTE_VOLEURS }
+				set_province_name = { id = 5029 name = BRC_AGRABAH }
+				set_province_name = { id = 9909 name = BRC_SHORTS_STUDIO }
+				set_province_name = { id = 9833 name = BRC_TASTY_CROUSTY }
+				set_province_name = { id = 11842 name = BRC_BALLERINA }
+				set_province_name = { id = 11811 name = BRC_TUNG_TUNG }
+				set_province_name = { id = 904 name = BRC_CROCODILO }
+				set_province_name = { id = 9805 name = BRC_PORT_REAL }
+				set_province_name = { id = 3816 name = BRC_BON_BRUTE }
+				set_province_name = { id = 13413 name = BRC_PURGATOIRE }
+				set_province_name = { id = 514 name = BRC_CHAUFFEUR_BUS }
+				set_province_name = { id = 11444 name = BRC_FUHRER_BUNKER }
+				set_province_name = { id = 6345 name = BRC_LE_MUR }
+				set_province_name = { id = 3073 name = BRC_SANTA_VILLAGE }
+				set_province_name = { id = 3338 name = BRC_AGE_GLACE }
+				set_province_name = { id = 11773 name = BRC_MEDICI }
+				set_province_name = { id = 11580 name = BRC_PIZZA_PLANETE }
+				set_province_name = { id = 6332 name = BRC_KAISERSTADT }
+				set_province_name = { id = 9262 name = BRC_VILLAGE_PNJ }
+				set_province_name = { id = 10262 name = BRC_FOSSE_GOBELINS }
+				# Points de victoire : tous a 20 (niveau Tilted Towers) ; Leicester supprimee
+				set_victory_points = { province = 620 value = 20 }
+				set_victory_points = { province = 322 value = 20 }
+				set_victory_points = { province = 11465 value = 20 }
+				set_victory_points = { province = 4135 value = 20 }
+				set_victory_points = { province = 1149 value = 20 }
+				set_victory_points = { province = 2046 value = 20 }
+				set_victory_points = { province = 7930 value = 20 }
+				set_victory_points = { province = 2096 value = 20 }
+				set_victory_points = { province = 2216 value = 20 }
+				set_victory_points = { province = 12768 value = 20 }
+				set_victory_points = { province = 10744 value = 20 }
+				set_victory_points = { province = 5029 value = 20 }
+				set_victory_points = { province = 9909 value = 20 }
+				set_victory_points = { province = 9833 value = 20 }
+				set_victory_points = { province = 9805 value = 20 }
+				set_victory_points = { province = 3816 value = 20 }
+				set_victory_points = { province = 13413 value = 20 }
+				set_victory_points = { province = 514 value = 20 }
+				set_victory_points = { province = 11444 value = 20 }
+				set_victory_points = { province = 6345 value = 20 }
+				set_victory_points = { province = 3073 value = 20 }
+				set_victory_points = { province = 3338 value = 20 }
+				set_victory_points = { province = 11773 value = 20 }
+				set_victory_points = { province = 11580 value = 20 }
+				set_victory_points = { province = 6332 value = 20 }
+				set_victory_points = { province = 9262 value = 20 }
+				set_victory_points = { province = 10262 value = 20 }
+				set_victory_points = { province = 11279 value = 0 }
+				set_victory_points = { province = 296 value = 0 }  # Poudlard de Hearts of Francophone supprime (le Poudlard BR est a Norwich)
+				set_victory_points = { province = 4057 value = 0 }  # Mos Eisley de Hearts of Francophone supprime (le Mos Eisley BR est a Tripoli)
+				set_victory_points = { province = 12369 value = 0 }  # Blackwater de Hearts of Francophone supprime (le Blackwater BR est a Gibraltar)
+				# ----- Lot 3 : Ameriques, Asie, Oceanie -----
+				set_province_name = { id = 12942 name = BRC_COUPE_MONDE }
+				set_province_name = { id = 8172 name = BRC_COEUR_AMAZONIE }
+				set_province_name = { id = 12930 name = BRC_BOUT_MONDE }
+				set_province_name = { id = 2210 name = BRC_ETOILE_NOIRE }
+				set_province_name = { id = 10879 name = BRC_TEMPLE_AZTEQUE }
+				set_province_name = { id = 12790 name = BRC_USINE_ESCOBAR }
+				set_province_name = { id = 8149 name = BRC_ROI_JUNGLE }
+				set_province_name = { id = 13087 name = BRC_JURASSIC_PARK }
+				set_province_name = { id = 12304 name = BRC_ILE_MERVEILLES }
+				set_province_name = { id = 10765 name = BRC_TACOS }
+				set_province_name = { id = 4736 name = BRC_VAULT_TEC }
+				set_province_name = { id = 9814 name = BRC_DISNEYLAND }
+				set_province_name = { id = 1843 name = BRC_VICE_CITY }
+				set_province_name = { id = 10824 name = BRC_VILLA_TAYLOR }
+				set_province_name = { id = 10233 name = BRC_TOTEM }
+				set_province_name = { id = 10715 name = BRC_POUTINE }
+				set_province_name = { id = 3732 name = BRC_PRYDWEN }
+				set_province_name = { id = 10527 name = BRC_YETI }
+				set_province_name = { id = 11841 name = BRC_COFFRE_CIA }
+				set_province_name = { id = 13026 name = BRC_VENDREDI }
+				set_province_name = { id = 13038 name = BRC_ATLANTIDE }
+				set_province_name = { id = 10382 name = BRC_MARSUPILAMI }
+				set_province_name = { id = 8241 name = BRC_DIABLES_TASMANIE }
+				set_province_name = { id = 1006 name = BRC_PALAIS_JADE }
+				set_province_name = { id = 7212 name = BRC_CHATEAU_PEACH }
+				set_province_name = { id = 4056 name = BRC_ARENE_ROYALE }
+				set_province_name = { id = 8127 name = BRC_MULAN }
+				set_province_name = { id = 7101 name = BRC_SENSEI }
+				set_province_name = { id = 10623 name = BRC_GENGIS }
+				set_province_name = { id = 10433 name = BRC_TAI_LUNG }
+				set_province_name = { id = 4915 name = BRC_TAJ_MAHAL }
+				set_province_name = { id = 10735 name = BRC_CYBERCAFE }
+				set_province_name = { id = 4987 name = BRC_DALAI_LAMA }
+				set_province_name = { id = 12659 name = BRC_VENERABLE }
+				set_province_name = { id = 10425 name = BRC_PLAINE_TIGRES }
+				set_province_name = { id = 9940 name = BRC_TEMPLE_ZEUS }
+				set_victory_points = { province = 12942 value = 20 }
+				set_victory_points = { province = 8172 value = 20 }
+				set_victory_points = { province = 12930 value = 20 }
+				set_victory_points = { province = 2210 value = 20 }
+				set_victory_points = { province = 10879 value = 20 }
+				set_victory_points = { province = 12790 value = 20 }
+				set_victory_points = { province = 8149 value = 20 }
+				set_victory_points = { province = 13087 value = 20 }
+				set_victory_points = { province = 12304 value = 20 }
+				set_victory_points = { province = 10765 value = 20 }
+				set_victory_points = { province = 4736 value = 20 }
+				set_victory_points = { province = 1843 value = 20 }
+				set_victory_points = { province = 10824 value = 20 }
+				set_victory_points = { province = 10233 value = 20 }
+				set_victory_points = { province = 10715 value = 20 }
+				set_victory_points = { province = 3732 value = 20 }
+				set_victory_points = { province = 10527 value = 20 }
+				set_victory_points = { province = 11841 value = 20 }
+				set_victory_points = { province = 13026 value = 20 }
+				set_victory_points = { province = 13038 value = 20 }
+				set_victory_points = { province = 10382 value = 20 }
+				set_victory_points = { province = 8241 value = 20 }
+				set_victory_points = { province = 1006 value = 20 }
+				set_victory_points = { province = 7212 value = 20 }
+				set_victory_points = { province = 4056 value = 20 }
+				set_victory_points = { province = 8127 value = 20 }
+				set_victory_points = { province = 7101 value = 20 }
+				set_victory_points = { province = 10623 value = 20 }
+				set_victory_points = { province = 10433 value = 20 }
+				set_victory_points = { province = 4915 value = 20 }
+				set_victory_points = { province = 10735 value = 20 }
+				set_victory_points = { province = 4987 value = 20 }
+				set_victory_points = { province = 12659 value = 20 }
+				set_victory_points = { province = 10425 value = 20 }
+				set_victory_points = { province = 9940 value = 20 }
+				set_victory_points = { province = 12715 value = 20 }
+				set_victory_points = { province = 1736 value = 20 }
+				set_victory_points = { province = 2221 value = 20 }
+				set_victory_points = { province = 9704 value = 20 }
+				set_victory_points = { province = 8236 value = 0 }  # Temple azteque de Hearts of Francophone supprime (le Temple Azteque BR est a San Felix)
+				# Le Mur (Helsingborg) : fort terrestre niveau 5 des le depart
+				138 = { add_building_construction = { type = bunker level = 5 province = 6345 instant_build = yes } }
+				56 = {
+					add_building_construction = { type = brc_ville_1 level = 14 province = 11388 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 13 province = 11388 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 13 province = 11388 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 13 province = 11388 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 2 province = 11388 instant_build = yes }
+					add_building_construction = { type = brc_ville_1 level = 15 province = 11233 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 15 province = 11233 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 15 province = 11233 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 15 province = 11233 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 2 province = 11233 instant_build = yes }
+					add_building_construction = { type = brc_ville_1 level = 15 province = 247 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 15 province = 247 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 15 province = 247 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 15 province = 247 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 2 province = 247 instant_build = yes }
+					add_building_construction = { type = brc_ville_1 level = 8 province = 309 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 8 province = 309 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 8 province = 309 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 7 province = 309 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 2 province = 309 instant_build = yes }
+					add_building_construction = { type = brc_ville_1 level = 8 province = 3234 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 8 province = 3234 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 7 province = 3234 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 7 province = 3234 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 2 province = 3234 instant_build = yes }
+					add_building_construction = { type = brc_ville_1 level = 7 province = 9281 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 6 province = 9281 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 6 province = 9281 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 6 province = 9281 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 2 province = 9281 instant_build = yes }
+					add_building_construction = { type = brc_ville_1 level = 8 province = 11264 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 8 province = 11264 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 7 province = 11264 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 7 province = 11264 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 2 province = 11264 instant_build = yes }
+				}
+				57 = {
+					add_building_construction = { type = brc_ville_1 level = 15 province = 9509 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 15 province = 9509 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 14 province = 9509 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 14 province = 9509 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 2 province = 9509 instant_build = yes }
+					add_building_construction = { type = brc_ville_1 level = 13 province = 6535 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 13 province = 6535 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 12 province = 6535 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 12 province = 6535 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 2 province = 6535 instant_build = yes }
+					add_building_construction = { type = brc_ville_1 level = 15 province = 405 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 15 province = 405 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 15 province = 405 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 15 province = 405 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 2 province = 405 instant_build = yes }
+					add_building_construction = { type = brc_ville_1 level = 8 province = 495 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 8 province = 495 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 8 province = 495 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 7 province = 495 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 2 province = 495 instant_build = yes }
+					add_building_construction = { type = brc_ville_1 level = 8 province = 3355 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 7 province = 3355 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 7 province = 3355 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 7 province = 3355 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 2 province = 3355 instant_build = yes }
+					add_building_construction = { type = brc_ville_1 level = 7 province = 6622 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 7 province = 6622 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 6 province = 6622 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 6 province = 6622 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 2 province = 6622 instant_build = yes }
+					add_building_construction = { type = brc_ville_1 level = 6 province = 11346 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 6 province = 11346 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 6 province = 11346 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 6 province = 11346 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 2 province = 11346 instant_build = yes }
+					add_building_construction = { type = brc_ville_1 level = 7 province = 11431 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 7 province = 11431 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 6 province = 11431 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 6 province = 11431 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 2 province = 11431 instant_build = yes }
+				}
+				59 = {
+					add_building_construction = { type = brc_ville_1 level = 6 province = 3395 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 6 province = 3395 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 6 province = 3395 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 6 province = 3395 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 2 province = 3395 instant_build = yes }
+				}
+				29 = {
+					add_building_construction = { type = brc_bois_1 level = 7 province = 3476 instant_build = yes }
+					add_building_construction = { type = brc_bois_2 level = 7 province = 3476 instant_build = yes }
+					add_building_construction = { type = brc_bois_3 level = 6 province = 3476 instant_build = yes }
+					add_building_construction = { type = brc_bois_4 level = 6 province = 3476 instant_build = yes }
+					add_building_construction = { type = brc_terrain_foret level = 1 province = 3476 instant_build = yes }
+					add_building_construction = { type = brc_bois_1 level = 9 province = 11483 instant_build = yes }
+					add_building_construction = { type = brc_bois_2 level = 9 province = 11483 instant_build = yes }
+					add_building_construction = { type = brc_bois_3 level = 8 province = 11483 instant_build = yes }
+					add_building_construction = { type = brc_bois_4 level = 8 province = 11483 instant_build = yes }
+					add_building_construction = { type = brc_terrain_foret level = 1 province = 11483 instant_build = yes }
+					add_building_construction = { type = brc_bois_1 level = 12 province = 11606 instant_build = yes }
+					add_building_construction = { type = brc_bois_2 level = 12 province = 11606 instant_build = yes }
+					add_building_construction = { type = brc_bois_3 level = 11 province = 11606 instant_build = yes }
+					add_building_construction = { type = brc_bois_4 level = 11 province = 11606 instant_build = yes }
+					add_building_construction = { type = brc_terrain_foret level = 1 province = 11606 instant_build = yes }
+					add_building_construction = { type = brc_bois_1 level = 6 province = 575 instant_build = yes }
+					add_building_construction = { type = brc_bois_2 level = 6 province = 575 instant_build = yes }
+					add_building_construction = { type = brc_bois_3 level = 5 province = 575 instant_build = yes }
+					add_building_construction = { type = brc_bois_4 level = 5 province = 575 instant_build = yes }
+					add_building_construction = { type = brc_terrain_foret level = 1 province = 575 instant_build = yes }
+					add_building_construction = { type = brc_bois_1 level = 7 province = 3536 instant_build = yes }
+					add_building_construction = { type = brc_bois_2 level = 7 province = 3536 instant_build = yes }
+					add_building_construction = { type = brc_bois_3 level = 7 province = 3536 instant_build = yes }
+					add_building_construction = { type = brc_bois_4 level = 7 province = 3536 instant_build = yes }
+					add_building_construction = { type = brc_terrain_foret level = 1 province = 3536 instant_build = yes }
+					add_building_construction = { type = brc_bois_1 level = 7 province = 11548 instant_build = yes }
+					add_building_construction = { type = brc_bois_2 level = 6 province = 11548 instant_build = yes }
+					add_building_construction = { type = brc_bois_3 level = 6 province = 11548 instant_build = yes }
+					add_building_construction = { type = brc_bois_4 level = 6 province = 11548 instant_build = yes }
+					add_building_construction = { type = brc_terrain_foret level = 1 province = 11548 instant_build = yes }
+					add_building_construction = { type = brc_bois_1 level = 8 province = 9500 instant_build = yes }
+					add_building_construction = { type = brc_bois_2 level = 8 province = 9500 instant_build = yes }
+					add_building_construction = { type = brc_bois_3 level = 8 province = 9500 instant_build = yes }
+					add_building_construction = { type = brc_bois_4 level = 7 province = 9500 instant_build = yes }
+					add_building_construction = { type = brc_terrain_foret level = 1 province = 9500 instant_build = yes }
+					add_building_construction = { type = brc_bois_1 level = 11 province = 6504 instant_build = yes }
+					add_building_construction = { type = brc_bois_2 level = 11 province = 6504 instant_build = yes }
+					add_building_construction = { type = brc_bois_3 level = 10 province = 6504 instant_build = yes }
+					add_building_construction = { type = brc_bois_4 level = 10 province = 6504 instant_build = yes }
+					add_building_construction = { type = brc_terrain_foret level = 1 province = 6504 instant_build = yes }
+				}
+				6 = {
+					add_building_construction = { type = brc_bois_1 level = 10 province = 3576 instant_build = yes }
+					add_building_construction = { type = brc_bois_2 level = 9 province = 3576 instant_build = yes }
+					add_building_construction = { type = brc_bois_3 level = 9 province = 3576 instant_build = yes }
+					add_building_construction = { type = brc_bois_4 level = 9 province = 3576 instant_build = yes }
+					add_building_construction = { type = brc_terrain_foret level = 1 province = 3576 instant_build = yes }
+					add_building_construction = { type = brc_bois_1 level = 9 province = 6446 instant_build = yes }
+					add_building_construction = { type = brc_bois_2 level = 9 province = 6446 instant_build = yes }
+					add_building_construction = { type = brc_bois_3 level = 9 province = 6446 instant_build = yes }
+					add_building_construction = { type = brc_bois_4 level = 9 province = 6446 instant_build = yes }
+					add_building_construction = { type = brc_terrain_foret level = 1 province = 6446 instant_build = yes }
+				}
+				119 = {
+					add_building_construction = { type = brc_ville_1 level = 18 province = 3379 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 18 province = 3379 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 18 province = 3379 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 17 province = 3379 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 2 province = 3379 instant_build = yes }
+					add_building_construction = { type = brc_ville_1 level = 3 province = 3242 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 3 province = 3242 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 3 province = 3242 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 3 province = 3242 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 1 province = 3242 instant_build = yes }
+					add_building_construction = { type = brc_ville_1 level = 3 province = 3329 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 3 province = 3329 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 3 province = 3329 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 3 province = 3329 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 1 province = 3329 instant_build = yes }
+				}
+				128 = {
+					add_building_construction = { type = brc_ville_1 level = 17 province = 9297 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 17 province = 9297 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 16 province = 9297 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 16 province = 9297 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 2 province = 9297 instant_build = yes }
+					add_building_construction = { type = brc_ville_1 level = 7 province = 3301 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 7 province = 3301 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 6 province = 3301 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 6 province = 3301 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 2 province = 3301 instant_build = yes }
+					add_building_construction = { type = brc_ville_1 level = 6 province = 6270 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 6 province = 6270 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 5 province = 6270 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 5 province = 6270 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 2 province = 6270 instant_build = yes }
+					add_building_construction = { type = brc_ville_1 level = 8 province = 7239 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 7 province = 7239 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 7 province = 7239 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 7 province = 7239 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 2 province = 7239 instant_build = yes }
+					add_building_construction = { type = brc_ville_1 level = 9 province = 11345 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 9 province = 11345 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 9 province = 11345 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 8 province = 11345 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 2 province = 11345 instant_build = yes }
+				}
+				129 = {
+					add_building_construction = { type = brc_ville_1 level = 9 province = 11279 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 9 province = 11279 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 9 province = 11279 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 8 province = 11279 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 2 province = 11279 instant_build = yes }
+				}
+				61 = {
+					add_building_construction = { type = brc_clair_1 level = 10 province = 293 instant_build = yes }
+					add_building_construction = { type = brc_clair_2 level = 10 province = 293 instant_build = yes }
+					add_building_construction = { type = brc_clair_3 level = 9 province = 293 instant_build = yes }
+					add_building_construction = { type = brc_clair_4 level = 9 province = 293 instant_build = yes }
+					add_building_construction = { type = brc_terrain_foret level = 1 province = 293 instant_build = yes }
+					add_building_construction = { type = brc_clair_1 level = 15 province = 11276 instant_build = yes }
+					add_building_construction = { type = brc_clair_2 level = 15 province = 11276 instant_build = yes }
+					add_building_construction = { type = brc_clair_3 level = 14 province = 11276 instant_build = yes }
+					add_building_construction = { type = brc_clair_4 level = 14 province = 11276 instant_build = yes }
+					add_building_construction = { type = brc_terrain_foret level = 1 province = 11276 instant_build = yes }
+					add_building_construction = { type = brc_clair_1 level = 11 province = 11305 instant_build = yes }
+					add_building_construction = { type = brc_clair_2 level = 11 province = 11305 instant_build = yes }
+					add_building_construction = { type = brc_clair_3 level = 11 province = 11305 instant_build = yes }
+					add_building_construction = { type = brc_clair_4 level = 11 province = 11305 instant_build = yes }
+					add_building_construction = { type = brc_terrain_foret level = 1 province = 11305 instant_build = yes }
+				}
+				62 = {
+					add_building_construction = { type = brc_clair_1 level = 9 province = 9388 instant_build = yes }
+					add_building_construction = { type = brc_clair_2 level = 9 province = 9388 instant_build = yes }
+					add_building_construction = { type = brc_clair_3 level = 9 province = 9388 instant_build = yes }
+					add_building_construction = { type = brc_clair_4 level = 9 province = 9388 instant_build = yes }
+					add_building_construction = { type = brc_terrain_foret level = 1 province = 9388 instant_build = yes }
+				}
+				43 = {
+					add_building_construction = { type = brc_ville_1 level = 9 province = 684 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 9 province = 684 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 9 province = 684 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 8 province = 684 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 2 province = 684 instant_build = yes }
+					add_building_construction = { type = brc_ville_1 level = 9 province = 716 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 9 province = 716 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 9 province = 716 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 8 province = 716 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 2 province = 716 instant_build = yes }
+				}
+				155 = {
+					add_building_construction = { type = brc_ville_1 level = 9 province = 6703 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 9 province = 6703 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 8 province = 6703 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 8 province = 6703 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 2 province = 6703 instant_build = yes }
+					add_building_construction = { type = brc_ville_1 level = 9 province = 11663 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 8 province = 11663 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 8 province = 11663 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 8 province = 11663 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 2 province = 11663 instant_build = yes }
+				}
+				973 = {
+					add_building_construction = { type = brc_ville_1 level = 9 province = 11625 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 9 province = 11625 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 9 province = 11625 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 8 province = 11625 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 2 province = 11625 instant_build = yes }
+				}
+				459 = {
+					add_building_construction = { type = brc_bois_1 level = 15 province = 4131 instant_build = yes }
+					add_building_construction = { type = brc_bois_2 level = 15 province = 4131 instant_build = yes }
+					add_building_construction = { type = brc_bois_3 level = 15 province = 4131 instant_build = yes }
+					add_building_construction = { type = brc_bois_4 level = 15 province = 4131 instant_build = yes }
+					add_building_construction = { type = brc_terrain_foret level = 1 province = 4131 instant_build = yes }
+					add_building_construction = { type = brc_bois_1 level = 15 province = 4146 instant_build = yes }
+					add_building_construction = { type = brc_bois_2 level = 15 province = 4146 instant_build = yes }
+					add_building_construction = { type = brc_bois_3 level = 15 province = 4146 instant_build = yes }
+					add_building_construction = { type = brc_bois_4 level = 15 province = 4146 instant_build = yes }
+					add_building_construction = { type = brc_terrain_foret level = 1 province = 4146 instant_build = yes }
+					add_building_construction = { type = brc_bois_1 level = 15 province = 9964 instant_build = yes }
+					add_building_construction = { type = brc_bois_2 level = 15 province = 9964 instant_build = yes }
+					add_building_construction = { type = brc_bois_3 level = 15 province = 9964 instant_build = yes }
+					add_building_construction = { type = brc_bois_4 level = 15 province = 9964 instant_build = yes }
+					add_building_construction = { type = brc_terrain_foret level = 1 province = 9964 instant_build = yes }
+					add_building_construction = { type = brc_bois_1 level = 15 province = 11939 instant_build = yes }
+					add_building_construction = { type = brc_bois_2 level = 15 province = 11939 instant_build = yes }
+					add_building_construction = { type = brc_bois_3 level = 14 province = 11939 instant_build = yes }
+					add_building_construction = { type = brc_bois_4 level = 14 province = 11939 instant_build = yes }
+					add_building_construction = { type = brc_terrain_foret level = 1 province = 11939 instant_build = yes }
+				}
+				918 = {
+					add_building_construction = { type = brc_bois_1 level = 14 province = 6132 instant_build = yes }
+					add_building_construction = { type = brc_bois_2 level = 14 province = 6132 instant_build = yes }
+					add_building_construction = { type = brc_bois_3 level = 14 province = 6132 instant_build = yes }
+					add_building_construction = { type = brc_bois_4 level = 13 province = 6132 instant_build = yes }
+					add_building_construction = { type = brc_bois_1 level = 15 province = 3113 instant_build = yes }
+					add_building_construction = { type = brc_bois_2 level = 15 province = 3113 instant_build = yes }
+					add_building_construction = { type = brc_bois_3 level = 15 province = 3113 instant_build = yes }
+					add_building_construction = { type = brc_bois_4 level = 15 province = 3113 instant_build = yes }
+					add_building_construction = { type = brc_bois_1 level = 15 province = 9220 instant_build = yes }
+					add_building_construction = { type = brc_bois_2 level = 15 province = 9220 instant_build = yes }
+					add_building_construction = { type = brc_bois_3 level = 15 province = 9220 instant_build = yes }
+					add_building_construction = { type = brc_bois_4 level = 15 province = 9220 instant_build = yes }
+					add_building_construction = { type = brc_bois_1 level = 15 province = 11067 instant_build = yes }
+					add_building_construction = { type = brc_bois_2 level = 15 province = 11067 instant_build = yes }
+					add_building_construction = { type = brc_bois_3 level = 15 province = 11067 instant_build = yes }
+					add_building_construction = { type = brc_bois_4 level = 15 province = 11067 instant_build = yes }
+					add_building_construction = { type = brc_bois_1 level = 14 province = 11201 instant_build = yes }
+					add_building_construction = { type = brc_bois_2 level = 13 province = 11201 instant_build = yes }
+					add_building_construction = { type = brc_bois_3 level = 13 province = 11201 instant_build = yes }
+					add_building_construction = { type = brc_bois_4 level = 13 province = 11201 instant_build = yes }
+				}
+				448 = {
+					add_building_construction = { type = brc_ville_1 level = 20 province = 1149 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 20 province = 1149 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 20 province = 1149 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 20 province = 1149 instant_build = yes }
+				}
+				551 = {
+					add_building_construction = { type = brc_ville_1 level = 20 province = 2046 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 20 province = 2046 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 20 province = 2046 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 20 province = 2046 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 2 province = 2046 instant_build = yes }
+				}
+				898 = {
+					add_building_construction = { type = brc_ville_1 level = 20 province = 7930 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 20 province = 7930 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 20 province = 7930 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 20 province = 7930 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 2 province = 7930 instant_build = yes }
+				}
+				884 = {
+					add_building_construction = { type = brc_ville_1 level = 20 province = 2096 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 20 province = 2096 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 20 province = 2096 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 20 province = 2096 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 2 province = 2096 instant_build = yes }
+					add_building_construction = { type = brc_ville_1 level = 9 province = 10859 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 9 province = 10859 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 9 province = 10859 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 8 province = 10859 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 2 province = 10859 instant_build = yes }
+					add_building_construction = { type = brc_ville_1 level = 9 province = 10877 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 9 province = 10877 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 9 province = 10877 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 8 province = 10877 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 2 province = 10877 instant_build = yes }
+				}
+				545 = {
+					add_building_construction = { type = brc_ville_1 level = 20 province = 2216 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 20 province = 2216 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 20 province = 2216 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 20 province = 2216 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 1 province = 2216 instant_build = yes }
+				}
+				416 = {
+					add_building_construction = { type = brc_ville_1 level = 20 province = 5029 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 20 province = 5029 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 20 province = 5029 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 20 province = 5029 instant_build = yes }
+				}
+				735 = {
+					add_building_construction = { type = brc_ville_1 level = 12 province = 9909 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 11 province = 9909 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 11 province = 9909 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 11 province = 9909 instant_build = yes }
+				}
+				211 = {
+					add_building_construction = { type = brc_ville_1 level = 20 province = 6967 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 20 province = 6967 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 20 province = 6967 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 20 province = 6967 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 2 province = 6967 instant_build = yes }
+				}
+				185 = {
+					add_building_construction = { type = brc_ville_1 level = 17 province = 9805 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 17 province = 9805 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 16 province = 9805 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 16 province = 9805 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 2 province = 9805 instant_build = yes }
+				}
+				2 = {
+					add_building_construction = { type = brc_ville_1 level = 5 province = 13413 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 5 province = 13413 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 5 province = 13413 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 5 province = 13413 instant_build = yes }
+				}
+				929 = {
+					add_building_construction = { type = brc_ville_1 level = 20 province = 3073 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 20 province = 3073 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 20 province = 3073 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 20 province = 3073 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 1 province = 3073 instant_build = yes }
+				}
+				114 = {
+					add_building_construction = { type = brc_ville_1 level = 20 province = 11773 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 19 province = 11773 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 19 province = 11773 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 19 province = 11773 instant_build = yes }
+					add_building_construction = { type = brc_ville_1 level = 8 province = 902 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 8 province = 902 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 8 province = 902 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 7 province = 902 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 2 province = 902 instant_build = yes }
+					add_building_construction = { type = brc_ville_1 level = 9 province = 11874 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 9 province = 11874 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 9 province = 11874 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 8 province = 11874 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 2 province = 11874 instant_build = yes }
+				}
+				763 = {
+					add_building_construction = { type = brc_ville_1 level = 20 province = 6332 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 20 province = 6332 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 20 province = 6332 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 20 province = 6332 instant_build = yes }
+				}
+				190 = {
+					add_building_construction = { type = brc_ville_1 level = 20 province = 9262 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 20 province = 9262 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 20 province = 9262 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 20 province = 9262 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 1 province = 9262 instant_build = yes }
+				}
+				548 = {
+					add_building_construction = { type = brc_ville_1 level = 9 province = 7133 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 9 province = 7133 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 9 province = 7133 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 8 province = 7133 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 2 province = 7133 instant_build = yes }
+					add_building_construction = { type = brc_ville_1 level = 9 province = 8223 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 9 province = 8223 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 9 province = 8223 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 8 province = 8223 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 2 province = 8223 instant_build = yes }
+				}
+				885 = {
+					add_building_construction = { type = brc_ville_1 level = 9 province = 7996 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 9 province = 7996 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 9 province = 7996 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 8 province = 7996 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 1 province = 7996 instant_build = yes }
+				}
+				904 = {
+					add_building_construction = { type = brc_ville_1 level = 9 province = 11145 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 9 province = 11145 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 9 province = 11145 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 8 province = 11145 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 2 province = 11145 instant_build = yes }
+				}
+				483 = {
+					add_building_construction = { type = brc_ville_1 level = 20 province = 10765 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 20 province = 10765 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 20 province = 10765 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 20 province = 10765 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 2 province = 10765 instant_build = yes }
+				}
+				366 = {
+					add_building_construction = { type = brc_ville_1 level = 20 province = 1843 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 20 province = 1843 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 20 province = 1843 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 20 province = 1843 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 2 province = 1843 instant_build = yes }
+				}
+				368 = {
+					add_building_construction = { type = brc_ville_1 level = 20 province = 10824 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 20 province = 10824 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 20 province = 10824 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 20 province = 10824 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 2 province = 10824 instant_build = yes }
+				}
+				357 = {
+					add_building_construction = { type = brc_ville_1 level = 20 province = 3732 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 20 province = 3732 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 20 province = 3732 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 20 province = 3732 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 2 province = 3732 instant_build = yes }
+				}
+				725 = {
+					add_building_construction = { type = brc_ville_1 level = 13 province = 13038 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 12 province = 13038 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 12 province = 13038 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 12 province = 13038 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 2 province = 13038 instant_build = yes }
+				}
+				873 = {
+					add_building_construction = { type = brc_ville_1 level = 20 province = 2221 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 20 province = 2221 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 20 province = 2221 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 20 province = 2221 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 2 province = 2221 instant_build = yes }
+				}
+				595 = {
+					add_building_construction = { type = brc_ville_1 level = 20 province = 1006 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 20 province = 1006 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 20 province = 1006 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 20 province = 1006 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 2 province = 1006 instant_build = yes }
+				}
+				529 = {
+					add_building_construction = { type = brc_ville_1 level = 15 province = 7212 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 15 province = 7212 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 14 province = 7212 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 14 province = 7212 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 2 province = 7212 instant_build = yes }
+				}
+				443 = {
+					add_building_construction = { type = brc_ville_1 level = 20 province = 10735 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 20 province = 10735 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 20 province = 10735 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 20 province = 10735 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 2 province = 10735 instant_build = yes }
+				}
+				493 = {
+					add_building_construction = { type = brc_ville_1 level = 13 province = 12790 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 13 province = 12790 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 12 province = 12790 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 12 province = 12790 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 2 province = 12790 instant_build = yes }
+				}
+				118 = {
+					add_building_construction = { type = brc_ville_1 level = 13 province = 4135 instant_build = yes }
+					add_building_construction = { type = brc_ville_2 level = 13 province = 4135 instant_build = yes }
+					add_building_construction = { type = brc_ville_3 level = 13 province = 4135 instant_build = yes }
+					add_building_construction = { type = brc_ville_4 level = 12 province = 4135 instant_build = yes }
+					add_building_construction = { type = brc_terrain_urbain level = 2 province = 4135 instant_build = yes }
+				}
+			}
+		}
+	}
+}

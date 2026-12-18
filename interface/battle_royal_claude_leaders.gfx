@@ -1,0 +1,158 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_portrait_SKI_brainrot_boy"
+		texturefile = "gfx/leaders/BRC_SKI_leader.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_AGE_midas"
+		texturefile = "gfx/leaders/BRC_AGE_leader.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_MBL_roi_de_la_nuit"
+		texturefile = "gfx/leaders/BRC_MBL_leader.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_PIR_barbe_noire"
+		texturefile = "gfx/leaders/BRC_PIR_leader.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_DIS_mickey_mouse"
+		texturefile = "gfx/leaders/BRC_DIS_leader.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_VLT_vault_tec"
+		texturefile = "gfx/leaders/BRC_VLT_leader.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_SRG_sarge"
+		texturefile = "gfx/leaders/BRC_SRG_leader.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_CLR_roi_royal"
+		texturefile = "gfx/leaders/BRC_CLR_leader.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_SIM_nick_alto"
+		texturefile = "gfx/leaders/BRC_SIM_leader.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_MGM_voldemort"
+		texturefile = "gfx/leaders/BRC_MGM_leader.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_EMP_palpatine"
+		texturefile = "gfx/leaders/BRC_EMP_leader.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_EDN_joseph_seed"
+		texturefile = "gfx/leaders/BRC_EDN_leader.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_VCE_jason_lucia"
+		texturefile = "gfx/leaders/BRC_VCE_leader.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_REV_leon_kennedy"
+		texturefile = "gfx/leaders/BRC_REV_leader.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_ENC_colonel_enclave"
+		texturefile = "gfx/leaders/BRC_ENC_leader.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_CDA_aine_maxson"
+		texturefile = "gfx/leaders/BRC_CDA_leader.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_UNC_master_chief"
+		texturefile = "gfx/leaders/BRC_UNC_leader.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_HLD_commandement_helldivers"
+		texturefile = "gfx/leaders/BRC_HLD_leader.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_MAR_super_mario"
+		texturefile = "gfx/leaders/BRC_MAR_leader.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_MXK_frere_duck"
+		texturefile = "gfx/leaders/BRC_MXK_leader.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_CIA_john_ratcliffe"
+		texturefile = "gfx/leaders/BRC_CIA_leader.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_FBI_fox_mulder"
+		texturefile = "gfx/leaders/BRC_FBI_leader.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_CRT_el_chapeau"
+		texturefile = "gfx/leaders/BRC_CRT_leader.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_HUR_kondiaronk"
+		texturefile = "gfx/leaders/BRC_HUR_leader.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_IRO_donnacona"
+		texturefile = "gfx/leaders/BRC_IRO_leader.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_AZT_moctezuma"
+		texturefile = "gfx/leaders/BRC_AZT_leader.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_BTS_thibault_bambini"
+		texturefile = "gfx/leaders/BRC_BTS_leader.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_STK_john_snow"
+		texturefile = "gfx/leaders/BRC_STK_leader.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_LAN_cersei"
+		texturefile = "gfx/leaders/BRC_LAN_leader.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_MTM_godefroy"
+		texturefile = "gfx/leaders/BRC_MTM_leader.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_FTN_noob_fortnite"
+		texturefile = "gfx/leaders/BRC_FTN_leader.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_MCR_steve_prime"
+		texturefile = "gfx/leaders/BRC_MCR_leader.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_SWF_taylor_swift"
+		texturefile = "gfx/leaders/BRC_SWF_leader.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_DRG_po_panda"
+		texturefile = "gfx/leaders/BRC_DRG_leader.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_MUL_mulan"
+		texturefile = "gfx/leaders/BRC_MUL_leader.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_JRS_jerusan"
+		texturefile = "gfx/leaders/BRC_JRS_leader.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_JAF_jafar"
+		texturefile = "gfx/leaders/BRC_JAF_leader.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_TNY_tony_cereale"
+		texturefile = "gfx/leaders/BRC_TNY_leader.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_ESC_pablo_escobar"
+		texturefile = "gfx/leaders/BRC_ESC_leader.dds"
+	}
+}

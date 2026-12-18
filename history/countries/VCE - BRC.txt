@@ -1,0 +1,91 @@
+﻿# Vice City - Battle Royal Claude (tier C)
+
+capital = 366
+# oob charge par le script de demarrage Battle Royale (gamerule)
+
+set_technology = {
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_recon = 1
+	tech_mountaineers = 1
+	gw_artillery = 1
+	early_fighter = 1
+}
+
+set_research_slots = 3
+set_stability = 0.6
+set_war_support = 0.6
+
+set_politics = {
+	ruling_party = democratic
+	last_election = "1932.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	democratic = 70
+	communism = 10
+	fascism = 10
+	neutrality = 10
+}
+
+add_ideas = VCE_hype_gta6
+
+recruit_character = VCE_jason_lucia
+
+### HOF : généraux, amiraux et espions (distribution aléatoire) ###
+recruit_character = BRC_HOF_VCE_SAF_thibault_bambini
+recruit_character = BRC_HOF_VCE_HUN_shin_hati
+recruit_character = BRC_HOF_VCE_ROM_compte_dracula
+recruit_character = BRC_HOF_VCE_ENG_ewan_mcgregor
+recruit_character = BRC_HOF_VCE_SPR_aitana_morales
+recruit_character = BRC_HOF_VCE_SOV_marko_ramius
+recruit_character = BRC_HOF_VCE_ENG_cutler_becket
+
+if = {
+	limit = { has_dlc = "La Resistance" }
+	create_operative_leader = {
+		name = "Luke Skywalker"
+		GFX = GFX_portrait_hun_luke_skywalker_large
+		traits = { operative_linguist }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { VCE }
+	}
+	create_operative_leader = {
+		name = "Erza Scarlet"
+		GFX = GFX_portrait_jap_erza_scarlet_large
+		traits = { operative_linguist }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		female = yes
+		nationalities = { VCE }
+	}
+	create_operative_leader = {
+		name = "Valentina Ferragni"
+		GFX = GFX_portrait_ita_valentina_ferragni_large
+		traits = { operative_infiltrator }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		female = yes
+		nationalities = { VCE }
+	}
+	create_operative_leader = {
+		name = "Agent Drake"
+		GFX = GFX_portrait_can_agent_drake_large
+		traits = { operative_natural_orator }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { VCE }
+	}
+	create_operative_leader = {
+		name = "Jean Reno"
+		GFX = GFX_portrait_fra_jean_reno_large
+		traits = { operative_commando }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { VCE }
+	}
+}

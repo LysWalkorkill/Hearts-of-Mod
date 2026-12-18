@@ -1,0 +1,124 @@
+# Battle Royal Claude - armee de depart
+	division_template = {
+		name = "Fideles du Culte"
+		regiments = {
+			infantry = { x = 0 y = 0 }
+			infantry = { x = 0 y = 1 }
+			infantry = { x = 0 y = 2 }
+			infantry = { x = 0 y = 3 }
+			infantry = { x = 0 y = 4 }
+			infantry = { x = 1 y = 0 }
+			infantry = { x = 1 y = 1 }
+			infantry = { x = 1 y = 2 }
+			infantry = { x = 1 y = 3 }
+			infantry = { x = 1 y = 4 }
+		}
+	}
+
+units = {
+	division = {
+		name = "1e Fideles du Culte"
+		location = 1736
+		division_template = "Fideles du Culte"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2e Fideles du Culte"
+		location = 1767
+		division_template = "Fideles du Culte"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3e Fideles du Culte"
+		location = 1851
+		division_template = "Fideles du Culte"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4e Fideles du Culte"
+		location = 1854
+		division_template = "Fideles du Culte"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "5e Fideles du Culte"
+		location = 1857
+		division_template = "Fideles du Culte"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "6e Fideles du Culte"
+		location = 4741
+		division_template = "Fideles du Culte"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "7e Fideles du Culte"
+		location = 4838
+		division_template = "Fideles du Culte"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "8e Fideles du Culte"
+		location = 4857
+		division_template = "Fideles du Culte"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9e Fideles du Culte"
+		location = 4860
+		division_template = "Fideles du Culte"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "10e Fideles du Culte"
+		location = 4863
+		division_template = "Fideles du Culte"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "11e Fideles du Culte"
+		location = 6742
+		division_template = "Fideles du Culte"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "12e Fideles du Culte"
+		location = 7760
+		division_template = "Fideles du Culte"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "13e Fideles du Culte"
+		location = 7779
+		division_template = "Fideles du Culte"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "14e Fideles du Culte"
+		location = 7880
+		division_template = "Fideles du Culte"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "15e Fideles du Culte"
+		location = 7883
+		division_template = "Fideles du Culte"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+}

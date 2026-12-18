@@ -1,0 +1,34 @@
+objectTypes = {
+	pdxmesh = {
+		name = "brc_maison_a_mesh"
+		file = "gfx/models/buildings/city_4_03.mesh"
+	}
+	pdxmesh = {
+		name = "brc_maison_b_mesh"
+		file = "gfx/models/buildings/city_4_04.mesh"
+	}
+	pdxmesh = {
+		name = "brc_foret_mesh"
+		file = "gfx/models/mapitems/trees/forest_dunge.mesh"
+	}
+	pdxmesh = {
+		name = "brc_hetre_mesh"
+		file = "gfx/models/mapitems/trees/beech.mesh"
+	}
+	pdxmesh = {
+		name = "brc_arbre_a_mesh"
+		file = "gfx/models/mapitems/trees/Pine_oak_combo_02.mesh"
+	}
+	pdxmesh = {
+		name = "brc_arbre_b_mesh"
+		file = "gfx/models/mapitems/trees/Pine_02.mesh"
+	}
+	pdxmesh = {
+		name = "brc_arbre_c_mesh"
+		file = "gfx/models/mapitems/trees/leafs_02.mesh"
+	}
+	pdxmesh = {
+		name = "brc_arbre_d_mesh"
+		file = "gfx/models/mapitems/trees/Pine_oak_combo_03.mesh"
+	}
+}

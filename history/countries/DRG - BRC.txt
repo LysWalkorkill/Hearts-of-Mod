@@ -1,0 +1,92 @@
+﻿# Guerrier Dragon - Battle Royal Claude (tier C)
+
+capital = 595
+# oob charge par le script de demarrage Battle Royale (gamerule)
+
+set_technology = {
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_recon = 1
+	tech_mountaineers = 1
+	gw_artillery = 1
+	early_fighter = 1
+}
+
+set_research_slots = 3
+set_stability = 0.6
+set_war_support = 0.6
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1932.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	democratic = 10
+	communism = 10
+	fascism = 10
+	neutrality = 70
+}
+
+add_ideas = DRG_rouleau_guerrier
+
+recruit_character = DRG_po_panda
+
+### HOF : généraux, amiraux et espions (distribution aléatoire) ###
+recruit_character = BRC_HOF_DRG_SPR_hernan_cortes
+recruit_character = BRC_HOF_DRG_ITA_jules_cesar
+recruit_character = BRC_HOF_DRG_CAN_Ryan_Gosling
+recruit_character = BRC_HOF_DRG_SOV_nikolai_malinkov
+recruit_character = BRC_HOF_DRG_HUN_commandant_cody
+recruit_character = BRC_HOF_DRG_USA_joe_biden
+recruit_character = BRC_HOF_DRG_SOV_anastasia_kirpichnikova
+
+if = {
+	limit = { has_dlc = "La Resistance" }
+	create_operative_leader = {
+		name = "Princesse Mulan"
+		GFX = GFX_portrait_man_princesse_mulan_large
+		traits = { operative_escape_artist }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		female = yes
+		nationalities = { DRG }
+	}
+	create_operative_leader = {
+		name = "Camila Mendes"
+		GFX = GFX_portrait_mex_camila_mendes_large
+		traits = { operative_commando }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		female = yes
+		nationalities = { DRG }
+	}
+	create_operative_leader = {
+		name = "Padmé Amidala"
+		GFX = GFX_portrait_hun_padme_amidala_large
+		traits = { operative_infiltrator }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		female = yes
+		nationalities = { DRG }
+	}
+	create_operative_leader = {
+		name = "Seby Daddy"
+		GFX = GFX_portrait_rom_sebastien_dubois_large
+		traits = { operative_escape_artist }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { DRG }
+	}
+	create_operative_leader = {
+		name = "Agent Alix"
+		GFX = GFX_portrait_usa_agent_alix_large
+		traits = { operative_linguist }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { DRG }
+	}
+}

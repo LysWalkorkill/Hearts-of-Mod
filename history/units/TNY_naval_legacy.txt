@@ -1,0 +1,341 @@
+# Battle Royal Claude - copie de ITA_1936_naval_legacy.txt
+units = {
+	### ITALY ###
+	fleet = {
+		name = "Flotte du Petit Dejeuner 1"
+		naval_base = 6336 # Taranto, Italy
+
+		task_force = {
+			name = "I Squadra Navale" # Dipartimento Militare Marittimo 'Ionio e Basso Adriatico' / I Squadra
+			location = 6336 # Taranto, Italy
+
+			# V Divisione Corazzate
+			ship = { name = "Chocapic" pride_of_the_fleet = yes definition = battleship equipment = { battleship_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Tresor" definition = battleship equipment = { battleship_1 = { amount = 1 owner = ITA } } }
+			# I Divisione Incrociatori
+			ship = { name = "Miel Pops" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ITA version_name = "Zara Class" } } }
+			ship = { name = "Coco Pops" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ITA version_name = "Zara Class" } } }
+			ship = { name = "Frosties" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ITA version_name = "Zara Class" } } }
+			# IV Divisione Incrociatori
+			ship = { name = "Lion" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ITA version_name = "Giussano Class" } } }
+			ship = { name = "Nesquik" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ITA version_name = "Giussano Class" } } }
+			ship = { name = "Golden Grahams" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ITA version_name = "Giussano Class" } } }
+			ship = { name = "Special K" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ITA version_name = "Giussano Class" } } }
+			# Gruppo Incrociatori (Obsoleti)
+			ship = { name = "Cruesli" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Smacks" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Corn Flakes" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ITA } } }
+			# Gruppo Esploratori Leggeri (Obsoleti)
+			ship = { name = "Fitness" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Choco Pops" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			# II Squadriglia Cacciatorpediniere
+			ship = { name = "Extra" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+			ship = { name = "Cheerios" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+			ship = { name = "Crunch" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+			ship = { name = "Kellogg's" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+			# VI Squadriglia Cacciatorpediniere
+			ship = { name = "Banania" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Ricore" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			# VI Squadriglia Torpediniere
+			ship = { name = "Bonne Maman" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Lu" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Petit Beurre" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Prince" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			# VII Squadriglia Cacciatorpediniere
+			ship = { name = "Pim's" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+			ship = { name = "BN" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+			ship = { name = "Danone" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+			ship = { name = "Activia" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+			# VII Squadriglia Torpediniere
+			ship = { name = "Yoplait" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "President" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Boursin" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Michelin" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			# VIII Squadriglia Cacciatorpediniere
+			ship = { name = "Peugeot" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+			ship = { name = "Renault" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+			ship = { name = "Citroen" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+			ship = { name = "Bugatti" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+			# IX Squadriglia Cacciatorpediniere
+			ship = { name = "Alpine" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+			ship = { name = "Chanel" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+			ship = { name = "Dior" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+			ship = { name = "Hermes" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+		}
+
+		task_force = {
+			name = "IV Gruppo Sommergibili"
+			location = 6336 # Taranto, Italy
+
+			# XLI Squadriglia Sommergibili
+			ship = { name = "Louis Vuitton" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "L'Oreal" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Evian" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Perrier" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA } } }
+		}
+	}
+
+	fleet = {
+		name = "Flotte du Petit Dejeuner 2"
+		naval_base = 6336 # La Spezia, Italy
+
+		task_force = {
+			name = "II Squadra Navale" # Dipartimento Militare Marittimo 'Alto Tirreno' / II Squadra
+			location = 6336 # La Spezia, Italy
+
+			# Comando di Squadra
+			ship = { name = "Orangina" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ITA version_name = "Zara Class" } } }
+			# II Divisione Incrociatori
+			ship = { name = "Carambar" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ITA version_name = "Giussano Class" } } }
+			ship = { name = "Bonduelle" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ITA version_name = "Giussano Class" } } }
+			# III Divisione Incrociatori
+			ship = { name = "Ricard" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ITA version_name = "Zara Class" } } }
+			ship = { name = "Pastis" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Vache qui rit" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ITA } } }
+			# VI Divisione Incrociatori
+			ship = { name = "Herta" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ITA version_name = "Montecuccoli Class" } } }
+			ship = { name = "Fleury Michon" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ITA version_name = "Montecuccoli Class" } } }
+			ship = { name = "St Michel" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ITA version_name = "Montecuccoli Class" } } }
+			# X Squadriglia Cacciatorpediniere
+			ship = { name = "Brioche Pasquier" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Maestrale Class" } } }
+			ship = { name = "Harrys" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Maestrale Class" } } }
+			ship = { name = "Panzani" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Maestrale Class" } } }
+			ship = { name = "Lustucru" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Maestrale Class" } } }
+			# XI Squadriglia Cacciatorpediniere
+			ship = { name = "Maille" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+			ship = { name = "Amora" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+			ship = { name = "Bic" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+			ship = { name = "Decathlon" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+			# XII Squadriglia Cacciatorpediniere
+			ship = { name = "Lacoste" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+			ship = { name = "Le Coq Sportif" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+			ship = { name = "Airbus" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+			ship = { name = "Dassault" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+		}
+
+		task_force = {
+			name = "I Gruppo Sommergibili"
+			location = 6336 # La Spezia, Italy
+
+			# XI Squadriglia Sommergibili
+			ship = { name = "Chocapic II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Sirena Class" } } }
+			ship = { name = "Tresor II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Sirena Class" } } }
+			ship = { name = "Miel Pops II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Bandiera Class" } } }
+			# XII Squadriglia Sommergibili
+			ship = { name = "Coco Pops II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Sirena Class" } } }
+			ship = { name = "Frosties II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Sirena Class" } } }
+			# XIII Squadriglia Sommergibili
+			ship = { name = "Lion II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Sirena Class" } } }
+			ship = { name = "Nesquik II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Sirena Class" } } }
+			# XIV Squadriglia Sommergibili
+			ship = { name = "Golden Grahams II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Special K II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Cruesli II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Smacks II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Corn Flakes II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA } } }
+		}
+	}
+
+	fleet = {
+		name = "Flotte du Petit Dejeuner 3"
+		naval_base = 6336 # Naples, Italy
+
+		task_force = {
+			name = "Squadra di Napoli" # Dipartimento Militare Marittimo 'Basso Tirreno'
+			location = 6336 # Naples, Italy
+
+			# III Squadriglia Torpediniere
+			ship = { name = "Fitness II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Choco Pops II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Extra II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Cheerios II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			# IV Squadriglia Torpediniere
+			ship = { name = "Crunch II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Kellogg's II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Banania II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Ricore II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+		}
+
+		task_force = {
+			name = "II Gruppo Sommergibili"
+			location = 6336 # Naples, Italy
+
+			# XXI Squadriglia Sommergibili
+			ship = { name = "Bonne Maman II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Sirena Class" } } }
+			ship = { name = "Lu II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Sirena Class" } } }
+			ship = { name = "Petit Beurre II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Sirena Class" } } }
+			ship = { name = "Prince II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Sirena Class" } } }
+			# XXII Squadriglia Sommergibili
+			ship = { name = "Pim's II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Sirena Class" } } }
+			ship = { name = "BN II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Sirena Class" } } }
+			ship = { name = "Danone II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Sirena Class" } } }
+			ship = { name = "Activia II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Sirena Class" } } }
+		}
+	}
+
+	fleet = {
+		name = "Flotte du Petit Dejeuner 4"
+		naval_base = 6336 # La Maddalena, Sardinia
+
+		task_force = {
+			name = "Squadra di Sardegna" # Comando Militare Marittimo 'Sardegna'
+			location = 6336 # La Maddalena, Sardinia
+
+			# II Squadriglia Torpediniere
+			ship = { name = "Yoplait II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "President II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Boursin II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Michelin II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			# IX Squadriglia Torpediniere
+			ship = { name = "Peugeot II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Renault II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Citroen II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			# Aquila-Class DDs (Esploratori Leggeri) (Transferred to Spain in 1937)
+			ship = { name = "Bugatti II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+			ship = { name = "Alpine II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+		}
+
+		task_force = {
+			name = "VII Gruppo Sommergibili"
+			location = 6336 # La Maddalena, Sardinia
+
+			# LXXI Squadriglia Sommergibili
+			ship = { name = "Chanel II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Sirena Class" } } }
+			ship = { name = "Dior II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Sirena Class" } } }
+		}
+	}
+
+	fleet = {
+		name = "Flotte du Petit Dejeuner 5"
+		naval_base = 6336 # Messina, Sicily
+
+		task_force = {
+			name = "Squadra di Sicilia" # Comando Militare Marittimo 'Sicilia'
+			location = 6336 # Messina, Sicily
+
+			# I Squadriglia Torpediniere
+			ship = { name = "Hermes II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Louis Vuitton II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "L'Oreal II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Evian II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			# V Squadriglia Torpediniere
+			ship = { name = "Perrier II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Orangina II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Carambar II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Bonduelle II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+		}
+
+		task_force = {
+			name = "III Gruppo Sommergibili"
+			location = 6336 # Messina, Sicily
+
+			# XXXI Squadriglia Sommergibili
+			ship = { name = "Ricard II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Pastis II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Vache qui rit II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Herta II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA } } }
+			# XXXII Squadriglia Sommergibili
+			ship = { name = "Fleury Michon II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Bandiera Class" } } }
+			ship = { name = "St Michel II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Bandiera Class" } } }
+			ship = { name = "Brioche Pasquier II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Bandiera Class" } } }
+			ship = { name = "Harrys II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Bandiera Class" } } }
+			# XXXIII Squadriglia Sommergibili
+			ship = { name = "Panzani II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Lustucru II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Maille II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Amora II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA } } }
+		}
+	}
+
+	### EAGEAN SEA ###
+	fleet = {
+		name = "Flotte du Petit Dejeuner 6"
+		naval_base = 6336 # Rhodes, Greece
+
+		task_force = {
+			name = "Squadra del Mar Egeo"
+			location = 6336 # Rhodes, Greece
+
+			# IV Squadriglia Cacciatorpediniere
+			ship = { name = "Bic II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Decathlon II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			# VIII Squadriglia Torpediniere
+			ship = { name = "Lacoste II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Maestrale Class" } } }
+			ship = { name = "Le Coq Sportif II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Maestrale Class" } } }
+		}
+
+		task_force = {
+			name = "VI Gruppo Sommergibili"
+			location = 6336 # Rhodes, Greece
+
+			# LXI Squadriglia Sommergibili
+			ship = { name = "Airbus II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Sirena Class" } } }
+			ship = { name = "Dassault II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Sirena Class" } } }
+			ship = { name = "Chocapic III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Sirena Class" } } }
+			ship = { name = "Tresor III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Sirena Class" } } }
+			ship = { name = "Miel Pops III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Sirena Class" } } }
+		}
+	}
+
+	### AFRICA ###
+	fleet = {
+		name = "Flotte du Petit Dejeuner 7"
+		naval_base = 6336 # Tobruk, Libya
+
+		task_force = {
+			name = "Squadra di Libia"
+			location = 6336 # Tobruk, Libya
+
+			# I Squadriglia Cacciatorpediniere
+			ship = { name = "Coco Pops III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+			ship = { name = "Frosties III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+			ship = { name = "Lion III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+			ship = { name = "Nesquik III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA version_name = "Navigatori Class" } } }
+		}
+
+		task_force = {
+			name = "V Gruppo Sommergibili"
+			location = 6336 # Tobruk, Libya
+
+			# LI Squadriglia Sommergibili
+			ship = { name = "Golden Grahams III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Bandiera Class" } } }
+			ship = { name = "Special K III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Bandiera Class" } } }
+			ship = { name = "Cruesli III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Bandiera Class" } } }
+			ship = { name = "Smacks III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Bandiera Class" } } }
+		}
+	}
+
+	fleet = {
+		name = "Flotte du Petit Dejeuner 8"
+		naval_base = 6336 # Massawa, Eritrea
+
+		task_force = {
+			name = "Squadra del Mar Rosso"
+			location = 6336 # Massawa, Eritrea
+
+			# III Squadriglia Cacciatorpediniere
+			ship = { name = "Corn Flakes III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Fitness III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Choco Pops III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Extra III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			# V Squadriglia Cacciatorpediniere
+			ship = { name = "Cheerios III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Crunch III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Kellogg's III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			# V Squadriglia Torpediniere del Mar Rosso
+			ship = { name = "Banania III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "Ricore III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+		}
+
+		task_force = {
+			name = "VIII Gruppo Sommergibili"
+			location = 6336 # Massawa, Eritrea
+
+			# LXXXI Squadriglia Sommergibili
+			ship = { name = "Bonne Maman III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Bandiera Class" } } }
+			ship = { name = "Lu III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Bandiera Class" } } }
+			ship = { name = "Petit Beurre III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Sirena Class" } } }
+			ship = { name = "Prince III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ITA version_name = "Sirena Class" } } }
+		}
+	}
+}

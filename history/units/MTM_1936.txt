@@ -1,0 +1,124 @@
+# Battle Royal Claude - armee de depart
+	division_template = {
+		name = "Chevaliers de Montmirail"
+		regiments = {
+			infantry = { x = 0 y = 0 }
+			infantry = { x = 0 y = 1 }
+			infantry = { x = 0 y = 2 }
+			infantry = { x = 0 y = 3 }
+			infantry = { x = 0 y = 4 }
+			infantry = { x = 1 y = 0 }
+			infantry = { x = 1 y = 1 }
+			infantry = { x = 1 y = 2 }
+			infantry = { x = 1 y = 3 }
+			infantry = { x = 1 y = 4 }
+		}
+	}
+
+units = {
+	division = {
+		name = "1e Chevaliers de Montmirail"
+		location = 503
+		division_template = "Chevaliers de Montmirail"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2e Chevaliers de Montmirail"
+		location = 527
+		division_template = "Chevaliers de Montmirail"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3e Chevaliers de Montmirail"
+		location = 3495
+		division_template = "Chevaliers de Montmirail"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4e Chevaliers de Montmirail"
+		location = 3509
+		division_template = "Chevaliers de Montmirail"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "5e Chevaliers de Montmirail"
+		location = 3523
+		division_template = "Chevaliers de Montmirail"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "6e Chevaliers de Montmirail"
+		location = 9478
+		division_template = "Chevaliers de Montmirail"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "7e Chevaliers de Montmirail"
+		location = 9867
+		division_template = "Chevaliers de Montmirail"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "8e Chevaliers de Montmirail"
+		location = 11463
+		division_template = "Chevaliers de Montmirail"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9e Chevaliers de Montmirail"
+		location = 11465
+		division_template = "Chevaliers de Montmirail"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "10e Chevaliers de Montmirail"
+		location = 11613
+		division_template = "Chevaliers de Montmirail"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "11e Chevaliers de Montmirail"
+		location = 11616
+		division_template = "Chevaliers de Montmirail"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "12e Chevaliers de Montmirail"
+		location = 503
+		division_template = "Chevaliers de Montmirail"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "13e Chevaliers de Montmirail"
+		location = 527
+		division_template = "Chevaliers de Montmirail"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "14e Chevaliers de Montmirail"
+		location = 3495
+		division_template = "Chevaliers de Montmirail"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "15e Chevaliers de Montmirail"
+		location = 3509
+		division_template = "Chevaliers de Montmirail"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+}

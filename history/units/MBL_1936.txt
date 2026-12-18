@@ -1,0 +1,159 @@
+# Battle Royal Claude - armee de depart
+	division_template = {
+		name = "Horde de la Longue Nuit"
+		regiments = {
+			infantry = { x = 0 y = 0 }
+			infantry = { x = 0 y = 1 }
+			infantry = { x = 0 y = 2 }
+			infantry = { x = 0 y = 3 }
+			infantry = { x = 0 y = 4 }
+			infantry = { x = 1 y = 0 }
+			infantry = { x = 1 y = 1 }
+			infantry = { x = 1 y = 2 }
+			infantry = { x = 1 y = 3 }
+			infantry = { x = 1 y = 4 }
+		}
+	}
+
+units = {
+	division = {
+		name = "1e Horde de la Longue Nuit"
+		location = 22
+		division_template = "Horde de la Longue Nuit"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2e Horde de la Longue Nuit"
+		location = 64
+		division_template = "Horde de la Longue Nuit"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3e Horde de la Longue Nuit"
+		location = 76
+		division_template = "Horde de la Longue Nuit"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4e Horde de la Longue Nuit"
+		location = 128
+		division_template = "Horde de la Longue Nuit"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "5e Horde de la Longue Nuit"
+		location = 2995
+		division_template = "Horde de la Longue Nuit"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "6e Horde de la Longue Nuit"
+		location = 3016
+		division_template = "Horde de la Longue Nuit"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "7e Horde de la Longue Nuit"
+		location = 3040
+		division_template = "Horde de la Longue Nuit"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "8e Horde de la Longue Nuit"
+		location = 6015
+		division_template = "Horde de la Longue Nuit"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9e Horde de la Longue Nuit"
+		location = 6092
+		division_template = "Horde de la Longue Nuit"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "10e Horde de la Longue Nuit"
+		location = 9042
+		division_template = "Horde de la Longue Nuit"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "11e Horde de la Longue Nuit"
+		location = 9064
+		division_template = "Horde de la Longue Nuit"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "12e Horde de la Longue Nuit"
+		location = 9089
+		division_template = "Horde de la Longue Nuit"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "13e Horde de la Longue Nuit"
+		location = 9116
+		division_template = "Horde de la Longue Nuit"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "14e Horde de la Longue Nuit"
+		location = 9128
+		division_template = "Horde de la Longue Nuit"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "15e Horde de la Longue Nuit"
+		location = 9191
+		division_template = "Horde de la Longue Nuit"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "16e Horde de la Longue Nuit"
+		location = 11034
+		division_template = "Horde de la Longue Nuit"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "17e Horde de la Longue Nuit"
+		location = 11063
+		division_template = "Horde de la Longue Nuit"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "18e Horde de la Longue Nuit"
+		location = 11077
+		division_template = "Horde de la Longue Nuit"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "19e Horde de la Longue Nuit"
+		location = 11104
+		division_template = "Horde de la Longue Nuit"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "20e Horde de la Longue Nuit"
+		location = 11169
+		division_template = "Horde de la Longue Nuit"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+}

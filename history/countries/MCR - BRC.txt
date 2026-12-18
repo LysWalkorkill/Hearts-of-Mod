@@ -1,0 +1,92 @@
+﻿# Minecraft - Battle Royal Claude (tier C)
+
+capital = 190
+# oob charge par le script de demarrage Battle Royale (gamerule)
+
+set_technology = {
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_recon = 1
+	tech_mountaineers = 1
+	gw_artillery = 1
+	early_fighter = 1
+}
+
+set_research_slots = 3
+set_stability = 0.6
+set_war_support = 0.6
+
+set_politics = {
+	ruling_party = communism
+	last_election = "1932.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	democratic = 10
+	communism = 70
+	fascism = 10
+	neutrality = 10
+}
+
+add_ideas = MCR_a_jamais
+
+recruit_character = MCR_steve_prime
+
+### HOF : généraux, amiraux et espions (distribution aléatoire) ###
+recruit_character = BRC_HOF_MCR_FRA_lucien_dalsace
+recruit_character = BRC_HOF_MCR_USA_Taylor_Swift
+recruit_character = BRC_HOF_MCR_JAP_uop_shisho
+recruit_character = BRC_HOF_MCR_FIN_saint_nicolas
+recruit_character = BRC_HOF_MCR_FRA_general_tanker
+recruit_character = BRC_HOF_MCR_KAZ_volodymyr_zelensky
+recruit_character = BRC_HOF_MCR_HUN_han_solo
+
+if = {
+	limit = { has_dlc = "La Resistance" }
+	create_operative_leader = {
+		name = "Jerry Lewis"
+		GFX = GFX_portrait_ast_jerry_lewis_large
+		traits = { operative_well_groomed }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { MCR }
+	}
+	create_operative_leader = {
+		name = "Rihanna"
+		GFX = GFX_portrait_saf_agent_rihanna_large
+		traits = { operative_linguist }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		female = yes
+		nationalities = { MCR }
+	}
+	create_operative_leader = {
+		name = "Carla Bruni"
+		GFX = GFX_portrait_ita_carla_bruni_large
+		traits = { operative_infiltrator }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		female = yes
+		nationalities = { MCR }
+	}
+	create_operative_leader = {
+		name = "Naomia Brejnev"
+		GFX = GFX_portrait_sov_naomia_brejnev_large
+		traits = { operative_infiltrator }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		female = yes
+		nationalities = { MCR }
+	}
+	create_operative_leader = {
+		name = "Cobra Ivanova"
+		GFX = GFX_portrait_sov_cobra_ivanova_large
+		traits = { operative_natural_orator }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { MCR }
+	}
+}

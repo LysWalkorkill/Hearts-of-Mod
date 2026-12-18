@@ -1,0 +1,91 @@
+﻿# La Piraterie - Battle Royal Claude (tier C)
+
+capital = 694
+# oob charge par le script de demarrage Battle Royale (gamerule)
+
+set_technology = {
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_recon = 1
+	tech_mountaineers = 1
+	gw_artillery = 1
+	early_fighter = 1
+}
+
+set_research_slots = 3
+set_stability = 0.6
+set_war_support = 0.6
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1932.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	democratic = 10
+	communism = 10
+	fascism = 10
+	neutrality = 70
+}
+
+add_ideas = PIR_age_or_piraterie
+
+recruit_character = PIR_barbe_noire
+
+### HOF : généraux, amiraux et espions (distribution aléatoire) ###
+recruit_character = BRC_HOF_PIR_BUL_jason_momoa
+recruit_character = BRC_HOF_PIR_MAN_tsing_shi_tao
+recruit_character = BRC_HOF_PIR_GER_claus_von_stauffenberg
+recruit_character = BRC_HOF_PIR_RAJ_grand_vizir
+recruit_character = BRC_HOF_PIR_BUL_merlin_prime
+recruit_character = BRC_HOF_PIR_ENG_kate_middleton
+recruit_character = BRC_HOF_PIR_FRA_johnny_hallyday
+
+if = {
+	limit = { has_dlc = "La Resistance" }
+	create_operative_leader = {
+		name = "Marie Lazovic"
+		GFX = GFX_portrait_yug_marie_lazovic_large
+		traits = { operative_linguist }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		female = yes
+		nationalities = { PIR }
+	}
+	create_operative_leader = {
+		name = "Agent Ragnarok"
+		GFX = GFX_portrait_fin_agent_ragnarok_large
+		traits = { operative_commando }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { PIR }
+	}
+	create_operative_leader = {
+		name = "Clover Ewing"
+		GFX = GFX_portrait_ast_clover_ewing_large
+		traits = { operative_commando }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		female = yes
+		nationalities = { PIR }
+	}
+	create_operative_leader = {
+		name = "Mister Bean"
+		GFX = GFX_portrait_eng_mister_bean_large
+		traits = { operative_well_groomed }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { PIR }
+	}
+	create_operative_leader = {
+		name = "OSS 117"
+		GFX = GFX_portrait_fra_oss_117_large
+		traits = { operative_escape_artist }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { PIR }
+	}
+}

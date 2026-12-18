@@ -1,0 +1,159 @@
+# Battle Royal Claude - armee de depart
+	division_template = {
+		name = "Brigade Frosted"
+		regiments = {
+			infantry = { x = 0 y = 0 }
+			infantry = { x = 0 y = 1 }
+			infantry = { x = 0 y = 2 }
+			infantry = { x = 0 y = 3 }
+			infantry = { x = 0 y = 4 }
+			infantry = { x = 1 y = 0 }
+			infantry = { x = 1 y = 1 }
+			infantry = { x = 1 y = 2 }
+			infantry = { x = 1 y = 3 }
+			infantry = { x = 1 y = 4 }
+		}
+	}
+
+units = {
+	division = {
+		name = "1e Brigade Frosted"
+		location = 6241
+		division_template = "Brigade Frosted"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2e Brigade Frosted"
+		location = 6286
+		division_template = "Brigade Frosted"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3e Brigade Frosted"
+		location = 6336
+		division_template = "Brigade Frosted"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4e Brigade Frosted"
+		location = 8622
+		division_template = "Brigade Frosted"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "5e Brigade Frosted"
+		location = 9309
+		division_template = "Brigade Frosted"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "6e Brigade Frosted"
+		location = 9335
+		division_template = "Brigade Frosted"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "7e Brigade Frosted"
+		location = 9363
+		division_template = "Brigade Frosted"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "8e Brigade Frosted"
+		location = 9403
+		division_template = "Brigade Frosted"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9e Brigade Frosted"
+		location = 11318
+		division_template = "Brigade Frosted"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "10e Brigade Frosted"
+		location = 6241
+		division_template = "Brigade Frosted"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "11e Brigade Frosted"
+		location = 6286
+		division_template = "Brigade Frosted"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "12e Brigade Frosted"
+		location = 6336
+		division_template = "Brigade Frosted"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "13e Brigade Frosted"
+		location = 8622
+		division_template = "Brigade Frosted"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "14e Brigade Frosted"
+		location = 9309
+		division_template = "Brigade Frosted"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "15e Brigade Frosted"
+		location = 9335
+		division_template = "Brigade Frosted"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "16e Brigade Frosted"
+		location = 9363
+		division_template = "Brigade Frosted"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "17e Brigade Frosted"
+		location = 9403
+		division_template = "Brigade Frosted"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "18e Brigade Frosted"
+		location = 11318
+		division_template = "Brigade Frosted"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "19e Brigade Frosted"
+		location = 6241
+		division_template = "Brigade Frosted"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "20e Brigade Frosted"
+		location = 6286
+		division_template = "Brigade Frosted"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+}

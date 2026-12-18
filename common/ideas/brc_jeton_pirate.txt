@@ -1,0 +1,18 @@
+# Jeton de Pirate Legendaire (genere par scripts/pirate_gen.py)
+ideas = {
+	country = {
+		brc_jeton_pirate = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.10
+				army_defence_factor = 0.10
+				army_speed_factor = 0.10
+				industrial_capacity_factory = 0.10
+				production_factory_max_efficiency_factor = 0.10
+				consumer_goods_factor = -0.10
+			}
+		}
+	}
+}

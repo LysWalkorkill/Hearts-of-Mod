@@ -1,0 +1,91 @@
+﻿# Swifties Land - Battle Royal Claude (tier C)
+
+capital = 368
+# oob charge par le script de demarrage Battle Royale (gamerule)
+
+set_technology = {
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_recon = 1
+	tech_mountaineers = 1
+	gw_artillery = 1
+	early_fighter = 1
+}
+
+set_research_slots = 3
+set_stability = 0.6
+set_war_support = 0.6
+
+set_politics = {
+	ruling_party = democratic
+	last_election = "1932.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	democratic = 70
+	communism = 10
+	fascism = 10
+	neutrality = 10
+}
+
+add_ideas = SWF_jet_taylor
+
+recruit_character = SWF_taylor_swift
+
+### HOF : généraux, amiraux et espions (distribution aléatoire) ###
+recruit_character = BRC_HOF_SWF_SOV_viktor_reznov
+recruit_character = BRC_HOF_SWF_USA_mel_gibson
+recruit_character = BRC_HOF_SWF_BRA_neymar_jr
+recruit_character = BRC_HOF_SWF_FRA_zita_hauteville
+recruit_character = BRC_HOF_SWF_CAN_general_klovis
+recruit_character = BRC_HOF_SWF_ROM_mercredi_addams
+recruit_character = BRC_HOF_SWF_ENG_kate_middleton
+
+if = {
+	limit = { has_dlc = "La Resistance" }
+	create_operative_leader = {
+		name = "Léa Mary"
+		GFX = GFX_portrait_rom_lea_mary_large
+		traits = { operative_natural_orator }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		female = yes
+		nationalities = { SWF }
+	}
+	create_operative_leader = {
+		name = "Kendji Girac"
+		GFX = GFX_portrait_spr_kendji_girac_large
+		traits = { operative_natural_orator }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { SWF }
+	}
+	create_operative_leader = {
+		name = "Bad Bunny"
+		GFX = GFX_portrait_mex_bad_bunny_large
+		traits = { operative_infiltrator }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { SWF }
+	}
+	create_operative_leader = {
+		name = "Pablo Escobar"
+		GFX = GFX_portrait_mex_pablo_escobar_large
+		traits = { operative_natural_orator }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { SWF }
+	}
+	create_operative_leader = {
+		name = "Liisa Sevrodonesk"
+		GFX = GFX_portrait_sov_liisa_sevrodonesk_large
+		traits = { operative_well_groomed }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		female = yes
+		nationalities = { SWF }
+	}
+}

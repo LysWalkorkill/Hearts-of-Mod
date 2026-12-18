@@ -1,0 +1,93 @@
+﻿# Disneyland - Battle Royal Claude (tier B)
+
+capital = 378
+# oob charge par le script de demarrage Battle Royale (gamerule)
+
+set_technology = {
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_recon = 1
+	tech_mountaineers = 1
+	gw_artillery = 1
+	early_fighter = 1
+}
+
+set_research_slots = 4
+set_stability = 0.6
+set_war_support = 0.6
+
+set_politics = {
+	ruling_party = democratic
+	last_election = "1932.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	democratic = 70
+	communism = 10
+	fascism = 10
+	neutrality = 10
+}
+
+add_ideas = DIS_magie_disney
+
+recruit_character = DIS_mickey_mouse
+
+### HOF : généraux, amiraux et espions (distribution aléatoire) ###
+recruit_character = BRC_HOF_DIS_CAN_justin_trudeau
+recruit_character = BRC_HOF_DIS_FRA_emmanuel_macron
+recruit_character = BRC_HOF_DIS_JAP_monkey_luffy
+recruit_character = BRC_HOF_DIS_SPR_pedro_gonzalez
+recruit_character = BRC_HOF_DIS_SOV_viktor_reznov
+recruit_character = BRC_HOF_DIS_SOV_marko_ramius
+recruit_character = BRC_HOF_DIS_YUG_eragon_speleers
+
+if = {
+	limit = { has_dlc = "La Resistance" }
+	create_operative_leader = {
+		name = "Manuel Nauer"
+		GFX = GFX_portrait_ger_manuel_nauer_large
+		traits = { operative_infiltrator }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { DIS }
+	}
+	create_operative_leader = {
+		name = "Céline Dion"
+		GFX = GFX_portrait_can_celine_dion_large
+		traits = { operative_escape_artist }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		female = yes
+		nationalities = { DIS }
+	}
+	create_operative_leader = {
+		name = "Aya Shalkar"
+		GFX = GFX_portrait_kaz_aya_shalkar_large
+		traits = { operative_natural_orator }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		female = yes
+		nationalities = { DIS }
+	}
+	create_operative_leader = {
+		name = "Camila Mendes"
+		GFX = GFX_portrait_mex_camila_mendes_large
+		traits = { operative_infiltrator }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		female = yes
+		nationalities = { DIS }
+	}
+	create_operative_leader = {
+		name = "Cara Delevingne"
+		GFX = GFX_portrait_fin_cara_delevingne_large
+		traits = { operative_demolition_expert }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		female = yes
+		nationalities = { DIS }
+	}
+}

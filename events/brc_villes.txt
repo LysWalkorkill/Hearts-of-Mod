@@ -1,0 +1,2373 @@
+add_namespace = brc_villes
+
+# World news : une ville du Battle Royale change de mains (genere par scripts/villes_gen.py)
+
+# 1) Tilted Towers : premiere prise
+news_event = {
+	id = brc_villes.1
+	title = brc_villes.1.t
+	desc = brc_villes.1.d
+	picture = GFX_brc_ville_01
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 1) Tilted Towers : bonus encore vole
+news_event = {
+	id = brc_villes.1001
+	title = brc_villes.1001.t
+	desc = brc_villes.1001.d
+	picture = GFX_brc_ville_01
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 2) Wailing Woods : premiere prise
+news_event = {
+	id = brc_villes.2
+	title = brc_villes.2.t
+	desc = brc_villes.2.d
+	picture = GFX_brc_ville_02
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 2) Wailing Woods : bonus encore vole
+news_event = {
+	id = brc_villes.1002
+	title = brc_villes.1002.t
+	desc = brc_villes.1002.d
+	picture = GFX_brc_ville_02
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 3) L'Agence : premiere prise
+news_event = {
+	id = brc_villes.3
+	title = brc_villes.3.t
+	desc = brc_villes.3.d
+	picture = GFX_brc_ville_03
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 3) L'Agence : bonus encore vole
+news_event = {
+	id = brc_villes.1003
+	title = brc_villes.1003.t
+	desc = brc_villes.1003.d
+	picture = GFX_brc_ville_03
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 4) Pleasant Park : premiere prise
+news_event = {
+	id = brc_villes.4
+	title = brc_villes.4.t
+	desc = brc_villes.4.d
+	picture = GFX_brc_ville_04
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 4) Pleasant Park : bonus encore vole
+news_event = {
+	id = brc_villes.1004
+	title = brc_villes.1004.t
+	desc = brc_villes.1004.d
+	picture = GFX_brc_ville_04
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 5) Moisty Mire : premiere prise
+news_event = {
+	id = brc_villes.5
+	title = brc_villes.5.t
+	desc = brc_villes.5.d
+	picture = GFX_brc_ville_05
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 5) Moisty Mire : bonus encore vole
+news_event = {
+	id = brc_villes.1005
+	title = brc_villes.1005.t
+	desc = brc_villes.1005.d
+	picture = GFX_brc_ville_05
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 6) Look Lake : premiere prise
+news_event = {
+	id = brc_villes.6
+	title = brc_villes.6.t
+	desc = brc_villes.6.d
+	picture = GFX_brc_ville_06
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 6) Look Lake : bonus encore vole
+news_event = {
+	id = brc_villes.1006
+	title = brc_villes.1006.t
+	desc = brc_villes.1006.d
+	picture = GFX_brc_ville_06
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 7) Polar Peak : premiere prise
+news_event = {
+	id = brc_villes.7
+	title = brc_villes.7.t
+	desc = brc_villes.7.d
+	picture = GFX_brc_ville_07
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 7) Polar Peak : bonus encore vole
+news_event = {
+	id = brc_villes.1007
+	title = brc_villes.1007.t
+	desc = brc_villes.1007.d
+	picture = GFX_brc_ville_07
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 8) Tomato Town : premiere prise
+news_event = {
+	id = brc_villes.8
+	title = brc_villes.8.t
+	desc = brc_villes.8.d
+	picture = GFX_brc_ville_08
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 8) Tomato Town : bonus encore vole
+news_event = {
+	id = brc_villes.1008
+	title = brc_villes.1008.t
+	desc = brc_villes.1008.d
+	picture = GFX_brc_ville_08
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 9) Repère des Pirates : premiere prise
+news_event = {
+	id = brc_villes.9
+	title = brc_villes.9.t
+	desc = brc_villes.9.d
+	picture = GFX_brc_ville_09
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 9) Repère des Pirates : bonus encore vole
+news_event = {
+	id = brc_villes.1009
+	title = brc_villes.1009.t
+	desc = brc_villes.1009.d
+	picture = GFX_brc_ville_09
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 10) Shifty Shafts : premiere prise
+news_event = {
+	id = brc_villes.10
+	title = brc_villes.10.t
+	desc = brc_villes.10.d
+	picture = GFX_brc_ville_10
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 10) Shifty Shafts : bonus encore vole
+news_event = {
+	id = brc_villes.1010
+	title = brc_villes.1010.t
+	desc = brc_villes.1010.d
+	picture = GFX_brc_ville_10
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 11) Repère des Marcheurs Blancs : premiere prise
+news_event = {
+	id = brc_villes.11
+	title = brc_villes.11.t
+	desc = brc_villes.11.d
+	picture = GFX_brc_ville_11
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 11) Repère des Marcheurs Blancs : bonus encore vole
+news_event = {
+	id = brc_villes.1011
+	title = brc_villes.1011.t
+	desc = brc_villes.1011.d
+	picture = GFX_brc_ville_11
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 12) Forêt Noire : premiere prise
+news_event = {
+	id = brc_villes.12
+	title = brc_villes.12.t
+	desc = brc_villes.12.d
+	picture = GFX_brc_ville_12
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 12) Forêt Noire : bonus encore vole
+news_event = {
+	id = brc_villes.1012
+	title = brc_villes.1012.t
+	desc = brc_villes.1012.d
+	picture = GFX_brc_ville_12
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 13) Fatal Fields : premiere prise
+news_event = {
+	id = brc_villes.13
+	title = brc_villes.13.t
+	desc = brc_villes.13.d
+	picture = GFX_brc_ville_13
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 13) Fatal Fields : bonus encore vole
+news_event = {
+	id = brc_villes.1013
+	title = brc_villes.1013.t
+	desc = brc_villes.1013.d
+	picture = GFX_brc_ville_13
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 14) Poudlard : premiere prise
+news_event = {
+	id = brc_villes.14
+	title = brc_villes.14.t
+	desc = brc_villes.14.d
+	picture = GFX_brc_ville_14
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 14) Poudlard : bonus encore vole
+news_event = {
+	id = brc_villes.1014
+	title = brc_villes.1014.t
+	desc = brc_villes.1014.d
+	picture = GFX_brc_ville_14
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 15) Château des Montmirail : premiere prise
+news_event = {
+	id = brc_villes.15
+	title = brc_villes.15.t
+	desc = brc_villes.15.d
+	picture = GFX_brc_ville_15
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 15) Château des Montmirail : bonus encore vole
+news_event = {
+	id = brc_villes.1015
+	title = brc_villes.1015.t
+	desc = brc_villes.1015.d
+	picture = GFX_brc_ville_15
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 16) Blackwater : premiere prise
+news_event = {
+	id = brc_villes.16
+	title = brc_villes.16.t
+	desc = brc_villes.16.d
+	picture = GFX_brc_ville_16
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 16) Blackwater : bonus encore vole
+news_event = {
+	id = brc_villes.1016
+	title = brc_villes.1016.t
+	desc = brc_villes.1016.d
+	picture = GFX_brc_ville_16
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 17) Mos Eisley : premiere prise
+news_event = {
+	id = brc_villes.17
+	title = brc_villes.17.t
+	desc = brc_villes.17.d
+	picture = GFX_brc_ville_17
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 17) Mos Eisley : bonus encore vole
+news_event = {
+	id = brc_villes.1017
+	title = brc_villes.1017.t
+	desc = brc_villes.1017.d
+	picture = GFX_brc_ville_17
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 18) Temple de la Momie : premiere prise
+news_event = {
+	id = brc_villes.18
+	title = brc_villes.18.t
+	desc = brc_villes.18.d
+	picture = GFX_brc_ville_18
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 18) Temple de la Momie : bonus encore vole
+news_event = {
+	id = brc_villes.1018
+	title = brc_villes.1018.t
+	desc = brc_villes.1018.d
+	picture = GFX_brc_ville_18
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 19) Terre des Premiers Hommes : premiere prise
+news_event = {
+	id = brc_villes.19
+	title = brc_villes.19.t
+	desc = brc_villes.19.d
+	picture = GFX_brc_ville_19
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 19) Terre des Premiers Hommes : bonus encore vole
+news_event = {
+	id = brc_villes.1019
+	title = brc_villes.1019.t
+	desc = brc_villes.1019.d
+	picture = GFX_brc_ville_19
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 20) Nouvelle Alexandrie : premiere prise
+news_event = {
+	id = brc_villes.20
+	title = brc_villes.20.t
+	desc = brc_villes.20.d
+	picture = GFX_brc_ville_20
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 20) Nouvelle Alexandrie : bonus encore vole
+news_event = {
+	id = brc_villes.1020
+	title = brc_villes.1020.t
+	desc = brc_villes.1020.d
+	picture = GFX_brc_ville_20
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 21) Jumanji : premiere prise
+news_event = {
+	id = brc_villes.21
+	title = brc_villes.21.t
+	desc = brc_villes.21.d
+	picture = GFX_brc_ville_21
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 21) Jumanji : bonus encore vole
+news_event = {
+	id = brc_villes.1021
+	title = brc_villes.1021.t
+	desc = brc_villes.1021.d
+	picture = GFX_brc_ville_21
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 22) La Caverne aux Merveilles : premiere prise
+news_event = {
+	id = brc_villes.22
+	title = brc_villes.22.t
+	desc = brc_villes.22.d
+	picture = GFX_brc_ville_22
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 22) La Caverne aux Merveilles : bonus encore vole
+news_event = {
+	id = brc_villes.1022
+	title = brc_villes.1022.t
+	desc = brc_villes.1022.d
+	picture = GFX_brc_ville_22
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 23) Repère des 40 Voleurs : premiere prise
+news_event = {
+	id = brc_villes.23
+	title = brc_villes.23.t
+	desc = brc_villes.23.d
+	picture = GFX_brc_ville_23
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 23) Repère des 40 Voleurs : bonus encore vole
+news_event = {
+	id = brc_villes.1023
+	title = brc_villes.1023.t
+	desc = brc_villes.1023.d
+	picture = GFX_brc_ville_23
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 24) Agrabah : premiere prise
+news_event = {
+	id = brc_villes.24
+	title = brc_villes.24.t
+	desc = brc_villes.24.d
+	picture = GFX_brc_ville_24
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 24) Agrabah : bonus encore vole
+news_event = {
+	id = brc_villes.1024
+	title = brc_villes.1024.t
+	desc = brc_villes.1024.d
+	picture = GFX_brc_ville_24
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 25) Shorts Studio : premiere prise
+news_event = {
+	id = brc_villes.25
+	title = brc_villes.25.t
+	desc = brc_villes.25.d
+	picture = GFX_brc_ville_25
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 25) Shorts Studio : bonus encore vole
+news_event = {
+	id = brc_villes.1025
+	title = brc_villes.1025.t
+	desc = brc_villes.1025.d
+	picture = GFX_brc_ville_25
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 26) Le Tasty Crousty : premiere prise
+news_event = {
+	id = brc_villes.26
+	title = brc_villes.26.t
+	desc = brc_villes.26.d
+	picture = GFX_brc_ville_26
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 26) Le Tasty Crousty : bonus encore vole
+news_event = {
+	id = brc_villes.1026
+	title = brc_villes.1026.t
+	desc = brc_villes.1026.d
+	picture = GFX_brc_ville_26
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 30) Port-Réal : premiere prise
+news_event = {
+	id = brc_villes.30
+	title = brc_villes.30.t
+	desc = brc_villes.30.d
+	picture = GFX_brc_ville_30
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 30) Port-Réal : bonus encore vole
+news_event = {
+	id = brc_villes.1030
+	title = brc_villes.1030.t
+	desc = brc_villes.1030.d
+	picture = GFX_brc_ville_30
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 31) Le Bon, la Brute et le Truand : premiere prise
+news_event = {
+	id = brc_villes.31
+	title = brc_villes.31.t
+	desc = brc_villes.31.d
+	picture = GFX_brc_ville_31
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 31) Le Bon, la Brute et le Truand : bonus encore vole
+news_event = {
+	id = brc_villes.1031
+	title = brc_villes.1031.t
+	desc = brc_villes.1031.d
+	picture = GFX_brc_ville_31
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 32) Le Purgatoire : premiere prise
+news_event = {
+	id = brc_villes.32
+	title = brc_villes.32.t
+	desc = brc_villes.32.d
+	picture = GFX_brc_ville_32
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 32) Le Purgatoire : bonus encore vole
+news_event = {
+	id = brc_villes.1032
+	title = brc_villes.1032.t
+	desc = brc_villes.1032.d
+	picture = GFX_brc_ville_32
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 33) Chauffeur du Bus : premiere prise
+news_event = {
+	id = brc_villes.33
+	title = brc_villes.33.t
+	desc = brc_villes.33.d
+	picture = GFX_brc_ville_33
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 33) Chauffeur du Bus : bonus encore vole
+news_event = {
+	id = brc_villes.1033
+	title = brc_villes.1033.t
+	desc = brc_villes.1033.d
+	picture = GFX_brc_ville_33
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 34) Führerbunker : premiere prise
+news_event = {
+	id = brc_villes.34
+	title = brc_villes.34.t
+	desc = brc_villes.34.d
+	picture = GFX_brc_ville_34
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 34) Führerbunker : bonus encore vole
+news_event = {
+	id = brc_villes.1034
+	title = brc_villes.1034.t
+	desc = brc_villes.1034.d
+	picture = GFX_brc_ville_34
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 35) Le Mur : premiere prise
+news_event = {
+	id = brc_villes.35
+	title = brc_villes.35.t
+	desc = brc_villes.35.d
+	picture = GFX_brc_ville_35
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 35) Le Mur : bonus encore vole
+news_event = {
+	id = brc_villes.1035
+	title = brc_villes.1035.t
+	desc = brc_villes.1035.d
+	picture = GFX_brc_ville_35
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 36) Santa Village : premiere prise
+news_event = {
+	id = brc_villes.36
+	title = brc_villes.36.t
+	desc = brc_villes.36.d
+	picture = GFX_brc_ville_36
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 36) Santa Village : bonus encore vole
+news_event = {
+	id = brc_villes.1036
+	title = brc_villes.1036.t
+	desc = brc_villes.1036.d
+	picture = GFX_brc_ville_36
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 37) L'Âge de Glace : premiere prise
+news_event = {
+	id = brc_villes.37
+	title = brc_villes.37.t
+	desc = brc_villes.37.d
+	picture = GFX_brc_ville_37
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 37) L'Âge de Glace : bonus encore vole
+news_event = {
+	id = brc_villes.1037
+	title = brc_villes.1037.t
+	desc = brc_villes.1037.d
+	picture = GFX_brc_ville_37
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 38) Medici : premiere prise
+news_event = {
+	id = brc_villes.38
+	title = brc_villes.38.t
+	desc = brc_villes.38.d
+	picture = GFX_brc_ville_38
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 38) Medici : bonus encore vole
+news_event = {
+	id = brc_villes.1038
+	title = brc_villes.1038.t
+	desc = brc_villes.1038.d
+	picture = GFX_brc_ville_38
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 39) Pizza Planète : premiere prise
+news_event = {
+	id = brc_villes.39
+	title = brc_villes.39.t
+	desc = brc_villes.39.d
+	picture = GFX_brc_ville_39
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 39) Pizza Planète : bonus encore vole
+news_event = {
+	id = brc_villes.1039
+	title = brc_villes.1039.t
+	desc = brc_villes.1039.d
+	picture = GFX_brc_ville_39
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 40) Kaiserstadt : premiere prise
+news_event = {
+	id = brc_villes.40
+	title = brc_villes.40.t
+	desc = brc_villes.40.d
+	picture = GFX_brc_ville_40
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 40) Kaiserstadt : bonus encore vole
+news_event = {
+	id = brc_villes.1040
+	title = brc_villes.1040.t
+	desc = brc_villes.1040.d
+	picture = GFX_brc_ville_40
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 41) Village PNJ : premiere prise
+news_event = {
+	id = brc_villes.41
+	title = brc_villes.41.t
+	desc = brc_villes.41.d
+	picture = GFX_brc_ville_41
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 41) Village PNJ : bonus encore vole
+news_event = {
+	id = brc_villes.1041
+	title = brc_villes.1041.t
+	desc = brc_villes.1041.d
+	picture = GFX_brc_ville_41
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 42) Fosse aux Gobelins : premiere prise
+news_event = {
+	id = brc_villes.42
+	title = brc_villes.42.t
+	desc = brc_villes.42.d
+	picture = GFX_brc_ville_42
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 42) Fosse aux Gobelins : bonus encore vole
+news_event = {
+	id = brc_villes.1042
+	title = brc_villes.1042.t
+	desc = brc_villes.1042.d
+	picture = GFX_brc_ville_42
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 43) Coupe du Monde 2022 : premiere prise
+news_event = {
+	id = brc_villes.43
+	title = brc_villes.43.t
+	desc = brc_villes.43.d
+	picture = GFX_brc_ville_43
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 43) Coupe du Monde 2022 : bonus encore vole
+news_event = {
+	id = brc_villes.1043
+	title = brc_villes.1043.t
+	desc = brc_villes.1043.d
+	picture = GFX_brc_ville_43
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 44) Cœur de l'Amazonie : premiere prise
+news_event = {
+	id = brc_villes.44
+	title = brc_villes.44.t
+	desc = brc_villes.44.d
+	picture = GFX_brc_ville_44
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 44) Cœur de l'Amazonie : bonus encore vole
+news_event = {
+	id = brc_villes.1044
+	title = brc_villes.1044.t
+	desc = brc_villes.1044.d
+	picture = GFX_brc_ville_44
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 45) Le Bout du Monde : premiere prise
+news_event = {
+	id = brc_villes.45
+	title = brc_villes.45.t
+	desc = brc_villes.45.d
+	picture = GFX_brc_ville_45
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 45) Le Bout du Monde : bonus encore vole
+news_event = {
+	id = brc_villes.1045
+	title = brc_villes.1045.t
+	desc = brc_villes.1045.d
+	picture = GFX_brc_ville_45
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 46) L'Étoile Noire : premiere prise
+news_event = {
+	id = brc_villes.46
+	title = brc_villes.46.t
+	desc = brc_villes.46.d
+	picture = GFX_brc_ville_46
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 46) L'Étoile Noire : bonus encore vole
+news_event = {
+	id = brc_villes.1046
+	title = brc_villes.1046.t
+	desc = brc_villes.1046.d
+	picture = GFX_brc_ville_46
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 47) Temple Aztèque : premiere prise
+news_event = {
+	id = brc_villes.47
+	title = brc_villes.47.t
+	desc = brc_villes.47.d
+	picture = GFX_brc_ville_47
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 47) Temple Aztèque : bonus encore vole
+news_event = {
+	id = brc_villes.1047
+	title = brc_villes.1047.t
+	desc = brc_villes.1047.d
+	picture = GFX_brc_ville_47
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 48) Usine d'Escobar : premiere prise
+news_event = {
+	id = brc_villes.48
+	title = brc_villes.48.t
+	desc = brc_villes.48.d
+	picture = GFX_brc_ville_48
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 48) Usine d'Escobar : bonus encore vole
+news_event = {
+	id = brc_villes.1048
+	title = brc_villes.1048.t
+	desc = brc_villes.1048.d
+	picture = GFX_brc_ville_48
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 49) Le Roi de la Jungle : premiere prise
+news_event = {
+	id = brc_villes.49
+	title = brc_villes.49.t
+	desc = brc_villes.49.d
+	picture = GFX_brc_ville_49
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 49) Le Roi de la Jungle : bonus encore vole
+news_event = {
+	id = brc_villes.1049
+	title = brc_villes.1049.t
+	desc = brc_villes.1049.d
+	picture = GFX_brc_ville_49
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 50) Jurassic Park : premiere prise
+news_event = {
+	id = brc_villes.50
+	title = brc_villes.50.t
+	desc = brc_villes.50.d
+	picture = GFX_brc_ville_50
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 50) Jurassic Park : bonus encore vole
+news_event = {
+	id = brc_villes.1050
+	title = brc_villes.1050.t
+	desc = brc_villes.1050.d
+	picture = GFX_brc_ville_50
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 51) L'Île aux Merveilles : premiere prise
+news_event = {
+	id = brc_villes.51
+	title = brc_villes.51.t
+	desc = brc_villes.51.d
+	picture = GFX_brc_ville_51
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 51) L'Île aux Merveilles : bonus encore vole
+news_event = {
+	id = brc_villes.1051
+	title = brc_villes.1051.t
+	desc = brc_villes.1051.d
+	picture = GFX_brc_ville_51
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 52) Tacos 3 Viandes : premiere prise
+news_event = {
+	id = brc_villes.52
+	title = brc_villes.52.t
+	desc = brc_villes.52.d
+	picture = GFX_brc_ville_52
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 52) Tacos 3 Viandes : bonus encore vole
+news_event = {
+	id = brc_villes.1052
+	title = brc_villes.1052.t
+	desc = brc_villes.1052.d
+	picture = GFX_brc_ville_52
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 53) Centre Vault-Tec : premiere prise
+news_event = {
+	id = brc_villes.53
+	title = brc_villes.53.t
+	desc = brc_villes.53.d
+	picture = GFX_brc_ville_53
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 53) Centre Vault-Tec : bonus encore vole
+news_event = {
+	id = brc_villes.1053
+	title = brc_villes.1053.t
+	desc = brc_villes.1053.d
+	picture = GFX_brc_ville_53
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 54) Disneyland : premiere prise
+news_event = {
+	id = brc_villes.54
+	title = brc_villes.54.t
+	desc = brc_villes.54.d
+	picture = GFX_brc_ville_54
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 54) Disneyland : bonus encore vole
+news_event = {
+	id = brc_villes.1054
+	title = brc_villes.1054.t
+	desc = brc_villes.1054.d
+	picture = GFX_brc_ville_54
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 55) Vice City : premiere prise
+news_event = {
+	id = brc_villes.55
+	title = brc_villes.55.t
+	desc = brc_villes.55.d
+	picture = GFX_brc_ville_55
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 55) Vice City : bonus encore vole
+news_event = {
+	id = brc_villes.1055
+	title = brc_villes.1055.t
+	desc = brc_villes.1055.d
+	picture = GFX_brc_ville_55
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 56) Villa fortifiée de Taylor : premiere prise
+news_event = {
+	id = brc_villes.56
+	title = brc_villes.56.t
+	desc = brc_villes.56.d
+	picture = GFX_brc_ville_56
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 56) Villa fortifiée de Taylor : bonus encore vole
+news_event = {
+	id = brc_villes.1056
+	title = brc_villes.1056.t
+	desc = brc_villes.1056.d
+	picture = GFX_brc_ville_56
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 57) Le Totem Secret : premiere prise
+news_event = {
+	id = brc_villes.57
+	title = brc_villes.57.t
+	desc = brc_villes.57.d
+	picture = GFX_brc_ville_57
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 57) Le Totem Secret : bonus encore vole
+news_event = {
+	id = brc_villes.1057
+	title = brc_villes.1057.t
+	desc = brc_villes.1057.d
+	picture = GFX_brc_ville_57
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 58) La Poutine Québécoise : premiere prise
+news_event = {
+	id = brc_villes.58
+	title = brc_villes.58.t
+	desc = brc_villes.58.d
+	picture = GFX_brc_ville_58
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 58) La Poutine Québécoise : bonus encore vole
+news_event = {
+	id = brc_villes.1058
+	title = brc_villes.1058.t
+	desc = brc_villes.1058.d
+	picture = GFX_brc_ville_58
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 59) Le Prydwen : premiere prise
+news_event = {
+	id = brc_villes.59
+	title = brc_villes.59.t
+	desc = brc_villes.59.d
+	picture = GFX_brc_ville_59
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 59) Le Prydwen : bonus encore vole
+news_event = {
+	id = brc_villes.1059
+	title = brc_villes.1059.t
+	desc = brc_villes.1059.d
+	picture = GFX_brc_ville_59
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 60) Caverne du Yéti : premiere prise
+news_event = {
+	id = brc_villes.60
+	title = brc_villes.60.t
+	desc = brc_villes.60.d
+	picture = GFX_brc_ville_60
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 60) Caverne du Yéti : bonus encore vole
+news_event = {
+	id = brc_villes.1060
+	title = brc_villes.1060.t
+	desc = brc_villes.1060.d
+	picture = GFX_brc_ville_60
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 61) Coffre-Fort de la CIA : premiere prise
+news_event = {
+	id = brc_villes.61
+	title = brc_villes.61.t
+	desc = brc_villes.61.d
+	picture = GFX_brc_ville_61
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 61) Coffre-Fort de la CIA : bonus encore vole
+news_event = {
+	id = brc_villes.1061
+	title = brc_villes.1061.t
+	desc = brc_villes.1061.d
+	picture = GFX_brc_ville_61
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 62) Vendredi ou la Vie sauvage : premiere prise
+news_event = {
+	id = brc_villes.62
+	title = brc_villes.62.t
+	desc = brc_villes.62.d
+	picture = GFX_brc_ville_62
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 62) Vendredi ou la Vie sauvage : bonus encore vole
+news_event = {
+	id = brc_villes.1062
+	title = brc_villes.1062.t
+	desc = brc_villes.1062.d
+	picture = GFX_brc_ville_62
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 63) Atlantide, la Cité perdue retrouvée : premiere prise
+news_event = {
+	id = brc_villes.63
+	title = brc_villes.63.t
+	desc = brc_villes.63.d
+	picture = GFX_brc_ville_63
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 63) Atlantide, la Cité perdue retrouvée : bonus encore vole
+news_event = {
+	id = brc_villes.1063
+	title = brc_villes.1063.t
+	desc = brc_villes.1063.d
+	picture = GFX_brc_ville_63
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 64) Nid du Marsupilami : premiere prise
+news_event = {
+	id = brc_villes.64
+	title = brc_villes.64.t
+	desc = brc_villes.64.d
+	picture = GFX_brc_ville_64
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 64) Nid du Marsupilami : bonus encore vole
+news_event = {
+	id = brc_villes.1064
+	title = brc_villes.1064.t
+	desc = brc_villes.1064.d
+	picture = GFX_brc_ville_64
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 65) Réserve des Diables de Tasmanie : premiere prise
+news_event = {
+	id = brc_villes.65
+	title = brc_villes.65.t
+	desc = brc_villes.65.d
+	picture = GFX_brc_ville_65
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 65) Réserve des Diables de Tasmanie : bonus encore vole
+news_event = {
+	id = brc_villes.1065
+	title = brc_villes.1065.t
+	desc = brc_villes.1065.d
+	picture = GFX_brc_ville_65
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 66) Palais de Jade : premiere prise
+news_event = {
+	id = brc_villes.66
+	title = brc_villes.66.t
+	desc = brc_villes.66.d
+	picture = GFX_brc_ville_66
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 66) Palais de Jade : bonus encore vole
+news_event = {
+	id = brc_villes.1066
+	title = brc_villes.1066.t
+	desc = brc_villes.1066.d
+	picture = GFX_brc_ville_66
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 67) Château de Peach : premiere prise
+news_event = {
+	id = brc_villes.67
+	title = brc_villes.67.t
+	desc = brc_villes.67.d
+	picture = GFX_brc_ville_67
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 67) Château de Peach : bonus encore vole
+news_event = {
+	id = brc_villes.1067
+	title = brc_villes.1067.t
+	desc = brc_villes.1067.d
+	picture = GFX_brc_ville_67
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 68) L'Arène Royale : premiere prise
+news_event = {
+	id = brc_villes.68
+	title = brc_villes.68.t
+	desc = brc_villes.68.d
+	picture = GFX_brc_ville_68
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 68) L'Arène Royale : bonus encore vole
+news_event = {
+	id = brc_villes.1068
+	title = brc_villes.1068.t
+	desc = brc_villes.1068.d
+	picture = GFX_brc_ville_68
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 69) Campement de Mulan : premiere prise
+news_event = {
+	id = brc_villes.69
+	title = brc_villes.69.t
+	desc = brc_villes.69.d
+	picture = GFX_brc_ville_69
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 69) Campement de Mulan : bonus encore vole
+news_event = {
+	id = brc_villes.1069
+	title = brc_villes.1069.t
+	desc = brc_villes.1069.d
+	picture = GFX_brc_ville_69
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 70) Temple de Sensei : premiere prise
+news_event = {
+	id = brc_villes.70
+	title = brc_villes.70.t
+	desc = brc_villes.70.d
+	picture = GFX_brc_ville_70
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 70) Temple de Sensei : bonus encore vole
+news_event = {
+	id = brc_villes.1070
+	title = brc_villes.1070.t
+	desc = brc_villes.1070.d
+	picture = GFX_brc_ville_70
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 71) Le Village de Gengis Khan : premiere prise
+news_event = {
+	id = brc_villes.71
+	title = brc_villes.71.t
+	desc = brc_villes.71.d
+	picture = GFX_brc_ville_71
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 71) Le Village de Gengis Khan : bonus encore vole
+news_event = {
+	id = brc_villes.1071
+	title = brc_villes.1071.t
+	desc = brc_villes.1071.d
+	picture = GFX_brc_ville_71
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 72) La Prison de Taï Lung : premiere prise
+news_event = {
+	id = brc_villes.72
+	title = brc_villes.72.t
+	desc = brc_villes.72.d
+	picture = GFX_brc_ville_72
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 72) La Prison de Taï Lung : bonus encore vole
+news_event = {
+	id = brc_villes.1072
+	title = brc_villes.1072.t
+	desc = brc_villes.1072.d
+	picture = GFX_brc_ville_72
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 73) Le Taj Mahal : premiere prise
+news_event = {
+	id = brc_villes.73
+	title = brc_villes.73.t
+	desc = brc_villes.73.d
+	picture = GFX_brc_ville_73
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 73) Le Taj Mahal : bonus encore vole
+news_event = {
+	id = brc_villes.1073
+	title = brc_villes.1073.t
+	desc = brc_villes.1073.d
+	picture = GFX_brc_ville_73
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 74) Cyber Café Pakistanais : premiere prise
+news_event = {
+	id = brc_villes.74
+	title = brc_villes.74.t
+	desc = brc_villes.74.d
+	picture = GFX_brc_ville_74
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 74) Cyber Café Pakistanais : bonus encore vole
+news_event = {
+	id = brc_villes.1074
+	title = brc_villes.1074.t
+	desc = brc_villes.1074.d
+	picture = GFX_brc_ville_74
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 75) Chez le Dalaï-Lama : premiere prise
+news_event = {
+	id = brc_villes.75
+	title = brc_villes.75.t
+	desc = brc_villes.75.d
+	picture = GFX_brc_ville_75
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 75) Chez le Dalaï-Lama : bonus encore vole
+news_event = {
+	id = brc_villes.1075
+	title = brc_villes.1075.t
+	desc = brc_villes.1075.d
+	picture = GFX_brc_ville_75
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 76) Le Vénérable du Sommet : premiere prise
+news_event = {
+	id = brc_villes.76
+	title = brc_villes.76.t
+	desc = brc_villes.76.d
+	picture = GFX_brc_ville_76
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 76) Le Vénérable du Sommet : bonus encore vole
+news_event = {
+	id = brc_villes.1076
+	title = brc_villes.1076.t
+	desc = brc_villes.1076.d
+	picture = GFX_brc_ville_76
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 77) La Plaine aux Tigres : premiere prise
+news_event = {
+	id = brc_villes.77
+	title = brc_villes.77.t
+	desc = brc_villes.77.d
+	picture = GFX_brc_ville_77
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 77) La Plaine aux Tigres : bonus encore vole
+news_event = {
+	id = brc_villes.1077
+	title = brc_villes.1077.t
+	desc = brc_villes.1077.d
+	picture = GFX_brc_ville_77
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 78) Temple de Zeus : premiere prise
+news_event = {
+	id = brc_villes.78
+	title = brc_villes.78.t
+	desc = brc_villes.78.d
+	picture = GFX_brc_ville_78
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 78) Temple de Zeus : bonus encore vole
+news_event = {
+	id = brc_villes.1078
+	title = brc_villes.1078.t
+	desc = brc_villes.1078.d
+	picture = GFX_brc_ville_78
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 101) Hope County : premiere prise
+news_event = {
+	id = brc_villes.101
+	title = brc_villes.101.t
+	desc = brc_villes.101.d
+	picture = GFX_brc_ville_101
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 101) Hope County : bonus encore vole
+news_event = {
+	id = brc_villes.1101
+	title = brc_villes.1101.t
+	desc = brc_villes.1101.d
+	picture = GFX_brc_ville_101
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 102) La Citadelle : premiere prise
+news_event = {
+	id = brc_villes.102
+	title = brc_villes.102.t
+	desc = brc_villes.102.d
+	picture = GFX_brc_ville_102
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 102) La Citadelle : bonus encore vole
+news_event = {
+	id = brc_villes.1102
+	title = brc_villes.1102.t
+	desc = brc_villes.1102.d
+	picture = GFX_brc_ville_102
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 103) Hotel Transylvanie : premiere prise
+news_event = {
+	id = brc_villes.103
+	title = brc_villes.103.t
+	desc = brc_villes.103.d
+	picture = GFX_brc_ville_103
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 103) Hotel Transylvanie : bonus encore vole
+news_event = {
+	id = brc_villes.1103
+	title = brc_villes.1103.t
+	desc = brc_villes.1103.d
+	picture = GFX_brc_ville_103
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 104) Les Cités d'Or : premiere prise
+news_event = {
+	id = brc_villes.104
+	title = brc_villes.104.t
+	desc = brc_villes.104.d
+	picture = GFX_brc_ville_104
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 104) Les Cités d'Or : bonus encore vole
+news_event = {
+	id = brc_villes.1104
+	title = brc_villes.1104.t
+	desc = brc_villes.1104.d
+	picture = GFX_brc_ville_104
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}

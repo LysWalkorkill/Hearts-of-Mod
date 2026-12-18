@@ -1,0 +1,90 @@
+﻿# Jérusan Informatique - Battle Royal Claude (tier D)
+
+capital = 443
+# oob charge par le script de demarrage Battle Royale (gamerule)
+
+set_technology = {
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_recon = 1
+	tech_mountaineers = 1
+	gw_artillery = 1
+	early_fighter = 1
+}
+
+set_research_slots = 3
+set_stability = 0.6
+set_war_support = 0.6
+
+set_politics = {
+	ruling_party = communism
+	last_election = "1932.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	democratic = 10
+	communism = 70
+	fascism = 10
+	neutrality = 10
+}
+
+add_ideas = JRS_sos_informatique
+
+recruit_character = JRS_jerusan
+
+### HOF : généraux, amiraux et espions (distribution aléatoire) ###
+recruit_character = BRC_HOF_JRS_MAN_kubo_sensei
+recruit_character = BRC_HOF_JRS_JAP_chiaki_kuriyama
+recruit_character = BRC_HOF_JRS_KAZ_viktor_tsoi
+recruit_character = BRC_HOF_JRS_SAF_zongo_le_dozo
+recruit_character = BRC_HOF_JRS_BUL_vassil_levski
+recruit_character = BRC_HOF_JRS_FRA_johnny_hallyday
+recruit_character = BRC_HOF_JRS_MAN_jane_zhang
+
+if = {
+	limit = { has_dlc = "La Resistance" }
+	create_operative_leader = {
+		name = "Père Noël"
+		GFX = GFX_portrait_fin_pere_noel_large
+		traits = { operative_escape_artist }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { JRS }
+	}
+	create_operative_leader = {
+		name = "Sergei Cheffa"
+		GFX = GFX_portrait_sov_sergei_cheffa_large
+		traits = { operative_infiltrator }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { JRS }
+	}
+	create_operative_leader = {
+		name = "Cobra Ivanova"
+		GFX = GFX_portrait_sov_cobra_ivanova_large
+		traits = { operative_tough }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { JRS }
+	}
+	create_operative_leader = {
+		name = "Liisa Sevrodonesk"
+		GFX = GFX_portrait_sov_liisa_sevrodonesk_large
+		traits = { operative_escape_artist }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		female = yes
+		nationalities = { JRS }
+	}
+	create_operative_leader = {
+		name = "Ferruccio Lamborghini"
+		GFX = GFX_portrait_ita_ferruccio_lamborghini_large
+		traits = { operative_commando }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { JRS }
+	}
+}

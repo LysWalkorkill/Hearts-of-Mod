@@ -1,0 +1,90 @@
+﻿# Mangemort - Battle Royal Claude (tier B)
+
+capital = 125
+# oob charge par le script de demarrage Battle Royale (gamerule)
+
+set_technology = {
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_recon = 1
+	tech_mountaineers = 1
+	gw_artillery = 1
+	early_fighter = 1
+}
+
+set_research_slots = 3
+set_stability = 0.6
+set_war_support = 0.6
+
+set_politics = {
+	ruling_party = fascism
+	last_election = "1932.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	democratic = 10
+	communism = 10
+	fascism = 70
+	neutrality = 10
+}
+
+add_ideas = MGM_magie_terrifiante
+
+recruit_character = MGM_voldemort
+
+### HOF : généraux, amiraux et espions (distribution aléatoire) ###
+recruit_character = BRC_HOF_MGM_RAJ_harman_baweja
+recruit_character = BRC_HOF_MGM_FRA_rivenzi_france
+recruit_character = BRC_HOF_MGM_YEM_general_camila
+recruit_character = BRC_HOF_MGM_FIN_howard_langston
+recruit_character = BRC_HOF_MGM_USA_clint_eastwood
+recruit_character = BRC_HOF_MGM_JAP_geisha_zhang
+recruit_character = BRC_HOF_MGM_KAZ_volodymyr_zelensky
+
+if = {
+	limit = { has_dlc = "La Resistance" }
+	create_operative_leader = {
+		name = "Jason Hudson"
+		GFX = GFX_portrait_usa_jason_hudson_large
+		traits = { operative_demolition_expert }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { MGM }
+	}
+	create_operative_leader = {
+		name = "Monica Bellucci"
+		GFX = GFX_portrait_ita_monica_bellucci_large
+		traits = { operative_tough }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		female = yes
+		nationalities = { MGM }
+	}
+	create_operative_leader = {
+		name = "Jack Reacher"
+		GFX = GFX_portrait_usa_jack_reacher_large
+		traits = { operative_infiltrator }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { MGM }
+	}
+	create_operative_leader = {
+		name = "Gerhard Moeller"
+		GFX = GFX_portrait_ger_gerhard_moeller_large
+		traits = { operative_linguist }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { MGM }
+	}
+	create_operative_leader = {
+		name = "Lamine Yamal"
+		GFX = GFX_portrait_spr_lamine_yamal_large
+		traits = { operative_natural_orator }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { MGM }
+	}
+}

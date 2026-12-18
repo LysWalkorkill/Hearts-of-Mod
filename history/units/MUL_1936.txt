@@ -1,0 +1,159 @@
+# Battle Royal Claude - armee de depart
+	division_template = {
+		name = "Soldates de Mulan"
+		regiments = {
+			infantry = { x = 0 y = 0 }
+			infantry = { x = 0 y = 1 }
+			infantry = { x = 0 y = 2 }
+			infantry = { x = 0 y = 3 }
+			infantry = { x = 0 y = 4 }
+			infantry = { x = 1 y = 0 }
+			infantry = { x = 1 y = 1 }
+			infantry = { x = 1 y = 2 }
+			infantry = { x = 1 y = 3 }
+			infantry = { x = 1 y = 4 }
+		}
+	}
+
+units = {
+	division = {
+		name = "1e Soldates de Mulan"
+		location = 3742
+		division_template = "Soldates de Mulan"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2e Soldates de Mulan"
+		location = 5031
+		division_template = "Soldates de Mulan"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3e Soldates de Mulan"
+		location = 7511
+		division_template = "Soldates de Mulan"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4e Soldates de Mulan"
+		location = 8055
+		division_template = "Soldates de Mulan"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "5e Soldates de Mulan"
+		location = 8081
+		division_template = "Soldates de Mulan"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "6e Soldates de Mulan"
+		location = 8127
+		division_template = "Soldates de Mulan"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "7e Soldates de Mulan"
+		location = 10724
+		division_template = "Soldates de Mulan"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "8e Soldates de Mulan"
+		location = 12750
+		division_template = "Soldates de Mulan"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9e Soldates de Mulan"
+		location = 3742
+		division_template = "Soldates de Mulan"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "10e Soldates de Mulan"
+		location = 5031
+		division_template = "Soldates de Mulan"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "11e Soldates de Mulan"
+		location = 7511
+		division_template = "Soldates de Mulan"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "12e Soldates de Mulan"
+		location = 8055
+		division_template = "Soldates de Mulan"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "13e Soldates de Mulan"
+		location = 8081
+		division_template = "Soldates de Mulan"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "14e Soldates de Mulan"
+		location = 8127
+		division_template = "Soldates de Mulan"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "15e Soldates de Mulan"
+		location = 10724
+		division_template = "Soldates de Mulan"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "16e Soldates de Mulan"
+		location = 12750
+		division_template = "Soldates de Mulan"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "17e Soldates de Mulan"
+		location = 3742
+		division_template = "Soldates de Mulan"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "18e Soldates de Mulan"
+		location = 5031
+		division_template = "Soldates de Mulan"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "19e Soldates de Mulan"
+		location = 7511
+		division_template = "Soldates de Mulan"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "20e Soldates de Mulan"
+		location = 8055
+		division_template = "Soldates de Mulan"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+}

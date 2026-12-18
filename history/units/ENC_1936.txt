@@ -1,0 +1,134 @@
+# Battle Royal Claude - armee de depart
+	division_template = {
+		name = "Armure Enclave"
+		regiments = {
+			infantry = { x = 0 y = 0 }
+			infantry = { x = 0 y = 1 }
+			infantry = { x = 0 y = 2 }
+			infantry = { x = 0 y = 3 }
+			infantry = { x = 0 y = 4 }
+			infantry = { x = 1 y = 0 }
+			infantry = { x = 1 y = 1 }
+			infantry = { x = 1 y = 2 }
+			infantry = { x = 1 y = 3 }
+			infantry = { x = 1 y = 4 }
+			infantry = { x = 2 y = 0 }
+			infantry = { x = 2 y = 1 }
+			infantry = { x = 2 y = 2 }
+			infantry = { x = 2 y = 3 }
+			infantry = { x = 2 y = 4 }
+			infantry = { x = 3 y = 0 }
+			infantry = { x = 3 y = 1 }
+			infantry = { x = 3 y = 2 }
+			infantry = { x = 3 y = 3 }
+			infantry = { x = 3 y = 4 }
+		}
+	}
+
+units = {
+	division = {
+		name = "1e Armure Enclave"
+		location = 850
+		division_template = "Armure Enclave"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2e Armure Enclave"
+		location = 853
+		division_template = "Armure Enclave"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3e Armure Enclave"
+		location = 1793
+		division_template = "Armure Enclave"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4e Armure Enclave"
+		location = 3834
+		division_template = "Armure Enclave"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "5e Armure Enclave"
+		location = 4796
+		division_template = "Armure Enclave"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "6e Armure Enclave"
+		location = 6897
+		division_template = "Armure Enclave"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "7e Armure Enclave"
+		location = 7747
+		division_template = "Armure Enclave"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "8e Armure Enclave"
+		location = 7821
+		division_template = "Armure Enclave"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9e Armure Enclave"
+		location = 7920
+		division_template = "Armure Enclave"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "10e Armure Enclave"
+		location = 8115
+		division_template = "Armure Enclave"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "11e Armure Enclave"
+		location = 10573
+		division_template = "Armure Enclave"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "12e Armure Enclave"
+		location = 10783
+		division_template = "Armure Enclave"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "13e Armure Enclave"
+		location = 11814
+		division_template = "Armure Enclave"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "14e Armure Enclave"
+		location = 12765
+		division_template = "Armure Enclave"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "15e Armure Enclave"
+		location = 850
+		division_template = "Armure Enclave"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+}

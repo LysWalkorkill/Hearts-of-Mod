@@ -1,0 +1,10 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_brc_pirate_annonce"
+		texturefile = "gfx/event_pictures/brc_pirate_annonce.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_pirate_don"
+		texturefile = "gfx/event_pictures/brc_pirate_don.dds"
+	}
+}

@@ -1,0 +1,124 @@
+# Battle Royal Claude - armee de depart
+	division_template = {
+		name = "Agents de Langley"
+		regiments = {
+			infantry = { x = 0 y = 0 }
+			infantry = { x = 0 y = 1 }
+			infantry = { x = 0 y = 2 }
+			infantry = { x = 0 y = 3 }
+			infantry = { x = 0 y = 4 }
+			infantry = { x = 1 y = 0 }
+			infantry = { x = 1 y = 1 }
+			infantry = { x = 1 y = 2 }
+			infantry = { x = 1 y = 3 }
+			infantry = { x = 1 y = 4 }
+		}
+	}
+
+units = {
+	division = {
+		name = "1e Agents de Langley"
+		location = 788
+		division_template = "Agents de Langley"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2e Agents de Langley"
+		location = 865
+		division_template = "Agents de Langley"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3e Agents de Langley"
+		location = 873
+		division_template = "Agents de Langley"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4e Agents de Langley"
+		location = 951
+		division_template = "Agents de Langley"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "5e Agents de Langley"
+		location = 1506
+		division_template = "Agents de Langley"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "6e Agents de Langley"
+		location = 3823
+		division_template = "Agents de Langley"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "7e Agents de Langley"
+		location = 3917
+		division_template = "Agents de Langley"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "8e Agents de Langley"
+		location = 3925
+		division_template = "Agents de Langley"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9e Agents de Langley"
+		location = 6846
+		division_template = "Agents de Langley"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "10e Agents de Langley"
+		location = 7558
+		division_template = "Agents de Langley"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "11e Agents de Langley"
+		location = 9779
+		division_template = "Agents de Langley"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "12e Agents de Langley"
+		location = 9931
+		division_template = "Agents de Langley"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "13e Agents de Langley"
+		location = 10343
+		division_template = "Agents de Langley"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "14e Agents de Langley"
+		location = 10412
+		division_template = "Agents de Langley"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "15e Agents de Langley"
+		location = 10439
+		division_template = "Agents de Langley"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+}

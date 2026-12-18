@@ -1,0 +1,124 @@
+# Battle Royal Claude - armee de depart
+	division_template = {
+		name = "Guerriers Iroquois"
+		regiments = {
+			infantry = { x = 0 y = 0 }
+			infantry = { x = 0 y = 1 }
+			infantry = { x = 0 y = 2 }
+			infantry = { x = 0 y = 3 }
+			infantry = { x = 0 y = 4 }
+			infantry = { x = 1 y = 0 }
+			infantry = { x = 1 y = 1 }
+			infantry = { x = 1 y = 2 }
+			infantry = { x = 1 y = 3 }
+			infantry = { x = 1 y = 4 }
+		}
+	}
+
+units = {
+	division = {
+		name = "1e Guerriers Iroquois"
+		location = 691
+		division_template = "Guerriers Iroquois"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2e Guerriers Iroquois"
+		location = 695
+		division_template = "Guerriers Iroquois"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3e Guerriers Iroquois"
+		location = 709
+		division_template = "Guerriers Iroquois"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4e Guerriers Iroquois"
+		location = 751
+		division_template = "Guerriers Iroquois"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "5e Guerriers Iroquois"
+		location = 3766
+		division_template = "Guerriers Iroquois"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "6e Guerriers Iroquois"
+		location = 4854
+		division_template = "Guerriers Iroquois"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "7e Guerriers Iroquois"
+		location = 5205
+		division_template = "Guerriers Iroquois"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "8e Guerriers Iroquois"
+		location = 6710
+		division_template = "Guerriers Iroquois"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9e Guerriers Iroquois"
+		location = 6769
+		division_template = "Guerriers Iroquois"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "10e Guerriers Iroquois"
+		location = 6782
+		division_template = "Guerriers Iroquois"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "11e Guerriers Iroquois"
+		location = 7420
+		division_template = "Guerriers Iroquois"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "12e Guerriers Iroquois"
+		location = 9684
+		division_template = "Guerriers Iroquois"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "13e Guerriers Iroquois"
+		location = 9724
+		division_template = "Guerriers Iroquois"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "14e Guerriers Iroquois"
+		location = 9746
+		division_template = "Guerriers Iroquois"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "15e Guerriers Iroquois"
+		location = 9747
+		division_template = "Guerriers Iroquois"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+}

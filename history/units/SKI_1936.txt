@@ -1,0 +1,89 @@
+# Battle Royal Claude - armee de depart
+	division_template = {
+		name = "Garde Tasty Crousty"
+		regiments = {
+			infantry = { x = 0 y = 0 }
+			infantry = { x = 0 y = 1 }
+			infantry = { x = 0 y = 2 }
+			infantry = { x = 0 y = 3 }
+			infantry = { x = 0 y = 4 }
+			infantry = { x = 1 y = 0 }
+			infantry = { x = 1 y = 1 }
+			infantry = { x = 1 y = 2 }
+			infantry = { x = 1 y = 3 }
+			infantry = { x = 1 y = 4 }
+		}
+	}
+
+units = {
+	division = {
+		name = "1e Garde Tasty Crousty"
+		location = 849
+		division_template = "Garde Tasty Crousty"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2e Garde Tasty Crousty"
+		location = 922
+		division_template = "Garde Tasty Crousty"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3e Garde Tasty Crousty"
+		location = 3879
+		division_template = "Garde Tasty Crousty"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4e Garde Tasty Crousty"
+		location = 3893
+		division_template = "Garde Tasty Crousty"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "5e Garde Tasty Crousty"
+		location = 6895
+		division_template = "Garde Tasty Crousty"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "6e Garde Tasty Crousty"
+		location = 11842
+		division_template = "Garde Tasty Crousty"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "7e Garde Tasty Crousty"
+		location = 9833
+		division_template = "Garde Tasty Crousty"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "8e Garde Tasty Crousty"
+		location = 11829
+		division_template = "Garde Tasty Crousty"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9e Garde Tasty Crousty"
+		location = 890
+		division_template = "Garde Tasty Crousty"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "10e Garde Tasty Crousty"
+		location = 904
+		division_template = "Garde Tasty Crousty"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+}

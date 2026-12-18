@@ -1,0 +1,509 @@
+characters = {
+	SKI_brainrot_boy = {
+		name = SKI_brainrot_boy
+		portraits = {
+			civilian = {
+				large = GFX_portrait_SKI_brainrot_boy
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	AGE_midas = {
+		name = AGE_midas
+		portraits = {
+			civilian = {
+				large = GFX_portrait_AGE_midas
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	MBL_roi_de_la_nuit = {
+		name = MBL_roi_de_la_nuit
+		portraits = {
+			civilian = {
+				large = GFX_portrait_MBL_roi_de_la_nuit
+			}
+		}
+		country_leader = {
+			ideology = fascism_ideology
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	PIR_barbe_noire = {
+		name = PIR_barbe_noire
+		portraits = {
+			civilian = {
+				large = GFX_portrait_PIR_barbe_noire
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	DIS_mickey_mouse = {
+		name = DIS_mickey_mouse
+		portraits = {
+			civilian = {
+				large = GFX_portrait_DIS_mickey_mouse
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	VLT_vault_tec = {
+		name = VLT_vault_tec
+		portraits = {
+			civilian = {
+				large = GFX_portrait_VLT_vault_tec
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	SRG_sarge = {
+		name = SRG_sarge
+		portraits = {
+			civilian = {
+				large = GFX_portrait_SRG_sarge
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	CLR_roi_royal = {
+		name = CLR_roi_royal
+		portraits = {
+			civilian = {
+				large = GFX_portrait_CLR_roi_royal
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	SIM_nick_alto = {
+		name = SIM_nick_alto
+		portraits = {
+			civilian = {
+				large = GFX_portrait_SIM_nick_alto
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	MGM_voldemort = {
+		name = MGM_voldemort
+		portraits = {
+			civilian = {
+				large = GFX_portrait_MGM_voldemort
+			}
+		}
+		country_leader = {
+			ideology = fascism_ideology
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	EMP_palpatine = {
+		name = EMP_palpatine
+		portraits = {
+			civilian = {
+				large = GFX_portrait_EMP_palpatine
+			}
+		}
+		country_leader = {
+			ideology = fascism_ideology
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	EDN_joseph_seed = {
+		name = EDN_joseph_seed
+		portraits = {
+			civilian = {
+				large = GFX_portrait_EDN_joseph_seed
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	VCE_jason_lucia = {
+		name = VCE_jason_lucia
+		portraits = {
+			civilian = {
+				large = GFX_portrait_VCE_jason_lucia
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	REV_leon_kennedy = {
+		name = REV_leon_kennedy
+		portraits = {
+			civilian = {
+				large = GFX_portrait_REV_leon_kennedy
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	ENC_colonel_enclave = {
+		name = ENC_colonel_enclave
+		portraits = {
+			civilian = {
+				large = GFX_portrait_ENC_colonel_enclave
+			}
+		}
+		country_leader = {
+			ideology = fascism_ideology
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	CDA_aine_maxson = {
+		name = CDA_aine_maxson
+		portraits = {
+			civilian = {
+				large = GFX_portrait_CDA_aine_maxson
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	UNC_master_chief = {
+		name = UNC_master_chief
+		portraits = {
+			civilian = {
+				large = GFX_portrait_UNC_master_chief
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	HLD_commandement_helldivers = {
+		name = HLD_commandement_helldivers
+		portraits = {
+			civilian = {
+				large = GFX_portrait_HLD_commandement_helldivers
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	MAR_super_mario = {
+		name = MAR_super_mario
+		portraits = {
+			civilian = {
+				large = GFX_portrait_MAR_super_mario
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	MXK_frere_duck = {
+		name = MXK_frere_duck
+		portraits = {
+			civilian = {
+				large = GFX_portrait_MXK_frere_duck
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	CIA_john_ratcliffe = {
+		name = CIA_john_ratcliffe
+		portraits = {
+			civilian = {
+				large = GFX_portrait_CIA_john_ratcliffe
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	FBI_fox_mulder = {
+		name = FBI_fox_mulder
+		portraits = {
+			civilian = {
+				large = GFX_portrait_FBI_fox_mulder
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	CRT_el_chapeau = {
+		name = CRT_el_chapeau
+		portraits = {
+			civilian = {
+				large = GFX_portrait_CRT_el_chapeau
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	HUR_kondiaronk = {
+		name = HUR_kondiaronk
+		portraits = {
+			civilian = {
+				large = GFX_portrait_HUR_kondiaronk
+			}
+		}
+		country_leader = {
+			ideology = marxism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	IRO_donnacona = {
+		name = IRO_donnacona
+		portraits = {
+			civilian = {
+				large = GFX_portrait_IRO_donnacona
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	AZT_moctezuma = {
+		name = AZT_moctezuma
+		portraits = {
+			civilian = {
+				large = GFX_portrait_AZT_moctezuma
+			}
+		}
+		country_leader = {
+			ideology = fascism_ideology
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	BTS_thibault_bambini = {
+		name = BTS_thibault_bambini
+		portraits = {
+			civilian = {
+				large = GFX_portrait_BTS_thibault_bambini
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	STK_john_snow = {
+		name = STK_john_snow
+		portraits = {
+			civilian = {
+				large = GFX_portrait_STK_john_snow
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	LAN_cersei = {
+		name = LAN_cersei
+		portraits = {
+			civilian = {
+				large = GFX_portrait_LAN_cersei
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	MTM_godefroy = {
+		name = MTM_godefroy
+		portraits = {
+			civilian = {
+				large = GFX_portrait_MTM_godefroy
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	FTN_noob_fortnite = {
+		name = FTN_noob_fortnite
+		portraits = {
+			civilian = {
+				large = GFX_portrait_FTN_noob_fortnite
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	MCR_steve_prime = {
+		name = MCR_steve_prime
+		portraits = {
+			civilian = {
+				large = GFX_portrait_MCR_steve_prime
+			}
+		}
+		country_leader = {
+			ideology = marxism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	SWF_taylor_swift = {
+		name = SWF_taylor_swift
+		portraits = {
+			civilian = {
+				large = GFX_portrait_SWF_taylor_swift
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	DRG_po_panda = {
+		name = DRG_po_panda
+		portraits = {
+			civilian = {
+				large = GFX_portrait_DRG_po_panda
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	MUL_mulan = {
+		name = MUL_mulan
+		portraits = {
+			civilian = {
+				large = GFX_portrait_MUL_mulan
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	JRS_jerusan = {
+		name = JRS_jerusan
+		portraits = {
+			civilian = {
+				large = GFX_portrait_JRS_jerusan
+			}
+		}
+		country_leader = {
+			ideology = marxism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	JAF_jafar = {
+		name = JAF_jafar
+		portraits = {
+			civilian = {
+				large = GFX_portrait_JAF_jafar
+			}
+		}
+		country_leader = {
+			ideology = fascism_ideology
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	TNY_tony_cereale = {
+		name = TNY_tony_cereale
+		portraits = {
+			civilian = {
+				large = GFX_portrait_TNY_tony_cereale
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	ESC_pablo_escobar = {
+		name = ESC_pablo_escobar
+		portraits = {
+			civilian = {
+				large = GFX_portrait_ESC_pablo_escobar
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+}

@@ -1,0 +1,159 @@
+# Battle Royal Claude - armee de depart
+	division_template = {
+		name = "Techniciens"
+		regiments = {
+			infantry = { x = 0 y = 0 }
+			infantry = { x = 0 y = 1 }
+			infantry = { x = 0 y = 2 }
+			infantry = { x = 0 y = 3 }
+			infantry = { x = 0 y = 4 }
+			infantry = { x = 1 y = 0 }
+			infantry = { x = 1 y = 1 }
+			infantry = { x = 1 y = 2 }
+			infantry = { x = 1 y = 3 }
+			infantry = { x = 1 y = 4 }
+		}
+	}
+
+units = {
+	division = {
+		name = "1e Techniciens"
+		location = 1147
+		division_template = "Techniciens"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2e Techniciens"
+		location = 1971
+		division_template = "Techniciens"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3e Techniciens"
+		location = 1980
+		division_template = "Techniciens"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4e Techniciens"
+		location = 3456
+		division_template = "Techniciens"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "5e Techniciens"
+		location = 4003
+		division_template = "Techniciens"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "6e Techniciens"
+		location = 4110
+		division_template = "Techniciens"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "7e Techniciens"
+		location = 4382
+		division_template = "Techniciens"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "8e Techniciens"
+		location = 7084
+		division_template = "Techniciens"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9e Techniciens"
+		location = 10108
+		division_template = "Techniciens"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "10e Techniciens"
+		location = 10735
+		division_template = "Techniciens"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "11e Techniciens"
+		location = 1147
+		division_template = "Techniciens"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "12e Techniciens"
+		location = 1971
+		division_template = "Techniciens"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "13e Techniciens"
+		location = 1980
+		division_template = "Techniciens"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "14e Techniciens"
+		location = 3456
+		division_template = "Techniciens"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "15e Techniciens"
+		location = 4003
+		division_template = "Techniciens"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "16e Techniciens"
+		location = 4110
+		division_template = "Techniciens"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "17e Techniciens"
+		location = 4382
+		division_template = "Techniciens"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "18e Techniciens"
+		location = 7084
+		division_template = "Techniciens"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "19e Techniciens"
+		location = 10108
+		division_template = "Techniciens"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "20e Techniciens"
+		location = 10735
+		division_template = "Techniciens"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+}

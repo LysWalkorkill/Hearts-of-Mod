@@ -1,0 +1,1755 @@
+# Battle Royal Claude - meshes d'infanterie recolores (meme modele 3D, texture differente)
+objectTypes = {
+	pdxmesh = {
+		name = "BRC_Z21_RAJ_infantry_alt_0_rifle_mesh"
+		file = "gfx/models/units/infantry/RAJ_infantry_alt_0.mesh"
+		
+		animation = { id = "idle"			type = "GER_infantry_rifle_idle_animation" }
+		animation = { id = "attack"			type = "GER_infantry_rifle_attack_animation" }
+		animation = { id = "support_attack"	type = "GER_infantry_rifle_support_attack_animation" }
+		animation = { id = "charge_rifle"	type = "GER_infantry_rifle_charge_animation" }
+		animation = { id = "charge_rifle_shoot"	type = "GER_infantry_rifle_charge_shoot_animation" }
+		animation = { id = "move"			type = "GER_infantry_rifle_moving_animation" }
+		animation = { id = "march_move"		type = "NZL_infantry_rifle_march_animation" }
+		animation = { id = "retreat"		type = "GER_infantry_rifle_retreat_animation" }
+		animation = { id = "death"			type = "GER_infantry_rifle_death_animation" }
+		animation = { id = "long_idle01"	type = "GER_infantry_rifle_long_idle_01_animation" }
+		animation = { id = "long_idle02"	type = "GER_infantry_rifle_long_idle_02_animation" }
+		animation = { id = "long_idle03"	type = "GER_infantry_rifle_long_idle_03_animation" }
+		animation = { id = "long_idle04"	type = "GER_infantry_rifle_long_idle_04_animation" }
+		animation = { id = "long_idle05"	type = "GER_infantry_rifle_long_idle_05_animation" }
+		animation = { id = "cavalry_idle"	type = "GER_infantry_cavalry_rider_rifle_idle_animation" }
+		animation = { id = "cavalry_move"	type = "GER_infantry_cavalry_rider_rifle_moving_animation" }
+		animation = { id = "training"		type = "GER_infantry_idle_training_animation" }
+		animation = { id = "jumping_jacks"	type = "GER_infantry_jumping_jacks_animation" }
+		animation = { id = "pushup"			type = "GER_infantry_pushup_animation" }
+		animation = { id = "guard_rifle"	type = "GER_infantry_guard_rifle_animation" }
+		animation = { id = "aim_exercise"	type = "GER_infantry_aim_exercise_animation" }
+		animation = { id = "elephantry_idle"	type = "infantry_elephantry_idle_animation" }
+		animation = { id = "elephantry_move"	type = "infantry_elephantry_move_animation" }
+
+		meshsettings = {
+			name = "RAJ_infantry_alt_0Shape"
+			index = 0
+			texture_diffuse = "Z21_infantry_diffuse.dds"
+			texture_normal = "RAJ_infantry_alt_0_normal.dds"
+			texture_specular = "RAJ_infantry_alt_0_specular.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "BRC_Z21_RAJ_infantry_alt_0_mg_mesh"
+		file = "gfx/models/units/infantry/RAJ_infantry_alt_0.mesh"
+		
+		animation = { id = "idle"			type = "GER_infantry_mg_idle_animation" }
+		animation = { id = "attack"			type = "GER_infantry_mg_attack_animation" }
+		animation = { id = "support_attack"	type = "GER_infantry_mg_support_attack_animation" }
+		animation = { id = "charge_mg"		type = "GER_infantry_mg_charge_animation" }
+		animation = { id = "charge_mg_shoot"	type = "GER_infantry_mg_charge_shoot_animation" }
+		animation = { id = "move"			type = "GER_infantry_mg_moving_animation" }
+		animation = { id = "march_move"		type = "NZL_infantry_mg_march_animation" }
+		animation = { id = "retreat"		type = "GER_infantry_mg_retreat_animation" }
+		animation = { id = "death"			type = "GER_infantry_mg_death_animation" }
+		animation = { id = "long_idle01"	type = "GER_infantry_mg_long_idle_01_animation" }
+		animation = { id = "long_idle02"	type = "GER_infantry_mg_long_idle_02_animation" }
+		animation = { id = "long_idle03"	type = "GER_infantry_mg_long_idle_03_animation" }
+		animation = { id = "long_idle04"	type = "GER_infantry_mg_long_idle_04_animation" }
+		animation = { id = "long_idle05"	type = "GER_infantry_mg_long_idle_05_animation" }
+		animation = { id = "cavalry_idle"	type = "GER_infantry_cavalry_rider_mg_idle_animation" }
+		animation = { id = "cavalry_move"	type = "GER_infantry_cavalry_rider_mg_moving_animation" }
+		animation = { id = "training"		type = "GER_infantry_idle_training_animation" }
+		animation = { id = "jumping_jacks"	type = "GER_infantry_jumping_jacks_animation" }
+		animation = { id = "pushup"			type = "GER_infantry_pushup_animation" }
+		animation = { id = "guard_rifle"	type = "GER_infantry_guard_rifle_animation" }
+		animation = { id = "aim_exercise"	type = "GER_infantry_aim_exercise_mg_animation" }
+		animation = { id = "elephantry_idle"	type = "infantry_elephantry_idle_animation" }
+		animation = { id = "elephantry_move"	type = "infantry_elephantry_move_animation" }
+
+		meshsettings = {
+			name = "RAJ_infantry_alt_0Shape"
+			index = 0
+			texture_diffuse = "Z21_infantry_diffuse.dds"
+			texture_normal = "RAJ_infantry_alt_0_normal.dds"
+			texture_specular = "RAJ_infantry_alt_0_specular.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "BRC_Z01_FRA_infantry_rifle_mesh"
+		file = "gfx/models/units/FRA_infantry.mesh"
+
+		animation = { id = "idle"			type = "GER_infantry_rifle_idle_animation" }
+		animation = { id = "attack"			type = "GER_infantry_rifle_attack_animation" }
+		animation = { id = "support_attack"	type = "GER_infantry_rifle_support_attack_animation" }
+		animation = { id = "charge_rifle"	type = "GER_infantry_rifle_charge_animation" }
+		animation = { id = "charge_rifle_shoot"	type = "GER_infantry_rifle_charge_shoot_animation" }
+		animation = { id = "move"			type = "GER_infantry_rifle_moving_animation" }
+		animation = { id = "march_move"		type = "GER_infantry_rifle_march_animation" }
+		animation = { id = "retreat"		type = "GER_infantry_rifle_retreat_animation" }
+		animation = { id = "death"			type = "GER_infantry_rifle_death_animation" }
+		animation = { id = "long_idle01"	type = "GER_infantry_rifle_long_idle_01_animation" }
+		animation = { id = "long_idle02"	type = "GER_infantry_rifle_long_idle_02_animation" }
+		animation = { id = "long_idle03"	type = "GER_infantry_rifle_long_idle_03_animation" }
+		animation = { id = "long_idle04"	type = "GER_infantry_rifle_long_idle_04_animation" }
+		animation = { id = "long_idle05"	type = "GER_infantry_rifle_long_idle_05_animation" }
+		animation = { id = "cavalry_idle"	type = "GER_infantry_cavalry_rider_rifle_idle_animation" }
+		animation = { id = "cavalry_move"	type = "GER_infantry_cavalry_rider_rifle_moving_animation" }
+		animation = { id = "training"		type = "GER_infantry_idle_training_animation" }
+		animation = { id = "jumping_jacks"	type = "GER_infantry_jumping_jacks_animation" }
+		animation = { id = "pushup"			type = "GER_infantry_pushup_animation" }
+		animation = { id = "guard_rifle"	type = "GER_infantry_guard_rifle_animation" }
+		animation = { id = "aim_exercise"	type = "GER_infantry_aim_exercise_animation" }
+	
+		meshsettings = {
+			name = "newShape"
+			index = 0
+			texture_diffuse = "Z01_infantry_diffuse.dds"
+			texture_normal = "FRA_infantry_normal.dds"
+			texture_specular = "FRA_infantry_spec.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "BRC_Z01_FRA_infantry_mg_mesh"
+		file = "gfx/models/units/FRA_infantry.mesh"
+
+		animation = { id = "idle"			type = "GER_infantry_mg_idle_animation" }
+		animation = { id = "attack"			type = "GER_infantry_mg_attack_animation" }
+		animation = { id = "support_attack"	type = "GER_infantry_mg_support_attack_animation" }
+		animation = { id = "charge_mg"		type = "GER_infantry_mg_charge_animation" }
+		animation = { id = "charge_mg_shoot"	type = "GER_infantry_mg_charge_shoot_animation" }
+		animation = { id = "move"			type = "GER_infantry_mg_moving_animation" }
+		animation = { id = "march_move"		type = "GER_infantry_mg_march_animation" }
+		animation = { id = "retreat"		type = "GER_infantry_mg_retreat_animation" }
+		animation = { id = "death"			type = "GER_infantry_mg_death_animation" }
+		animation = { id = "long_idle01"	type = "GER_infantry_mg_long_idle_01_animation" }
+		animation = { id = "long_idle02"	type = "GER_infantry_mg_long_idle_02_animation" }
+		animation = { id = "long_idle03"	type = "GER_infantry_mg_long_idle_03_animation" }
+		animation = { id = "long_idle04"	type = "GER_infantry_mg_long_idle_04_animation" }
+		animation = { id = "long_idle05"	type = "GER_infantry_mg_long_idle_05_animation" }
+		animation = { id = "cavalry_idle"	type = "GER_infantry_cavalry_rider_mg_idle_animation" }
+		animation = { id = "cavalry_move"	type = "GER_infantry_cavalry_rider_mg_moving_animation" }
+		animation = { id = "training"		type = "GER_infantry_idle_training_animation" }
+		animation = { id = "jumping_jacks"	type = "GER_infantry_jumping_jacks_animation" }
+		animation = { id = "pushup"			type = "GER_infantry_pushup_animation" }
+		animation = { id = "guard_rifle"	type = "GER_infantry_guard_rifle_animation" }
+		animation = { id = "aim_exercise"	type = "GER_infantry_aim_exercise_mg_animation" }
+	
+		meshsettings = {
+			name = "newShape"
+			index = 0
+			texture_diffuse = "Z01_infantry_diffuse.dds"
+			texture_normal = "FRA_infantry_normal.dds"
+			texture_specular = "FRA_infantry_spec.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "BRC_Z02_bfb_GRE_infantry_rifle_mesh"
+		file = "gfx/models/units/bfb_GRE_infantry.mesh"
+
+		animation = { id = "idle"			type = "GER_infantry_rifle_idle_animation" }
+		animation = { id = "attack"			type = "GER_infantry_rifle_attack_animation" }
+		animation = { id = "support_attack"	type = "GER_infantry_rifle_support_attack_animation" }
+		animation = { id = "charge_rifle"	type = "GER_infantry_rifle_charge_animation" }
+		animation = { id = "charge_rifle_shoot"	type = "GER_infantry_rifle_charge_shoot_animation" }
+		animation = { id = "move"			type = "GER_infantry_rifle_moving_animation" }
+		animation = { id = "march_move"		type = "GER_infantry_rifle_march_animation" }
+		animation = { id = "retreat"		type = "GER_infantry_rifle_retreat_animation" }
+		animation = { id = "death"			type = "GER_infantry_rifle_death_animation" }
+		animation = { id = "long_idle01"	type = "GER_infantry_rifle_long_idle_01_animation" }
+		animation = { id = "long_idle02"	type = "GER_infantry_rifle_long_idle_02_animation" }
+		animation = { id = "long_idle03"	type = "GER_infantry_rifle_long_idle_03_animation" }
+		animation = { id = "long_idle04"	type = "GER_infantry_rifle_long_idle_04_animation" }
+		animation = { id = "long_idle05"	type = "GER_infantry_rifle_long_idle_05_animation" }
+		animation = { id = "cavalry_idle"	type = "GER_infantry_cavalry_rider_rifle_idle_animation" }
+		animation = { id = "cavalry_move"	type = "GER_infantry_cavalry_rider_rifle_moving_animation" }
+		animation = { id = "training"		type = "GER_infantry_idle_training_animation" }
+		animation = { id = "jumping_jacks"	type = "GER_infantry_jumping_jacks_animation" }
+		animation = { id = "pushup"			type = "GER_infantry_pushup_animation" }
+		animation = { id = "guard_rifle"	type = "GER_infantry_guard_rifle_animation" }
+		animation = { id = "aim_exercise"	type = "GER_infantry_aim_exercise_animation" }
+	
+		meshsettings = {
+			name = "bfb_GRE_infantryShape"
+			index = 0
+			texture_diffuse = "Z02_infantry_diffuse.dds"
+			texture_normal = "GRE_infantry_normal.dds"
+			texture_specular = "GRE_infantry_specular.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "BRC_Z03_ARG_infantry_rifle_mesh"
+		file = "gfx/models/units/infantry/ARG_infantry.mesh"
+		
+		animation = { id = "idle"				type = "GER_infantry_rifle_idle_animation" }
+		animation = { id = "attack"				type = "GER_infantry_rifle_attack_animation" }
+		animation = { id = "support_attack"		type = "GER_infantry_rifle_support_attack_animation" }
+		animation = { id = "charge_rifle"		type = "GER_infantry_rifle_charge_animation" }
+		animation = { id = "charge_rifle_shoot"	type = "GER_infantry_rifle_charge_shoot_animation" }
+		animation = { id = "move"				type = "GER_infantry_rifle_moving_animation" }
+		animation = { id = "march_move"			type = "GER_infantry_rifle_march_animation" }
+		animation = { id = "retreat"			type = "GER_infantry_rifle_retreat_animation" }
+		animation = { id = "death"				type = "GER_infantry_rifle_death_animation" }
+		animation = { id = "long_idle01"		type = "GER_infantry_rifle_long_idle_01_animation" }
+		animation = { id = "long_idle02"		type = "GER_infantry_rifle_long_idle_02_animation" }
+		animation = { id = "long_idle03"		type = "GER_infantry_rifle_long_idle_03_animation" }
+		animation = { id = "long_idle04"		type = "GER_infantry_rifle_long_idle_04_animation" }
+		animation = { id = "long_idle05"		type = "GER_infantry_rifle_long_idle_05_animation" }
+		animation = { id = "cavalry_idle"		type = "GER_infantry_cavalry_rider_rifle_idle_animation" }
+		animation = { id = "cavalry_move"		type = "GER_infantry_cavalry_rider_rifle_moving_animation" }
+		animation = { id = "training"			type = "GER_infantry_idle_training_animation" }
+		animation = { id = "jumping_jacks"		type = "GER_infantry_jumping_jacks_animation" }
+		animation = { id = "pushup"				type = "GER_infantry_pushup_animation" }
+		animation = { id = "guard_rifle"		type = "GER_infantry_guard_rifle_animation" }
+		animation = { id = "aim_exercise"		type = "GER_infantry_aim_exercise_animation" }
+		animation = { id = "bicycle_idle"		type = "infantry_bicycle_idle_animation" }
+		animation = { id = "bicycle_idle_2"		type = "infantry_bicycle_idle_2_animation" }
+		animation = { id = "bicycle_move"		type = "infantry_bicycle_move_animation" }
+		animation = { id = "bicycle_move_2"		type = "infantry_bicycle_move_2_animation" }
+		animation = { id = "bicycle_retreat"	type = "infantry_bicycle_retreat_animation" }
+		animation = { id = "bicycle_retreat_2"	type = "infantry_bicycle_retreat_2_animation" }
+
+		meshsettings = {
+			name = "ARG_infantryShape"
+			index = 0
+			texture_diffuse = "Z03_infantry_diffuse.dds"
+			texture_normal = "ARG_infantry_normal.dds"
+			texture_specular = "ARG_infantry_specular.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "BRC_Z03_ARG_infantry_mg_mesh"
+		file = "gfx/models/units/infantry/ARG_infantry.mesh"
+		
+		animation = { id = "idle"				type = "GER_infantry_mg_idle_animation" }
+		animation = { id = "attack"				type = "GER_infantry_mg_attack_animation" }
+		animation = { id = "support_attack"		type = "GER_infantry_mg_support_attack_animation" }
+		animation = { id = "charge_mg"			type = "GER_infantry_mg_charge_animation" }
+		animation = { id = "charge_mg_shoot"	type = "GER_infantry_mg_charge_shoot_animation" }
+		animation = { id = "move"				type = "GER_infantry_mg_moving_animation" }
+		animation = { id = "march_move"			type = "GER_infantry_mg_march_animation" }
+		animation = { id = "retreat"			type = "GER_infantry_mg_retreat_animation" }
+		animation = { id = "death"				type = "GER_infantry_mg_death_animation" }
+		animation = { id = "long_idle01"		type = "GER_infantry_mg_long_idle_01_animation" }
+		animation = { id = "long_idle02"		type = "GER_infantry_mg_long_idle_02_animation" }
+		animation = { id = "long_idle03"		type = "GER_infantry_mg_long_idle_03_animation" }
+		animation = { id = "long_idle04"		type = "GER_infantry_mg_long_idle_04_animation" }
+		animation = { id = "long_idle05"		type = "GER_infantry_mg_long_idle_05_animation" }
+		animation = { id = "cavalry_idle"		type = "GER_infantry_cavalry_rider_mg_idle_animation" }
+		animation = { id = "cavalry_move"		type = "GER_infantry_cavalry_rider_mg_moving_animation" }
+		animation = { id = "training"			type = "GER_infantry_idle_training_animation" }
+		animation = { id = "jumping_jacks"		type = "GER_infantry_jumping_jacks_animation" }
+		animation = { id = "pushup"				type = "GER_infantry_pushup_animation" }
+		animation = { id = "guard_rifle"		type = "GER_infantry_guard_rifle_animation" }
+		animation = { id = "aim_exercise"		type = "GER_infantry_aim_exercise_mg_animation" }
+		animation = { id = "bicycle_idle"		type = "infantry_bicycle_idle_animation" }
+		animation = { id = "bicycle_idle_2"		type = "infantry_bicycle_idle_2_animation" }
+		animation = { id = "bicycle_move"		type = "infantry_bicycle_move_animation" }
+		animation = { id = "bicycle_move_2"		type = "infantry_bicycle_move_2_animation" }
+		animation = { id = "bicycle_retreat"	type = "infantry_bicycle_retreat_animation" }
+		animation = { id = "bicycle_retreat_2"	type = "infantry_bicycle_retreat_2_animation" }
+
+		meshsettings = {
+			name = "ARG_infantryShape"
+			index = 0
+			texture_diffuse = "Z03_infantry_diffuse.dds"
+			texture_normal = "ARG_infantry_normal.dds"
+			texture_specular = "ARG_infantry_specular.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "BRC_Z04_USA_infantry_mesh"
+		file = "gfx/models/units/USA_infantry.mesh"
+
+		animation = { id = "idle"			type = "GER_infantry_rifle_idle_animation" }
+		animation = { id = "attack"			type = "USA_infantry_rifle_attack_animation" }
+		animation = { id = "support_attack"	type = "USA_infantry_rifle_support_attack_animation" }
+		animation = { id = "charge_rifle"	type = "GER_infantry_rifle_charge_animation" }
+		animation = { id = "charge_rifle_shoot"	type = "USA_infantry_rifle_charge_shoot_animation" }
+		animation = { id = "move"			type = "GER_infantry_rifle_moving_animation" }
+		animation = { id = "march_move"		type = "GER_infantry_rifle_march_animation" }
+		animation = { id = "retreat"		type = "GER_infantry_rifle_retreat_animation" }
+		animation = { id = "death"			type = "GER_infantry_rifle_death_animation" }
+		animation = { id = "long_idle01"	type = "GER_infantry_rifle_long_idle_01_animation" }
+		animation = { id = "long_idle02"	type = "GER_infantry_rifle_long_idle_02_animation" }
+		animation = { id = "long_idle03"	type = "GER_infantry_rifle_long_idle_03_animation" }
+		animation = { id = "long_idle04"	type = "GER_infantry_rifle_long_idle_04_animation" }
+		animation = { id = "long_idle05"	type = "GER_infantry_rifle_long_idle_05_animation" }
+		animation = { id = "cavalry_idle"	type = "GER_infantry_cavalry_rider_rifle_idle_animation" }
+		animation = { id = "cavalry_move"	type = "GER_infantry_cavalry_rider_rifle_moving_animation" }
+		animation = { id = "training"		type = "GER_infantry_idle_training_animation" }
+		animation = { id = "jumping_jacks"	type = "GER_infantry_jumping_jacks_animation" }
+		animation = { id = "pushup"			type = "GER_infantry_pushup_animation" }
+		animation = { id = "guard_rifle"	type = "GER_infantry_guard_rifle_animation" }
+		animation = { id = "aim_exercise"	type = "GER_infantry_aim_exercise_animation" }
+	
+		meshsettings = {
+			name = "us_infantry_03:us_inf_mesh:us_infantry_geoShape"
+			index = 0
+			texture_diffuse = "Z04_infantry_diffuse.dds"
+			texture_normal = "USA_infantry_normal.dds"
+			texture_specular = "USA_infantry_spec.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "BRC_Z04_USA_infantry_mg_mesh"
+		file = "gfx/models/units/USA_infantry.mesh"
+
+		animation = { id = "idle"			type = "GER_infantry_mg_idle_animation" }
+		animation = { id = "attack"			type = "GER_infantry_mg_attack_animation" }
+		animation = { id = "support_attack"	type = "GER_infantry_mg_support_attack_animation" }
+		animation = { id = "charge_mg"		type = "GER_infantry_mg_charge_animation" }
+		animation = { id = "charge_mg_shoot"	type = "GER_infantry_mg_charge_shoot_animation" }
+		animation = { id = "move"			type = "GER_infantry_mg_moving_animation" }
+		animation = { id = "march_move"		type = "GER_infantry_mg_march_animation" }
+		animation = { id = "retreat"		type = "GER_infantry_mg_retreat_animation" }
+		animation = { id = "death"			type = "GER_infantry_mg_death_animation" }
+		animation = { id = "long_idle01"	type = "GER_infantry_mg_long_idle_01_animation" }
+		animation = { id = "long_idle02"	type = "GER_infantry_mg_long_idle_02_animation" }
+		animation = { id = "long_idle03"	type = "GER_infantry_mg_long_idle_03_animation" }
+		animation = { id = "long_idle04"	type = "GER_infantry_mg_long_idle_04_animation" }
+		animation = { id = "long_idle05"	type = "GER_infantry_mg_long_idle_05_animation" }
+		animation = { id = "cavalry_idle"	type = "GER_infantry_cavalry_rider_mg_idle_animation" }
+		animation = { id = "cavalry_move"	type = "GER_infantry_cavalry_rider_mg_moving_animation" }
+		animation = { id = "training"		type = "GER_infantry_idle_training_animation" }
+		animation = { id = "jumping_jacks"	type = "GER_infantry_jumping_jacks_animation" }
+		animation = { id = "pushup"			type = "GER_infantry_pushup_animation" }
+		animation = { id = "guard_rifle"	type = "GER_infantry_guard_rifle_animation" }
+		animation = { id = "aim_exercise"	type = "GER_infantry_aim_exercise_mg_animation" }
+	
+		meshsettings = {
+			name = "us_infantry_03:us_inf_mesh:us_infantry_geoShape"
+			index = 0
+			texture_diffuse = "Z04_infantry_diffuse.dds"
+			texture_normal = "USA_infantry_normal.dds"
+			texture_specular = "USA_infantry_spec.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "BRC_Z05_USA_infantry_mesh"
+		file = "gfx/models/units/USA_infantry.mesh"
+
+		animation = { id = "idle"			type = "GER_infantry_rifle_idle_animation" }
+		animation = { id = "attack"			type = "USA_infantry_rifle_attack_animation" }
+		animation = { id = "support_attack"	type = "USA_infantry_rifle_support_attack_animation" }
+		animation = { id = "charge_rifle"	type = "GER_infantry_rifle_charge_animation" }
+		animation = { id = "charge_rifle_shoot"	type = "USA_infantry_rifle_charge_shoot_animation" }
+		animation = { id = "move"			type = "GER_infantry_rifle_moving_animation" }
+		animation = { id = "march_move"		type = "GER_infantry_rifle_march_animation" }
+		animation = { id = "retreat"		type = "GER_infantry_rifle_retreat_animation" }
+		animation = { id = "death"			type = "GER_infantry_rifle_death_animation" }
+		animation = { id = "long_idle01"	type = "GER_infantry_rifle_long_idle_01_animation" }
+		animation = { id = "long_idle02"	type = "GER_infantry_rifle_long_idle_02_animation" }
+		animation = { id = "long_idle03"	type = "GER_infantry_rifle_long_idle_03_animation" }
+		animation = { id = "long_idle04"	type = "GER_infantry_rifle_long_idle_04_animation" }
+		animation = { id = "long_idle05"	type = "GER_infantry_rifle_long_idle_05_animation" }
+		animation = { id = "cavalry_idle"	type = "GER_infantry_cavalry_rider_rifle_idle_animation" }
+		animation = { id = "cavalry_move"	type = "GER_infantry_cavalry_rider_rifle_moving_animation" }
+		animation = { id = "training"		type = "GER_infantry_idle_training_animation" }
+		animation = { id = "jumping_jacks"	type = "GER_infantry_jumping_jacks_animation" }
+		animation = { id = "pushup"			type = "GER_infantry_pushup_animation" }
+		animation = { id = "guard_rifle"	type = "GER_infantry_guard_rifle_animation" }
+		animation = { id = "aim_exercise"	type = "GER_infantry_aim_exercise_animation" }
+	
+		meshsettings = {
+			name = "us_infantry_03:us_inf_mesh:us_infantry_geoShape"
+			index = 0
+			texture_diffuse = "Z05_infantry_diffuse.dds"
+			texture_normal = "USA_infantry_normal.dds"
+			texture_specular = "USA_infantry_spec.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "BRC_Z05_USA_infantry_mg_mesh"
+		file = "gfx/models/units/USA_infantry.mesh"
+
+		animation = { id = "idle"			type = "GER_infantry_mg_idle_animation" }
+		animation = { id = "attack"			type = "GER_infantry_mg_attack_animation" }
+		animation = { id = "support_attack"	type = "GER_infantry_mg_support_attack_animation" }
+		animation = { id = "charge_mg"		type = "GER_infantry_mg_charge_animation" }
+		animation = { id = "charge_mg_shoot"	type = "GER_infantry_mg_charge_shoot_animation" }
+		animation = { id = "move"			type = "GER_infantry_mg_moving_animation" }
+		animation = { id = "march_move"		type = "GER_infantry_mg_march_animation" }
+		animation = { id = "retreat"		type = "GER_infantry_mg_retreat_animation" }
+		animation = { id = "death"			type = "GER_infantry_mg_death_animation" }
+		animation = { id = "long_idle01"	type = "GER_infantry_mg_long_idle_01_animation" }
+		animation = { id = "long_idle02"	type = "GER_infantry_mg_long_idle_02_animation" }
+		animation = { id = "long_idle03"	type = "GER_infantry_mg_long_idle_03_animation" }
+		animation = { id = "long_idle04"	type = "GER_infantry_mg_long_idle_04_animation" }
+		animation = { id = "long_idle05"	type = "GER_infantry_mg_long_idle_05_animation" }
+		animation = { id = "cavalry_idle"	type = "GER_infantry_cavalry_rider_mg_idle_animation" }
+		animation = { id = "cavalry_move"	type = "GER_infantry_cavalry_rider_mg_moving_animation" }
+		animation = { id = "training"		type = "GER_infantry_idle_training_animation" }
+		animation = { id = "jumping_jacks"	type = "GER_infantry_jumping_jacks_animation" }
+		animation = { id = "pushup"			type = "GER_infantry_pushup_animation" }
+		animation = { id = "guard_rifle"	type = "GER_infantry_guard_rifle_animation" }
+		animation = { id = "aim_exercise"	type = "GER_infantry_aim_exercise_mg_animation" }
+	
+		meshsettings = {
+			name = "us_infantry_03:us_inf_mesh:us_infantry_geoShape"
+			index = 0
+			texture_diffuse = "Z05_infantry_diffuse.dds"
+			texture_normal = "USA_infantry_normal.dds"
+			texture_specular = "USA_infantry_spec.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "BRC_Z06_GER_infantry_rifle_mesh"
+		file = "gfx/models/units/GER_infantry.mesh"
+
+		animation = { id = "idle"			type = "GER_infantry_rifle_idle_animation" }
+		animation = { id = "attack"			type = "GER_infantry_rifle_attack_animation" }
+		animation = { id = "support_attack"	type = "GER_infantry_rifle_support_attack_animation" }
+		animation = { id = "charge_rifle"	type = "GER_infantry_rifle_charge_animation" }
+		animation = { id = "charge_rifle_shoot"	type = "GER_infantry_rifle_charge_shoot_animation" }
+		animation = { id = "move"			type = "GER_infantry_rifle_moving_animation" }
+		animation = { id = "march_move"		type = "GER_infantry_rifle_march_animation" }
+		animation = { id = "retreat"		type = "GER_infantry_rifle_retreat_animation" }
+		animation = { id = "death"			type = "GER_infantry_rifle_death_animation" }
+		animation = { id = "long_idle01"	type = "GER_infantry_rifle_long_idle_01_animation" }
+		animation = { id = "long_idle02"	type = "GER_infantry_rifle_long_idle_02_animation" }
+		animation = { id = "long_idle03"	type = "GER_infantry_rifle_long_idle_03_animation" }
+		animation = { id = "long_idle04"	type = "GER_infantry_rifle_long_idle_04_animation" }
+		animation = { id = "long_idle05"	type = "GER_infantry_rifle_long_idle_05_animation" }
+		animation = { id = "cavalry_idle"	type = "GER_infantry_cavalry_rider_rifle_idle_animation" }
+		animation = { id = "cavalry_move"	type = "GER_infantry_cavalry_rider_rifle_moving_animation" }
+		animation = { id = "training"		type = "GER_infantry_idle_training_animation" }
+		animation = { id = "jumping_jacks"	type = "GER_infantry_jumping_jacks_animation" }
+		animation = { id = "pushup"			type = "GER_infantry_pushup_animation" }
+		animation = { id = "guard_rifle"	type = "GER_infantry_guard_rifle_animation" }
+		animation = { id = "aim_exercise"	type = "GER_infantry_aim_exercise_animation" }
+		animation = { id = "bicycle_idle"		type = "infantry_bicycle_idle_animation" }
+		animation = { id = "bicycle_idle_2"		type = "infantry_bicycle_idle_2_animation" }
+		animation = { id = "bicycle_move"		type = "infantry_bicycle_move_animation" }
+		animation = { id = "bicycle_move_2"		type = "infantry_bicycle_move_2_animation" }
+		animation = { id = "bicycle_retreat"	type = "infantry_bicycle_retreat_animation" }
+		animation = { id = "bicycle_retreat_2"	type = "infantry_bicycle_retreat_2_animation" }
+	
+		meshsettings = {
+			name = "GER_infantryShape"
+			index = 0
+			texture_diffuse = "Z06_infantry_diffuse.dds"
+			texture_normal = "GER_infantry_normal.dds"
+			texture_specular = "GER_infantry_spec.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "BRC_Z06_GER_infantry_mg_mesh"
+		file = "gfx/models/units/GER_infantry.mesh"
+
+		animation = { id = "idle"			type = "GER_infantry_mg_idle_animation" }
+		animation = { id = "attack"			type = "GER_infantry_mg_attack_animation" }
+		animation = { id = "support_attack"	type = "GER_infantry_mg_support_attack_animation" }
+		animation = { id = "charge_mg"		type = "GER_infantry_mg_charge_animation" }
+		animation = { id = "charge_mg_shoot"	type = "GER_infantry_mg_charge_shoot_animation" }
+		animation = { id = "move"			type = "GER_infantry_mg_moving_animation" }
+		animation = { id = "march_move"		type = "GER_infantry_mg_march_animation" }
+		animation = { id = "retreat"		type = "GER_infantry_mg_retreat_animation" }
+		animation = { id = "death"			type = "GER_infantry_mg_death_animation" }
+		animation = { id = "long_idle01"	type = "GER_infantry_mg_long_idle_01_animation" }
+		animation = { id = "long_idle02"	type = "GER_infantry_mg_long_idle_02_animation" }
+		animation = { id = "long_idle03"	type = "GER_infantry_mg_long_idle_03_animation" }
+		animation = { id = "long_idle04"	type = "GER_infantry_mg_long_idle_04_animation" }
+		animation = { id = "long_idle05"	type = "GER_infantry_mg_long_idle_05_animation" }
+		animation = { id = "cavalry_idle"	type = "GER_infantry_cavalry_rider_mg_idle_animation" }
+		animation = { id = "cavalry_move"	type = "GER_infantry_cavalry_rider_mg_moving_animation" }
+		animation = { id = "training"		type = "GER_infantry_idle_training_animation" }
+		animation = { id = "jumping_jacks"	type = "GER_infantry_jumping_jacks_animation" }
+		animation = { id = "pushup"			type = "GER_infantry_pushup_animation" }
+		animation = { id = "guard_rifle"	type = "GER_infantry_guard_rifle_animation" }
+		animation = { id = "aim_exercise"	type = "GER_infantry_aim_exercise_mg_animation" }
+		animation = { id = "bicycle_idle"		type = "infantry_bicycle_idle_animation" }
+		animation = { id = "bicycle_idle_2"		type = "infantry_bicycle_idle_2_animation" }
+		animation = { id = "bicycle_move"		type = "infantry_bicycle_move_animation" }
+		animation = { id = "bicycle_move_2"		type = "infantry_bicycle_move_2_animation" }
+		animation = { id = "bicycle_retreat"	type = "infantry_bicycle_retreat_animation" }
+		animation = { id = "bicycle_retreat_2"	type = "infantry_bicycle_retreat_2_animation" }
+	
+		meshsettings = {
+			name = "GER_infantryShape"
+			index = 0
+			texture_diffuse = "Z06_infantry_diffuse.dds"
+			texture_normal = "GER_infantry_normal.dds"
+			texture_specular = "GER_infantry_spec.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "BRC_Z06_GER_infantry_mg_2_mesh"
+		file = "gfx/models/units/GER_infantry.mesh"
+
+		animation = { id = "idle"			type = "GER_infantry_mg_idle_animation" }
+		animation = { id = "attack"			type = "GER_infantry_mg_attack_animation" }
+		animation = { id = "support_attack"	type = "GER_infantry_mg_support_attack_animation" }
+		animation = { id = "charge_mg"		type = "GER_infantry_mg_charge_animation" }
+		animation = { id = "charge_mg_shoot"	type = "GER_infantry_mg_charge_shoot_animation" }
+		animation = { id = "move"			type = "GER_infantry_mg_moving_animation" }
+		animation = { id = "march_move"		type = "GER_infantry_mg_march_animation" }
+		animation = { id = "retreat"		type = "GER_infantry_mg_retreat_animation" }
+		animation = { id = "death"			type = "GER_infantry_mg_death_animation" }
+		animation = { id = "long_idle01"	type = "GER_infantry_mg_long_idle_01_animation" }
+		animation = { id = "long_idle02"	type = "GER_infantry_mg_long_idle_02_animation" }
+		animation = { id = "long_idle03"	type = "GER_infantry_mg_long_idle_03_animation" }
+		animation = { id = "long_idle04"	type = "GER_infantry_mg_long_idle_04_animation" }
+		animation = { id = "long_idle05"	type = "GER_infantry_mg_long_idle_05_animation" }
+		animation = { id = "cavalry_idle"	type = "GER_infantry_cavalry_rider_mg_idle_animation" }
+		animation = { id = "cavalry_move"	type = "GER_infantry_cavalry_rider_mg_moving_animation" }
+		animation = { id = "training"		type = "GER_infantry_idle_training_animation" }
+		animation = { id = "jumping_jacks"	type = "GER_infantry_jumping_jacks_animation" }
+		animation = { id = "pushup"			type = "GER_infantry_pushup_animation" }
+		animation = { id = "guard_rifle"	type = "GER_infantry_guard_rifle_animation" }
+		animation = { id = "aim_exercise"	type = "GER_infantry_aim_exercise_mg_animation" }
+		animation = { id = "bicycle_idle"		type = "infantry_bicycle_idle_animation" }
+		animation = { id = "bicycle_idle_2"		type = "infantry_bicycle_idle_2_animation" }
+		animation = { id = "bicycle_move"		type = "infantry_bicycle_move_animation" }
+		animation = { id = "bicycle_move_2"		type = "infantry_bicycle_move_2_animation" }
+		animation = { id = "bicycle_retreat"	type = "infantry_bicycle_retreat_animation" }
+		animation = { id = "bicycle_retreat_2"	type = "infantry_bicycle_retreat_2_animation" }
+	
+		meshsettings = {
+			name = "GER_infantryShape"
+			index = 0
+			texture_diffuse = "Z06_infantry_diffuse.dds"
+			texture_normal = "GER_infantry_normal.dds"
+			texture_specular = "GER_infantry_spec.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "BRC_Z07_JAP_infantry_rifle_mesh"
+		file = "gfx/models/units/JAP_infantry.mesh"
+
+		animation = { id = "idle"				type = "GER_infantry_rifle_idle_animation" }
+		animation = { id = "attack"				type = "GER_infantry_rifle_attack_animation" }
+		animation = { id = "support_attack"		type = "GER_infantry_rifle_support_attack_animation" }
+		animation = { id = "charge_rifle"		type = "GER_infantry_rifle_charge_animation" }
+		animation = { id = "charge_rifle_shoot"	type = "GER_infantry_rifle_charge_shoot_animation" }
+		animation = { id = "move"				type = "GER_infantry_rifle_moving_animation" }
+		animation = { id = "march_move"			type = "GER_infantry_rifle_march_animation" }
+		animation = { id = "retreat"			type = "GER_infantry_rifle_retreat_animation" }
+		animation = { id = "death"				type = "GER_infantry_rifle_death_animation" }
+		animation = { id = "long_idle01"		type = "GER_infantry_rifle_long_idle_01_animation" }
+		animation = { id = "long_idle02"		type = "GER_infantry_rifle_long_idle_02_animation" }
+		animation = { id = "long_idle03"		type = "GER_infantry_rifle_long_idle_03_animation" }
+		animation = { id = "long_idle04"		type = "GER_infantry_rifle_long_idle_04_animation" }
+		animation = { id = "long_idle05"		type = "GER_infantry_rifle_long_idle_05_animation" }
+		animation = { id = "cavalry_idle"		type = "GER_infantry_cavalry_rider_rifle_idle_animation" }
+		animation = { id = "cavalry_move"		type = "GER_infantry_cavalry_rider_rifle_moving_animation" }
+		animation = { id = "training"			type = "GER_infantry_idle_training_animation" }
+		animation = { id = "jumping_jacks"		type = "GER_infantry_jumping_jacks_animation" }
+		animation = { id = "pushup"				type = "GER_infantry_pushup_animation" }
+		animation = { id = "guard_rifle"		type = "GER_infantry_guard_rifle_animation" }
+		animation = { id = "aim_exercise"		type = "GER_infantry_aim_exercise_animation" }
+		animation = { id = "bicycle_idle"		type = "infantry_bicycle_idle_animation" }
+		animation = { id = "bicycle_idle_2"		type = "infantry_bicycle_idle_2_animation" }
+		animation = { id = "bicycle_move"		type = "infantry_bicycle_move_animation" }
+		animation = { id = "bicycle_move_2"		type = "infantry_bicycle_move_2_animation" }
+		animation = { id = "bicycle_retreat"	type = "infantry_bicycle_retreat_animation" }
+		animation = { id = "bicycle_retreat_2"	type = "infantry_bicycle_retreat_2_animation" }
+	
+		meshsettings = {
+			name = "char:new_janapShape"
+			index = 0
+			texture_diffuse = "Z07_infantry_diffuse.dds"
+			texture_normal = "JAP_infantry_normal.dds"
+			texture_specular = "JAP_infantry_spec.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "BRC_Z07_JAP_infantry_mg_mesh"
+		file = "gfx/models/units/JAP_infantry.mesh"
+
+		animation = { id = "idle"				type = "GER_infantry_mg_idle_animation" }
+		animation = { id = "attack"				type = "GER_infantry_mg_attack_animation" }
+		animation = { id = "support_attack"		type = "GER_infantry_mg_support_attack_animation" }
+		animation = { id = "charge_mg"			type = "GER_infantry_mg_charge_animation" }
+		animation = { id = "charge_mg_shoot"	type = "GER_infantry_mg_charge_shoot_animation" }
+		animation = { id = "move"				type = "GER_infantry_mg_moving_animation" }
+		animation = { id = "march_move"			type = "GER_infantry_mg_march_animation" }
+		animation = { id = "retreat"			type = "GER_infantry_mg_retreat_animation" }
+		animation = { id = "death"				type = "GER_infantry_mg_death_animation" }
+		animation = { id = "long_idle01"		type = "GER_infantry_mg_long_idle_01_animation" }
+		animation = { id = "long_idle02"		type = "GER_infantry_mg_long_idle_02_animation" }
+		animation = { id = "long_idle03"		type = "GER_infantry_mg_long_idle_03_animation" }
+		animation = { id = "long_idle04"		type = "GER_infantry_mg_long_idle_04_animation" }
+		animation = { id = "long_idle05"		type = "GER_infantry_mg_long_idle_05_animation" }
+		animation = { id = "cavalry_idle"		type = "GER_infantry_cavalry_rider_mg_idle_animation" }
+		animation = { id = "cavalry_move"		type = "GER_infantry_cavalry_rider_mg_moving_animation" }
+		animation = { id = "training"			type = "GER_infantry_idle_training_animation" }
+		animation = { id = "jumping_jacks"		type = "GER_infantry_jumping_jacks_animation" }
+		animation = { id = "pushup"				type = "GER_infantry_pushup_animation" }
+		animation = { id = "guard_rifle"		type = "GER_infantry_guard_rifle_animation" }
+		animation = { id = "aim_exercise"		type = "GER_infantry_aim_exercise_animation" }
+		animation = { id = "bicycle_idle"		type = "infantry_bicycle_idle_animation" }
+		animation = { id = "bicycle_idle_2"		type = "infantry_bicycle_idle_2_animation" }
+		animation = { id = "bicycle_move"		type = "infantry_bicycle_move_animation" }
+		animation = { id = "bicycle_move_2"		type = "infantry_bicycle_move_2_animation" }
+		animation = { id = "bicycle_retreat"	type = "infantry_bicycle_retreat_animation" }
+		animation = { id = "bicycle_retreat_2"	type = "infantry_bicycle_retreat_2_animation" }
+	
+		meshsettings = {
+			name = "char:new_janapShape"
+			index = 0
+			texture_diffuse = "Z07_infantry_diffuse.dds"
+			texture_normal = "JAP_infantry_normal.dds"
+			texture_specular = "JAP_infantry_spec.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "BRC_Z08_generic_western_european_rifle_infantry_mesh"
+		file = "gfx/models/units/western_european_infantry.mesh"
+
+		animation = { id = "idle"			type = "GER_infantry_rifle_idle_animation" }
+		animation = { id = "attack"			type = "GER_infantry_rifle_attack_animation" }
+		animation = { id = "support_attack"	type = "GER_infantry_rifle_support_attack_animation" }
+		animation = { id = "charge_rifle"	type = "GER_infantry_rifle_charge_animation" }
+		animation = { id = "charge_rifle_shoot"	type = "GER_infantry_rifle_charge_shoot_animation" }
+		animation = { id = "move"			type = "GER_infantry_rifle_moving_animation" }
+		animation = { id = "march_move"		type = "GER_infantry_rifle_march_animation" }
+		animation = { id = "retreat"		type = "GER_infantry_rifle_retreat_animation" }
+		animation = { id = "death"			type = "GER_infantry_rifle_death_animation" }
+		animation = { id = "long_idle01"	type = "GER_infantry_rifle_long_idle_01_animation" }
+		animation = { id = "long_idle02"	type = "GER_infantry_rifle_long_idle_02_animation" }
+		animation = { id = "long_idle03"	type = "GER_infantry_rifle_long_idle_03_animation" }
+		animation = { id = "long_idle04"	type = "GER_infantry_rifle_long_idle_04_animation" }
+		animation = { id = "long_idle05"	type = "GER_infantry_rifle_long_idle_05_animation" }
+		animation = { id = "cavalry_idle"	type = "GER_infantry_cavalry_rider_rifle_idle_animation" }
+		animation = { id = "cavalry_move"	type = "GER_infantry_cavalry_rider_rifle_moving_animation" }
+		animation = { id = "training"		type = "GER_infantry_idle_training_animation" }
+		animation = { id = "jumping_jacks"	type = "GER_infantry_jumping_jacks_animation" }
+		animation = { id = "pushup"			type = "GER_infantry_pushup_animation" }
+		animation = { id = "guard_rifle"	type = "GER_infantry_guard_rifle_animation" }
+		animation = { id = "aim_exercise"	type = "GER_infantry_aim_exercise_animation" }
+		animation = { id = "bicycle_idle"		type = "infantry_bicycle_idle_animation" }
+		animation = { id = "bicycle_idle_2"		type = "infantry_bicycle_idle_2_animation" }
+		animation = { id = "bicycle_move"		type = "infantry_bicycle_move_animation" }
+		animation = { id = "bicycle_move_2"		type = "infantry_bicycle_move_2_animation" }
+		animation = { id = "bicycle_retreat"	type = "infantry_bicycle_retreat_animation" }
+		animation = { id = "bicycle_retreat_2"	type = "infantry_bicycle_retreat_2_animation" }
+		animation = { id = "elephantry_idle"	type = "infantry_elephantry_idle_animation" }
+		animation = { id = "elephantry_move"	type = "infantry_elephantry_move_animation" }
+	
+		meshsettings = {
+			name = "western_infantry_char:polySurfaceShape106"
+			index = 0
+			texture_diffuse = "Z08_infantry_diffuse.dds"
+			texture_normal = "western_europe_infantry_normal.dds"
+			texture_specular = "western_europe_infantry_spec.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "BRC_Z08_generic_western_european_mg_infantry_mesh"
+		file = "gfx/models/units/western_european_infantry.mesh"
+
+		animation = { id = "idle"			type = "GER_infantry_mg_idle_animation" }
+		animation = { id = "attack"			type = "GER_infantry_mg_attack_animation" }
+		animation = { id = "support_attack"	type = "GER_infantry_mg_support_attack_animation" }
+		animation = { id = "charge_mg"		type = "GER_infantry_mg_charge_animation" }
+		animation = { id = "charge_mg_shoot"	type = "GER_infantry_mg_charge_shoot_animation" }
+		animation = { id = "move"			type = "GER_infantry_mg_moving_animation" }
+		animation = { id = "march_move"		type = "GER_infantry_mg_march_animation" }
+		animation = { id = "retreat"		type = "GER_infantry_mg_retreat_animation" }
+		animation = { id = "death"			type = "GER_infantry_mg_death_animation" }
+		animation = { id = "long_idle01"	type = "GER_infantry_mg_long_idle_01_animation" }
+		animation = { id = "long_idle02"	type = "GER_infantry_mg_long_idle_02_animation" }
+		animation = { id = "long_idle03"	type = "GER_infantry_mg_long_idle_03_animation" }
+		animation = { id = "long_idle04"	type = "GER_infantry_mg_long_idle_04_animation" }
+		animation = { id = "long_idle05"	type = "GER_infantry_mg_long_idle_05_animation" }
+		animation = { id = "cavalry_idle"	type = "GER_infantry_cavalry_rider_mg_idle_animation" }
+		animation = { id = "cavalry_move"	type = "GER_infantry_cavalry_rider_mg_moving_animation" }
+		animation = { id = "training"		type = "GER_infantry_idle_training_animation" }
+		animation = { id = "jumping_jacks"	type = "GER_infantry_jumping_jacks_animation" }
+		animation = { id = "pushup"			type = "GER_infantry_pushup_animation" }
+		animation = { id = "guard_rifle"	type = "GER_infantry_guard_rifle_animation" }
+		animation = { id = "aim_exercise"	type = "GER_infantry_aim_exercise_mg_animation" }
+		animation = { id = "bicycle_idle"		type = "infantry_bicycle_idle_animation" }
+		animation = { id = "bicycle_idle_2"		type = "infantry_bicycle_idle_2_animation" }
+		animation = { id = "bicycle_move"		type = "infantry_bicycle_move_animation" }
+		animation = { id = "bicycle_move_2"		type = "infantry_bicycle_move_2_animation" }
+		animation = { id = "bicycle_retreat"	type = "infantry_bicycle_retreat_animation" }
+		animation = { id = "bicycle_retreat_2"	type = "infantry_bicycle_retreat_2_animation" }
+		animation = { id = "elephantry_idle"	type = "infantry_elephantry_idle_animation" }
+		animation = { id = "elephantry_move"	type = "infantry_elephantry_move_animation" }
+	
+		meshsettings = {
+			name = "western_infantry_char:polySurfaceShape106"
+			index = 0
+			texture_diffuse = "Z08_infantry_diffuse.dds"
+			texture_normal = "western_europe_infantry_normal.dds"
+			texture_specular = "western_europe_infantry_spec.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "BRC_Z09_USA_infantry_mesh"
+		file = "gfx/models/units/USA_infantry.mesh"
+
+		animation = { id = "idle"			type = "GER_infantry_rifle_idle_animation" }
+		animation = { id = "attack"			type = "USA_infantry_rifle_attack_animation" }
+		animation = { id = "support_attack"	type = "USA_infantry_rifle_support_attack_animation" }
+		animation = { id = "charge_rifle"	type = "GER_infantry_rifle_charge_animation" }
+		animation = { id = "charge_rifle_shoot"	type = "USA_infantry_rifle_charge_shoot_animation" }
+		animation = { id = "move"			type = "GER_infantry_rifle_moving_animation" }
+		animation = { id = "march_move"		type = "GER_infantry_rifle_march_animation" }
+		animation = { id = "retreat"		type = "GER_infantry_rifle_retreat_animation" }
+		animation = { id = "death"			type = "GER_infantry_rifle_death_animation" }
+		animation = { id = "long_idle01"	type = "GER_infantry_rifle_long_idle_01_animation" }
+		animation = { id = "long_idle02"	type = "GER_infantry_rifle_long_idle_02_animation" }
+		animation = { id = "long_idle03"	type = "GER_infantry_rifle_long_idle_03_animation" }
+		animation = { id = "long_idle04"	type = "GER_infantry_rifle_long_idle_04_animation" }
+		animation = { id = "long_idle05"	type = "GER_infantry_rifle_long_idle_05_animation" }
+		animation = { id = "cavalry_idle"	type = "GER_infantry_cavalry_rider_rifle_idle_animation" }
+		animation = { id = "cavalry_move"	type = "GER_infantry_cavalry_rider_rifle_moving_animation" }
+		animation = { id = "training"		type = "GER_infantry_idle_training_animation" }
+		animation = { id = "jumping_jacks"	type = "GER_infantry_jumping_jacks_animation" }
+		animation = { id = "pushup"			type = "GER_infantry_pushup_animation" }
+		animation = { id = "guard_rifle"	type = "GER_infantry_guard_rifle_animation" }
+		animation = { id = "aim_exercise"	type = "GER_infantry_aim_exercise_animation" }
+	
+		meshsettings = {
+			name = "us_infantry_03:us_inf_mesh:us_infantry_geoShape"
+			index = 0
+			texture_diffuse = "Z09_infantry_diffuse.dds"
+			texture_normal = "USA_infantry_normal.dds"
+			texture_specular = "USA_infantry_spec.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "BRC_Z09_USA_infantry_mg_mesh"
+		file = "gfx/models/units/USA_infantry.mesh"
+
+		animation = { id = "idle"			type = "GER_infantry_mg_idle_animation" }
+		animation = { id = "attack"			type = "GER_infantry_mg_attack_animation" }
+		animation = { id = "support_attack"	type = "GER_infantry_mg_support_attack_animation" }
+		animation = { id = "charge_mg"		type = "GER_infantry_mg_charge_animation" }
+		animation = { id = "charge_mg_shoot"	type = "GER_infantry_mg_charge_shoot_animation" }
+		animation = { id = "move"			type = "GER_infantry_mg_moving_animation" }
+		animation = { id = "march_move"		type = "GER_infantry_mg_march_animation" }
+		animation = { id = "retreat"		type = "GER_infantry_mg_retreat_animation" }
+		animation = { id = "death"			type = "GER_infantry_mg_death_animation" }
+		animation = { id = "long_idle01"	type = "GER_infantry_mg_long_idle_01_animation" }
+		animation = { id = "long_idle02"	type = "GER_infantry_mg_long_idle_02_animation" }
+		animation = { id = "long_idle03"	type = "GER_infantry_mg_long_idle_03_animation" }
+		animation = { id = "long_idle04"	type = "GER_infantry_mg_long_idle_04_animation" }
+		animation = { id = "long_idle05"	type = "GER_infantry_mg_long_idle_05_animation" }
+		animation = { id = "cavalry_idle"	type = "GER_infantry_cavalry_rider_mg_idle_animation" }
+		animation = { id = "cavalry_move"	type = "GER_infantry_cavalry_rider_mg_moving_animation" }
+		animation = { id = "training"		type = "GER_infantry_idle_training_animation" }
+		animation = { id = "jumping_jacks"	type = "GER_infantry_jumping_jacks_animation" }
+		animation = { id = "pushup"			type = "GER_infantry_pushup_animation" }
+		animation = { id = "guard_rifle"	type = "GER_infantry_guard_rifle_animation" }
+		animation = { id = "aim_exercise"	type = "GER_infantry_aim_exercise_mg_animation" }
+	
+		meshsettings = {
+			name = "us_infantry_03:us_inf_mesh:us_infantry_geoShape"
+			index = 0
+			texture_diffuse = "Z09_infantry_diffuse.dds"
+			texture_normal = "USA_infantry_normal.dds"
+			texture_specular = "USA_infantry_spec.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "BRC_Z10_USA_infantry_mesh"
+		file = "gfx/models/units/USA_infantry.mesh"
+
+		animation = { id = "idle"			type = "GER_infantry_rifle_idle_animation" }
+		animation = { id = "attack"			type = "USA_infantry_rifle_attack_animation" }
+		animation = { id = "support_attack"	type = "USA_infantry_rifle_support_attack_animation" }
+		animation = { id = "charge_rifle"	type = "GER_infantry_rifle_charge_animation" }
+		animation = { id = "charge_rifle_shoot"	type = "USA_infantry_rifle_charge_shoot_animation" }
+		animation = { id = "move"			type = "GER_infantry_rifle_moving_animation" }
+		animation = { id = "march_move"		type = "GER_infantry_rifle_march_animation" }
+		animation = { id = "retreat"		type = "GER_infantry_rifle_retreat_animation" }
+		animation = { id = "death"			type = "GER_infantry_rifle_death_animation" }
+		animation = { id = "long_idle01"	type = "GER_infantry_rifle_long_idle_01_animation" }
+		animation = { id = "long_idle02"	type = "GER_infantry_rifle_long_idle_02_animation" }
+		animation = { id = "long_idle03"	type = "GER_infantry_rifle_long_idle_03_animation" }
+		animation = { id = "long_idle04"	type = "GER_infantry_rifle_long_idle_04_animation" }
+		animation = { id = "long_idle05"	type = "GER_infantry_rifle_long_idle_05_animation" }
+		animation = { id = "cavalry_idle"	type = "GER_infantry_cavalry_rider_rifle_idle_animation" }
+		animation = { id = "cavalry_move"	type = "GER_infantry_cavalry_rider_rifle_moving_animation" }
+		animation = { id = "training"		type = "GER_infantry_idle_training_animation" }
+		animation = { id = "jumping_jacks"	type = "GER_infantry_jumping_jacks_animation" }
+		animation = { id = "pushup"			type = "GER_infantry_pushup_animation" }
+		animation = { id = "guard_rifle"	type = "GER_infantry_guard_rifle_animation" }
+		animation = { id = "aim_exercise"	type = "GER_infantry_aim_exercise_animation" }
+	
+		meshsettings = {
+			name = "us_infantry_03:us_inf_mesh:us_infantry_geoShape"
+			index = 0
+			texture_diffuse = "Z10_infantry_diffuse.dds"
+			texture_normal = "USA_infantry_normal.dds"
+			texture_specular = "USA_infantry_spec.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "BRC_Z10_USA_infantry_mg_mesh"
+		file = "gfx/models/units/USA_infantry.mesh"
+
+		animation = { id = "idle"			type = "GER_infantry_mg_idle_animation" }
+		animation = { id = "attack"			type = "GER_infantry_mg_attack_animation" }
+		animation = { id = "support_attack"	type = "GER_infantry_mg_support_attack_animation" }
+		animation = { id = "charge_mg"		type = "GER_infantry_mg_charge_animation" }
+		animation = { id = "charge_mg_shoot"	type = "GER_infantry_mg_charge_shoot_animation" }
+		animation = { id = "move"			type = "GER_infantry_mg_moving_animation" }
+		animation = { id = "march_move"		type = "GER_infantry_mg_march_animation" }
+		animation = { id = "retreat"		type = "GER_infantry_mg_retreat_animation" }
+		animation = { id = "death"			type = "GER_infantry_mg_death_animation" }
+		animation = { id = "long_idle01"	type = "GER_infantry_mg_long_idle_01_animation" }
+		animation = { id = "long_idle02"	type = "GER_infantry_mg_long_idle_02_animation" }
+		animation = { id = "long_idle03"	type = "GER_infantry_mg_long_idle_03_animation" }
+		animation = { id = "long_idle04"	type = "GER_infantry_mg_long_idle_04_animation" }
+		animation = { id = "long_idle05"	type = "GER_infantry_mg_long_idle_05_animation" }
+		animation = { id = "cavalry_idle"	type = "GER_infantry_cavalry_rider_mg_idle_animation" }
+		animation = { id = "cavalry_move"	type = "GER_infantry_cavalry_rider_mg_moving_animation" }
+		animation = { id = "training"		type = "GER_infantry_idle_training_animation" }
+		animation = { id = "jumping_jacks"	type = "GER_infantry_jumping_jacks_animation" }
+		animation = { id = "pushup"			type = "GER_infantry_pushup_animation" }
+		animation = { id = "guard_rifle"	type = "GER_infantry_guard_rifle_animation" }
+		animation = { id = "aim_exercise"	type = "GER_infantry_aim_exercise_mg_animation" }
+	
+		meshsettings = {
+			name = "us_infantry_03:us_inf_mesh:us_infantry_geoShape"
+			index = 0
+			texture_diffuse = "Z10_infantry_diffuse.dds"
+			texture_normal = "USA_infantry_normal.dds"
+			texture_specular = "USA_infantry_spec.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "BRC_Z11_SPA_infantry_rifle_mesh"
+		file = "gfx/models/units/SPA_infantry.mesh"
+
+		animation = { id = "idle"			type = "GER_infantry_rifle_idle_animation" }
+		animation = { id = "attack"			type = "GER_infantry_rifle_attack_animation" }
+		animation = { id = "support_attack"	type = "GER_infantry_rifle_support_attack_animation" }
+		animation = { id = "charge_rifle"	type = "GER_infantry_rifle_charge_animation" }
+		animation = { id = "charge_rifle_shoot"	type = "GER_infantry_rifle_charge_shoot_animation" }
+		animation = { id = "move"			type = "GER_infantry_rifle_moving_animation" }
+		animation = { id = "march_move"		type = "GER_infantry_rifle_march_animation" }
+		animation = { id = "retreat"		type = "GER_infantry_rifle_retreat_animation" }
+		animation = { id = "death"			type = "GER_infantry_rifle_death_animation" }
+		animation = { id = "long_idle01"	type = "GER_infantry_rifle_long_idle_01_animation" }
+		animation = { id = "long_idle02"	type = "GER_infantry_rifle_long_idle_02_animation" }
+		animation = { id = "long_idle03"	type = "GER_infantry_rifle_long_idle_03_animation" }
+		animation = { id = "long_idle04"	type = "GER_infantry_rifle_long_idle_04_animation" }
+		animation = { id = "long_idle05"	type = "GER_infantry_rifle_long_idle_05_animation" }
+		animation = { id = "cavalry_idle"	type = "GER_infantry_cavalry_rider_rifle_idle_animation" }
+		animation = { id = "cavalry_move"	type = "GER_infantry_cavalry_rider_rifle_moving_animation" }
+		animation = { id = "training"		type = "GER_infantry_idle_training_animation" }
+		animation = { id = "jumping_jacks"	type = "GER_infantry_jumping_jacks_animation" }
+		animation = { id = "pushup"			type = "GER_infantry_pushup_animation" }
+		animation = { id = "guard_rifle"	type = "GER_infantry_guard_rifle_animation" }
+		animation = { id = "aim_exercise"	type = "GER_infantry_aim_exercise_animation" }
+	
+		meshsettings = {
+			name = "MeshShape"
+			index = 0
+			texture_diffuse = "Z11_infantry_diffuse.dds"
+			texture_normal = "SPA_infantry_normal.dds"
+			texture_specular = "SPA_infantry_spec.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "BRC_Z11_SPA_infantry_mg_mesh"
+		file = "gfx/models/units/SPA_infantry.mesh"
+
+		animation = { id = "idle"			type = "GER_infantry_mg_idle_animation" }
+		animation = { id = "attack"			type = "GER_infantry_mg_attack_animation" }
+		animation = { id = "support_attack"	type = "GER_infantry_mg_support_attack_animation" }
+		animation = { id = "charge_mg"		type = "GER_infantry_mg_charge_animation" }
+		animation = { id = "charge_mg_shoot"	type = "GER_infantry_mg_charge_shoot_animation" }
+		animation = { id = "move"			type = "GER_infantry_mg_moving_animation" }
+		animation = { id = "march_move"		type = "GER_infantry_mg_march_animation" }
+		animation = { id = "retreat"		type = "GER_infantry_mg_retreat_animation" }
+		animation = { id = "death"			type = "GER_infantry_mg_death_animation" }
+		animation = { id = "long_idle01"	type = "GER_infantry_mg_long_idle_01_animation" }
+		animation = { id = "long_idle02"	type = "GER_infantry_mg_long_idle_02_animation" }
+		animation = { id = "long_idle03"	type = "GER_infantry_mg_long_idle_03_animation" }
+		animation = { id = "long_idle04"	type = "GER_infantry_mg_long_idle_04_animation" }
+		animation = { id = "long_idle05"	type = "GER_infantry_mg_long_idle_05_animation" }
+		animation = { id = "cavalry_idle"	type = "GER_infantry_cavalry_rider_mg_idle_animation" }
+		animation = { id = "cavalry_move"	type = "GER_infantry_cavalry_rider_mg_moving_animation" }
+		animation = { id = "training"		type = "GER_infantry_idle_training_animation" }
+		animation = { id = "jumping_jacks"	type = "GER_infantry_jumping_jacks_animation" }
+		animation = { id = "pushup"			type = "GER_infantry_pushup_animation" }
+		animation = { id = "guard_rifle"	type = "GER_infantry_guard_rifle_animation" }
+		animation = { id = "aim_exercise"	type = "GER_infantry_aim_exercise_mg_animation" }
+	
+		meshsettings = {
+			name = "MeshShape"
+			index = 0
+			texture_diffuse = "Z11_infantry_diffuse.dds"
+			texture_normal = "SPA_infantry_normal.dds"
+			texture_specular = "SPA_infantry_spec.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "BRC_Z12_ENG_infantry_rifle_mesh"
+		file = "gfx/models/units/ENG_infantry.mesh"
+
+		animation = { id = "idle"			type = "GER_infantry_rifle_idle_animation" }
+		animation = { id = "attack"			type = "GER_infantry_rifle_attack_animation" }
+		animation = { id = "support_attack"	type = "GER_infantry_rifle_support_attack_animation" }
+		animation = { id = "charge_rifle"	type = "GER_infantry_rifle_charge_animation" }
+		animation = { id = "charge_rifle_shoot"	type = "GER_infantry_rifle_charge_shoot_animation" }
+		animation = { id = "move"			type = "GER_infantry_rifle_moving_animation" }
+		animation = { id = "march_move"		type = "GER_infantry_rifle_march_animation" }
+		animation = { id = "retreat"		type = "GER_infantry_rifle_retreat_animation" }
+		animation = { id = "death"			type = "GER_infantry_rifle_death_animation" }
+		animation = { id = "long_idle01"	type = "GER_infantry_rifle_long_idle_01_animation" }
+		animation = { id = "long_idle02"	type = "GER_infantry_rifle_long_idle_02_animation" }
+		animation = { id = "long_idle03"	type = "GER_infantry_rifle_long_idle_03_animation" }
+		animation = { id = "long_idle04"	type = "GER_infantry_rifle_long_idle_04_animation" }
+		animation = { id = "long_idle05"	type = "GER_infantry_rifle_long_idle_05_animation" }
+		animation = { id = "cavalry_idle"	type = "GER_infantry_cavalry_rider_rifle_idle_animation" }
+		animation = { id = "cavalry_move"	type = "GER_infantry_cavalry_rider_rifle_moving_animation" }
+		animation = { id = "training"		type = "GER_infantry_idle_training_animation" }
+		animation = { id = "jumping_jacks"	type = "GER_infantry_jumping_jacks_animation" }
+		animation = { id = "pushup"			type = "GER_infantry_pushup_animation" }
+		animation = { id = "guard_rifle"	type = "GER_infantry_guard_rifle_animation" }
+		animation = { id = "aim_exercise"	type = "GER_infantry_aim_exercise_animation" }
+	
+		meshsettings = {
+			name = "BRI_infantry_EXPORT:MeshShape"
+			index = 0
+			texture_diffuse = "Z12_infantry_diffuse.dds"
+			texture_normal = "ENG_infantry_normal.dds"
+			texture_specular = "ENG_infantry_spec.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "BRC_Z12_ENG_infantry_mg_mesh"
+		file = "gfx/models/units/ENG_infantry.mesh"
+
+		animation = { id = "idle"			type = "GER_infantry_mg_idle_animation" }
+		animation = { id = "attack"			type = "GER_infantry_mg_attack_animation" }
+		animation = { id = "support_attack"	type = "GER_infantry_mg_support_attack_animation" }
+		animation = { id = "charge_mg"		type = "GER_infantry_mg_charge_animation" }
+		animation = { id = "charge_mg_shoot"	type = "GER_infantry_mg_charge_shoot_animation" }
+		animation = { id = "move"			type = "GER_infantry_mg_moving_animation" }
+		animation = { id = "march_move"		type = "GER_infantry_mg_march_animation" }
+		animation = { id = "retreat"		type = "GER_infantry_mg_retreat_animation" }
+		animation = { id = "death"			type = "GER_infantry_mg_death_animation" }
+		animation = { id = "long_idle01"	type = "GER_infantry_mg_long_idle_01_animation" }
+		animation = { id = "long_idle02"	type = "GER_infantry_mg_long_idle_02_animation" }
+		animation = { id = "long_idle03"	type = "GER_infantry_mg_long_idle_03_animation" }
+		animation = { id = "long_idle04"	type = "GER_infantry_mg_long_idle_04_animation" }
+		animation = { id = "long_idle05"	type = "GER_infantry_mg_long_idle_05_animation" }
+		animation = { id = "cavalry_idle"	type = "GER_infantry_cavalry_rider_mg_idle_animation" }
+		animation = { id = "cavalry_move"	type = "GER_infantry_cavalry_rider_mg_moving_animation" }
+		animation = { id = "training"		type = "GER_infantry_idle_training_animation" }
+		animation = { id = "jumping_jacks"	type = "GER_infantry_jumping_jacks_animation" }
+		animation = { id = "pushup"			type = "GER_infantry_pushup_animation" }
+		animation = { id = "guard_rifle"	type = "GER_infantry_guard_rifle_animation" }
+		animation = { id = "aim_exercise"	type = "GER_infantry_aim_exercise_mg_animation" }
+	
+		meshsettings = {
+			name = "BRI_infantry_EXPORT:MeshShape"
+			index = 0
+			texture_diffuse = "Z12_infantry_diffuse.dds"
+			texture_normal = "ENG_infantry_normal.dds"
+			texture_specular = "ENG_infantry_spec.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "BRC_Z13_GER_infantry_rifle_mesh"
+		file = "gfx/models/units/GER_infantry.mesh"
+
+		animation = { id = "idle"			type = "GER_infantry_rifle_idle_animation" }
+		animation = { id = "attack"			type = "GER_infantry_rifle_attack_animation" }
+		animation = { id = "support_attack"	type = "GER_infantry_rifle_support_attack_animation" }
+		animation = { id = "charge_rifle"	type = "GER_infantry_rifle_charge_animation" }
+		animation = { id = "charge_rifle_shoot"	type = "GER_infantry_rifle_charge_shoot_animation" }
+		animation = { id = "move"			type = "GER_infantry_rifle_moving_animation" }
+		animation = { id = "march_move"		type = "GER_infantry_rifle_march_animation" }
+		animation = { id = "retreat"		type = "GER_infantry_rifle_retreat_animation" }
+		animation = { id = "death"			type = "GER_infantry_rifle_death_animation" }
+		animation = { id = "long_idle01"	type = "GER_infantry_rifle_long_idle_01_animation" }
+		animation = { id = "long_idle02"	type = "GER_infantry_rifle_long_idle_02_animation" }
+		animation = { id = "long_idle03"	type = "GER_infantry_rifle_long_idle_03_animation" }
+		animation = { id = "long_idle04"	type = "GER_infantry_rifle_long_idle_04_animation" }
+		animation = { id = "long_idle05"	type = "GER_infantry_rifle_long_idle_05_animation" }
+		animation = { id = "cavalry_idle"	type = "GER_infantry_cavalry_rider_rifle_idle_animation" }
+		animation = { id = "cavalry_move"	type = "GER_infantry_cavalry_rider_rifle_moving_animation" }
+		animation = { id = "training"		type = "GER_infantry_idle_training_animation" }
+		animation = { id = "jumping_jacks"	type = "GER_infantry_jumping_jacks_animation" }
+		animation = { id = "pushup"			type = "GER_infantry_pushup_animation" }
+		animation = { id = "guard_rifle"	type = "GER_infantry_guard_rifle_animation" }
+		animation = { id = "aim_exercise"	type = "GER_infantry_aim_exercise_animation" }
+		animation = { id = "bicycle_idle"		type = "infantry_bicycle_idle_animation" }
+		animation = { id = "bicycle_idle_2"		type = "infantry_bicycle_idle_2_animation" }
+		animation = { id = "bicycle_move"		type = "infantry_bicycle_move_animation" }
+		animation = { id = "bicycle_move_2"		type = "infantry_bicycle_move_2_animation" }
+		animation = { id = "bicycle_retreat"	type = "infantry_bicycle_retreat_animation" }
+		animation = { id = "bicycle_retreat_2"	type = "infantry_bicycle_retreat_2_animation" }
+	
+		meshsettings = {
+			name = "GER_infantryShape"
+			index = 0
+			texture_diffuse = "Z13_infantry_diffuse.dds"
+			texture_normal = "GER_infantry_normal.dds"
+			texture_specular = "GER_infantry_spec.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "BRC_Z13_GER_infantry_mg_mesh"
+		file = "gfx/models/units/GER_infantry.mesh"
+
+		animation = { id = "idle"			type = "GER_infantry_mg_idle_animation" }
+		animation = { id = "attack"			type = "GER_infantry_mg_attack_animation" }
+		animation = { id = "support_attack"	type = "GER_infantry_mg_support_attack_animation" }
+		animation = { id = "charge_mg"		type = "GER_infantry_mg_charge_animation" }
+		animation = { id = "charge_mg_shoot"	type = "GER_infantry_mg_charge_shoot_animation" }
+		animation = { id = "move"			type = "GER_infantry_mg_moving_animation" }
+		animation = { id = "march_move"		type = "GER_infantry_mg_march_animation" }
+		animation = { id = "retreat"		type = "GER_infantry_mg_retreat_animation" }
+		animation = { id = "death"			type = "GER_infantry_mg_death_animation" }
+		animation = { id = "long_idle01"	type = "GER_infantry_mg_long_idle_01_animation" }
+		animation = { id = "long_idle02"	type = "GER_infantry_mg_long_idle_02_animation" }
+		animation = { id = "long_idle03"	type = "GER_infantry_mg_long_idle_03_animation" }
+		animation = { id = "long_idle04"	type = "GER_infantry_mg_long_idle_04_animation" }
+		animation = { id = "long_idle05"	type = "GER_infantry_mg_long_idle_05_animation" }
+		animation = { id = "cavalry_idle"	type = "GER_infantry_cavalry_rider_mg_idle_animation" }
+		animation = { id = "cavalry_move"	type = "GER_infantry_cavalry_rider_mg_moving_animation" }
+		animation = { id = "training"		type = "GER_infantry_idle_training_animation" }
+		animation = { id = "jumping_jacks"	type = "GER_infantry_jumping_jacks_animation" }
+		animation = { id = "pushup"			type = "GER_infantry_pushup_animation" }
+		animation = { id = "guard_rifle"	type = "GER_infantry_guard_rifle_animation" }
+		animation = { id = "aim_exercise"	type = "GER_infantry_aim_exercise_mg_animation" }
+		animation = { id = "bicycle_idle"		type = "infantry_bicycle_idle_animation" }
+		animation = { id = "bicycle_idle_2"		type = "infantry_bicycle_idle_2_animation" }
+		animation = { id = "bicycle_move"		type = "infantry_bicycle_move_animation" }
+		animation = { id = "bicycle_move_2"		type = "infantry_bicycle_move_2_animation" }
+		animation = { id = "bicycle_retreat"	type = "infantry_bicycle_retreat_animation" }
+		animation = { id = "bicycle_retreat_2"	type = "infantry_bicycle_retreat_2_animation" }
+	
+		meshsettings = {
+			name = "GER_infantryShape"
+			index = 0
+			texture_diffuse = "Z13_infantry_diffuse.dds"
+			texture_normal = "GER_infantry_normal.dds"
+			texture_specular = "GER_infantry_spec.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "BRC_Z13_GER_infantry_mg_2_mesh"
+		file = "gfx/models/units/GER_infantry.mesh"
+
+		animation = { id = "idle"			type = "GER_infantry_mg_idle_animation" }
+		animation = { id = "attack"			type = "GER_infantry_mg_attack_animation" }
+		animation = { id = "support_attack"	type = "GER_infantry_mg_support_attack_animation" }
+		animation = { id = "charge_mg"		type = "GER_infantry_mg_charge_animation" }
+		animation = { id = "charge_mg_shoot"	type = "GER_infantry_mg_charge_shoot_animation" }
+		animation = { id = "move"			type = "GER_infantry_mg_moving_animation" }
+		animation = { id = "march_move"		type = "GER_infantry_mg_march_animation" }
+		animation = { id = "retreat"		type = "GER_infantry_mg_retreat_animation" }
+		animation = { id = "death"			type = "GER_infantry_mg_death_animation" }
+		animation = { id = "long_idle01"	type = "GER_infantry_mg_long_idle_01_animation" }
+		animation = { id = "long_idle02"	type = "GER_infantry_mg_long_idle_02_animation" }
+		animation = { id = "long_idle03"	type = "GER_infantry_mg_long_idle_03_animation" }
+		animation = { id = "long_idle04"	type = "GER_infantry_mg_long_idle_04_animation" }
+		animation = { id = "long_idle05"	type = "GER_infantry_mg_long_idle_05_animation" }
+		animation = { id = "cavalry_idle"	type = "GER_infantry_cavalry_rider_mg_idle_animation" }
+		animation = { id = "cavalry_move"	type = "GER_infantry_cavalry_rider_mg_moving_animation" }
+		animation = { id = "training"		type = "GER_infantry_idle_training_animation" }
+		animation = { id = "jumping_jacks"	type = "GER_infantry_jumping_jacks_animation" }
+		animation = { id = "pushup"			type = "GER_infantry_pushup_animation" }
+		animation = { id = "guard_rifle"	type = "GER_infantry_guard_rifle_animation" }
+		animation = { id = "aim_exercise"	type = "GER_infantry_aim_exercise_mg_animation" }
+		animation = { id = "bicycle_idle"		type = "infantry_bicycle_idle_animation" }
+		animation = { id = "bicycle_idle_2"		type = "infantry_bicycle_idle_2_animation" }
+		animation = { id = "bicycle_move"		type = "infantry_bicycle_move_animation" }
+		animation = { id = "bicycle_move_2"		type = "infantry_bicycle_move_2_animation" }
+		animation = { id = "bicycle_retreat"	type = "infantry_bicycle_retreat_animation" }
+		animation = { id = "bicycle_retreat_2"	type = "infantry_bicycle_retreat_2_animation" }
+	
+		meshsettings = {
+			name = "GER_infantryShape"
+			index = 0
+			texture_diffuse = "Z13_infantry_diffuse.dds"
+			texture_normal = "GER_infantry_normal.dds"
+			texture_specular = "GER_infantry_spec.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "BRC_Z14_FRA_infantry_rifle_mesh"
+		file = "gfx/models/units/FRA_infantry.mesh"
+
+		animation = { id = "idle"			type = "GER_infantry_rifle_idle_animation" }
+		animation = { id = "attack"			type = "GER_infantry_rifle_attack_animation" }
+		animation = { id = "support_attack"	type = "GER_infantry_rifle_support_attack_animation" }
+		animation = { id = "charge_rifle"	type = "GER_infantry_rifle_charge_animation" }
+		animation = { id = "charge_rifle_shoot"	type = "GER_infantry_rifle_charge_shoot_animation" }
+		animation = { id = "move"			type = "GER_infantry_rifle_moving_animation" }
+		animation = { id = "march_move"		type = "GER_infantry_rifle_march_animation" }
+		animation = { id = "retreat"		type = "GER_infantry_rifle_retreat_animation" }
+		animation = { id = "death"			type = "GER_infantry_rifle_death_animation" }
+		animation = { id = "long_idle01"	type = "GER_infantry_rifle_long_idle_01_animation" }
+		animation = { id = "long_idle02"	type = "GER_infantry_rifle_long_idle_02_animation" }
+		animation = { id = "long_idle03"	type = "GER_infantry_rifle_long_idle_03_animation" }
+		animation = { id = "long_idle04"	type = "GER_infantry_rifle_long_idle_04_animation" }
+		animation = { id = "long_idle05"	type = "GER_infantry_rifle_long_idle_05_animation" }
+		animation = { id = "cavalry_idle"	type = "GER_infantry_cavalry_rider_rifle_idle_animation" }
+		animation = { id = "cavalry_move"	type = "GER_infantry_cavalry_rider_rifle_moving_animation" }
+		animation = { id = "training"		type = "GER_infantry_idle_training_animation" }
+		animation = { id = "jumping_jacks"	type = "GER_infantry_jumping_jacks_animation" }
+		animation = { id = "pushup"			type = "GER_infantry_pushup_animation" }
+		animation = { id = "guard_rifle"	type = "GER_infantry_guard_rifle_animation" }
+		animation = { id = "aim_exercise"	type = "GER_infantry_aim_exercise_animation" }
+	
+		meshsettings = {
+			name = "newShape"
+			index = 0
+			texture_diffuse = "Z14_infantry_diffuse.dds"
+			texture_normal = "FRA_infantry_normal.dds"
+			texture_specular = "FRA_infantry_spec.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "BRC_Z14_FRA_infantry_mg_mesh"
+		file = "gfx/models/units/FRA_infantry.mesh"
+
+		animation = { id = "idle"			type = "GER_infantry_mg_idle_animation" }
+		animation = { id = "attack"			type = "GER_infantry_mg_attack_animation" }
+		animation = { id = "support_attack"	type = "GER_infantry_mg_support_attack_animation" }
+		animation = { id = "charge_mg"		type = "GER_infantry_mg_charge_animation" }
+		animation = { id = "charge_mg_shoot"	type = "GER_infantry_mg_charge_shoot_animation" }
+		animation = { id = "move"			type = "GER_infantry_mg_moving_animation" }
+		animation = { id = "march_move"		type = "GER_infantry_mg_march_animation" }
+		animation = { id = "retreat"		type = "GER_infantry_mg_retreat_animation" }
+		animation = { id = "death"			type = "GER_infantry_mg_death_animation" }
+		animation = { id = "long_idle01"	type = "GER_infantry_mg_long_idle_01_animation" }
+		animation = { id = "long_idle02"	type = "GER_infantry_mg_long_idle_02_animation" }
+		animation = { id = "long_idle03"	type = "GER_infantry_mg_long_idle_03_animation" }
+		animation = { id = "long_idle04"	type = "GER_infantry_mg_long_idle_04_animation" }
+		animation = { id = "long_idle05"	type = "GER_infantry_mg_long_idle_05_animation" }
+		animation = { id = "cavalry_idle"	type = "GER_infantry_cavalry_rider_mg_idle_animation" }
+		animation = { id = "cavalry_move"	type = "GER_infantry_cavalry_rider_mg_moving_animation" }
+		animation = { id = "training"		type = "GER_infantry_idle_training_animation" }
+		animation = { id = "jumping_jacks"	type = "GER_infantry_jumping_jacks_animation" }
+		animation = { id = "pushup"			type = "GER_infantry_pushup_animation" }
+		animation = { id = "guard_rifle"	type = "GER_infantry_guard_rifle_animation" }
+		animation = { id = "aim_exercise"	type = "GER_infantry_aim_exercise_mg_animation" }
+	
+		meshsettings = {
+			name = "newShape"
+			index = 0
+			texture_diffuse = "Z14_infantry_diffuse.dds"
+			texture_normal = "FRA_infantry_normal.dds"
+			texture_specular = "FRA_infantry_spec.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "BRC_Z15_USA_infantry_mesh"
+		file = "gfx/models/units/USA_infantry.mesh"
+
+		animation = { id = "idle"			type = "GER_infantry_rifle_idle_animation" }
+		animation = { id = "attack"			type = "USA_infantry_rifle_attack_animation" }
+		animation = { id = "support_attack"	type = "USA_infantry_rifle_support_attack_animation" }
+		animation = { id = "charge_rifle"	type = "GER_infantry_rifle_charge_animation" }
+		animation = { id = "charge_rifle_shoot"	type = "USA_infantry_rifle_charge_shoot_animation" }
+		animation = { id = "move"			type = "GER_infantry_rifle_moving_animation" }
+		animation = { id = "march_move"		type = "GER_infantry_rifle_march_animation" }
+		animation = { id = "retreat"		type = "GER_infantry_rifle_retreat_animation" }
+		animation = { id = "death"			type = "GER_infantry_rifle_death_animation" }
+		animation = { id = "long_idle01"	type = "GER_infantry_rifle_long_idle_01_animation" }
+		animation = { id = "long_idle02"	type = "GER_infantry_rifle_long_idle_02_animation" }
+		animation = { id = "long_idle03"	type = "GER_infantry_rifle_long_idle_03_animation" }
+		animation = { id = "long_idle04"	type = "GER_infantry_rifle_long_idle_04_animation" }
+		animation = { id = "long_idle05"	type = "GER_infantry_rifle_long_idle_05_animation" }
+		animation = { id = "cavalry_idle"	type = "GER_infantry_cavalry_rider_rifle_idle_animation" }
+		animation = { id = "cavalry_move"	type = "GER_infantry_cavalry_rider_rifle_moving_animation" }
+		animation = { id = "training"		type = "GER_infantry_idle_training_animation" }
+		animation = { id = "jumping_jacks"	type = "GER_infantry_jumping_jacks_animation" }
+		animation = { id = "pushup"			type = "GER_infantry_pushup_animation" }
+		animation = { id = "guard_rifle"	type = "GER_infantry_guard_rifle_animation" }
+		animation = { id = "aim_exercise"	type = "GER_infantry_aim_exercise_animation" }
+	
+		meshsettings = {
+			name = "us_infantry_03:us_inf_mesh:us_infantry_geoShape"
+			index = 0
+			texture_diffuse = "Z15_infantry_diffuse.dds"
+			texture_normal = "USA_infantry_normal.dds"
+			texture_specular = "USA_infantry_spec.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "BRC_Z15_USA_infantry_mg_mesh"
+		file = "gfx/models/units/USA_infantry.mesh"
+
+		animation = { id = "idle"			type = "GER_infantry_mg_idle_animation" }
+		animation = { id = "attack"			type = "GER_infantry_mg_attack_animation" }
+		animation = { id = "support_attack"	type = "GER_infantry_mg_support_attack_animation" }
+		animation = { id = "charge_mg"		type = "GER_infantry_mg_charge_animation" }
+		animation = { id = "charge_mg_shoot"	type = "GER_infantry_mg_charge_shoot_animation" }
+		animation = { id = "move"			type = "GER_infantry_mg_moving_animation" }
+		animation = { id = "march_move"		type = "GER_infantry_mg_march_animation" }
+		animation = { id = "retreat"		type = "GER_infantry_mg_retreat_animation" }
+		animation = { id = "death"			type = "GER_infantry_mg_death_animation" }
+		animation = { id = "long_idle01"	type = "GER_infantry_mg_long_idle_01_animation" }
+		animation = { id = "long_idle02"	type = "GER_infantry_mg_long_idle_02_animation" }
+		animation = { id = "long_idle03"	type = "GER_infantry_mg_long_idle_03_animation" }
+		animation = { id = "long_idle04"	type = "GER_infantry_mg_long_idle_04_animation" }
+		animation = { id = "long_idle05"	type = "GER_infantry_mg_long_idle_05_animation" }
+		animation = { id = "cavalry_idle"	type = "GER_infantry_cavalry_rider_mg_idle_animation" }
+		animation = { id = "cavalry_move"	type = "GER_infantry_cavalry_rider_mg_moving_animation" }
+		animation = { id = "training"		type = "GER_infantry_idle_training_animation" }
+		animation = { id = "jumping_jacks"	type = "GER_infantry_jumping_jacks_animation" }
+		animation = { id = "pushup"			type = "GER_infantry_pushup_animation" }
+		animation = { id = "guard_rifle"	type = "GER_infantry_guard_rifle_animation" }
+		animation = { id = "aim_exercise"	type = "GER_infantry_aim_exercise_mg_animation" }
+	
+		meshsettings = {
+			name = "us_infantry_03:us_inf_mesh:us_infantry_geoShape"
+			index = 0
+			texture_diffuse = "Z15_infantry_diffuse.dds"
+			texture_normal = "USA_infantry_normal.dds"
+			texture_specular = "USA_infantry_spec.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "BRC_Z16_GER_infantry_rifle_mesh"
+		file = "gfx/models/units/GER_infantry.mesh"
+
+		animation = { id = "idle"			type = "GER_infantry_rifle_idle_animation" }
+		animation = { id = "attack"			type = "GER_infantry_rifle_attack_animation" }
+		animation = { id = "support_attack"	type = "GER_infantry_rifle_support_attack_animation" }
+		animation = { id = "charge_rifle"	type = "GER_infantry_rifle_charge_animation" }
+		animation = { id = "charge_rifle_shoot"	type = "GER_infantry_rifle_charge_shoot_animation" }
+		animation = { id = "move"			type = "GER_infantry_rifle_moving_animation" }
+		animation = { id = "march_move"		type = "GER_infantry_rifle_march_animation" }
+		animation = { id = "retreat"		type = "GER_infantry_rifle_retreat_animation" }
+		animation = { id = "death"			type = "GER_infantry_rifle_death_animation" }
+		animation = { id = "long_idle01"	type = "GER_infantry_rifle_long_idle_01_animation" }
+		animation = { id = "long_idle02"	type = "GER_infantry_rifle_long_idle_02_animation" }
+		animation = { id = "long_idle03"	type = "GER_infantry_rifle_long_idle_03_animation" }
+		animation = { id = "long_idle04"	type = "GER_infantry_rifle_long_idle_04_animation" }
+		animation = { id = "long_idle05"	type = "GER_infantry_rifle_long_idle_05_animation" }
+		animation = { id = "cavalry_idle"	type = "GER_infantry_cavalry_rider_rifle_idle_animation" }
+		animation = { id = "cavalry_move"	type = "GER_infantry_cavalry_rider_rifle_moving_animation" }
+		animation = { id = "training"		type = "GER_infantry_idle_training_animation" }
+		animation = { id = "jumping_jacks"	type = "GER_infantry_jumping_jacks_animation" }
+		animation = { id = "pushup"			type = "GER_infantry_pushup_animation" }
+		animation = { id = "guard_rifle"	type = "GER_infantry_guard_rifle_animation" }
+		animation = { id = "aim_exercise"	type = "GER_infantry_aim_exercise_animation" }
+		animation = { id = "bicycle_idle"		type = "infantry_bicycle_idle_animation" }
+		animation = { id = "bicycle_idle_2"		type = "infantry_bicycle_idle_2_animation" }
+		animation = { id = "bicycle_move"		type = "infantry_bicycle_move_animation" }
+		animation = { id = "bicycle_move_2"		type = "infantry_bicycle_move_2_animation" }
+		animation = { id = "bicycle_retreat"	type = "infantry_bicycle_retreat_animation" }
+		animation = { id = "bicycle_retreat_2"	type = "infantry_bicycle_retreat_2_animation" }
+	
+		meshsettings = {
+			name = "GER_infantryShape"
+			index = 0
+			texture_diffuse = "Z16_infantry_diffuse.dds"
+			texture_normal = "GER_infantry_normal.dds"
+			texture_specular = "GER_infantry_spec.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "BRC_Z16_GER_infantry_mg_mesh"
+		file = "gfx/models/units/GER_infantry.mesh"
+
+		animation = { id = "idle"			type = "GER_infantry_mg_idle_animation" }
+		animation = { id = "attack"			type = "GER_infantry_mg_attack_animation" }
+		animation = { id = "support_attack"	type = "GER_infantry_mg_support_attack_animation" }
+		animation = { id = "charge_mg"		type = "GER_infantry_mg_charge_animation" }
+		animation = { id = "charge_mg_shoot"	type = "GER_infantry_mg_charge_shoot_animation" }
+		animation = { id = "move"			type = "GER_infantry_mg_moving_animation" }
+		animation = { id = "march_move"		type = "GER_infantry_mg_march_animation" }
+		animation = { id = "retreat"		type = "GER_infantry_mg_retreat_animation" }
+		animation = { id = "death"			type = "GER_infantry_mg_death_animation" }
+		animation = { id = "long_idle01"	type = "GER_infantry_mg_long_idle_01_animation" }
+		animation = { id = "long_idle02"	type = "GER_infantry_mg_long_idle_02_animation" }
+		animation = { id = "long_idle03"	type = "GER_infantry_mg_long_idle_03_animation" }
+		animation = { id = "long_idle04"	type = "GER_infantry_mg_long_idle_04_animation" }
+		animation = { id = "long_idle05"	type = "GER_infantry_mg_long_idle_05_animation" }
+		animation = { id = "cavalry_idle"	type = "GER_infantry_cavalry_rider_mg_idle_animation" }
+		animation = { id = "cavalry_move"	type = "GER_infantry_cavalry_rider_mg_moving_animation" }
+		animation = { id = "training"		type = "GER_infantry_idle_training_animation" }
+		animation = { id = "jumping_jacks"	type = "GER_infantry_jumping_jacks_animation" }
+		animation = { id = "pushup"			type = "GER_infantry_pushup_animation" }
+		animation = { id = "guard_rifle"	type = "GER_infantry_guard_rifle_animation" }
+		animation = { id = "aim_exercise"	type = "GER_infantry_aim_exercise_mg_animation" }
+		animation = { id = "bicycle_idle"		type = "infantry_bicycle_idle_animation" }
+		animation = { id = "bicycle_idle_2"		type = "infantry_bicycle_idle_2_animation" }
+		animation = { id = "bicycle_move"		type = "infantry_bicycle_move_animation" }
+		animation = { id = "bicycle_move_2"		type = "infantry_bicycle_move_2_animation" }
+		animation = { id = "bicycle_retreat"	type = "infantry_bicycle_retreat_animation" }
+		animation = { id = "bicycle_retreat_2"	type = "infantry_bicycle_retreat_2_animation" }
+	
+		meshsettings = {
+			name = "GER_infantryShape"
+			index = 0
+			texture_diffuse = "Z16_infantry_diffuse.dds"
+			texture_normal = "GER_infantry_normal.dds"
+			texture_specular = "GER_infantry_spec.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "BRC_Z16_GER_infantry_mg_2_mesh"
+		file = "gfx/models/units/GER_infantry.mesh"
+
+		animation = { id = "idle"			type = "GER_infantry_mg_idle_animation" }
+		animation = { id = "attack"			type = "GER_infantry_mg_attack_animation" }
+		animation = { id = "support_attack"	type = "GER_infantry_mg_support_attack_animation" }
+		animation = { id = "charge_mg"		type = "GER_infantry_mg_charge_animation" }
+		animation = { id = "charge_mg_shoot"	type = "GER_infantry_mg_charge_shoot_animation" }
+		animation = { id = "move"			type = "GER_infantry_mg_moving_animation" }
+		animation = { id = "march_move"		type = "GER_infantry_mg_march_animation" }
+		animation = { id = "retreat"		type = "GER_infantry_mg_retreat_animation" }
+		animation = { id = "death"			type = "GER_infantry_mg_death_animation" }
+		animation = { id = "long_idle01"	type = "GER_infantry_mg_long_idle_01_animation" }
+		animation = { id = "long_idle02"	type = "GER_infantry_mg_long_idle_02_animation" }
+		animation = { id = "long_idle03"	type = "GER_infantry_mg_long_idle_03_animation" }
+		animation = { id = "long_idle04"	type = "GER_infantry_mg_long_idle_04_animation" }
+		animation = { id = "long_idle05"	type = "GER_infantry_mg_long_idle_05_animation" }
+		animation = { id = "cavalry_idle"	type = "GER_infantry_cavalry_rider_mg_idle_animation" }
+		animation = { id = "cavalry_move"	type = "GER_infantry_cavalry_rider_mg_moving_animation" }
+		animation = { id = "training"		type = "GER_infantry_idle_training_animation" }
+		animation = { id = "jumping_jacks"	type = "GER_infantry_jumping_jacks_animation" }
+		animation = { id = "pushup"			type = "GER_infantry_pushup_animation" }
+		animation = { id = "guard_rifle"	type = "GER_infantry_guard_rifle_animation" }
+		animation = { id = "aim_exercise"	type = "GER_infantry_aim_exercise_mg_animation" }
+		animation = { id = "bicycle_idle"		type = "infantry_bicycle_idle_animation" }
+		animation = { id = "bicycle_idle_2"		type = "infantry_bicycle_idle_2_animation" }
+		animation = { id = "bicycle_move"		type = "infantry_bicycle_move_animation" }
+		animation = { id = "bicycle_move_2"		type = "infantry_bicycle_move_2_animation" }
+		animation = { id = "bicycle_retreat"	type = "infantry_bicycle_retreat_animation" }
+		animation = { id = "bicycle_retreat_2"	type = "infantry_bicycle_retreat_2_animation" }
+	
+		meshsettings = {
+			name = "GER_infantryShape"
+			index = 0
+			texture_diffuse = "Z16_infantry_diffuse.dds"
+			texture_normal = "GER_infantry_normal.dds"
+			texture_specular = "GER_infantry_spec.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "BRC_Z17_USA_infantry_mesh"
+		file = "gfx/models/units/USA_infantry.mesh"
+
+		animation = { id = "idle"			type = "GER_infantry_rifle_idle_animation" }
+		animation = { id = "attack"			type = "USA_infantry_rifle_attack_animation" }
+		animation = { id = "support_attack"	type = "USA_infantry_rifle_support_attack_animation" }
+		animation = { id = "charge_rifle"	type = "GER_infantry_rifle_charge_animation" }
+		animation = { id = "charge_rifle_shoot"	type = "USA_infantry_rifle_charge_shoot_animation" }
+		animation = { id = "move"			type = "GER_infantry_rifle_moving_animation" }
+		animation = { id = "march_move"		type = "GER_infantry_rifle_march_animation" }
+		animation = { id = "retreat"		type = "GER_infantry_rifle_retreat_animation" }
+		animation = { id = "death"			type = "GER_infantry_rifle_death_animation" }
+		animation = { id = "long_idle01"	type = "GER_infantry_rifle_long_idle_01_animation" }
+		animation = { id = "long_idle02"	type = "GER_infantry_rifle_long_idle_02_animation" }
+		animation = { id = "long_idle03"	type = "GER_infantry_rifle_long_idle_03_animation" }
+		animation = { id = "long_idle04"	type = "GER_infantry_rifle_long_idle_04_animation" }
+		animation = { id = "long_idle05"	type = "GER_infantry_rifle_long_idle_05_animation" }
+		animation = { id = "cavalry_idle"	type = "GER_infantry_cavalry_rider_rifle_idle_animation" }
+		animation = { id = "cavalry_move"	type = "GER_infantry_cavalry_rider_rifle_moving_animation" }
+		animation = { id = "training"		type = "GER_infantry_idle_training_animation" }
+		animation = { id = "jumping_jacks"	type = "GER_infantry_jumping_jacks_animation" }
+		animation = { id = "pushup"			type = "GER_infantry_pushup_animation" }
+		animation = { id = "guard_rifle"	type = "GER_infantry_guard_rifle_animation" }
+		animation = { id = "aim_exercise"	type = "GER_infantry_aim_exercise_animation" }
+	
+		meshsettings = {
+			name = "us_infantry_03:us_inf_mesh:us_infantry_geoShape"
+			index = 0
+			texture_diffuse = "Z17_infantry_diffuse.dds"
+			texture_normal = "USA_infantry_normal.dds"
+			texture_specular = "USA_infantry_spec.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "BRC_Z17_USA_infantry_mg_mesh"
+		file = "gfx/models/units/USA_infantry.mesh"
+
+		animation = { id = "idle"			type = "GER_infantry_mg_idle_animation" }
+		animation = { id = "attack"			type = "GER_infantry_mg_attack_animation" }
+		animation = { id = "support_attack"	type = "GER_infantry_mg_support_attack_animation" }
+		animation = { id = "charge_mg"		type = "GER_infantry_mg_charge_animation" }
+		animation = { id = "charge_mg_shoot"	type = "GER_infantry_mg_charge_shoot_animation" }
+		animation = { id = "move"			type = "GER_infantry_mg_moving_animation" }
+		animation = { id = "march_move"		type = "GER_infantry_mg_march_animation" }
+		animation = { id = "retreat"		type = "GER_infantry_mg_retreat_animation" }
+		animation = { id = "death"			type = "GER_infantry_mg_death_animation" }
+		animation = { id = "long_idle01"	type = "GER_infantry_mg_long_idle_01_animation" }
+		animation = { id = "long_idle02"	type = "GER_infantry_mg_long_idle_02_animation" }
+		animation = { id = "long_idle03"	type = "GER_infantry_mg_long_idle_03_animation" }
+		animation = { id = "long_idle04"	type = "GER_infantry_mg_long_idle_04_animation" }
+		animation = { id = "long_idle05"	type = "GER_infantry_mg_long_idle_05_animation" }
+		animation = { id = "cavalry_idle"	type = "GER_infantry_cavalry_rider_mg_idle_animation" }
+		animation = { id = "cavalry_move"	type = "GER_infantry_cavalry_rider_mg_moving_animation" }
+		animation = { id = "training"		type = "GER_infantry_idle_training_animation" }
+		animation = { id = "jumping_jacks"	type = "GER_infantry_jumping_jacks_animation" }
+		animation = { id = "pushup"			type = "GER_infantry_pushup_animation" }
+		animation = { id = "guard_rifle"	type = "GER_infantry_guard_rifle_animation" }
+		animation = { id = "aim_exercise"	type = "GER_infantry_aim_exercise_mg_animation" }
+	
+		meshsettings = {
+			name = "us_infantry_03:us_inf_mesh:us_infantry_geoShape"
+			index = 0
+			texture_diffuse = "Z17_infantry_diffuse.dds"
+			texture_normal = "USA_infantry_normal.dds"
+			texture_specular = "USA_infantry_spec.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "BRC_Z18_JAP_infantry_rifle_mesh"
+		file = "gfx/models/units/JAP_infantry.mesh"
+
+		animation = { id = "idle"				type = "GER_infantry_rifle_idle_animation" }
+		animation = { id = "attack"				type = "GER_infantry_rifle_attack_animation" }
+		animation = { id = "support_attack"		type = "GER_infantry_rifle_support_attack_animation" }
+		animation = { id = "charge_rifle"		type = "GER_infantry_rifle_charge_animation" }
+		animation = { id = "charge_rifle_shoot"	type = "GER_infantry_rifle_charge_shoot_animation" }
+		animation = { id = "move"				type = "GER_infantry_rifle_moving_animation" }
+		animation = { id = "march_move"			type = "GER_infantry_rifle_march_animation" }
+		animation = { id = "retreat"			type = "GER_infantry_rifle_retreat_animation" }
+		animation = { id = "death"				type = "GER_infantry_rifle_death_animation" }
+		animation = { id = "long_idle01"		type = "GER_infantry_rifle_long_idle_01_animation" }
+		animation = { id = "long_idle02"		type = "GER_infantry_rifle_long_idle_02_animation" }
+		animation = { id = "long_idle03"		type = "GER_infantry_rifle_long_idle_03_animation" }
+		animation = { id = "long_idle04"		type = "GER_infantry_rifle_long_idle_04_animation" }
+		animation = { id = "long_idle05"		type = "GER_infantry_rifle_long_idle_05_animation" }
+		animation = { id = "cavalry_idle"		type = "GER_infantry_cavalry_rider_rifle_idle_animation" }
+		animation = { id = "cavalry_move"		type = "GER_infantry_cavalry_rider_rifle_moving_animation" }
+		animation = { id = "training"			type = "GER_infantry_idle_training_animation" }
+		animation = { id = "jumping_jacks"		type = "GER_infantry_jumping_jacks_animation" }
+		animation = { id = "pushup"				type = "GER_infantry_pushup_animation" }
+		animation = { id = "guard_rifle"		type = "GER_infantry_guard_rifle_animation" }
+		animation = { id = "aim_exercise"		type = "GER_infantry_aim_exercise_animation" }
+		animation = { id = "bicycle_idle"		type = "infantry_bicycle_idle_animation" }
+		animation = { id = "bicycle_idle_2"		type = "infantry_bicycle_idle_2_animation" }
+		animation = { id = "bicycle_move"		type = "infantry_bicycle_move_animation" }
+		animation = { id = "bicycle_move_2"		type = "infantry_bicycle_move_2_animation" }
+		animation = { id = "bicycle_retreat"	type = "infantry_bicycle_retreat_animation" }
+		animation = { id = "bicycle_retreat_2"	type = "infantry_bicycle_retreat_2_animation" }
+	
+		meshsettings = {
+			name = "char:new_janapShape"
+			index = 0
+			texture_diffuse = "Z18_infantry_diffuse.dds"
+			texture_normal = "JAP_infantry_normal.dds"
+			texture_specular = "JAP_infantry_spec.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "BRC_Z18_JAP_infantry_mg_mesh"
+		file = "gfx/models/units/JAP_infantry.mesh"
+
+		animation = { id = "idle"				type = "GER_infantry_mg_idle_animation" }
+		animation = { id = "attack"				type = "GER_infantry_mg_attack_animation" }
+		animation = { id = "support_attack"		type = "GER_infantry_mg_support_attack_animation" }
+		animation = { id = "charge_mg"			type = "GER_infantry_mg_charge_animation" }
+		animation = { id = "charge_mg_shoot"	type = "GER_infantry_mg_charge_shoot_animation" }
+		animation = { id = "move"				type = "GER_infantry_mg_moving_animation" }
+		animation = { id = "march_move"			type = "GER_infantry_mg_march_animation" }
+		animation = { id = "retreat"			type = "GER_infantry_mg_retreat_animation" }
+		animation = { id = "death"				type = "GER_infantry_mg_death_animation" }
+		animation = { id = "long_idle01"		type = "GER_infantry_mg_long_idle_01_animation" }
+		animation = { id = "long_idle02"		type = "GER_infantry_mg_long_idle_02_animation" }
+		animation = { id = "long_idle03"		type = "GER_infantry_mg_long_idle_03_animation" }
+		animation = { id = "long_idle04"		type = "GER_infantry_mg_long_idle_04_animation" }
+		animation = { id = "long_idle05"		type = "GER_infantry_mg_long_idle_05_animation" }
+		animation = { id = "cavalry_idle"		type = "GER_infantry_cavalry_rider_mg_idle_animation" }
+		animation = { id = "cavalry_move"		type = "GER_infantry_cavalry_rider_mg_moving_animation" }
+		animation = { id = "training"			type = "GER_infantry_idle_training_animation" }
+		animation = { id = "jumping_jacks"		type = "GER_infantry_jumping_jacks_animation" }
+		animation = { id = "pushup"				type = "GER_infantry_pushup_animation" }
+		animation = { id = "guard_rifle"		type = "GER_infantry_guard_rifle_animation" }
+		animation = { id = "aim_exercise"		type = "GER_infantry_aim_exercise_animation" }
+		animation = { id = "bicycle_idle"		type = "infantry_bicycle_idle_animation" }
+		animation = { id = "bicycle_idle_2"		type = "infantry_bicycle_idle_2_animation" }
+		animation = { id = "bicycle_move"		type = "infantry_bicycle_move_animation" }
+		animation = { id = "bicycle_move_2"		type = "infantry_bicycle_move_2_animation" }
+		animation = { id = "bicycle_retreat"	type = "infantry_bicycle_retreat_animation" }
+		animation = { id = "bicycle_retreat_2"	type = "infantry_bicycle_retreat_2_animation" }
+	
+		meshsettings = {
+			name = "char:new_janapShape"
+			index = 0
+			texture_diffuse = "Z18_infantry_diffuse.dds"
+			texture_normal = "JAP_infantry_normal.dds"
+			texture_specular = "JAP_infantry_spec.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "BRC_Z19_RAJ_infantry_alt_0_rifle_mesh"
+		file = "gfx/models/units/infantry/RAJ_infantry_alt_0.mesh"
+		
+		animation = { id = "idle"			type = "GER_infantry_rifle_idle_animation" }
+		animation = { id = "attack"			type = "GER_infantry_rifle_attack_animation" }
+		animation = { id = "support_attack"	type = "GER_infantry_rifle_support_attack_animation" }
+		animation = { id = "charge_rifle"	type = "GER_infantry_rifle_charge_animation" }
+		animation = { id = "charge_rifle_shoot"	type = "GER_infantry_rifle_charge_shoot_animation" }
+		animation = { id = "move"			type = "GER_infantry_rifle_moving_animation" }
+		animation = { id = "march_move"		type = "NZL_infantry_rifle_march_animation" }
+		animation = { id = "retreat"		type = "GER_infantry_rifle_retreat_animation" }
+		animation = { id = "death"			type = "GER_infantry_rifle_death_animation" }
+		animation = { id = "long_idle01"	type = "GER_infantry_rifle_long_idle_01_animation" }
+		animation = { id = "long_idle02"	type = "GER_infantry_rifle_long_idle_02_animation" }
+		animation = { id = "long_idle03"	type = "GER_infantry_rifle_long_idle_03_animation" }
+		animation = { id = "long_idle04"	type = "GER_infantry_rifle_long_idle_04_animation" }
+		animation = { id = "long_idle05"	type = "GER_infantry_rifle_long_idle_05_animation" }
+		animation = { id = "cavalry_idle"	type = "GER_infantry_cavalry_rider_rifle_idle_animation" }
+		animation = { id = "cavalry_move"	type = "GER_infantry_cavalry_rider_rifle_moving_animation" }
+		animation = { id = "training"		type = "GER_infantry_idle_training_animation" }
+		animation = { id = "jumping_jacks"	type = "GER_infantry_jumping_jacks_animation" }
+		animation = { id = "pushup"			type = "GER_infantry_pushup_animation" }
+		animation = { id = "guard_rifle"	type = "GER_infantry_guard_rifle_animation" }
+		animation = { id = "aim_exercise"	type = "GER_infantry_aim_exercise_animation" }
+		animation = { id = "elephantry_idle"	type = "infantry_elephantry_idle_animation" }
+		animation = { id = "elephantry_move"	type = "infantry_elephantry_move_animation" }
+
+		meshsettings = {
+			name = "RAJ_infantry_alt_0Shape"
+			index = 0
+			texture_diffuse = "Z19_infantry_diffuse.dds"
+			texture_normal = "RAJ_infantry_alt_0_normal.dds"
+			texture_specular = "RAJ_infantry_alt_0_specular.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "BRC_Z19_RAJ_infantry_alt_0_mg_mesh"
+		file = "gfx/models/units/infantry/RAJ_infantry_alt_0.mesh"
+		
+		animation = { id = "idle"			type = "GER_infantry_mg_idle_animation" }
+		animation = { id = "attack"			type = "GER_infantry_mg_attack_animation" }
+		animation = { id = "support_attack"	type = "GER_infantry_mg_support_attack_animation" }
+		animation = { id = "charge_mg"		type = "GER_infantry_mg_charge_animation" }
+		animation = { id = "charge_mg_shoot"	type = "GER_infantry_mg_charge_shoot_animation" }
+		animation = { id = "move"			type = "GER_infantry_mg_moving_animation" }
+		animation = { id = "march_move"		type = "NZL_infantry_mg_march_animation" }
+		animation = { id = "retreat"		type = "GER_infantry_mg_retreat_animation" }
+		animation = { id = "death"			type = "GER_infantry_mg_death_animation" }
+		animation = { id = "long_idle01"	type = "GER_infantry_mg_long_idle_01_animation" }
+		animation = { id = "long_idle02"	type = "GER_infantry_mg_long_idle_02_animation" }
+		animation = { id = "long_idle03"	type = "GER_infantry_mg_long_idle_03_animation" }
+		animation = { id = "long_idle04"	type = "GER_infantry_mg_long_idle_04_animation" }
+		animation = { id = "long_idle05"	type = "GER_infantry_mg_long_idle_05_animation" }
+		animation = { id = "cavalry_idle"	type = "GER_infantry_cavalry_rider_mg_idle_animation" }
+		animation = { id = "cavalry_move"	type = "GER_infantry_cavalry_rider_mg_moving_animation" }
+		animation = { id = "training"		type = "GER_infantry_idle_training_animation" }
+		animation = { id = "jumping_jacks"	type = "GER_infantry_jumping_jacks_animation" }
+		animation = { id = "pushup"			type = "GER_infantry_pushup_animation" }
+		animation = { id = "guard_rifle"	type = "GER_infantry_guard_rifle_animation" }
+		animation = { id = "aim_exercise"	type = "GER_infantry_aim_exercise_mg_animation" }
+		animation = { id = "elephantry_idle"	type = "infantry_elephantry_idle_animation" }
+		animation = { id = "elephantry_move"	type = "infantry_elephantry_move_animation" }
+
+		meshsettings = {
+			name = "RAJ_infantry_alt_0Shape"
+			index = 0
+			texture_diffuse = "Z19_infantry_diffuse.dds"
+			texture_normal = "RAJ_infantry_alt_0_normal.dds"
+			texture_specular = "RAJ_infantry_alt_0_specular.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "BRC_Z20_BEL_infantry_rifle_mesh"
+		file = "gfx/models/units/infantry/BEL_infantry.mesh"
+		
+		animation = { id = "idle"				type = "GER_infantry_rifle_idle_animation" }
+		animation = { id = "attack"				type = "GER_infantry_rifle_attack_animation" }
+		animation = { id = "support_attack"		type = "GER_infantry_rifle_support_attack_animation" }
+		animation = { id = "charge_rifle"		type = "GER_infantry_rifle_charge_animation" }
+		animation = { id = "charge_rifle_shoot"	type = "GER_infantry_rifle_charge_shoot_animation" }
+		animation = { id = "move"				type = "GER_infantry_rifle_moving_animation" }
+		animation = { id = "march_move"			type = "GER_infantry_rifle_march_animation" }
+		animation = { id = "retreat"			type = "GER_infantry_rifle_retreat_animation" }
+		animation = { id = "death"				type = "GER_infantry_rifle_death_animation" }
+		animation = { id = "long_idle01"		type = "GER_infantry_rifle_long_idle_01_animation" }
+		animation = { id = "long_idle02"		type = "GER_infantry_rifle_long_idle_02_animation" }
+		animation = { id = "long_idle03"		type = "GER_infantry_rifle_long_idle_03_animation" }
+		animation = { id = "long_idle04"		type = "GER_infantry_rifle_long_idle_04_animation" }
+		animation = { id = "long_idle05"		type = "GER_infantry_rifle_long_idle_05_animation" }
+		animation = { id = "cavalry_idle"		type = "GER_infantry_cavalry_rider_rifle_idle_animation" }
+		animation = { id = "cavalry_move"		type = "GER_infantry_cavalry_rider_rifle_moving_animation" }
+		animation = { id = "training"			type = "GER_infantry_idle_training_animation" }
+		animation = { id = "jumping_jacks"		type = "GER_infantry_jumping_jacks_animation" }
+		animation = { id = "pushup"				type = "GER_infantry_pushup_animation" }
+		animation = { id = "guard_rifle"		type = "GER_infantry_guard_rifle_animation" }
+		animation = { id = "aim_exercise"		type = "GER_infantry_aim_exercise_animation" }
+		animation = { id = "bicycle_idle"		type = "infantry_bicycle_idle_animation" }
+		animation = { id = "bicycle_idle_2"		type = "infantry_bicycle_idle_2_animation" }
+		animation = { id = "bicycle_move"		type = "infantry_bicycle_move_animation" }
+		animation = { id = "bicycle_move_2"		type = "infantry_bicycle_move_2_animation" }
+		animation = { id = "bicycle_retreat"	type = "infantry_bicycle_retreat_animation" }
+		animation = { id = "bicycle_retreat_2"	type = "infantry_bicycle_retreat_2_animation" }
+
+		meshsettings = {
+			name = "BEL_infantryShape"
+			index = 0
+			texture_diffuse = "Z20_infantry_diffuse.dds"
+			texture_normal = "BEL_infantry_normal.dds"
+			texture_specular = "BEL_infantry_specular.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "BRC_Z20_BEL_infantry_mg_mesh"
+		file = "gfx/models/units/infantry/BEL_infantry.mesh"
+		
+		animation = { id = "idle"				type = "GER_infantry_mg_idle_animation" }
+		animation = { id = "attack"				type = "GER_infantry_mg_attack_animation" }
+		animation = { id = "support_attack"		type = "GER_infantry_mg_support_attack_animation" }
+		animation = { id = "charge_mg"			type = "GER_infantry_mg_charge_animation" }
+		animation = { id = "charge_mg_shoot"	type = "GER_infantry_mg_charge_shoot_animation" }
+		animation = { id = "move"				type = "GER_infantry_mg_moving_animation" }
+		animation = { id = "march_move"			type = "GER_infantry_mg_march_animation" }
+		animation = { id = "retreat"			type = "GER_infantry_mg_retreat_animation" }
+		animation = { id = "death"				type = "GER_infantry_mg_death_animation" }
+		animation = { id = "long_idle01"		type = "GER_infantry_mg_long_idle_01_animation" }
+		animation = { id = "long_idle02"		type = "GER_infantry_mg_long_idle_02_animation" }
+		animation = { id = "long_idle03"		type = "GER_infantry_mg_long_idle_03_animation" }
+		animation = { id = "long_idle04"		type = "GER_infantry_mg_long_idle_04_animation" }
+		animation = { id = "long_idle05"		type = "GER_infantry_mg_long_idle_05_animation" }
+		animation = { id = "cavalry_idle"		type = "GER_infantry_cavalry_rider_mg_idle_animation" }
+		animation = { id = "cavalry_move"		type = "GER_infantry_cavalry_rider_mg_moving_animation" }
+		animation = { id = "training"			type = "GER_infantry_idle_training_animation" }
+		animation = { id = "jumping_jacks"		type = "GER_infantry_jumping_jacks_animation" }
+		animation = { id = "pushup"				type = "GER_infantry_pushup_animation" }
+		animation = { id = "guard_rifle"		type = "GER_infantry_guard_rifle_animation" }
+		animation = { id = "aim_exercise"		type = "GER_infantry_aim_exercise_mg_animation" }
+		animation = { id = "bicycle_idle"		type = "infantry_bicycle_idle_animation" }
+		animation = { id = "bicycle_idle_2"		type = "infantry_bicycle_idle_2_animation" }
+		animation = { id = "bicycle_move"		type = "infantry_bicycle_move_animation" }
+		animation = { id = "bicycle_move_2"		type = "infantry_bicycle_move_2_animation" }
+		animation = { id = "bicycle_retreat"	type = "infantry_bicycle_retreat_animation" }
+		animation = { id = "bicycle_retreat_2"	type = "infantry_bicycle_retreat_2_animation" }
+
+		meshsettings = {
+			name = "BEL_infantryShape"
+			index = 0
+			texture_diffuse = "Z20_infantry_diffuse.dds"
+			texture_normal = "BEL_infantry_normal.dds"
+			texture_specular = "BEL_infantry_specular.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "BRC_Z20_BEL_infantry_mg_2_mesh"
+		file = "gfx/models/units/infantry/BEL_infantry.mesh"
+		
+		animation = { id = "idle"				type = "GER_infantry_mg_idle_animation" }
+		animation = { id = "attack"				type = "GER_infantry_mg_attack_animation" }
+		animation = { id = "support_attack"		type = "GER_infantry_mg_support_attack_animation" }
+		animation = { id = "charge_mg"			type = "GER_infantry_mg_charge_animation" }
+		animation = { id = "charge_mg_shoot"	type = "GER_infantry_mg_charge_shoot_animation" }
+		animation = { id = "move"				type = "GER_infantry_mg_moving_animation" }
+		animation = { id = "march_move"			type = "GER_infantry_mg_march_animation" }
+		animation = { id = "retreat"			type = "GER_infantry_mg_retreat_animation" }
+		animation = { id = "death"				type = "GER_infantry_mg_death_animation" }
+		animation = { id = "long_idle01"		type = "GER_infantry_mg_long_idle_01_animation" }
+		animation = { id = "long_idle02"		type = "GER_infantry_mg_long_idle_02_animation" }
+		animation = { id = "long_idle03"		type = "GER_infantry_mg_long_idle_03_animation" }
+		animation = { id = "long_idle04"		type = "GER_infantry_mg_long_idle_04_animation" }
+		animation = { id = "long_idle05"		type = "GER_infantry_mg_long_idle_05_animation" }
+		animation = { id = "cavalry_idle"		type = "GER_infantry_cavalry_rider_mg_idle_animation" }
+		animation = { id = "cavalry_move"		type = "GER_infantry_cavalry_rider_mg_moving_animation" }
+		animation = { id = "training"			type = "GER_infantry_idle_training_animation" }
+		animation = { id = "jumping_jacks"		type = "GER_infantry_jumping_jacks_animation" }
+		animation = { id = "pushup"				type = "GER_infantry_pushup_animation" }
+		animation = { id = "guard_rifle"		type = "GER_infantry_guard_rifle_animation" }
+		animation = { id = "aim_exercise"		type = "GER_infantry_aim_exercise_mg_animation" }
+		animation = { id = "bicycle_idle"		type = "infantry_bicycle_idle_animation" }
+		animation = { id = "bicycle_idle_2"		type = "infantry_bicycle_idle_2_animation" }
+		animation = { id = "bicycle_move"		type = "infantry_bicycle_move_animation" }
+		animation = { id = "bicycle_move_2"		type = "infantry_bicycle_move_2_animation" }
+		animation = { id = "bicycle_retreat"	type = "infantry_bicycle_retreat_animation" }
+		animation = { id = "bicycle_retreat_2"	type = "infantry_bicycle_retreat_2_animation" }
+
+		meshsettings = {
+			name = "BEL_infantryShape"
+			index = 0
+			texture_diffuse = "Z20_infantry_diffuse.dds"
+			texture_normal = "BEL_infantry_normal.dds"
+			texture_specular = "BEL_infantry_specular.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+}

@@ -1,0 +1,92 @@
+﻿# Vault-Tec - Battle Royal Claude (tier B)
+
+capital = 379
+# oob charge par le script de demarrage Battle Royale (gamerule)
+
+set_technology = {
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_recon = 1
+	tech_mountaineers = 1
+	gw_artillery = 1
+	early_fighter = 1
+}
+
+set_research_slots = 3
+set_stability = 0.6
+set_war_support = 0.6
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1932.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	democratic = 10
+	communism = 10
+	fascism = 10
+	neutrality = 70
+}
+
+add_ideas = VLT_armure_assistee
+
+recruit_character = VLT_vault_tec
+
+### HOF : généraux, amiraux et espions (distribution aléatoire) ###
+recruit_character = BRC_HOF_VLT_MEX_mark_consuelos
+recruit_character = BRC_HOF_VLT_BRA_morena_baccarin
+recruit_character = BRC_HOF_VLT_GER_daniel_bruhl
+recruit_character = BRC_HOF_VLT_ITA_leonardo_dicaprio
+recruit_character = BRC_HOF_VLT_YUG_arwen_liv
+recruit_character = BRC_HOF_VLT_HUN_han_solo
+recruit_character = BRC_HOF_VLT_MEX_sara_ramirez
+
+if = {
+	limit = { has_dlc = "La Resistance" }
+	create_operative_leader = {
+		name = "Adolfo Ramirez"
+		GFX = GFX_portrait_ger_adolfo_ramirez_large
+		traits = { operative_escape_artist }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { VLT }
+	}
+	create_operative_leader = {
+		name = "Kloé Sergiva"
+		GFX = GFX_portrait_kaz_khloe_sergiva_large
+		traits = { operative_natural_orator }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		female = yes
+		nationalities = { VLT }
+	}
+	create_operative_leader = {
+		name = "Sorcière Blanche"
+		GFX = GFX_portrait_fin_sorciere_blanche_large
+		traits = { operative_infiltrator }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		female = yes
+		nationalities = { VLT }
+	}
+	create_operative_leader = {
+		name = "Sasha Luss"
+		GFX = GFX_portrait_sov_sasha_luss_large
+		traits = { operative_tough }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		female = yes
+		nationalities = { VLT }
+	}
+	create_operative_leader = {
+		name = "Luke Skywalker"
+		GFX = GFX_portrait_hun_luke_skywalker_large
+		traits = { operative_escape_artist }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { VLT }
+	}
+}

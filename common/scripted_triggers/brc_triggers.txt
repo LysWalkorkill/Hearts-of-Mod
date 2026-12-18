@@ -1,0 +1,6 @@
+# Battle Royal Claude
+# Interrupteur unique du mode Battle Royale.
+# Branche sur la gamerule Battle Royale de Hearts of Francophone.
+brc_mode_battle_royale = {
+	has_game_rule = { rule = hearts_of_mod_game_mode_battle_royale option = ENABLED }
+}

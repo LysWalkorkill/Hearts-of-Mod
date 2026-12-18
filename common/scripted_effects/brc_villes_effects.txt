@@ -1,0 +1,4873 @@
+# ===== Bonus de conquete des villes du Battle Royale (genere par scripts/villes_gen.py) =====
+# Au lancement, le pays qui tient chaque ville en est le "proprietaire de depart" (drapeau brc_base_<province>).
+# Tout autre pays qui tient la ville recoit son esprit national et une world news est envoyee.
+# Si la ville revient a son proprietaire de depart, le bonus est perdu ; si un autre pays la prend, il recupere le bonus.
+
+brc_villes_init = {
+	every_country = { limit = { controls_province = 11388 } set_country_flag = brc_base_11388 }
+	every_country = { limit = { controls_province = 11483 } set_country_flag = brc_base_11483 }
+	every_country = { limit = { controls_province = 3379 } set_country_flag = brc_base_3379 }
+	every_country = { limit = { controls_province = 9297 } set_country_flag = brc_base_9297 }
+	every_country = { limit = { controls_province = 620 } set_country_flag = brc_base_620 }
+	every_country = { limit = { controls_province = 321 } set_country_flag = brc_base_321 }
+	every_country = { limit = { controls_province = 636 } set_country_flag = brc_base_636 }
+	every_country = { limit = { controls_province = 9660 } set_country_flag = brc_base_9660 }
+	every_country = { limit = { controls_province = 9377 } set_country_flag = brc_base_9377 }
+	every_country = { limit = { controls_province = 1145 } set_country_flag = brc_base_1145 }
+	every_country = { limit = { controls_province = 11050 } set_country_flag = brc_base_11050 }
+	every_country = { limit = { controls_province = 6132 } set_country_flag = brc_base_6132 }
+	every_country = { limit = { controls_province = 6967 } set_country_flag = brc_base_6967 }
+	every_country = { limit = { controls_province = 322 } set_country_flag = brc_base_322 }
+	every_country = { limit = { controls_province = 11465 } set_country_flag = brc_base_11465 }
+	every_country = { limit = { controls_province = 4135 } set_country_flag = brc_base_4135 }
+	every_country = { limit = { controls_province = 1149 } set_country_flag = brc_base_1149 }
+	every_country = { limit = { controls_province = 2046 } set_country_flag = brc_base_2046 }
+	every_country = { limit = { controls_province = 7930 } set_country_flag = brc_base_7930 }
+	every_country = { limit = { controls_province = 2096 } set_country_flag = brc_base_2096 }
+	every_country = { limit = { controls_province = 2216 } set_country_flag = brc_base_2216 }
+	every_country = { limit = { controls_province = 12768 } set_country_flag = brc_base_12768 }
+	every_country = { limit = { controls_province = 10744 } set_country_flag = brc_base_10744 }
+	every_country = { limit = { controls_province = 5029 } set_country_flag = brc_base_5029 }
+	every_country = { limit = { controls_province = 9909 } set_country_flag = brc_base_9909 }
+	every_country = { limit = { controls_province = 9833 } set_country_flag = brc_base_9833 }
+	every_country = { limit = { controls_province = 9805 } set_country_flag = brc_base_9805 }
+	every_country = { limit = { controls_province = 3816 } set_country_flag = brc_base_3816 }
+	every_country = { limit = { controls_province = 13413 } set_country_flag = brc_base_13413 }
+	every_country = { limit = { controls_province = 514 } set_country_flag = brc_base_514 }
+	every_country = { limit = { controls_province = 11444 } set_country_flag = brc_base_11444 }
+	every_country = { limit = { controls_province = 6345 } set_country_flag = brc_base_6345 }
+	every_country = { limit = { controls_province = 3073 } set_country_flag = brc_base_3073 }
+	every_country = { limit = { controls_province = 3338 } set_country_flag = brc_base_3338 }
+	every_country = { limit = { controls_province = 11773 } set_country_flag = brc_base_11773 }
+	every_country = { limit = { controls_province = 11580 } set_country_flag = brc_base_11580 }
+	every_country = { limit = { controls_province = 6332 } set_country_flag = brc_base_6332 }
+	every_country = { limit = { controls_province = 9262 } set_country_flag = brc_base_9262 }
+	every_country = { limit = { controls_province = 10262 } set_country_flag = brc_base_10262 }
+	every_country = { limit = { controls_province = 12942 } set_country_flag = brc_base_12942 }
+	every_country = { limit = { controls_province = 8172 } set_country_flag = brc_base_8172 }
+	every_country = { limit = { controls_province = 12930 } set_country_flag = brc_base_12930 }
+	every_country = { limit = { controls_province = 2210 } set_country_flag = brc_base_2210 }
+	every_country = { limit = { controls_province = 10879 } set_country_flag = brc_base_10879 }
+	every_country = { limit = { controls_province = 12790 } set_country_flag = brc_base_12790 }
+	every_country = { limit = { controls_province = 8149 } set_country_flag = brc_base_8149 }
+	every_country = { limit = { controls_province = 13087 } set_country_flag = brc_base_13087 }
+	every_country = { limit = { controls_province = 12304 } set_country_flag = brc_base_12304 }
+	every_country = { limit = { controls_province = 10765 } set_country_flag = brc_base_10765 }
+	every_country = { limit = { controls_province = 4736 } set_country_flag = brc_base_4736 }
+	every_country = { limit = { controls_province = 9814 } set_country_flag = brc_base_9814 }
+	every_country = { limit = { controls_province = 1843 } set_country_flag = brc_base_1843 }
+	every_country = { limit = { controls_province = 10824 } set_country_flag = brc_base_10824 }
+	every_country = { limit = { controls_province = 10233 } set_country_flag = brc_base_10233 }
+	every_country = { limit = { controls_province = 10715 } set_country_flag = brc_base_10715 }
+	every_country = { limit = { controls_province = 3732 } set_country_flag = brc_base_3732 }
+	every_country = { limit = { controls_province = 10527 } set_country_flag = brc_base_10527 }
+	every_country = { limit = { controls_province = 11841 } set_country_flag = brc_base_11841 }
+	every_country = { limit = { controls_province = 13026 } set_country_flag = brc_base_13026 }
+	every_country = { limit = { controls_province = 13038 } set_country_flag = brc_base_13038 }
+	every_country = { limit = { controls_province = 10382 } set_country_flag = brc_base_10382 }
+	every_country = { limit = { controls_province = 8241 } set_country_flag = brc_base_8241 }
+	every_country = { limit = { controls_province = 1006 } set_country_flag = brc_base_1006 }
+	every_country = { limit = { controls_province = 7212 } set_country_flag = brc_base_7212 }
+	every_country = { limit = { controls_province = 4056 } set_country_flag = brc_base_4056 }
+	every_country = { limit = { controls_province = 8127 } set_country_flag = brc_base_8127 }
+	every_country = { limit = { controls_province = 7101 } set_country_flag = brc_base_7101 }
+	every_country = { limit = { controls_province = 10623 } set_country_flag = brc_base_10623 }
+	every_country = { limit = { controls_province = 10433 } set_country_flag = brc_base_10433 }
+	every_country = { limit = { controls_province = 4915 } set_country_flag = brc_base_4915 }
+	every_country = { limit = { controls_province = 10735 } set_country_flag = brc_base_10735 }
+	every_country = { limit = { controls_province = 4987 } set_country_flag = brc_base_4987 }
+	every_country = { limit = { controls_province = 12659 } set_country_flag = brc_base_12659 }
+	every_country = { limit = { controls_province = 10425 } set_country_flag = brc_base_10425 }
+	every_country = { limit = { controls_province = 9940 } set_country_flag = brc_base_9940 }
+	every_country = { limit = { controls_province = 1736 } set_country_flag = brc_base_1736 }
+	every_country = { limit = { controls_province = 2221 } set_country_flag = brc_base_2221 }
+	every_country = { limit = { controls_province = 9704 } set_country_flag = brc_base_9704 }
+	every_country = { limit = { controls_province = 12715 } set_country_flag = brc_base_12715 }
+}
+
+brc_villes_verif = {
+	# Premier passage (jour 1) : on retient les proprietaires de depart (au lancement, le controle des provinces n'est pas encore connu)
+	if = {
+		limit = { NOT = { has_global_flag = brc_villes_init_fait } }
+		set_global_flag = brc_villes_init_fait
+		brc_villes_init = yes
+	}
+	else = {
+	# 1) Tilted Towers
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_11388
+			NOT = { any_country = { has_country_flag = brc_bonus_11388 controls_province = 11388 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_11388 }
+			save_global_event_target_as = brc_vp_11388
+			clr_country_flag = brc_bonus_11388
+			remove_ideas = brc_ville_bonus_11388
+			log = "BRC : [This.GetTag] perd le bonus de la ville 11388"
+		}
+		clr_global_flag = brc_ville_prise_11388
+		set_global_flag = brc_ville_liberee_11388
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_11388 }
+			any_country = { controls_province = 11388 NOT = { has_country_flag = brc_base_11388 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_11388 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_11388 }
+				save_global_event_target_as = brc_vp_11388
+			}
+		}
+		random_country = {
+			limit = { controls_province = 11388 NOT = { has_country_flag = brc_base_11388 } }
+			set_country_flag = brc_bonus_11388
+			add_ideas = brc_ville_bonus_11388
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_11388 }
+				event_target:brc_vc_11388 = { save_global_event_target_as = brc_av_11388 }
+				save_global_event_target_as = brc_vc_11388
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1001 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_11388
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 11388 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_11388
+		set_global_flag = brc_ville_deja_volee_11388
+	}
+	clr_global_flag = brc_ville_liberee_11388
+	# 2) Wailing Woods
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_11483
+			NOT = { any_country = { has_country_flag = brc_bonus_11483 controls_province = 11483 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_11483 }
+			save_global_event_target_as = brc_vp_11483
+			clr_country_flag = brc_bonus_11483
+			remove_ideas = brc_ville_bonus_11483
+			add_research_slot = -1
+			log = "BRC : [This.GetTag] perd le bonus de la ville 11483"
+		}
+		clr_global_flag = brc_ville_prise_11483
+		set_global_flag = brc_ville_liberee_11483
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_11483 }
+			any_country = { controls_province = 11483 NOT = { has_country_flag = brc_base_11483 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_11483 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_11483 }
+				save_global_event_target_as = brc_vp_11483
+			}
+		}
+		random_country = {
+			limit = { controls_province = 11483 NOT = { has_country_flag = brc_base_11483 } }
+			set_country_flag = brc_bonus_11483
+			add_ideas = brc_ville_bonus_11483
+			add_research_slot = 1
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_11483 }
+				event_target:brc_vc_11483 = { save_global_event_target_as = brc_av_11483 }
+				save_global_event_target_as = brc_vc_11483
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1002 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_11483
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.2 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 11483 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_11483
+		set_global_flag = brc_ville_deja_volee_11483
+	}
+	clr_global_flag = brc_ville_liberee_11483
+	# 3) L'Agence
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_3379
+			NOT = { any_country = { has_country_flag = brc_bonus_3379 controls_province = 3379 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_3379 }
+			save_global_event_target_as = brc_vp_3379
+			clr_country_flag = brc_bonus_3379
+			remove_ideas = brc_ville_bonus_3379
+			log = "BRC : [This.GetTag] perd le bonus de la ville 3379"
+		}
+		clr_global_flag = brc_ville_prise_3379
+		set_global_flag = brc_ville_liberee_3379
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_3379 }
+			any_country = { controls_province = 3379 NOT = { has_country_flag = brc_base_3379 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_3379 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_3379 }
+				save_global_event_target_as = brc_vp_3379
+			}
+		}
+		random_country = {
+			limit = { controls_province = 3379 NOT = { has_country_flag = brc_base_3379 } }
+			set_country_flag = brc_bonus_3379
+			add_ideas = brc_ville_bonus_3379
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_3379 }
+				event_target:brc_vc_3379 = { save_global_event_target_as = brc_av_3379 }
+				save_global_event_target_as = brc_vc_3379
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1003 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_3379
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.3 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 3379 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_3379
+		set_global_flag = brc_ville_deja_volee_3379
+	}
+	clr_global_flag = brc_ville_liberee_3379
+	# 4) Pleasant Park
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_9297
+			NOT = { any_country = { has_country_flag = brc_bonus_9297 controls_province = 9297 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_9297 }
+			save_global_event_target_as = brc_vp_9297
+			clr_country_flag = brc_bonus_9297
+			remove_ideas = brc_ville_bonus_9297
+			log = "BRC : [This.GetTag] perd le bonus de la ville 9297"
+		}
+		clr_global_flag = brc_ville_prise_9297
+		set_global_flag = brc_ville_liberee_9297
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_9297 }
+			any_country = { controls_province = 9297 NOT = { has_country_flag = brc_base_9297 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_9297 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_9297 }
+				save_global_event_target_as = brc_vp_9297
+			}
+		}
+		random_country = {
+			limit = { controls_province = 9297 NOT = { has_country_flag = brc_base_9297 } }
+			set_country_flag = brc_bonus_9297
+			add_ideas = brc_ville_bonus_9297
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_9297 }
+				event_target:brc_vc_9297 = { save_global_event_target_as = brc_av_9297 }
+				save_global_event_target_as = brc_vc_9297
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1004 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_9297
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.4 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 9297 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_9297
+		set_global_flag = brc_ville_deja_volee_9297
+	}
+	clr_global_flag = brc_ville_liberee_9297
+	# 5) Moisty Mire
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_620
+			NOT = { any_country = { has_country_flag = brc_bonus_620 controls_province = 620 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_620 }
+			save_global_event_target_as = brc_vp_620
+			clr_country_flag = brc_bonus_620
+			remove_ideas = brc_ville_bonus_620
+			log = "BRC : [This.GetTag] perd le bonus de la ville 620"
+		}
+		clr_global_flag = brc_ville_prise_620
+		set_global_flag = brc_ville_liberee_620
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_620 }
+			any_country = { controls_province = 620 NOT = { has_country_flag = brc_base_620 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_620 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_620 }
+				save_global_event_target_as = brc_vp_620
+			}
+		}
+		random_country = {
+			limit = { controls_province = 620 NOT = { has_country_flag = brc_base_620 } }
+			set_country_flag = brc_bonus_620
+			add_ideas = brc_ville_bonus_620
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_620 }
+				event_target:brc_vc_620 = { save_global_event_target_as = brc_av_620 }
+				save_global_event_target_as = brc_vc_620
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1005 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_620
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.5 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 620 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_620
+		set_global_flag = brc_ville_deja_volee_620
+	}
+	clr_global_flag = brc_ville_liberee_620
+	# 6) Look Lake
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_321
+			NOT = { any_country = { has_country_flag = brc_bonus_321 controls_province = 321 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_321 }
+			save_global_event_target_as = brc_vp_321
+			clr_country_flag = brc_bonus_321
+			remove_ideas = brc_ville_bonus_321
+			log = "BRC : [This.GetTag] perd le bonus de la ville 321"
+		}
+		clr_global_flag = brc_ville_prise_321
+		set_global_flag = brc_ville_liberee_321
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_321 }
+			any_country = { controls_province = 321 NOT = { has_country_flag = brc_base_321 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_321 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_321 }
+				save_global_event_target_as = brc_vp_321
+			}
+		}
+		random_country = {
+			limit = { controls_province = 321 NOT = { has_country_flag = brc_base_321 } }
+			set_country_flag = brc_bonus_321
+			add_ideas = brc_ville_bonus_321
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_321 }
+				event_target:brc_vc_321 = { save_global_event_target_as = brc_av_321 }
+				save_global_event_target_as = brc_vc_321
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1006 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_321
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.6 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 321 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_321
+		set_global_flag = brc_ville_deja_volee_321
+	}
+	clr_global_flag = brc_ville_liberee_321
+	# 7) Polar Peak
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_636
+			NOT = { any_country = { has_country_flag = brc_bonus_636 controls_province = 636 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_636 }
+			save_global_event_target_as = brc_vp_636
+			clr_country_flag = brc_bonus_636
+			remove_ideas = brc_ville_bonus_636
+			log = "BRC : [This.GetTag] perd le bonus de la ville 636"
+		}
+		clr_global_flag = brc_ville_prise_636
+		set_global_flag = brc_ville_liberee_636
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_636 }
+			any_country = { controls_province = 636 NOT = { has_country_flag = brc_base_636 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_636 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_636 }
+				save_global_event_target_as = brc_vp_636
+			}
+		}
+		random_country = {
+			limit = { controls_province = 636 NOT = { has_country_flag = brc_base_636 } }
+			set_country_flag = brc_bonus_636
+			add_ideas = brc_ville_bonus_636
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_636 }
+				event_target:brc_vc_636 = { save_global_event_target_as = brc_av_636 }
+				save_global_event_target_as = brc_vc_636
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1007 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_636
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.7 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 636 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_636
+		set_global_flag = brc_ville_deja_volee_636
+	}
+	clr_global_flag = brc_ville_liberee_636
+	# 8) Tomato Town
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_9660
+			NOT = { any_country = { has_country_flag = brc_bonus_9660 controls_province = 9660 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_9660 }
+			save_global_event_target_as = brc_vp_9660
+			clr_country_flag = brc_bonus_9660
+			remove_ideas = brc_ville_bonus_9660
+			log = "BRC : [This.GetTag] perd le bonus de la ville 9660"
+		}
+		clr_global_flag = brc_ville_prise_9660
+		set_global_flag = brc_ville_liberee_9660
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_9660 }
+			any_country = { controls_province = 9660 NOT = { has_country_flag = brc_base_9660 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_9660 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_9660 }
+				save_global_event_target_as = brc_vp_9660
+			}
+		}
+		random_country = {
+			limit = { controls_province = 9660 NOT = { has_country_flag = brc_base_9660 } }
+			set_country_flag = brc_bonus_9660
+			add_ideas = brc_ville_bonus_9660
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_9660 }
+				event_target:brc_vc_9660 = { save_global_event_target_as = brc_av_9660 }
+				save_global_event_target_as = brc_vc_9660
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1008 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_9660
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.8 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 9660 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_9660
+		set_global_flag = brc_ville_deja_volee_9660
+	}
+	clr_global_flag = brc_ville_liberee_9660
+	# 9) Repère des Pirates
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_9377
+			NOT = { any_country = { has_country_flag = brc_bonus_9377 controls_province = 9377 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_9377 }
+			save_global_event_target_as = brc_vp_9377
+			clr_country_flag = brc_bonus_9377
+			remove_ideas = brc_ville_bonus_9377
+			log = "BRC : [This.GetTag] perd le bonus de la ville 9377"
+		}
+		clr_global_flag = brc_ville_prise_9377
+		set_global_flag = brc_ville_liberee_9377
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_9377 }
+			any_country = { controls_province = 9377 NOT = { has_country_flag = brc_base_9377 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_9377 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_9377 }
+				save_global_event_target_as = brc_vp_9377
+			}
+		}
+		random_country = {
+			limit = { controls_province = 9377 NOT = { has_country_flag = brc_base_9377 } }
+			set_country_flag = brc_bonus_9377
+			add_ideas = brc_ville_bonus_9377
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_9377 }
+				event_target:brc_vc_9377 = { save_global_event_target_as = brc_av_9377 }
+				save_global_event_target_as = brc_vc_9377
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1009 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_9377
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.9 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 9377 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_9377
+		set_global_flag = brc_ville_deja_volee_9377
+	}
+	clr_global_flag = brc_ville_liberee_9377
+	# 10) Shifty Shafts
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_1145
+			NOT = { any_country = { has_country_flag = brc_bonus_1145 controls_province = 1145 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_1145 }
+			save_global_event_target_as = brc_vp_1145
+			clr_country_flag = brc_bonus_1145
+			remove_ideas = brc_ville_bonus_1145
+			log = "BRC : [This.GetTag] perd le bonus de la ville 1145"
+		}
+		clr_global_flag = brc_ville_prise_1145
+		set_global_flag = brc_ville_liberee_1145
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_1145 }
+			any_country = { controls_province = 1145 NOT = { has_country_flag = brc_base_1145 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_1145 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_1145 }
+				save_global_event_target_as = brc_vp_1145
+			}
+		}
+		random_country = {
+			limit = { controls_province = 1145 NOT = { has_country_flag = brc_base_1145 } }
+			set_country_flag = brc_bonus_1145
+			add_ideas = brc_ville_bonus_1145
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_1145 }
+				event_target:brc_vc_1145 = { save_global_event_target_as = brc_av_1145 }
+				save_global_event_target_as = brc_vc_1145
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1010 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_1145
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.10 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 1145 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_1145
+		set_global_flag = brc_ville_deja_volee_1145
+	}
+	clr_global_flag = brc_ville_liberee_1145
+	# 11) Repère des Marcheurs Blancs
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_11050
+			NOT = { any_country = { has_country_flag = brc_bonus_11050 controls_province = 11050 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_11050 }
+			save_global_event_target_as = brc_vp_11050
+			clr_country_flag = brc_bonus_11050
+			remove_ideas = brc_ville_bonus_11050
+			log = "BRC : [This.GetTag] perd le bonus de la ville 11050"
+		}
+		clr_global_flag = brc_ville_prise_11050
+		set_global_flag = brc_ville_liberee_11050
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_11050 }
+			any_country = { controls_province = 11050 NOT = { has_country_flag = brc_base_11050 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_11050 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_11050 }
+				save_global_event_target_as = brc_vp_11050
+			}
+		}
+		random_country = {
+			limit = { controls_province = 11050 NOT = { has_country_flag = brc_base_11050 } }
+			set_country_flag = brc_bonus_11050
+			add_ideas = brc_ville_bonus_11050
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_11050 }
+				event_target:brc_vc_11050 = { save_global_event_target_as = brc_av_11050 }
+				save_global_event_target_as = brc_vc_11050
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1011 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_11050
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.11 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 11050 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_11050
+		set_global_flag = brc_ville_deja_volee_11050
+	}
+	clr_global_flag = brc_ville_liberee_11050
+	# 12) Forêt Noire
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_6132
+			NOT = { any_country = { has_country_flag = brc_bonus_6132 controls_province = 6132 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_6132 }
+			save_global_event_target_as = brc_vp_6132
+			clr_country_flag = brc_bonus_6132
+			remove_ideas = brc_ville_bonus_6132
+			log = "BRC : [This.GetTag] perd le bonus de la ville 6132"
+		}
+		clr_global_flag = brc_ville_prise_6132
+		set_global_flag = brc_ville_liberee_6132
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_6132 }
+			any_country = { controls_province = 6132 NOT = { has_country_flag = brc_base_6132 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_6132 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_6132 }
+				save_global_event_target_as = brc_vp_6132
+			}
+		}
+		random_country = {
+			limit = { controls_province = 6132 NOT = { has_country_flag = brc_base_6132 } }
+			set_country_flag = brc_bonus_6132
+			add_ideas = brc_ville_bonus_6132
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_6132 }
+				event_target:brc_vc_6132 = { save_global_event_target_as = brc_av_6132 }
+				save_global_event_target_as = brc_vc_6132
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1012 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_6132
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.12 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 6132 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_6132
+		set_global_flag = brc_ville_deja_volee_6132
+	}
+	clr_global_flag = brc_ville_liberee_6132
+	# 13) Fatal Fields
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_6967
+			NOT = { any_country = { has_country_flag = brc_bonus_6967 controls_province = 6967 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_6967 }
+			save_global_event_target_as = brc_vp_6967
+			clr_country_flag = brc_bonus_6967
+			remove_ideas = brc_ville_bonus_6967
+			log = "BRC : [This.GetTag] perd le bonus de la ville 6967"
+		}
+		clr_global_flag = brc_ville_prise_6967
+		set_global_flag = brc_ville_liberee_6967
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_6967 }
+			any_country = { controls_province = 6967 NOT = { has_country_flag = brc_base_6967 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_6967 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_6967 }
+				save_global_event_target_as = brc_vp_6967
+			}
+		}
+		random_country = {
+			limit = { controls_province = 6967 NOT = { has_country_flag = brc_base_6967 } }
+			set_country_flag = brc_bonus_6967
+			add_ideas = brc_ville_bonus_6967
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_6967 }
+				event_target:brc_vc_6967 = { save_global_event_target_as = brc_av_6967 }
+				save_global_event_target_as = brc_vc_6967
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1013 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_6967
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.13 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 6967 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_6967
+		set_global_flag = brc_ville_deja_volee_6967
+	}
+	clr_global_flag = brc_ville_liberee_6967
+	# 14) Poudlard
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_322
+			NOT = { any_country = { has_country_flag = brc_bonus_322 controls_province = 322 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_322 }
+			save_global_event_target_as = brc_vp_322
+			clr_country_flag = brc_bonus_322
+			remove_ideas = brc_ville_bonus_322
+			log = "BRC : [This.GetTag] perd le bonus de la ville 322"
+		}
+		clr_global_flag = brc_ville_prise_322
+		set_global_flag = brc_ville_liberee_322
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_322 }
+			any_country = { controls_province = 322 NOT = { has_country_flag = brc_base_322 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_322 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_322 }
+				save_global_event_target_as = brc_vp_322
+			}
+		}
+		random_country = {
+			limit = { controls_province = 322 NOT = { has_country_flag = brc_base_322 } }
+			set_country_flag = brc_bonus_322
+			add_ideas = brc_ville_bonus_322
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_322 }
+				event_target:brc_vc_322 = { save_global_event_target_as = brc_av_322 }
+				save_global_event_target_as = brc_vc_322
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1014 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_322
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.14 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 322 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_322
+		set_global_flag = brc_ville_deja_volee_322
+	}
+	clr_global_flag = brc_ville_liberee_322
+	# 15) Château des Montmirail
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_11465
+			NOT = { any_country = { has_country_flag = brc_bonus_11465 controls_province = 11465 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_11465 }
+			save_global_event_target_as = brc_vp_11465
+			clr_country_flag = brc_bonus_11465
+			remove_ideas = brc_ville_bonus_11465
+			log = "BRC : [This.GetTag] perd le bonus de la ville 11465"
+		}
+		clr_global_flag = brc_ville_prise_11465
+		set_global_flag = brc_ville_liberee_11465
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_11465 }
+			any_country = { controls_province = 11465 NOT = { has_country_flag = brc_base_11465 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_11465 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_11465 }
+				save_global_event_target_as = brc_vp_11465
+			}
+		}
+		random_country = {
+			limit = { controls_province = 11465 NOT = { has_country_flag = brc_base_11465 } }
+			set_country_flag = brc_bonus_11465
+			add_ideas = brc_ville_bonus_11465
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_11465 }
+				event_target:brc_vc_11465 = { save_global_event_target_as = brc_av_11465 }
+				save_global_event_target_as = brc_vc_11465
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1015 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_11465
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.15 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 11465 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_11465
+		set_global_flag = brc_ville_deja_volee_11465
+	}
+	clr_global_flag = brc_ville_liberee_11465
+	# 16) Blackwater
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_4135
+			NOT = { any_country = { has_country_flag = brc_bonus_4135 controls_province = 4135 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_4135 }
+			save_global_event_target_as = brc_vp_4135
+			clr_country_flag = brc_bonus_4135
+			remove_ideas = brc_ville_bonus_4135
+			log = "BRC : [This.GetTag] perd le bonus de la ville 4135"
+		}
+		clr_global_flag = brc_ville_prise_4135
+		set_global_flag = brc_ville_liberee_4135
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_4135 }
+			any_country = { controls_province = 4135 NOT = { has_country_flag = brc_base_4135 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_4135 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_4135 }
+				save_global_event_target_as = brc_vp_4135
+			}
+		}
+		random_country = {
+			limit = { controls_province = 4135 NOT = { has_country_flag = brc_base_4135 } }
+			set_country_flag = brc_bonus_4135
+			add_ideas = brc_ville_bonus_4135
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_4135 }
+				event_target:brc_vc_4135 = { save_global_event_target_as = brc_av_4135 }
+				save_global_event_target_as = brc_vc_4135
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1016 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_4135
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.16 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 4135 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_4135
+		set_global_flag = brc_ville_deja_volee_4135
+	}
+	clr_global_flag = brc_ville_liberee_4135
+	# 17) Mos Eisley
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_1149
+			NOT = { any_country = { has_country_flag = brc_bonus_1149 controls_province = 1149 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_1149 }
+			save_global_event_target_as = brc_vp_1149
+			clr_country_flag = brc_bonus_1149
+			remove_ideas = brc_ville_bonus_1149
+			log = "BRC : [This.GetTag] perd le bonus de la ville 1149"
+		}
+		clr_global_flag = brc_ville_prise_1149
+		set_global_flag = brc_ville_liberee_1149
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_1149 }
+			any_country = { controls_province = 1149 NOT = { has_country_flag = brc_base_1149 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_1149 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_1149 }
+				save_global_event_target_as = brc_vp_1149
+			}
+		}
+		random_country = {
+			limit = { controls_province = 1149 NOT = { has_country_flag = brc_base_1149 } }
+			set_country_flag = brc_bonus_1149
+			add_ideas = brc_ville_bonus_1149
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_1149 }
+				event_target:brc_vc_1149 = { save_global_event_target_as = brc_av_1149 }
+				save_global_event_target_as = brc_vc_1149
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1017 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_1149
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.17 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 1149 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_1149
+		set_global_flag = brc_ville_deja_volee_1149
+	}
+	clr_global_flag = brc_ville_liberee_1149
+	# 18) Temple de la Momie
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_2046
+			NOT = { any_country = { has_country_flag = brc_bonus_2046 controls_province = 2046 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_2046 }
+			save_global_event_target_as = brc_vp_2046
+			clr_country_flag = brc_bonus_2046
+			remove_ideas = brc_ville_bonus_2046
+			log = "BRC : [This.GetTag] perd le bonus de la ville 2046"
+		}
+		clr_global_flag = brc_ville_prise_2046
+		set_global_flag = brc_ville_liberee_2046
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_2046 }
+			any_country = { controls_province = 2046 NOT = { has_country_flag = brc_base_2046 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_2046 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_2046 }
+				save_global_event_target_as = brc_vp_2046
+			}
+		}
+		random_country = {
+			limit = { controls_province = 2046 NOT = { has_country_flag = brc_base_2046 } }
+			set_country_flag = brc_bonus_2046
+			add_ideas = brc_ville_bonus_2046
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_2046 }
+				event_target:brc_vc_2046 = { save_global_event_target_as = brc_av_2046 }
+				save_global_event_target_as = brc_vc_2046
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1018 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_2046
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.18 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 2046 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_2046
+		set_global_flag = brc_ville_deja_volee_2046
+	}
+	clr_global_flag = brc_ville_liberee_2046
+	# 19) Terre des Premiers Hommes
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_7930
+			NOT = { any_country = { has_country_flag = brc_bonus_7930 controls_province = 7930 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_7930 }
+			save_global_event_target_as = brc_vp_7930
+			clr_country_flag = brc_bonus_7930
+			remove_ideas = brc_ville_bonus_7930
+			log = "BRC : [This.GetTag] perd le bonus de la ville 7930"
+		}
+		clr_global_flag = brc_ville_prise_7930
+		set_global_flag = brc_ville_liberee_7930
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_7930 }
+			any_country = { controls_province = 7930 NOT = { has_country_flag = brc_base_7930 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_7930 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_7930 }
+				save_global_event_target_as = brc_vp_7930
+			}
+		}
+		random_country = {
+			limit = { controls_province = 7930 NOT = { has_country_flag = brc_base_7930 } }
+			set_country_flag = brc_bonus_7930
+			add_ideas = brc_ville_bonus_7930
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_7930 }
+				event_target:brc_vc_7930 = { save_global_event_target_as = brc_av_7930 }
+				save_global_event_target_as = brc_vc_7930
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1019 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_7930
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.19 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 7930 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_7930
+		set_global_flag = brc_ville_deja_volee_7930
+	}
+	clr_global_flag = brc_ville_liberee_7930
+	# 20) Nouvelle Alexandrie
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_2096
+			NOT = { any_country = { has_country_flag = brc_bonus_2096 controls_province = 2096 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_2096 }
+			save_global_event_target_as = brc_vp_2096
+			clr_country_flag = brc_bonus_2096
+			remove_ideas = brc_ville_bonus_2096
+			log = "BRC : [This.GetTag] perd le bonus de la ville 2096"
+		}
+		clr_global_flag = brc_ville_prise_2096
+		set_global_flag = brc_ville_liberee_2096
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_2096 }
+			any_country = { controls_province = 2096 NOT = { has_country_flag = brc_base_2096 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_2096 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_2096 }
+				save_global_event_target_as = brc_vp_2096
+			}
+		}
+		random_country = {
+			limit = { controls_province = 2096 NOT = { has_country_flag = brc_base_2096 } }
+			set_country_flag = brc_bonus_2096
+			add_ideas = brc_ville_bonus_2096
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_2096 }
+				event_target:brc_vc_2096 = { save_global_event_target_as = brc_av_2096 }
+				save_global_event_target_as = brc_vc_2096
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1020 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_2096
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.20 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 2096 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_2096
+		set_global_flag = brc_ville_deja_volee_2096
+	}
+	clr_global_flag = brc_ville_liberee_2096
+	# 21) Jumanji
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_2216
+			NOT = { any_country = { has_country_flag = brc_bonus_2216 controls_province = 2216 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_2216 }
+			save_global_event_target_as = brc_vp_2216
+			clr_country_flag = brc_bonus_2216
+			remove_ideas = brc_ville_bonus_2216
+			add_research_slot = -3
+			log = "BRC : [This.GetTag] perd le bonus de la ville 2216"
+		}
+		clr_global_flag = brc_ville_prise_2216
+		set_global_flag = brc_ville_liberee_2216
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_2216 }
+			any_country = { controls_province = 2216 NOT = { has_country_flag = brc_base_2216 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_2216 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_2216 }
+				save_global_event_target_as = brc_vp_2216
+			}
+		}
+		random_country = {
+			limit = { controls_province = 2216 NOT = { has_country_flag = brc_base_2216 } }
+			set_country_flag = brc_bonus_2216
+			add_ideas = brc_ville_bonus_2216
+			add_research_slot = 3
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_2216 }
+				event_target:brc_vc_2216 = { save_global_event_target_as = brc_av_2216 }
+				save_global_event_target_as = brc_vc_2216
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1021 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_2216
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.21 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 2216 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_2216
+		set_global_flag = brc_ville_deja_volee_2216
+	}
+	clr_global_flag = brc_ville_liberee_2216
+	# 22) La Caverne aux Merveilles
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_12768
+			NOT = { any_country = { has_country_flag = brc_bonus_12768 controls_province = 12768 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_12768 }
+			save_global_event_target_as = brc_vp_12768
+			clr_country_flag = brc_bonus_12768
+			remove_ideas = brc_ville_bonus_12768
+			log = "BRC : [This.GetTag] perd le bonus de la ville 12768"
+		}
+		clr_global_flag = brc_ville_prise_12768
+		set_global_flag = brc_ville_liberee_12768
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_12768 }
+			any_country = { controls_province = 12768 NOT = { has_country_flag = brc_base_12768 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_12768 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_12768 }
+				save_global_event_target_as = brc_vp_12768
+			}
+		}
+		random_country = {
+			limit = { controls_province = 12768 NOT = { has_country_flag = brc_base_12768 } }
+			set_country_flag = brc_bonus_12768
+			add_ideas = brc_ville_bonus_12768
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_12768 }
+				event_target:brc_vc_12768 = { save_global_event_target_as = brc_av_12768 }
+				save_global_event_target_as = brc_vc_12768
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1022 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_12768
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.22 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 12768 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_12768
+		set_global_flag = brc_ville_deja_volee_12768
+	}
+	clr_global_flag = brc_ville_liberee_12768
+	# 23) Repère des 40 Voleurs
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_10744
+			NOT = { any_country = { has_country_flag = brc_bonus_10744 controls_province = 10744 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_10744 }
+			save_global_event_target_as = brc_vp_10744
+			clr_country_flag = brc_bonus_10744
+			remove_ideas = brc_ville_bonus_10744
+			log = "BRC : [This.GetTag] perd le bonus de la ville 10744"
+		}
+		clr_global_flag = brc_ville_prise_10744
+		set_global_flag = brc_ville_liberee_10744
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_10744 }
+			any_country = { controls_province = 10744 NOT = { has_country_flag = brc_base_10744 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_10744 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_10744 }
+				save_global_event_target_as = brc_vp_10744
+			}
+		}
+		random_country = {
+			limit = { controls_province = 10744 NOT = { has_country_flag = brc_base_10744 } }
+			set_country_flag = brc_bonus_10744
+			add_ideas = brc_ville_bonus_10744
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_10744 }
+				event_target:brc_vc_10744 = { save_global_event_target_as = brc_av_10744 }
+				save_global_event_target_as = brc_vc_10744
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1023 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_10744
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.23 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 10744 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_10744
+		set_global_flag = brc_ville_deja_volee_10744
+	}
+	clr_global_flag = brc_ville_liberee_10744
+	# 24) Agrabah
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_5029
+			NOT = { any_country = { has_country_flag = brc_bonus_5029 controls_province = 5029 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_5029 }
+			save_global_event_target_as = brc_vp_5029
+			clr_country_flag = brc_bonus_5029
+			remove_ideas = brc_ville_bonus_5029
+			log = "BRC : [This.GetTag] perd le bonus de la ville 5029"
+		}
+		clr_global_flag = brc_ville_prise_5029
+		set_global_flag = brc_ville_liberee_5029
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_5029 }
+			any_country = { controls_province = 5029 NOT = { has_country_flag = brc_base_5029 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_5029 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_5029 }
+				save_global_event_target_as = brc_vp_5029
+			}
+		}
+		random_country = {
+			limit = { controls_province = 5029 NOT = { has_country_flag = brc_base_5029 } }
+			set_country_flag = brc_bonus_5029
+			add_ideas = brc_ville_bonus_5029
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_5029 }
+				event_target:brc_vc_5029 = { save_global_event_target_as = brc_av_5029 }
+				save_global_event_target_as = brc_vc_5029
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1024 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_5029
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.24 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 5029 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_5029
+		set_global_flag = brc_ville_deja_volee_5029
+	}
+	clr_global_flag = brc_ville_liberee_5029
+	# 25) Shorts Studio
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_9909
+			NOT = { any_country = { has_country_flag = brc_bonus_9909 controls_province = 9909 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_9909 }
+			save_global_event_target_as = brc_vp_9909
+			clr_country_flag = brc_bonus_9909
+			remove_ideas = brc_ville_bonus_9909
+			log = "BRC : [This.GetTag] perd le bonus de la ville 9909"
+		}
+		clr_global_flag = brc_ville_prise_9909
+		set_global_flag = brc_ville_liberee_9909
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_9909 }
+			any_country = { controls_province = 9909 NOT = { has_country_flag = brc_base_9909 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_9909 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_9909 }
+				save_global_event_target_as = brc_vp_9909
+			}
+		}
+		random_country = {
+			limit = { controls_province = 9909 NOT = { has_country_flag = brc_base_9909 } }
+			set_country_flag = brc_bonus_9909
+			add_ideas = brc_ville_bonus_9909
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_9909 }
+				event_target:brc_vc_9909 = { save_global_event_target_as = brc_av_9909 }
+				save_global_event_target_as = brc_vc_9909
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1025 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_9909
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.25 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 9909 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_9909
+		set_global_flag = brc_ville_deja_volee_9909
+	}
+	clr_global_flag = brc_ville_liberee_9909
+	# 26) Le Tasty Crousty
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_9833
+			NOT = { any_country = { has_country_flag = brc_bonus_9833 controls_province = 9833 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_9833 }
+			save_global_event_target_as = brc_vp_9833
+			clr_country_flag = brc_bonus_9833
+			remove_ideas = brc_ville_bonus_9833
+			log = "BRC : [This.GetTag] perd le bonus de la ville 9833"
+		}
+		clr_global_flag = brc_ville_prise_9833
+		set_global_flag = brc_ville_liberee_9833
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_9833 }
+			any_country = { controls_province = 9833 NOT = { has_country_flag = brc_base_9833 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_9833 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_9833 }
+				save_global_event_target_as = brc_vp_9833
+			}
+		}
+		random_country = {
+			limit = { controls_province = 9833 NOT = { has_country_flag = brc_base_9833 } }
+			set_country_flag = brc_bonus_9833
+			add_ideas = brc_ville_bonus_9833
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_9833 }
+				event_target:brc_vc_9833 = { save_global_event_target_as = brc_av_9833 }
+				save_global_event_target_as = brc_vc_9833
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1026 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_9833
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.26 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 9833 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_9833
+		set_global_flag = brc_ville_deja_volee_9833
+	}
+	clr_global_flag = brc_ville_liberee_9833
+	# 30) Port-Réal
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_9805
+			NOT = { any_country = { has_country_flag = brc_bonus_9805 controls_province = 9805 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_9805 }
+			save_global_event_target_as = brc_vp_9805
+			clr_country_flag = brc_bonus_9805
+			remove_ideas = brc_ville_bonus_9805
+			log = "BRC : [This.GetTag] perd le bonus de la ville 9805"
+		}
+		clr_global_flag = brc_ville_prise_9805
+		set_global_flag = brc_ville_liberee_9805
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_9805 }
+			any_country = { controls_province = 9805 NOT = { has_country_flag = brc_base_9805 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_9805 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_9805 }
+				save_global_event_target_as = brc_vp_9805
+			}
+		}
+		random_country = {
+			limit = { controls_province = 9805 NOT = { has_country_flag = brc_base_9805 } }
+			set_country_flag = brc_bonus_9805
+			add_ideas = brc_ville_bonus_9805
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_9805 }
+				event_target:brc_vc_9805 = { save_global_event_target_as = brc_av_9805 }
+				save_global_event_target_as = brc_vc_9805
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1030 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_9805
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.30 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 9805 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_9805
+		set_global_flag = brc_ville_deja_volee_9805
+	}
+	clr_global_flag = brc_ville_liberee_9805
+	# 31) Le Bon, la Brute et le Truand
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_3816
+			NOT = { any_country = { has_country_flag = brc_bonus_3816 controls_province = 3816 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_3816 }
+			save_global_event_target_as = brc_vp_3816
+			clr_country_flag = brc_bonus_3816
+			remove_ideas = brc_ville_bonus_3816
+			every_army_leader = {
+				limit = { has_unit_leader_flag = brc_bonus_3816 }
+				add_attack = -5
+				add_defense = -5
+				add_planning = -5
+				add_logistics = -5
+				clr_unit_leader_flag = brc_bonus_3816
+			}
+			log = "BRC : [This.GetTag] perd le bonus de la ville 3816"
+		}
+		clr_global_flag = brc_ville_prise_3816
+		set_global_flag = brc_ville_liberee_3816
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_3816 }
+			any_country = { controls_province = 3816 NOT = { has_country_flag = brc_base_3816 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_3816 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_3816 }
+				save_global_event_target_as = brc_vp_3816
+			}
+		}
+		random_country = {
+			limit = { controls_province = 3816 NOT = { has_country_flag = brc_base_3816 } }
+			set_country_flag = brc_bonus_3816
+			add_ideas = brc_ville_bonus_3816
+			every_army_leader = {
+				add_attack = 5
+				add_defense = 5
+				add_planning = 5
+				add_logistics = 5
+				set_unit_leader_flag = brc_bonus_3816
+			}
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_3816 }
+				event_target:brc_vc_3816 = { save_global_event_target_as = brc_av_3816 }
+				save_global_event_target_as = brc_vc_3816
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1031 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_3816
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.31 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 3816 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_3816
+		set_global_flag = brc_ville_deja_volee_3816
+	}
+	clr_global_flag = brc_ville_liberee_3816
+	# 32) Le Purgatoire
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_13413
+			NOT = { any_country = { has_country_flag = brc_bonus_13413 controls_province = 13413 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_13413 }
+			save_global_event_target_as = brc_vp_13413
+			clr_country_flag = brc_bonus_13413
+			remove_ideas = brc_ville_bonus_13413
+			log = "BRC : [This.GetTag] perd le bonus de la ville 13413"
+		}
+		clr_global_flag = brc_ville_prise_13413
+		set_global_flag = brc_ville_liberee_13413
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_13413 }
+			any_country = { controls_province = 13413 NOT = { has_country_flag = brc_base_13413 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_13413 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_13413 }
+				save_global_event_target_as = brc_vp_13413
+			}
+		}
+		random_country = {
+			limit = { controls_province = 13413 NOT = { has_country_flag = brc_base_13413 } }
+			set_country_flag = brc_bonus_13413
+			add_ideas = brc_ville_bonus_13413
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_13413 }
+				event_target:brc_vc_13413 = { save_global_event_target_as = brc_av_13413 }
+				save_global_event_target_as = brc_vc_13413
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1032 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_13413
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.32 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 13413 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_13413
+		set_global_flag = brc_ville_deja_volee_13413
+	}
+	clr_global_flag = brc_ville_liberee_13413
+	# 33) Chauffeur du Bus
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_514
+			NOT = { any_country = { has_country_flag = brc_bonus_514 controls_province = 514 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_514 }
+			save_global_event_target_as = brc_vp_514
+			clr_country_flag = brc_bonus_514
+			remove_ideas = brc_ville_bonus_514
+			log = "BRC : [This.GetTag] perd le bonus de la ville 514"
+		}
+		clr_global_flag = brc_ville_prise_514
+		set_global_flag = brc_ville_liberee_514
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_514 }
+			any_country = { controls_province = 514 NOT = { has_country_flag = brc_base_514 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_514 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_514 }
+				save_global_event_target_as = brc_vp_514
+			}
+		}
+		random_country = {
+			limit = { controls_province = 514 NOT = { has_country_flag = brc_base_514 } }
+			set_country_flag = brc_bonus_514
+			add_ideas = brc_ville_bonus_514
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_514 }
+				event_target:brc_vc_514 = { save_global_event_target_as = brc_av_514 }
+				save_global_event_target_as = brc_vc_514
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1033 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_514
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.33 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 514 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_514
+		set_global_flag = brc_ville_deja_volee_514
+	}
+	clr_global_flag = brc_ville_liberee_514
+	# 34) Führerbunker
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_11444
+			NOT = { any_country = { has_country_flag = brc_bonus_11444 controls_province = 11444 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_11444 }
+			save_global_event_target_as = brc_vp_11444
+			clr_country_flag = brc_bonus_11444
+			remove_ideas = brc_ville_bonus_11444
+			log = "BRC : [This.GetTag] perd le bonus de la ville 11444"
+		}
+		clr_global_flag = brc_ville_prise_11444
+		set_global_flag = brc_ville_liberee_11444
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_11444 }
+			any_country = { controls_province = 11444 NOT = { has_country_flag = brc_base_11444 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_11444 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_11444 }
+				save_global_event_target_as = brc_vp_11444
+			}
+		}
+		random_country = {
+			limit = { controls_province = 11444 NOT = { has_country_flag = brc_base_11444 } }
+			set_country_flag = brc_bonus_11444
+			add_ideas = brc_ville_bonus_11444
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_11444 }
+				event_target:brc_vc_11444 = { save_global_event_target_as = brc_av_11444 }
+				save_global_event_target_as = brc_vc_11444
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1034 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_11444
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.34 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 11444 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_11444
+		set_global_flag = brc_ville_deja_volee_11444
+	}
+	clr_global_flag = brc_ville_liberee_11444
+	# 35) Le Mur
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_6345
+			NOT = { any_country = { has_country_flag = brc_bonus_6345 controls_province = 6345 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_6345 }
+			save_global_event_target_as = brc_vp_6345
+			clr_country_flag = brc_bonus_6345
+			remove_ideas = brc_ville_bonus_6345
+			log = "BRC : [This.GetTag] perd le bonus de la ville 6345"
+		}
+		clr_global_flag = brc_ville_prise_6345
+		set_global_flag = brc_ville_liberee_6345
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_6345 }
+			any_country = { controls_province = 6345 NOT = { has_country_flag = brc_base_6345 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_6345 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_6345 }
+				save_global_event_target_as = brc_vp_6345
+			}
+		}
+		random_country = {
+			limit = { controls_province = 6345 NOT = { has_country_flag = brc_base_6345 } }
+			set_country_flag = brc_bonus_6345
+			add_ideas = brc_ville_bonus_6345
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_6345 }
+				event_target:brc_vc_6345 = { save_global_event_target_as = brc_av_6345 }
+				save_global_event_target_as = brc_vc_6345
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1035 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_6345
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.35 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 6345 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_6345
+		set_global_flag = brc_ville_deja_volee_6345
+	}
+	clr_global_flag = brc_ville_liberee_6345
+	# 36) Santa Village
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_3073
+			NOT = { any_country = { has_country_flag = brc_bonus_3073 controls_province = 3073 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_3073 }
+			save_global_event_target_as = brc_vp_3073
+			clr_country_flag = brc_bonus_3073
+			remove_ideas = brc_ville_bonus_3073
+			log = "BRC : [This.GetTag] perd le bonus de la ville 3073"
+		}
+		clr_global_flag = brc_ville_prise_3073
+		set_global_flag = brc_ville_liberee_3073
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_3073 }
+			any_country = { controls_province = 3073 NOT = { has_country_flag = brc_base_3073 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_3073 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_3073 }
+				save_global_event_target_as = brc_vp_3073
+			}
+		}
+		random_country = {
+			limit = { controls_province = 3073 NOT = { has_country_flag = brc_base_3073 } }
+			set_country_flag = brc_bonus_3073
+			add_ideas = brc_ville_bonus_3073
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_3073 }
+				event_target:brc_vc_3073 = { save_global_event_target_as = brc_av_3073 }
+				save_global_event_target_as = brc_vc_3073
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1036 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_3073
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.36 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 3073 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_3073
+		set_global_flag = brc_ville_deja_volee_3073
+	}
+	clr_global_flag = brc_ville_liberee_3073
+	# 37) L'Âge de Glace
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_3338
+			NOT = { any_country = { has_country_flag = brc_bonus_3338 controls_province = 3338 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_3338 }
+			save_global_event_target_as = brc_vp_3338
+			clr_country_flag = brc_bonus_3338
+			remove_ideas = brc_ville_bonus_3338
+			log = "BRC : [This.GetTag] perd le bonus de la ville 3338"
+		}
+		clr_global_flag = brc_ville_prise_3338
+		set_global_flag = brc_ville_liberee_3338
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_3338 }
+			any_country = { controls_province = 3338 NOT = { has_country_flag = brc_base_3338 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_3338 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_3338 }
+				save_global_event_target_as = brc_vp_3338
+			}
+		}
+		random_country = {
+			limit = { controls_province = 3338 NOT = { has_country_flag = brc_base_3338 } }
+			set_country_flag = brc_bonus_3338
+			add_ideas = brc_ville_bonus_3338
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_3338 }
+				event_target:brc_vc_3338 = { save_global_event_target_as = brc_av_3338 }
+				save_global_event_target_as = brc_vc_3338
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1037 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_3338
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.37 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 3338 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_3338
+		set_global_flag = brc_ville_deja_volee_3338
+	}
+	clr_global_flag = brc_ville_liberee_3338
+	# 38) Medici
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_11773
+			NOT = { any_country = { has_country_flag = brc_bonus_11773 controls_province = 11773 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_11773 }
+			save_global_event_target_as = brc_vp_11773
+			clr_country_flag = brc_bonus_11773
+			remove_ideas = brc_ville_bonus_11773
+			log = "BRC : [This.GetTag] perd le bonus de la ville 11773"
+		}
+		clr_global_flag = brc_ville_prise_11773
+		set_global_flag = brc_ville_liberee_11773
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_11773 }
+			any_country = { controls_province = 11773 NOT = { has_country_flag = brc_base_11773 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_11773 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_11773 }
+				save_global_event_target_as = brc_vp_11773
+			}
+		}
+		random_country = {
+			limit = { controls_province = 11773 NOT = { has_country_flag = brc_base_11773 } }
+			set_country_flag = brc_bonus_11773
+			add_ideas = brc_ville_bonus_11773
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_11773 }
+				event_target:brc_vc_11773 = { save_global_event_target_as = brc_av_11773 }
+				save_global_event_target_as = brc_vc_11773
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1038 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_11773
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.38 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 11773 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_11773
+		set_global_flag = brc_ville_deja_volee_11773
+	}
+	clr_global_flag = brc_ville_liberee_11773
+	# 39) Pizza Planète
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_11580
+			NOT = { any_country = { has_country_flag = brc_bonus_11580 controls_province = 11580 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_11580 }
+			save_global_event_target_as = brc_vp_11580
+			clr_country_flag = brc_bonus_11580
+			remove_ideas = brc_ville_bonus_11580
+			log = "BRC : [This.GetTag] perd le bonus de la ville 11580"
+		}
+		clr_global_flag = brc_ville_prise_11580
+		set_global_flag = brc_ville_liberee_11580
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_11580 }
+			any_country = { controls_province = 11580 NOT = { has_country_flag = brc_base_11580 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_11580 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_11580 }
+				save_global_event_target_as = brc_vp_11580
+			}
+		}
+		random_country = {
+			limit = { controls_province = 11580 NOT = { has_country_flag = brc_base_11580 } }
+			set_country_flag = brc_bonus_11580
+			add_ideas = brc_ville_bonus_11580
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_11580 }
+				event_target:brc_vc_11580 = { save_global_event_target_as = brc_av_11580 }
+				save_global_event_target_as = brc_vc_11580
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1039 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_11580
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.39 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 11580 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_11580
+		set_global_flag = brc_ville_deja_volee_11580
+	}
+	clr_global_flag = brc_ville_liberee_11580
+	# 40) Kaiserstadt
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_6332
+			NOT = { any_country = { has_country_flag = brc_bonus_6332 controls_province = 6332 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_6332 }
+			save_global_event_target_as = brc_vp_6332
+			clr_country_flag = brc_bonus_6332
+			remove_ideas = brc_ville_bonus_6332
+			log = "BRC : [This.GetTag] perd le bonus de la ville 6332"
+		}
+		clr_global_flag = brc_ville_prise_6332
+		set_global_flag = brc_ville_liberee_6332
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_6332 }
+			any_country = { controls_province = 6332 NOT = { has_country_flag = brc_base_6332 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_6332 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_6332 }
+				save_global_event_target_as = brc_vp_6332
+			}
+		}
+		random_country = {
+			limit = { controls_province = 6332 NOT = { has_country_flag = brc_base_6332 } }
+			set_country_flag = brc_bonus_6332
+			add_ideas = brc_ville_bonus_6332
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_6332 }
+				event_target:brc_vc_6332 = { save_global_event_target_as = brc_av_6332 }
+				save_global_event_target_as = brc_vc_6332
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1040 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_6332
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.40 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 6332 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_6332
+		set_global_flag = brc_ville_deja_volee_6332
+	}
+	clr_global_flag = brc_ville_liberee_6332
+	# 41) Village PNJ
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_9262
+			NOT = { any_country = { has_country_flag = brc_bonus_9262 controls_province = 9262 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_9262 }
+			save_global_event_target_as = brc_vp_9262
+			clr_country_flag = brc_bonus_9262
+			remove_ideas = brc_ville_bonus_9262
+			log = "BRC : [This.GetTag] perd le bonus de la ville 9262"
+		}
+		clr_global_flag = brc_ville_prise_9262
+		set_global_flag = brc_ville_liberee_9262
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_9262 }
+			any_country = { controls_province = 9262 NOT = { has_country_flag = brc_base_9262 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_9262 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_9262 }
+				save_global_event_target_as = brc_vp_9262
+			}
+		}
+		random_country = {
+			limit = { controls_province = 9262 NOT = { has_country_flag = brc_base_9262 } }
+			set_country_flag = brc_bonus_9262
+			add_ideas = brc_ville_bonus_9262
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_9262 }
+				event_target:brc_vc_9262 = { save_global_event_target_as = brc_av_9262 }
+				save_global_event_target_as = brc_vc_9262
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1041 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_9262
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.41 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 9262 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_9262
+		set_global_flag = brc_ville_deja_volee_9262
+	}
+	clr_global_flag = brc_ville_liberee_9262
+	# 42) Fosse aux Gobelins
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_10262
+			NOT = { any_country = { has_country_flag = brc_bonus_10262 controls_province = 10262 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_10262 }
+			save_global_event_target_as = brc_vp_10262
+			clr_country_flag = brc_bonus_10262
+			remove_ideas = brc_ville_bonus_10262
+			log = "BRC : [This.GetTag] perd le bonus de la ville 10262"
+		}
+		clr_global_flag = brc_ville_prise_10262
+		set_global_flag = brc_ville_liberee_10262
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_10262 }
+			any_country = { controls_province = 10262 NOT = { has_country_flag = brc_base_10262 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_10262 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_10262 }
+				save_global_event_target_as = brc_vp_10262
+			}
+		}
+		random_country = {
+			limit = { controls_province = 10262 NOT = { has_country_flag = brc_base_10262 } }
+			set_country_flag = brc_bonus_10262
+			add_ideas = brc_ville_bonus_10262
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_10262 }
+				event_target:brc_vc_10262 = { save_global_event_target_as = brc_av_10262 }
+				save_global_event_target_as = brc_vc_10262
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1042 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_10262
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.42 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 10262 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_10262
+		set_global_flag = brc_ville_deja_volee_10262
+	}
+	clr_global_flag = brc_ville_liberee_10262
+	# 43) Coupe du Monde 2022
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_12942
+			NOT = { any_country = { has_country_flag = brc_bonus_12942 controls_province = 12942 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_12942 }
+			save_global_event_target_as = brc_vp_12942
+			clr_country_flag = brc_bonus_12942
+			remove_ideas = brc_ville_bonus_12942
+			log = "BRC : [This.GetTag] perd le bonus de la ville 12942"
+		}
+		clr_global_flag = brc_ville_prise_12942
+		set_global_flag = brc_ville_liberee_12942
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_12942 }
+			any_country = { controls_province = 12942 NOT = { has_country_flag = brc_base_12942 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_12942 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_12942 }
+				save_global_event_target_as = brc_vp_12942
+			}
+		}
+		random_country = {
+			limit = { controls_province = 12942 NOT = { has_country_flag = brc_base_12942 } }
+			set_country_flag = brc_bonus_12942
+			add_ideas = brc_ville_bonus_12942
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_12942 }
+				event_target:brc_vc_12942 = { save_global_event_target_as = brc_av_12942 }
+				save_global_event_target_as = brc_vc_12942
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1043 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_12942
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.43 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 12942 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_12942
+		set_global_flag = brc_ville_deja_volee_12942
+	}
+	clr_global_flag = brc_ville_liberee_12942
+	# 44) Cœur de l'Amazonie
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_8172
+			NOT = { any_country = { has_country_flag = brc_bonus_8172 controls_province = 8172 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_8172 }
+			save_global_event_target_as = brc_vp_8172
+			clr_country_flag = brc_bonus_8172
+			remove_ideas = brc_ville_bonus_8172
+			log = "BRC : [This.GetTag] perd le bonus de la ville 8172"
+		}
+		clr_global_flag = brc_ville_prise_8172
+		set_global_flag = brc_ville_liberee_8172
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_8172 }
+			any_country = { controls_province = 8172 NOT = { has_country_flag = brc_base_8172 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_8172 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_8172 }
+				save_global_event_target_as = brc_vp_8172
+			}
+		}
+		random_country = {
+			limit = { controls_province = 8172 NOT = { has_country_flag = brc_base_8172 } }
+			set_country_flag = brc_bonus_8172
+			add_ideas = brc_ville_bonus_8172
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_8172 }
+				event_target:brc_vc_8172 = { save_global_event_target_as = brc_av_8172 }
+				save_global_event_target_as = brc_vc_8172
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1044 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_8172
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.44 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 8172 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_8172
+		set_global_flag = brc_ville_deja_volee_8172
+	}
+	clr_global_flag = brc_ville_liberee_8172
+	# 45) Le Bout du Monde
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_12930
+			NOT = { any_country = { has_country_flag = brc_bonus_12930 controls_province = 12930 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_12930 }
+			save_global_event_target_as = brc_vp_12930
+			clr_country_flag = brc_bonus_12930
+			remove_ideas = brc_ville_bonus_12930
+			log = "BRC : [This.GetTag] perd le bonus de la ville 12930"
+		}
+		clr_global_flag = brc_ville_prise_12930
+		set_global_flag = brc_ville_liberee_12930
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_12930 }
+			any_country = { controls_province = 12930 NOT = { has_country_flag = brc_base_12930 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_12930 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_12930 }
+				save_global_event_target_as = brc_vp_12930
+			}
+		}
+		random_country = {
+			limit = { controls_province = 12930 NOT = { has_country_flag = brc_base_12930 } }
+			set_country_flag = brc_bonus_12930
+			add_ideas = brc_ville_bonus_12930
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_12930 }
+				event_target:brc_vc_12930 = { save_global_event_target_as = brc_av_12930 }
+				save_global_event_target_as = brc_vc_12930
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1045 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_12930
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.45 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 12930 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_12930
+		set_global_flag = brc_ville_deja_volee_12930
+	}
+	clr_global_flag = brc_ville_liberee_12930
+	# 46) L'Étoile Noire
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_2210
+			NOT = { any_country = { has_country_flag = brc_bonus_2210 controls_province = 2210 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_2210 }
+			save_global_event_target_as = brc_vp_2210
+			clr_country_flag = brc_bonus_2210
+			remove_ideas = brc_ville_bonus_2210
+			log = "BRC : [This.GetTag] perd le bonus de la ville 2210"
+		}
+		clr_global_flag = brc_ville_prise_2210
+		set_global_flag = brc_ville_liberee_2210
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_2210 }
+			any_country = { controls_province = 2210 NOT = { has_country_flag = brc_base_2210 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_2210 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_2210 }
+				save_global_event_target_as = brc_vp_2210
+			}
+		}
+		random_country = {
+			limit = { controls_province = 2210 NOT = { has_country_flag = brc_base_2210 } }
+			set_country_flag = brc_bonus_2210
+			add_ideas = brc_ville_bonus_2210
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_2210 }
+				event_target:brc_vc_2210 = { save_global_event_target_as = brc_av_2210 }
+				save_global_event_target_as = brc_vc_2210
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1046 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_2210
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.46 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 2210 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_2210
+		set_global_flag = brc_ville_deja_volee_2210
+	}
+	clr_global_flag = brc_ville_liberee_2210
+	# 47) Temple Aztèque
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_10879
+			NOT = { any_country = { has_country_flag = brc_bonus_10879 controls_province = 10879 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_10879 }
+			save_global_event_target_as = brc_vp_10879
+			clr_country_flag = brc_bonus_10879
+			remove_ideas = brc_ville_bonus_10879
+			log = "BRC : [This.GetTag] perd le bonus de la ville 10879"
+		}
+		clr_global_flag = brc_ville_prise_10879
+		set_global_flag = brc_ville_liberee_10879
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_10879 }
+			any_country = { controls_province = 10879 NOT = { has_country_flag = brc_base_10879 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_10879 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_10879 }
+				save_global_event_target_as = brc_vp_10879
+			}
+		}
+		random_country = {
+			limit = { controls_province = 10879 NOT = { has_country_flag = brc_base_10879 } }
+			set_country_flag = brc_bonus_10879
+			add_ideas = brc_ville_bonus_10879
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_10879 }
+				event_target:brc_vc_10879 = { save_global_event_target_as = brc_av_10879 }
+				save_global_event_target_as = brc_vc_10879
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1047 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_10879
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.47 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 10879 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_10879
+		set_global_flag = brc_ville_deja_volee_10879
+	}
+	clr_global_flag = brc_ville_liberee_10879
+	# 48) Usine d'Escobar
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_12790
+			NOT = { any_country = { has_country_flag = brc_bonus_12790 controls_province = 12790 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_12790 }
+			save_global_event_target_as = brc_vp_12790
+			clr_country_flag = brc_bonus_12790
+			remove_ideas = brc_ville_bonus_12790
+			log = "BRC : [This.GetTag] perd le bonus de la ville 12790"
+		}
+		clr_global_flag = brc_ville_prise_12790
+		set_global_flag = brc_ville_liberee_12790
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_12790 }
+			any_country = { controls_province = 12790 NOT = { has_country_flag = brc_base_12790 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_12790 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_12790 }
+				save_global_event_target_as = brc_vp_12790
+			}
+		}
+		random_country = {
+			limit = { controls_province = 12790 NOT = { has_country_flag = brc_base_12790 } }
+			set_country_flag = brc_bonus_12790
+			add_ideas = brc_ville_bonus_12790
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_12790 }
+				event_target:brc_vc_12790 = { save_global_event_target_as = brc_av_12790 }
+				save_global_event_target_as = brc_vc_12790
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1048 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_12790
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.48 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 12790 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_12790
+		set_global_flag = brc_ville_deja_volee_12790
+	}
+	clr_global_flag = brc_ville_liberee_12790
+	# 49) Le Roi de la Jungle
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_8149
+			NOT = { any_country = { has_country_flag = brc_bonus_8149 controls_province = 8149 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_8149 }
+			save_global_event_target_as = brc_vp_8149
+			clr_country_flag = brc_bonus_8149
+			remove_ideas = brc_ville_bonus_8149
+			log = "BRC : [This.GetTag] perd le bonus de la ville 8149"
+		}
+		clr_global_flag = brc_ville_prise_8149
+		set_global_flag = brc_ville_liberee_8149
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_8149 }
+			any_country = { controls_province = 8149 NOT = { has_country_flag = brc_base_8149 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_8149 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_8149 }
+				save_global_event_target_as = brc_vp_8149
+			}
+		}
+		random_country = {
+			limit = { controls_province = 8149 NOT = { has_country_flag = brc_base_8149 } }
+			set_country_flag = brc_bonus_8149
+			add_ideas = brc_ville_bonus_8149
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_8149 }
+				event_target:brc_vc_8149 = { save_global_event_target_as = brc_av_8149 }
+				save_global_event_target_as = brc_vc_8149
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1049 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_8149
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.49 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 8149 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_8149
+		set_global_flag = brc_ville_deja_volee_8149
+	}
+	clr_global_flag = brc_ville_liberee_8149
+	# 50) Jurassic Park
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_13087
+			NOT = { any_country = { has_country_flag = brc_bonus_13087 controls_province = 13087 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_13087 }
+			save_global_event_target_as = brc_vp_13087
+			clr_country_flag = brc_bonus_13087
+			remove_ideas = brc_ville_bonus_13087
+			log = "BRC : [This.GetTag] perd le bonus de la ville 13087"
+		}
+		clr_global_flag = brc_ville_prise_13087
+		set_global_flag = brc_ville_liberee_13087
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_13087 }
+			any_country = { controls_province = 13087 NOT = { has_country_flag = brc_base_13087 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_13087 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_13087 }
+				save_global_event_target_as = brc_vp_13087
+			}
+		}
+		random_country = {
+			limit = { controls_province = 13087 NOT = { has_country_flag = brc_base_13087 } }
+			set_country_flag = brc_bonus_13087
+			add_ideas = brc_ville_bonus_13087
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_13087 }
+				event_target:brc_vc_13087 = { save_global_event_target_as = brc_av_13087 }
+				save_global_event_target_as = brc_vc_13087
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1050 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_13087
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.50 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 13087 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_13087
+		set_global_flag = brc_ville_deja_volee_13087
+	}
+	clr_global_flag = brc_ville_liberee_13087
+	# 51) L'Île aux Merveilles
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_12304
+			NOT = { any_country = { has_country_flag = brc_bonus_12304 controls_province = 12304 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_12304 }
+			save_global_event_target_as = brc_vp_12304
+			clr_country_flag = brc_bonus_12304
+			remove_ideas = brc_ville_bonus_12304
+			log = "BRC : [This.GetTag] perd le bonus de la ville 12304"
+		}
+		clr_global_flag = brc_ville_prise_12304
+		set_global_flag = brc_ville_liberee_12304
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_12304 }
+			any_country = { controls_province = 12304 NOT = { has_country_flag = brc_base_12304 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_12304 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_12304 }
+				save_global_event_target_as = brc_vp_12304
+			}
+		}
+		random_country = {
+			limit = { controls_province = 12304 NOT = { has_country_flag = brc_base_12304 } }
+			set_country_flag = brc_bonus_12304
+			add_ideas = brc_ville_bonus_12304
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_12304 }
+				event_target:brc_vc_12304 = { save_global_event_target_as = brc_av_12304 }
+				save_global_event_target_as = brc_vc_12304
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1051 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_12304
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.51 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 12304 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_12304
+		set_global_flag = brc_ville_deja_volee_12304
+	}
+	clr_global_flag = brc_ville_liberee_12304
+	# 52) Tacos 3 Viandes
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_10765
+			NOT = { any_country = { has_country_flag = brc_bonus_10765 controls_province = 10765 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_10765 }
+			save_global_event_target_as = brc_vp_10765
+			clr_country_flag = brc_bonus_10765
+			remove_ideas = brc_ville_bonus_10765
+			log = "BRC : [This.GetTag] perd le bonus de la ville 10765"
+		}
+		clr_global_flag = brc_ville_prise_10765
+		set_global_flag = brc_ville_liberee_10765
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_10765 }
+			any_country = { controls_province = 10765 NOT = { has_country_flag = brc_base_10765 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_10765 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_10765 }
+				save_global_event_target_as = brc_vp_10765
+			}
+		}
+		random_country = {
+			limit = { controls_province = 10765 NOT = { has_country_flag = brc_base_10765 } }
+			set_country_flag = brc_bonus_10765
+			add_ideas = brc_ville_bonus_10765
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_10765 }
+				event_target:brc_vc_10765 = { save_global_event_target_as = brc_av_10765 }
+				save_global_event_target_as = brc_vc_10765
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1052 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_10765
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.52 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 10765 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_10765
+		set_global_flag = brc_ville_deja_volee_10765
+	}
+	clr_global_flag = brc_ville_liberee_10765
+	# 53) Centre Vault-Tec
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_4736
+			NOT = { any_country = { has_country_flag = brc_bonus_4736 controls_province = 4736 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_4736 }
+			save_global_event_target_as = brc_vp_4736
+			clr_country_flag = brc_bonus_4736
+			remove_ideas = brc_ville_bonus_4736
+			add_research_slot = -3
+			log = "BRC : [This.GetTag] perd le bonus de la ville 4736"
+		}
+		clr_global_flag = brc_ville_prise_4736
+		set_global_flag = brc_ville_liberee_4736
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_4736 }
+			any_country = { controls_province = 4736 NOT = { has_country_flag = brc_base_4736 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_4736 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_4736 }
+				save_global_event_target_as = brc_vp_4736
+			}
+		}
+		random_country = {
+			limit = { controls_province = 4736 NOT = { has_country_flag = brc_base_4736 } }
+			set_country_flag = brc_bonus_4736
+			add_ideas = brc_ville_bonus_4736
+			add_research_slot = 3
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_4736 }
+				event_target:brc_vc_4736 = { save_global_event_target_as = brc_av_4736 }
+				save_global_event_target_as = brc_vc_4736
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1053 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_4736
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.53 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 4736 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_4736
+		set_global_flag = brc_ville_deja_volee_4736
+	}
+	clr_global_flag = brc_ville_liberee_4736
+	# 54) Disneyland
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_9814
+			NOT = { any_country = { has_country_flag = brc_bonus_9814 controls_province = 9814 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_9814 }
+			save_global_event_target_as = brc_vp_9814
+			clr_country_flag = brc_bonus_9814
+			remove_ideas = brc_ville_bonus_9814
+			log = "BRC : [This.GetTag] perd le bonus de la ville 9814"
+		}
+		clr_global_flag = brc_ville_prise_9814
+		set_global_flag = brc_ville_liberee_9814
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_9814 }
+			any_country = { controls_province = 9814 NOT = { has_country_flag = brc_base_9814 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_9814 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_9814 }
+				save_global_event_target_as = brc_vp_9814
+			}
+		}
+		random_country = {
+			limit = { controls_province = 9814 NOT = { has_country_flag = brc_base_9814 } }
+			set_country_flag = brc_bonus_9814
+			add_ideas = brc_ville_bonus_9814
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_9814 }
+				event_target:brc_vc_9814 = { save_global_event_target_as = brc_av_9814 }
+				save_global_event_target_as = brc_vc_9814
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1054 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_9814
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.54 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 9814 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_9814
+		set_global_flag = brc_ville_deja_volee_9814
+	}
+	clr_global_flag = brc_ville_liberee_9814
+	# 55) Vice City
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_1843
+			NOT = { any_country = { has_country_flag = brc_bonus_1843 controls_province = 1843 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_1843 }
+			save_global_event_target_as = brc_vp_1843
+			clr_country_flag = brc_bonus_1843
+			remove_ideas = brc_ville_bonus_1843
+			log = "BRC : [This.GetTag] perd le bonus de la ville 1843"
+		}
+		clr_global_flag = brc_ville_prise_1843
+		set_global_flag = brc_ville_liberee_1843
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_1843 }
+			any_country = { controls_province = 1843 NOT = { has_country_flag = brc_base_1843 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_1843 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_1843 }
+				save_global_event_target_as = brc_vp_1843
+			}
+		}
+		random_country = {
+			limit = { controls_province = 1843 NOT = { has_country_flag = brc_base_1843 } }
+			set_country_flag = brc_bonus_1843
+			add_ideas = brc_ville_bonus_1843
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_1843 }
+				event_target:brc_vc_1843 = { save_global_event_target_as = brc_av_1843 }
+				save_global_event_target_as = brc_vc_1843
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1055 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_1843
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.55 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 1843 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_1843
+		set_global_flag = brc_ville_deja_volee_1843
+	}
+	clr_global_flag = brc_ville_liberee_1843
+	# 56) Villa fortifiée de Taylor
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_10824
+			NOT = { any_country = { has_country_flag = brc_bonus_10824 controls_province = 10824 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_10824 }
+			save_global_event_target_as = brc_vp_10824
+			clr_country_flag = brc_bonus_10824
+			remove_ideas = brc_ville_bonus_10824
+			log = "BRC : [This.GetTag] perd le bonus de la ville 10824"
+		}
+		clr_global_flag = brc_ville_prise_10824
+		set_global_flag = brc_ville_liberee_10824
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_10824 }
+			any_country = { controls_province = 10824 NOT = { has_country_flag = brc_base_10824 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_10824 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_10824 }
+				save_global_event_target_as = brc_vp_10824
+			}
+		}
+		random_country = {
+			limit = { controls_province = 10824 NOT = { has_country_flag = brc_base_10824 } }
+			set_country_flag = brc_bonus_10824
+			add_ideas = brc_ville_bonus_10824
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_10824 }
+				event_target:brc_vc_10824 = { save_global_event_target_as = brc_av_10824 }
+				save_global_event_target_as = brc_vc_10824
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1056 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_10824
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.56 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 10824 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_10824
+		set_global_flag = brc_ville_deja_volee_10824
+	}
+	clr_global_flag = brc_ville_liberee_10824
+	# 57) Le Totem Secret
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_10233
+			NOT = { any_country = { has_country_flag = brc_bonus_10233 controls_province = 10233 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_10233 }
+			save_global_event_target_as = brc_vp_10233
+			clr_country_flag = brc_bonus_10233
+			remove_ideas = brc_ville_bonus_10233
+			log = "BRC : [This.GetTag] perd le bonus de la ville 10233"
+		}
+		clr_global_flag = brc_ville_prise_10233
+		set_global_flag = brc_ville_liberee_10233
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_10233 }
+			any_country = { controls_province = 10233 NOT = { has_country_flag = brc_base_10233 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_10233 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_10233 }
+				save_global_event_target_as = brc_vp_10233
+			}
+		}
+		random_country = {
+			limit = { controls_province = 10233 NOT = { has_country_flag = brc_base_10233 } }
+			set_country_flag = brc_bonus_10233
+			add_ideas = brc_ville_bonus_10233
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_10233 }
+				event_target:brc_vc_10233 = { save_global_event_target_as = brc_av_10233 }
+				save_global_event_target_as = brc_vc_10233
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1057 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_10233
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.57 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 10233 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_10233
+		set_global_flag = brc_ville_deja_volee_10233
+	}
+	clr_global_flag = brc_ville_liberee_10233
+	# 58) La Poutine Québécoise
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_10715
+			NOT = { any_country = { has_country_flag = brc_bonus_10715 controls_province = 10715 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_10715 }
+			save_global_event_target_as = brc_vp_10715
+			clr_country_flag = brc_bonus_10715
+			remove_ideas = brc_ville_bonus_10715
+			log = "BRC : [This.GetTag] perd le bonus de la ville 10715"
+		}
+		clr_global_flag = brc_ville_prise_10715
+		set_global_flag = brc_ville_liberee_10715
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_10715 }
+			any_country = { controls_province = 10715 NOT = { has_country_flag = brc_base_10715 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_10715 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_10715 }
+				save_global_event_target_as = brc_vp_10715
+			}
+		}
+		random_country = {
+			limit = { controls_province = 10715 NOT = { has_country_flag = brc_base_10715 } }
+			set_country_flag = brc_bonus_10715
+			add_ideas = brc_ville_bonus_10715
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_10715 }
+				event_target:brc_vc_10715 = { save_global_event_target_as = brc_av_10715 }
+				save_global_event_target_as = brc_vc_10715
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1058 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_10715
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.58 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 10715 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_10715
+		set_global_flag = brc_ville_deja_volee_10715
+	}
+	clr_global_flag = brc_ville_liberee_10715
+	# 59) Le Prydwen
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_3732
+			NOT = { any_country = { has_country_flag = brc_bonus_3732 controls_province = 3732 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_3732 }
+			save_global_event_target_as = brc_vp_3732
+			clr_country_flag = brc_bonus_3732
+			remove_ideas = brc_ville_bonus_3732
+			log = "BRC : [This.GetTag] perd le bonus de la ville 3732"
+		}
+		clr_global_flag = brc_ville_prise_3732
+		set_global_flag = brc_ville_liberee_3732
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_3732 }
+			any_country = { controls_province = 3732 NOT = { has_country_flag = brc_base_3732 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_3732 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_3732 }
+				save_global_event_target_as = brc_vp_3732
+			}
+		}
+		random_country = {
+			limit = { controls_province = 3732 NOT = { has_country_flag = brc_base_3732 } }
+			set_country_flag = brc_bonus_3732
+			add_ideas = brc_ville_bonus_3732
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_3732 }
+				event_target:brc_vc_3732 = { save_global_event_target_as = brc_av_3732 }
+				save_global_event_target_as = brc_vc_3732
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1059 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_3732
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.59 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 3732 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_3732
+		set_global_flag = brc_ville_deja_volee_3732
+	}
+	clr_global_flag = brc_ville_liberee_3732
+	# 60) Caverne du Yéti
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_10527
+			NOT = { any_country = { has_country_flag = brc_bonus_10527 controls_province = 10527 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_10527 }
+			save_global_event_target_as = brc_vp_10527
+			clr_country_flag = brc_bonus_10527
+			remove_ideas = brc_ville_bonus_10527
+			every_army_leader = {
+				limit = { has_unit_leader_flag = brc_bonus_10527 }
+				add_attack = -5
+				add_defense = -5
+				add_planning = -5
+				add_logistics = -5
+				clr_unit_leader_flag = brc_bonus_10527
+			}
+			log = "BRC : [This.GetTag] perd le bonus de la ville 10527"
+		}
+		clr_global_flag = brc_ville_prise_10527
+		set_global_flag = brc_ville_liberee_10527
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_10527 }
+			any_country = { controls_province = 10527 NOT = { has_country_flag = brc_base_10527 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_10527 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_10527 }
+				save_global_event_target_as = brc_vp_10527
+			}
+		}
+		random_country = {
+			limit = { controls_province = 10527 NOT = { has_country_flag = brc_base_10527 } }
+			set_country_flag = brc_bonus_10527
+			add_ideas = brc_ville_bonus_10527
+			every_army_leader = {
+				add_attack = 5
+				add_defense = 5
+				add_planning = 5
+				add_logistics = 5
+				set_unit_leader_flag = brc_bonus_10527
+			}
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_10527 }
+				event_target:brc_vc_10527 = { save_global_event_target_as = brc_av_10527 }
+				save_global_event_target_as = brc_vc_10527
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1060 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_10527
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.60 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 10527 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_10527
+		set_global_flag = brc_ville_deja_volee_10527
+	}
+	clr_global_flag = brc_ville_liberee_10527
+	# 61) Coffre-Fort de la CIA
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_11841
+			NOT = { any_country = { has_country_flag = brc_bonus_11841 controls_province = 11841 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_11841 }
+			save_global_event_target_as = brc_vp_11841
+			clr_country_flag = brc_bonus_11841
+			remove_ideas = brc_ville_bonus_11841
+			log = "BRC : [This.GetTag] perd le bonus de la ville 11841"
+		}
+		clr_global_flag = brc_ville_prise_11841
+		set_global_flag = brc_ville_liberee_11841
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_11841 }
+			any_country = { controls_province = 11841 NOT = { has_country_flag = brc_base_11841 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_11841 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_11841 }
+				save_global_event_target_as = brc_vp_11841
+			}
+		}
+		random_country = {
+			limit = { controls_province = 11841 NOT = { has_country_flag = brc_base_11841 } }
+			set_country_flag = brc_bonus_11841
+			add_ideas = brc_ville_bonus_11841
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_11841 }
+				event_target:brc_vc_11841 = { save_global_event_target_as = brc_av_11841 }
+				save_global_event_target_as = brc_vc_11841
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1061 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_11841
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.61 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 11841 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_11841
+		set_global_flag = brc_ville_deja_volee_11841
+	}
+	clr_global_flag = brc_ville_liberee_11841
+	# 62) Vendredi ou la Vie sauvage
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_13026
+			NOT = { any_country = { has_country_flag = brc_bonus_13026 controls_province = 13026 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_13026 }
+			save_global_event_target_as = brc_vp_13026
+			clr_country_flag = brc_bonus_13026
+			remove_ideas = brc_ville_bonus_13026
+			log = "BRC : [This.GetTag] perd le bonus de la ville 13026"
+		}
+		clr_global_flag = brc_ville_prise_13026
+		set_global_flag = brc_ville_liberee_13026
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_13026 }
+			any_country = { controls_province = 13026 NOT = { has_country_flag = brc_base_13026 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_13026 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_13026 }
+				save_global_event_target_as = brc_vp_13026
+			}
+		}
+		random_country = {
+			limit = { controls_province = 13026 NOT = { has_country_flag = brc_base_13026 } }
+			set_country_flag = brc_bonus_13026
+			add_ideas = brc_ville_bonus_13026
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_13026 }
+				event_target:brc_vc_13026 = { save_global_event_target_as = brc_av_13026 }
+				save_global_event_target_as = brc_vc_13026
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1062 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_13026
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.62 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 13026 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_13026
+		set_global_flag = brc_ville_deja_volee_13026
+	}
+	clr_global_flag = brc_ville_liberee_13026
+	# 63) Atlantide, la Cité perdue retrouvée
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_13038
+			NOT = { any_country = { has_country_flag = brc_bonus_13038 controls_province = 13038 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_13038 }
+			save_global_event_target_as = brc_vp_13038
+			clr_country_flag = brc_bonus_13038
+			remove_ideas = brc_ville_bonus_13038
+			log = "BRC : [This.GetTag] perd le bonus de la ville 13038"
+		}
+		clr_global_flag = brc_ville_prise_13038
+		set_global_flag = brc_ville_liberee_13038
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_13038 }
+			any_country = { controls_province = 13038 NOT = { has_country_flag = brc_base_13038 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_13038 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_13038 }
+				save_global_event_target_as = brc_vp_13038
+			}
+		}
+		random_country = {
+			limit = { controls_province = 13038 NOT = { has_country_flag = brc_base_13038 } }
+			set_country_flag = brc_bonus_13038
+			add_ideas = brc_ville_bonus_13038
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_13038 }
+				event_target:brc_vc_13038 = { save_global_event_target_as = brc_av_13038 }
+				save_global_event_target_as = brc_vc_13038
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1063 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_13038
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.63 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 13038 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_13038
+		set_global_flag = brc_ville_deja_volee_13038
+	}
+	clr_global_flag = brc_ville_liberee_13038
+	# 64) Nid du Marsupilami
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_10382
+			NOT = { any_country = { has_country_flag = brc_bonus_10382 controls_province = 10382 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_10382 }
+			save_global_event_target_as = brc_vp_10382
+			clr_country_flag = brc_bonus_10382
+			remove_ideas = brc_ville_bonus_10382
+			log = "BRC : [This.GetTag] perd le bonus de la ville 10382"
+		}
+		clr_global_flag = brc_ville_prise_10382
+		set_global_flag = brc_ville_liberee_10382
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_10382 }
+			any_country = { controls_province = 10382 NOT = { has_country_flag = brc_base_10382 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_10382 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_10382 }
+				save_global_event_target_as = brc_vp_10382
+			}
+		}
+		random_country = {
+			limit = { controls_province = 10382 NOT = { has_country_flag = brc_base_10382 } }
+			set_country_flag = brc_bonus_10382
+			add_ideas = brc_ville_bonus_10382
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_10382 }
+				event_target:brc_vc_10382 = { save_global_event_target_as = brc_av_10382 }
+				save_global_event_target_as = brc_vc_10382
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1064 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_10382
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.64 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 10382 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_10382
+		set_global_flag = brc_ville_deja_volee_10382
+	}
+	clr_global_flag = brc_ville_liberee_10382
+	# 65) Réserve des Diables de Tasmanie
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_8241
+			NOT = { any_country = { has_country_flag = brc_bonus_8241 controls_province = 8241 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_8241 }
+			save_global_event_target_as = brc_vp_8241
+			clr_country_flag = brc_bonus_8241
+			remove_ideas = brc_ville_bonus_8241
+			log = "BRC : [This.GetTag] perd le bonus de la ville 8241"
+		}
+		clr_global_flag = brc_ville_prise_8241
+		set_global_flag = brc_ville_liberee_8241
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_8241 }
+			any_country = { controls_province = 8241 NOT = { has_country_flag = brc_base_8241 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_8241 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_8241 }
+				save_global_event_target_as = brc_vp_8241
+			}
+		}
+		random_country = {
+			limit = { controls_province = 8241 NOT = { has_country_flag = brc_base_8241 } }
+			set_country_flag = brc_bonus_8241
+			add_ideas = brc_ville_bonus_8241
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_8241 }
+				event_target:brc_vc_8241 = { save_global_event_target_as = brc_av_8241 }
+				save_global_event_target_as = brc_vc_8241
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1065 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_8241
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.65 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 8241 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_8241
+		set_global_flag = brc_ville_deja_volee_8241
+	}
+	clr_global_flag = brc_ville_liberee_8241
+	# 66) Palais de Jade
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_1006
+			NOT = { any_country = { has_country_flag = brc_bonus_1006 controls_province = 1006 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_1006 }
+			save_global_event_target_as = brc_vp_1006
+			clr_country_flag = brc_bonus_1006
+			remove_ideas = brc_ville_bonus_1006
+			log = "BRC : [This.GetTag] perd le bonus de la ville 1006"
+		}
+		clr_global_flag = brc_ville_prise_1006
+		set_global_flag = brc_ville_liberee_1006
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_1006 }
+			any_country = { controls_province = 1006 NOT = { has_country_flag = brc_base_1006 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_1006 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_1006 }
+				save_global_event_target_as = brc_vp_1006
+			}
+		}
+		random_country = {
+			limit = { controls_province = 1006 NOT = { has_country_flag = brc_base_1006 } }
+			set_country_flag = brc_bonus_1006
+			add_ideas = brc_ville_bonus_1006
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_1006 }
+				event_target:brc_vc_1006 = { save_global_event_target_as = brc_av_1006 }
+				save_global_event_target_as = brc_vc_1006
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1066 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_1006
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.66 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 1006 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_1006
+		set_global_flag = brc_ville_deja_volee_1006
+	}
+	clr_global_flag = brc_ville_liberee_1006
+	# 67) Château de Peach
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_7212
+			NOT = { any_country = { has_country_flag = brc_bonus_7212 controls_province = 7212 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_7212 }
+			save_global_event_target_as = brc_vp_7212
+			clr_country_flag = brc_bonus_7212
+			remove_ideas = brc_ville_bonus_7212
+			log = "BRC : [This.GetTag] perd le bonus de la ville 7212"
+		}
+		clr_global_flag = brc_ville_prise_7212
+		set_global_flag = brc_ville_liberee_7212
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_7212 }
+			any_country = { controls_province = 7212 NOT = { has_country_flag = brc_base_7212 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_7212 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_7212 }
+				save_global_event_target_as = brc_vp_7212
+			}
+		}
+		random_country = {
+			limit = { controls_province = 7212 NOT = { has_country_flag = brc_base_7212 } }
+			set_country_flag = brc_bonus_7212
+			add_ideas = brc_ville_bonus_7212
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_7212 }
+				event_target:brc_vc_7212 = { save_global_event_target_as = brc_av_7212 }
+				save_global_event_target_as = brc_vc_7212
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1067 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_7212
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.67 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 7212 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_7212
+		set_global_flag = brc_ville_deja_volee_7212
+	}
+	clr_global_flag = brc_ville_liberee_7212
+	# 68) L'Arène Royale
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_4056
+			NOT = { any_country = { has_country_flag = brc_bonus_4056 controls_province = 4056 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_4056 }
+			save_global_event_target_as = brc_vp_4056
+			clr_country_flag = brc_bonus_4056
+			remove_ideas = brc_ville_bonus_4056
+			log = "BRC : [This.GetTag] perd le bonus de la ville 4056"
+		}
+		clr_global_flag = brc_ville_prise_4056
+		set_global_flag = brc_ville_liberee_4056
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_4056 }
+			any_country = { controls_province = 4056 NOT = { has_country_flag = brc_base_4056 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_4056 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_4056 }
+				save_global_event_target_as = brc_vp_4056
+			}
+		}
+		random_country = {
+			limit = { controls_province = 4056 NOT = { has_country_flag = brc_base_4056 } }
+			set_country_flag = brc_bonus_4056
+			add_ideas = brc_ville_bonus_4056
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_4056 }
+				event_target:brc_vc_4056 = { save_global_event_target_as = brc_av_4056 }
+				save_global_event_target_as = brc_vc_4056
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1068 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_4056
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.68 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 4056 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_4056
+		set_global_flag = brc_ville_deja_volee_4056
+	}
+	clr_global_flag = brc_ville_liberee_4056
+	# 69) Campement de Mulan
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_8127
+			NOT = { any_country = { has_country_flag = brc_bonus_8127 controls_province = 8127 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_8127 }
+			save_global_event_target_as = brc_vp_8127
+			clr_country_flag = brc_bonus_8127
+			remove_ideas = brc_ville_bonus_8127
+			log = "BRC : [This.GetTag] perd le bonus de la ville 8127"
+		}
+		clr_global_flag = brc_ville_prise_8127
+		set_global_flag = brc_ville_liberee_8127
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_8127 }
+			any_country = { controls_province = 8127 NOT = { has_country_flag = brc_base_8127 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_8127 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_8127 }
+				save_global_event_target_as = brc_vp_8127
+			}
+		}
+		random_country = {
+			limit = { controls_province = 8127 NOT = { has_country_flag = brc_base_8127 } }
+			set_country_flag = brc_bonus_8127
+			add_ideas = brc_ville_bonus_8127
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_8127 }
+				event_target:brc_vc_8127 = { save_global_event_target_as = brc_av_8127 }
+				save_global_event_target_as = brc_vc_8127
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1069 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_8127
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.69 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 8127 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_8127
+		set_global_flag = brc_ville_deja_volee_8127
+	}
+	clr_global_flag = brc_ville_liberee_8127
+	# 70) Temple de Sensei
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_7101
+			NOT = { any_country = { has_country_flag = brc_bonus_7101 controls_province = 7101 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_7101 }
+			save_global_event_target_as = brc_vp_7101
+			clr_country_flag = brc_bonus_7101
+			remove_ideas = brc_ville_bonus_7101
+			log = "BRC : [This.GetTag] perd le bonus de la ville 7101"
+		}
+		clr_global_flag = brc_ville_prise_7101
+		set_global_flag = brc_ville_liberee_7101
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_7101 }
+			any_country = { controls_province = 7101 NOT = { has_country_flag = brc_base_7101 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_7101 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_7101 }
+				save_global_event_target_as = brc_vp_7101
+			}
+		}
+		random_country = {
+			limit = { controls_province = 7101 NOT = { has_country_flag = brc_base_7101 } }
+			set_country_flag = brc_bonus_7101
+			add_ideas = brc_ville_bonus_7101
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_7101 }
+				event_target:brc_vc_7101 = { save_global_event_target_as = brc_av_7101 }
+				save_global_event_target_as = brc_vc_7101
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1070 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_7101
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.70 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 7101 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_7101
+		set_global_flag = brc_ville_deja_volee_7101
+	}
+	clr_global_flag = brc_ville_liberee_7101
+	# 71) Le Village de Gengis Khan
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_10623
+			NOT = { any_country = { has_country_flag = brc_bonus_10623 controls_province = 10623 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_10623 }
+			save_global_event_target_as = brc_vp_10623
+			clr_country_flag = brc_bonus_10623
+			remove_ideas = brc_ville_bonus_10623
+			log = "BRC : [This.GetTag] perd le bonus de la ville 10623"
+		}
+		clr_global_flag = brc_ville_prise_10623
+		set_global_flag = brc_ville_liberee_10623
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_10623 }
+			any_country = { controls_province = 10623 NOT = { has_country_flag = brc_base_10623 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_10623 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_10623 }
+				save_global_event_target_as = brc_vp_10623
+			}
+		}
+		random_country = {
+			limit = { controls_province = 10623 NOT = { has_country_flag = brc_base_10623 } }
+			set_country_flag = brc_bonus_10623
+			add_ideas = brc_ville_bonus_10623
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_10623 }
+				event_target:brc_vc_10623 = { save_global_event_target_as = brc_av_10623 }
+				save_global_event_target_as = brc_vc_10623
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1071 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_10623
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.71 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 10623 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_10623
+		set_global_flag = brc_ville_deja_volee_10623
+	}
+	clr_global_flag = brc_ville_liberee_10623
+	# 72) La Prison de Taï Lung
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_10433
+			NOT = { any_country = { has_country_flag = brc_bonus_10433 controls_province = 10433 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_10433 }
+			save_global_event_target_as = brc_vp_10433
+			clr_country_flag = brc_bonus_10433
+			remove_ideas = brc_ville_bonus_10433
+			log = "BRC : [This.GetTag] perd le bonus de la ville 10433"
+		}
+		clr_global_flag = brc_ville_prise_10433
+		set_global_flag = brc_ville_liberee_10433
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_10433 }
+			any_country = { controls_province = 10433 NOT = { has_country_flag = brc_base_10433 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_10433 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_10433 }
+				save_global_event_target_as = brc_vp_10433
+			}
+		}
+		random_country = {
+			limit = { controls_province = 10433 NOT = { has_country_flag = brc_base_10433 } }
+			set_country_flag = brc_bonus_10433
+			add_ideas = brc_ville_bonus_10433
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_10433 }
+				event_target:brc_vc_10433 = { save_global_event_target_as = brc_av_10433 }
+				save_global_event_target_as = brc_vc_10433
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1072 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_10433
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.72 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 10433 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_10433
+		set_global_flag = brc_ville_deja_volee_10433
+	}
+	clr_global_flag = brc_ville_liberee_10433
+	# 73) Le Taj Mahal
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_4915
+			NOT = { any_country = { has_country_flag = brc_bonus_4915 controls_province = 4915 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_4915 }
+			save_global_event_target_as = brc_vp_4915
+			clr_country_flag = brc_bonus_4915
+			remove_ideas = brc_ville_bonus_4915
+			log = "BRC : [This.GetTag] perd le bonus de la ville 4915"
+		}
+		clr_global_flag = brc_ville_prise_4915
+		set_global_flag = brc_ville_liberee_4915
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_4915 }
+			any_country = { controls_province = 4915 NOT = { has_country_flag = brc_base_4915 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_4915 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_4915 }
+				save_global_event_target_as = brc_vp_4915
+			}
+		}
+		random_country = {
+			limit = { controls_province = 4915 NOT = { has_country_flag = brc_base_4915 } }
+			set_country_flag = brc_bonus_4915
+			add_ideas = brc_ville_bonus_4915
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_4915 }
+				event_target:brc_vc_4915 = { save_global_event_target_as = brc_av_4915 }
+				save_global_event_target_as = brc_vc_4915
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1073 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_4915
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.73 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 4915 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_4915
+		set_global_flag = brc_ville_deja_volee_4915
+	}
+	clr_global_flag = brc_ville_liberee_4915
+	# 74) Cyber Café Pakistanais
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_10735
+			NOT = { any_country = { has_country_flag = brc_bonus_10735 controls_province = 10735 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_10735 }
+			save_global_event_target_as = brc_vp_10735
+			clr_country_flag = brc_bonus_10735
+			remove_ideas = brc_ville_bonus_10735
+			log = "BRC : [This.GetTag] perd le bonus de la ville 10735"
+		}
+		clr_global_flag = brc_ville_prise_10735
+		set_global_flag = brc_ville_liberee_10735
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_10735 }
+			any_country = { controls_province = 10735 NOT = { has_country_flag = brc_base_10735 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_10735 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_10735 }
+				save_global_event_target_as = brc_vp_10735
+			}
+		}
+		random_country = {
+			limit = { controls_province = 10735 NOT = { has_country_flag = brc_base_10735 } }
+			set_country_flag = brc_bonus_10735
+			add_ideas = brc_ville_bonus_10735
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_10735 }
+				event_target:brc_vc_10735 = { save_global_event_target_as = brc_av_10735 }
+				save_global_event_target_as = brc_vc_10735
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1074 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_10735
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.74 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 10735 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_10735
+		set_global_flag = brc_ville_deja_volee_10735
+	}
+	clr_global_flag = brc_ville_liberee_10735
+	# 75) Chez le Dalaï-Lama
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_4987
+			NOT = { any_country = { has_country_flag = brc_bonus_4987 controls_province = 4987 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_4987 }
+			save_global_event_target_as = brc_vp_4987
+			clr_country_flag = brc_bonus_4987
+			remove_ideas = brc_ville_bonus_4987
+			log = "BRC : [This.GetTag] perd le bonus de la ville 4987"
+		}
+		clr_global_flag = brc_ville_prise_4987
+		set_global_flag = brc_ville_liberee_4987
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_4987 }
+			any_country = { controls_province = 4987 NOT = { has_country_flag = brc_base_4987 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_4987 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_4987 }
+				save_global_event_target_as = brc_vp_4987
+			}
+		}
+		random_country = {
+			limit = { controls_province = 4987 NOT = { has_country_flag = brc_base_4987 } }
+			set_country_flag = brc_bonus_4987
+			add_ideas = brc_ville_bonus_4987
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_4987 }
+				event_target:brc_vc_4987 = { save_global_event_target_as = brc_av_4987 }
+				save_global_event_target_as = brc_vc_4987
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1075 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_4987
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.75 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 4987 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_4987
+		set_global_flag = brc_ville_deja_volee_4987
+	}
+	clr_global_flag = brc_ville_liberee_4987
+	# 76) Le Vénérable du Sommet
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_12659
+			NOT = { any_country = { has_country_flag = brc_bonus_12659 controls_province = 12659 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_12659 }
+			save_global_event_target_as = brc_vp_12659
+			clr_country_flag = brc_bonus_12659
+			remove_ideas = brc_ville_bonus_12659
+			log = "BRC : [This.GetTag] perd le bonus de la ville 12659"
+		}
+		clr_global_flag = brc_ville_prise_12659
+		set_global_flag = brc_ville_liberee_12659
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_12659 }
+			any_country = { controls_province = 12659 NOT = { has_country_flag = brc_base_12659 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_12659 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_12659 }
+				save_global_event_target_as = brc_vp_12659
+			}
+		}
+		random_country = {
+			limit = { controls_province = 12659 NOT = { has_country_flag = brc_base_12659 } }
+			set_country_flag = brc_bonus_12659
+			add_ideas = brc_ville_bonus_12659
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_12659 }
+				event_target:brc_vc_12659 = { save_global_event_target_as = brc_av_12659 }
+				save_global_event_target_as = brc_vc_12659
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1076 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_12659
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.76 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 12659 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_12659
+		set_global_flag = brc_ville_deja_volee_12659
+	}
+	clr_global_flag = brc_ville_liberee_12659
+	# 77) La Plaine aux Tigres
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_10425
+			NOT = { any_country = { has_country_flag = brc_bonus_10425 controls_province = 10425 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_10425 }
+			save_global_event_target_as = brc_vp_10425
+			clr_country_flag = brc_bonus_10425
+			remove_ideas = brc_ville_bonus_10425
+			log = "BRC : [This.GetTag] perd le bonus de la ville 10425"
+		}
+		clr_global_flag = brc_ville_prise_10425
+		set_global_flag = brc_ville_liberee_10425
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_10425 }
+			any_country = { controls_province = 10425 NOT = { has_country_flag = brc_base_10425 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_10425 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_10425 }
+				save_global_event_target_as = brc_vp_10425
+			}
+		}
+		random_country = {
+			limit = { controls_province = 10425 NOT = { has_country_flag = brc_base_10425 } }
+			set_country_flag = brc_bonus_10425
+			add_ideas = brc_ville_bonus_10425
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_10425 }
+				event_target:brc_vc_10425 = { save_global_event_target_as = brc_av_10425 }
+				save_global_event_target_as = brc_vc_10425
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1077 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_10425
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.77 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 10425 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_10425
+		set_global_flag = brc_ville_deja_volee_10425
+	}
+	clr_global_flag = brc_ville_liberee_10425
+	# 78) Temple de Zeus
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_9940
+			NOT = { any_country = { has_country_flag = brc_bonus_9940 controls_province = 9940 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_9940 }
+			save_global_event_target_as = brc_vp_9940
+			clr_country_flag = brc_bonus_9940
+			remove_ideas = brc_ville_bonus_9940
+			log = "BRC : [This.GetTag] perd le bonus de la ville 9940"
+		}
+		clr_global_flag = brc_ville_prise_9940
+		set_global_flag = brc_ville_liberee_9940
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_9940 }
+			any_country = { controls_province = 9940 NOT = { has_country_flag = brc_base_9940 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_9940 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_9940 }
+				save_global_event_target_as = brc_vp_9940
+			}
+		}
+		random_country = {
+			limit = { controls_province = 9940 NOT = { has_country_flag = brc_base_9940 } }
+			set_country_flag = brc_bonus_9940
+			add_ideas = brc_ville_bonus_9940
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_9940 }
+				event_target:brc_vc_9940 = { save_global_event_target_as = brc_av_9940 }
+				save_global_event_target_as = brc_vc_9940
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1078 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_9940
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.78 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 9940 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_9940
+		set_global_flag = brc_ville_deja_volee_9940
+	}
+	clr_global_flag = brc_ville_liberee_9940
+	# 101) Hope County
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_1736
+			NOT = { any_country = { has_country_flag = brc_bonus_1736 controls_province = 1736 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_1736 }
+			save_global_event_target_as = brc_vp_1736
+			clr_country_flag = brc_bonus_1736
+			remove_ideas = brc_ville_bonus_1736
+			log = "BRC : [This.GetTag] perd le bonus de la ville 1736"
+		}
+		clr_global_flag = brc_ville_prise_1736
+		set_global_flag = brc_ville_liberee_1736
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_1736 }
+			any_country = { controls_province = 1736 NOT = { has_country_flag = brc_base_1736 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_1736 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_1736 }
+				save_global_event_target_as = brc_vp_1736
+			}
+		}
+		random_country = {
+			limit = { controls_province = 1736 NOT = { has_country_flag = brc_base_1736 } }
+			set_country_flag = brc_bonus_1736
+			add_ideas = brc_ville_bonus_1736
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_1736 }
+				event_target:brc_vc_1736 = { save_global_event_target_as = brc_av_1736 }
+				save_global_event_target_as = brc_vc_1736
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1101 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_1736
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.101 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 1736 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_1736
+		set_global_flag = brc_ville_deja_volee_1736
+	}
+	clr_global_flag = brc_ville_liberee_1736
+	# 102) La Citadelle
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_2221
+			NOT = { any_country = { has_country_flag = brc_bonus_2221 controls_province = 2221 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_2221 }
+			save_global_event_target_as = brc_vp_2221
+			clr_country_flag = brc_bonus_2221
+			remove_ideas = brc_ville_bonus_2221
+			log = "BRC : [This.GetTag] perd le bonus de la ville 2221"
+		}
+		clr_global_flag = brc_ville_prise_2221
+		set_global_flag = brc_ville_liberee_2221
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_2221 }
+			any_country = { controls_province = 2221 NOT = { has_country_flag = brc_base_2221 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_2221 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_2221 }
+				save_global_event_target_as = brc_vp_2221
+			}
+		}
+		random_country = {
+			limit = { controls_province = 2221 NOT = { has_country_flag = brc_base_2221 } }
+			set_country_flag = brc_bonus_2221
+			add_ideas = brc_ville_bonus_2221
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_2221 }
+				event_target:brc_vc_2221 = { save_global_event_target_as = brc_av_2221 }
+				save_global_event_target_as = brc_vc_2221
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1102 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_2221
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.102 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 2221 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_2221
+		set_global_flag = brc_ville_deja_volee_2221
+	}
+	clr_global_flag = brc_ville_liberee_2221
+	# 103) Hotel Transylvanie
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_9704
+			NOT = { any_country = { has_country_flag = brc_bonus_9704 controls_province = 9704 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_9704 }
+			save_global_event_target_as = brc_vp_9704
+			clr_country_flag = brc_bonus_9704
+			remove_ideas = brc_ville_bonus_9704
+			log = "BRC : [This.GetTag] perd le bonus de la ville 9704"
+		}
+		clr_global_flag = brc_ville_prise_9704
+		set_global_flag = brc_ville_liberee_9704
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_9704 }
+			any_country = { controls_province = 9704 NOT = { has_country_flag = brc_base_9704 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_9704 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_9704 }
+				save_global_event_target_as = brc_vp_9704
+			}
+		}
+		random_country = {
+			limit = { controls_province = 9704 NOT = { has_country_flag = brc_base_9704 } }
+			set_country_flag = brc_bonus_9704
+			add_ideas = brc_ville_bonus_9704
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_9704 }
+				event_target:brc_vc_9704 = { save_global_event_target_as = brc_av_9704 }
+				save_global_event_target_as = brc_vc_9704
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1103 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_9704
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.103 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 9704 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_9704
+		set_global_flag = brc_ville_deja_volee_9704
+	}
+	clr_global_flag = brc_ville_liberee_9704
+	# 104) Les Cités d'Or
+	if = {
+		# Le detenteur du bonus a perdu la ville : il perd le bonus
+		limit = {
+			has_global_flag = brc_ville_prise_12715
+			NOT = { any_country = { has_country_flag = brc_bonus_12715 controls_province = 12715 } }
+		}
+		every_country = {
+			limit = { has_country_flag = brc_bonus_12715 }
+			save_global_event_target_as = brc_vp_12715
+			clr_country_flag = brc_bonus_12715
+			remove_ideas = brc_ville_bonus_12715
+			log = "BRC : [This.GetTag] perd le bonus de la ville 12715"
+		}
+		clr_global_flag = brc_ville_prise_12715
+		set_global_flag = brc_ville_liberee_12715
+	}
+	if = {
+		# Un pays autre que le proprietaire de depart tient la ville : il recoit le bonus
+		limit = {
+			NOT = { has_global_flag = brc_ville_prise_12715 }
+			any_country = { controls_province = 12715 NOT = { has_country_flag = brc_base_12715 } }
+		}
+		if = {
+			# Pris au proprietaire de depart
+			limit = { NOT = { has_global_flag = brc_ville_liberee_12715 } }
+			every_country = {
+				limit = { has_country_flag = brc_base_12715 }
+				save_global_event_target_as = brc_vp_12715
+			}
+		}
+		random_country = {
+			limit = { controls_province = 12715 NOT = { has_country_flag = brc_base_12715 } }
+			set_country_flag = brc_bonus_12715
+			add_ideas = brc_ville_bonus_12715
+			if = {
+				# Bonus deja vole avant : news "encore vole"
+				limit = { has_global_flag = brc_ville_deja_volee_12715 }
+				event_target:brc_vc_12715 = { save_global_event_target_as = brc_av_12715 }
+				save_global_event_target_as = brc_vc_12715
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.1104 }
+				}
+			}
+			else = {
+				save_global_event_target_as = brc_vc_12715
+				# Envoyee seulement aux joueurs qui n'ont pas masque les notifications d'items
+				every_country = {
+					limit = { is_ai = no NOT = { has_country_flag = brc_masquer_items } }
+					news_event = { id = brc_villes.104 }
+				}
+			}
+			log = "BRC : [This.GetTag] prend la ville 12715 et son bonus"
+		}
+		set_global_flag = brc_ville_prise_12715
+		set_global_flag = brc_ville_deja_volee_12715
+	}
+	clr_global_flag = brc_ville_liberee_12715
+	}
+}

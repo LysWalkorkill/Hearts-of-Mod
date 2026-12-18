@@ -1,0 +1,190 @@
+# Battle Royal Claude - armee de depart
+	division_template = {
+		name = "Gang de Vice City"
+		regiments = {
+			infantry = { x = 0 y = 0 }
+			infantry = { x = 0 y = 1 }
+			infantry = { x = 0 y = 2 }
+			infantry = { x = 0 y = 3 }
+			infantry = { x = 0 y = 4 }
+			infantry = { x = 1 y = 0 }
+		}
+	}
+
+units = {
+	division = {
+		name = "1e Gang de Vice City"
+		location = 866
+		division_template = "Gang de Vice City"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2e Gang de Vice City"
+		location = 1556
+		division_template = "Gang de Vice City"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3e Gang de Vice City"
+		location = 1572
+		division_template = "Gang de Vice City"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4e Gang de Vice City"
+		location = 1584
+		division_template = "Gang de Vice City"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "5e Gang de Vice City"
+		location = 1843
+		division_template = "Gang de Vice City"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "6e Gang de Vice City"
+		location = 1913
+		division_template = "Gang de Vice City"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "7e Gang de Vice City"
+		location = 7388
+		division_template = "Gang de Vice City"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "8e Gang de Vice City"
+		location = 9834
+		division_template = "Gang de Vice City"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9e Gang de Vice City"
+		location = 10352
+		division_template = "Gang de Vice City"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "10e Gang de Vice City"
+		location = 10380
+		division_template = "Gang de Vice City"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "11e Gang de Vice City"
+		location = 10407
+		division_template = "Gang de Vice City"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "12e Gang de Vice City"
+		location = 10489
+		division_template = "Gang de Vice City"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "13e Gang de Vice City"
+		location = 12353
+		division_template = "Gang de Vice City"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "14e Gang de Vice City"
+		location = 12381
+		division_template = "Gang de Vice City"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "15e Gang de Vice City"
+		location = 12439
+		division_template = "Gang de Vice City"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "16e Gang de Vice City"
+		location = 12752
+		division_template = "Gang de Vice City"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "17e Gang de Vice City"
+		location = 866
+		division_template = "Gang de Vice City"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "18e Gang de Vice City"
+		location = 1556
+		division_template = "Gang de Vice City"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "19e Gang de Vice City"
+		location = 1572
+		division_template = "Gang de Vice City"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "20e Gang de Vice City"
+		location = 1584
+		division_template = "Gang de Vice City"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "21e Gang de Vice City"
+		location = 1843
+		division_template = "Gang de Vice City"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "22e Gang de Vice City"
+		location = 1913
+		division_template = "Gang de Vice City"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "23e Gang de Vice City"
+		location = 7388
+		division_template = "Gang de Vice City"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "24e Gang de Vice City"
+		location = 9834
+		division_template = "Gang de Vice City"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "25e Gang de Vice City"
+		location = 10352
+		division_template = "Gang de Vice City"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+}

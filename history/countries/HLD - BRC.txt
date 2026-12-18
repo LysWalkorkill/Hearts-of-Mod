@@ -1,0 +1,94 @@
+﻿# Helldivers - Battle Royal Claude (tier A)
+
+capital = 290
+# oob charge par le script de demarrage Battle Royale (gamerule)
+
+set_technology = {
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_recon = 1
+	tech_mountaineers = 1
+	gw_artillery = 1
+	early_fighter = 1
+}
+
+set_research_slots = 3
+set_stability = 0.6
+set_war_support = 0.6
+
+set_politics = {
+	ruling_party = democratic
+	last_election = "1932.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	democratic = 70
+	communism = 10
+	fascism = 10
+	neutrality = 10
+}
+
+add_ideas = HLD_sens_du_devoir
+
+recruit_character = HLD_commandement_helldivers
+
+### HOF : généraux, amiraux et espions (distribution aléatoire) ###
+recruit_character = BRC_HOF_HLD_kaz_Medet_Jeanev
+recruit_character = BRC_HOF_HLD_MAN_wu_qian
+recruit_character = BRC_HOF_HLD_FRA_lilou_therval
+recruit_character = BRC_HOF_HLD_AST_sydney_sweeney
+recruit_character = BRC_HOF_HLD_SOV_piotr_fiodorov
+recruit_character = BRC_HOF_HLD_YUG_eragon_speleers
+recruit_character = BRC_HOF_HLD_RAJ_amita_saahva
+
+if = {
+	limit = { has_dlc = "La Resistance" }
+	create_operative_leader = {
+		name = "Nabilla Vergara"
+		GFX = GFX_portrait_rom_nabilla_vergara_large
+		traits = { operative_escape_artist }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		female = yes
+		nationalities = { HLD }
+	}
+	create_operative_leader = {
+		name = "Zlata Ivana"
+		GFX = GFX_portrait_kaz_zlata_ivana_large
+		traits = { operative_linguist }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		female = yes
+		nationalities = { HLD }
+	}
+	create_operative_leader = {
+		name = "Nico Robin"
+		GFX = GFX_portrait_jap_nico_robin_large
+		traits = { operative_tough }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		female = yes
+		nationalities = { HLD }
+	}
+	create_operative_leader = {
+		name = "Mélania Trump"
+		GFX = GFX_portrait_yug_melania_trump_large
+		traits = { operative_demolition_expert }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		female = yes
+		nationalities = { HLD }
+	}
+	create_operative_leader = {
+		name = "Ambre Therval"
+		GFX = GFX_portrait_fra_ambre_therval_large
+		traits = { operative_demolition_expert }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		female = yes
+		nationalities = { HLD }
+	}
+}

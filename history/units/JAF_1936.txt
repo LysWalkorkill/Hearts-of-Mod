@@ -1,0 +1,159 @@
+# Battle Royal Claude - armee de depart
+	division_template = {
+		name = "Gardes du Palais"
+		regiments = {
+			infantry = { x = 0 y = 0 }
+			infantry = { x = 0 y = 1 }
+			infantry = { x = 0 y = 2 }
+			infantry = { x = 0 y = 3 }
+			infantry = { x = 0 y = 4 }
+			infantry = { x = 1 y = 0 }
+			infantry = { x = 1 y = 1 }
+			infantry = { x = 1 y = 2 }
+			infantry = { x = 1 y = 3 }
+			infantry = { x = 1 y = 4 }
+		}
+	}
+
+units = {
+	division = {
+		name = "1e Gardes du Palais"
+		location = 1920
+		division_template = "Gardes du Palais"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2e Gardes du Palais"
+		location = 1973
+		division_template = "Gardes du Palais"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3e Gardes du Palais"
+		location = 4924
+		division_template = "Gardes du Palais"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4e Gardes du Palais"
+		location = 10752
+		division_template = "Gardes du Palais"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "5e Gardes du Palais"
+		location = 10840
+		division_template = "Gardes du Palais"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "6e Gardes du Palais"
+		location = 1920
+		division_template = "Gardes du Palais"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "7e Gardes du Palais"
+		location = 1973
+		division_template = "Gardes du Palais"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "8e Gardes du Palais"
+		location = 4924
+		division_template = "Gardes du Palais"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9e Gardes du Palais"
+		location = 10752
+		division_template = "Gardes du Palais"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "10e Gardes du Palais"
+		location = 10840
+		division_template = "Gardes du Palais"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "11e Gardes du Palais"
+		location = 1920
+		division_template = "Gardes du Palais"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "12e Gardes du Palais"
+		location = 1973
+		division_template = "Gardes du Palais"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "13e Gardes du Palais"
+		location = 4924
+		division_template = "Gardes du Palais"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "14e Gardes du Palais"
+		location = 10752
+		division_template = "Gardes du Palais"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "15e Gardes du Palais"
+		location = 10840
+		division_template = "Gardes du Palais"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "16e Gardes du Palais"
+		location = 1920
+		division_template = "Gardes du Palais"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "17e Gardes du Palais"
+		location = 1973
+		division_template = "Gardes du Palais"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "18e Gardes du Palais"
+		location = 4924
+		division_template = "Gardes du Palais"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "19e Gardes du Palais"
+		location = 10752
+		division_template = "Gardes du Palais"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "20e Gardes du Palais"
+		location = 10840
+		division_template = "Gardes du Palais"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+}

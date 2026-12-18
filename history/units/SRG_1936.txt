@@ -1,0 +1,227 @@
+# Battle Royal Claude - armee de depart
+	division_template = {
+		name = "Abonnes Shorts"
+		regiments = {
+			infantry = { x = 0 y = 0 }
+			infantry = { x = 0 y = 1 }
+			infantry = { x = 0 y = 2 }
+			infantry = { x = 0 y = 3 }
+			infantry = { x = 0 y = 4 }
+			infantry = { x = 1 y = 0 }
+			infantry = { x = 1 y = 1 }
+			infantry = { x = 1 y = 2 }
+		}
+	}
+
+units = {
+	division = {
+		name = "1e Abonnes Shorts"
+		location = 764
+		division_template = "Abonnes Shorts"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2e Abonnes Shorts"
+		location = 778
+		division_template = "Abonnes Shorts"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3e Abonnes Shorts"
+		location = 3764
+		division_template = "Abonnes Shorts"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4e Abonnes Shorts"
+		location = 3959
+		division_template = "Abonnes Shorts"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "5e Abonnes Shorts"
+		location = 6609
+		division_template = "Abonnes Shorts"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "6e Abonnes Shorts"
+		location = 6975
+		division_template = "Abonnes Shorts"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "7e Abonnes Shorts"
+		location = 9603
+		division_template = "Abonnes Shorts"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "8e Abonnes Shorts"
+		location = 9736
+		division_template = "Abonnes Shorts"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9e Abonnes Shorts"
+		location = 9745
+		division_template = "Abonnes Shorts"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "10e Abonnes Shorts"
+		location = 9909
+		division_template = "Abonnes Shorts"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "11e Abonnes Shorts"
+		location = 11573
+		division_template = "Abonnes Shorts"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "12e Abonnes Shorts"
+		location = 764
+		division_template = "Abonnes Shorts"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "13e Abonnes Shorts"
+		location = 778
+		division_template = "Abonnes Shorts"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "14e Abonnes Shorts"
+		location = 3764
+		division_template = "Abonnes Shorts"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "15e Abonnes Shorts"
+		location = 3959
+		division_template = "Abonnes Shorts"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "16e Abonnes Shorts"
+		location = 6609
+		division_template = "Abonnes Shorts"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "17e Abonnes Shorts"
+		location = 6975
+		division_template = "Abonnes Shorts"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "18e Abonnes Shorts"
+		location = 9603
+		division_template = "Abonnes Shorts"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "19e Abonnes Shorts"
+		location = 9736
+		division_template = "Abonnes Shorts"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "20e Abonnes Shorts"
+		location = 9745
+		division_template = "Abonnes Shorts"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "21e Abonnes Shorts"
+		location = 9909
+		division_template = "Abonnes Shorts"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "22e Abonnes Shorts"
+		location = 11573
+		division_template = "Abonnes Shorts"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "23e Abonnes Shorts"
+		location = 764
+		division_template = "Abonnes Shorts"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "24e Abonnes Shorts"
+		location = 778
+		division_template = "Abonnes Shorts"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "25e Abonnes Shorts"
+		location = 3764
+		division_template = "Abonnes Shorts"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "26e Abonnes Shorts"
+		location = 3959
+		division_template = "Abonnes Shorts"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "27e Abonnes Shorts"
+		location = 6609
+		division_template = "Abonnes Shorts"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "28e Abonnes Shorts"
+		location = 6975
+		division_template = "Abonnes Shorts"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "29e Abonnes Shorts"
+		location = 9603
+		division_template = "Abonnes Shorts"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "30e Abonnes Shorts"
+		location = 9736
+		division_template = "Abonnes Shorts"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+}

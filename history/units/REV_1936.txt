@@ -1,0 +1,129 @@
+# Battle Royal Claude - armee de depart
+	division_template = {
+		name = "Unite Umbrella"
+		regiments = {
+			infantry = { x = 0 y = 0 }
+			infantry = { x = 0 y = 1 }
+			infantry = { x = 0 y = 2 }
+			infantry = { x = 0 y = 3 }
+			infantry = { x = 0 y = 4 }
+			infantry = { x = 1 y = 0 }
+			infantry = { x = 1 y = 1 }
+			infantry = { x = 1 y = 2 }
+			infantry = { x = 1 y = 3 }
+			infantry = { x = 1 y = 4 }
+			infantry = { x = 2 y = 0 }
+			infantry = { x = 2 y = 1 }
+			infantry = { x = 2 y = 2 }
+			infantry = { x = 2 y = 3 }
+			infantry = { x = 2 y = 4 }
+		}
+	}
+
+units = {
+	division = {
+		name = "1e Unite Umbrella"
+		location = 1972
+		division_template = "Unite Umbrella"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2e Unite Umbrella"
+		location = 2102
+		division_template = "Unite Umbrella"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3e Unite Umbrella"
+		location = 3867
+		division_template = "Unite Umbrella"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4e Unite Umbrella"
+		location = 3883
+		division_template = "Unite Umbrella"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "5e Unite Umbrella"
+		location = 4975
+		division_template = "Unite Umbrella"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "6e Unite Umbrella"
+		location = 5044
+		division_template = "Unite Umbrella"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "7e Unite Umbrella"
+		location = 8070
+		division_template = "Unite Umbrella"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "8e Unite Umbrella"
+		location = 10642
+		division_template = "Unite Umbrella"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9e Unite Umbrella"
+		location = 10645
+		division_template = "Unite Umbrella"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "10e Unite Umbrella"
+		location = 10867
+		division_template = "Unite Umbrella"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "11e Unite Umbrella"
+		location = 10914
+		division_template = "Unite Umbrella"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "12e Unite Umbrella"
+		location = 12552
+		division_template = "Unite Umbrella"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "13e Unite Umbrella"
+		location = 12684
+		division_template = "Unite Umbrella"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "14e Unite Umbrella"
+		location = 12720
+		division_template = "Unite Umbrella"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "15e Unite Umbrella"
+		location = 12791
+		division_template = "Unite Umbrella"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+}

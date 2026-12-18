@@ -1,0 +1,89 @@
+# Battle Royal Claude - armee de depart
+	division_template = {
+		name = "Agents de Midas"
+		regiments = {
+			infantry = { x = 0 y = 0 }
+			infantry = { x = 0 y = 1 }
+			infantry = { x = 0 y = 2 }
+			infantry = { x = 0 y = 3 }
+			infantry = { x = 0 y = 4 }
+			infantry = { x = 1 y = 0 }
+			infantry = { x = 1 y = 1 }
+			infantry = { x = 1 y = 2 }
+			infantry = { x = 1 y = 3 }
+			infantry = { x = 1 y = 4 }
+		}
+	}
+
+units = {
+	division = {
+		name = "1e Agents de Midas"
+		location = 276
+		division_template = "Agents de Midas"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2e Agents de Midas"
+		location = 385
+		division_template = "Agents de Midas"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3e Agents de Midas"
+		location = 3217
+		division_template = "Agents de Midas"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4e Agents de Midas"
+		location = 3242
+		division_template = "Agents de Midas"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "5e Agents de Midas"
+		location = 3329
+		division_template = "Agents de Midas"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "6e Agents de Midas"
+		location = 3379
+		division_template = "Agents de Midas"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "7e Agents de Midas"
+		location = 11257
+		division_template = "Agents de Midas"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "8e Agents de Midas"
+		location = 276
+		division_template = "Agents de Midas"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9e Agents de Midas"
+		location = 385
+		division_template = "Agents de Midas"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "10e Agents de Midas"
+		location = 3217
+		division_template = "Agents de Midas"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+}

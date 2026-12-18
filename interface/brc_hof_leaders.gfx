@@ -1,0 +1,1938 @@
+spriteTypes = {
+	SpriteType = {
+		name = "GFX_idea_AST_denis_brogniart_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/AST/portrait_denis_brogniart_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_AST_herr_magniez_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/AST/portrait_herr_magniez_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_AST_joel_edgerton_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/AST/portrait_joel_edgerton_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_AST_joel_parkinson_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/AST/portrait_joel_parkinson_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_AST_margot_robbie_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/AST/portrait_margot_robbie_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_AST_shanina_shaik_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/AST/portrait_shanina_shaik_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_AST_sydney_sarge_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/AST/portrait_sydney_sarge_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_AST_sydney_sweeney_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/AST/portrait_sydney_sweeney_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_BRA_alice_braga_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/BRA/portrait_alice_braga_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_BRA_angelina_lopez_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/BRA/portrait_angelina_lopez_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_BRA_fernand_de_magellan_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/BRA/portrait_fernand_de_magellan_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_BRA_jose_mourinho_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/BRA/portrait_jose_mourinho_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_BRA_morena_baccarin_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/BRA/portrait_morena_baccarin_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_BRA_neymar_jr_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/BRA/portrait_neymar_jr_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_BRA_roi_pele_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/BRA/portrait_roi_pele_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_BUL_alexandre_astier_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/BUL/portrait_alexandre_astier_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_BUL_cate_blanchett_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/BUL/portrait_cate_blanchett_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_BUL_jason_momoa_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/BUL/portrait_jason_momoa_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_BUL_merlin_prime_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/BUL/portrait_merlin_prime_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_BUL_morgane_berry_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/BUL/portrait_morgane_berry_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_BUL_rhaegar_targaryen_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/BUL/portrait_rhaegar_targaryen_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_BUL_robin_des_bois_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/BUL/portrait_robin_des_bois_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_BUL_sansa_stark_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/BUL/portrait_sansa_stark_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_BUL_vassil_levski_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/BUL/portrait_vassil_levski_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_CAN_Ryan_Gosling_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/CAN/portrait_Ryan_Gosling_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_CAN_ariane_lachance_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/CAN/portrait_ariane_lachance_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_CAN_emily_vancamp_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/CAN/portrait_emily_vancamp_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_CAN_james_cameron_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/CAN/portrait_james_cameron_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_CAN_john_nolan_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/CAN/portrait_john_nolan_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_CAN_justin_trudeau_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/CAN/portrait_justin_trudeau_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_CAN_summer_mcintosh_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/CAN/portrait_summer_mcintosh_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_ENG_anna_popplewell_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/ENG/portrait_anna_popplewell_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_ENG_cutler_becket_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/ENG/portrait_cutler_becket_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_ENG_ewan_mcgregor_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/ENG/portrait_ewan_mcgregor_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_ENG_hercule_poiroit_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/ENG/portrait_hercule_poiroit_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_ENG_kate_middleton_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/ENG/portrait_kate_middleton_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_ENG_mia_mckenna_bruce_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/ENG/portrait_mia_mckenna_bruce_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_ENG_roi_arthur_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/ENG/portrait_roi_arthur_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_ENG_sir_negan_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/ENG/portrait_sir_negan_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_ENG_taron_egerton_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/ENG/portrait_taron_egerton_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_FIN_howard_langston_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/FIN/portrait_howard_langston_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_FIN_kimi_raikkonen_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/FIN/portrait_kimi_raikkonen_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_FIN_liisa_sevsonn_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/FIN/portrait_liisa_sevsonn_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_FIN_lotta_hintsa_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/FIN/portrait_lotta_hintsa_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_FIN_peter_franzen_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/FIN/portrait_peter_franzen_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_FIN_saint_nicolas_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/FIN/portrait_saint_nicolas_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_FRA_claude_francois_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/FRA/portrait_claude_francois_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_FRA_coeur_pirate_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/FRA/portrait_coeur_pirate_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_FRA_emmanuel_macron_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/FRA/portrait_emmanuel_macron_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_FRA_jacques_bellec_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/FRA/portrait_jacques_bellec_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_FRA_johnny_hallyday_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/FRA/portrait_johnny_hallyday_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_FRA_lilou_therval_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/FRA/portrait_lilou_therval_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_FRA_lucien_dalsace_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/FRA/portrait_lucien_dalsace_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_FRA_ousmane_dembele_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/FRA/portrait_ousmane_dembele_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_FRA_rivenzi_france_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/FRA/portrait_rivenzi_france_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_FRA_teo_legrand_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/FRA/portrait_teo_legrand_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_FRA_zita_hauteville_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/FRA/portrait_zita_hauteville_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_GER_angela_krieg_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/GER/portrait_angela_krieg_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_GER_claus_von_stauffenberg_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/GER/portrait_claus_von_stauffenberg_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_GER_daniel_bruhl_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/GER/portrait_daniel_bruhl_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_GER_der_volkssturm_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/GER/portrait_der_volkssturm_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_GER_general_krebs_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/GER/portrait_general_krebs_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_GER_hans_landa_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/GER/portrait_hans_landa_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_GER_heinrich_amsel_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/GER/portrait_heinrich_amsel_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_GER_henry_gibson_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/GER/portrait_henry_gibson_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_GER_herr_schulz_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/GER/portrait_herr_schulz_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_GER_traudl_junge_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/GER/portrait_traudl_junge_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_HUN_anakin_skywalker_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/HUN/portrait_anakin_skywalker_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_HUN_commandant_cody_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/HUN/portrait_commandant_cody_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_HUN_comte_dooku_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/HUN/portrait_comte_dooku_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_HUN_daenerys_targaryen_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/HUN/portrait_daenerys_targaryen_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_HUN_han_solo_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/HUN/portrait_han_solo_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_HUN_john_snow_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/HUN/portrait_john_snow_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_HUN_jyn_erso_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/HUN/portrait_jyn_erso_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_HUN_shin_hati_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/HUN/portrait_shin_hati_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_ITA_abou_clement_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/ITA/portrait_abou_clement_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_ITA_caius_bonus_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/ITA/portrait_caius_bonus_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_ITA_giorgio_armani_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/ITA/portrait_giorgio_armani_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_ITA_jules_cesar_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/ITA/portrait_jules_cesar_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_ITA_ornella_muti_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/ITA/portrait_aornella_muti_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_ITA_roberto_benigni_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/ITA/portrait_roberto_benigni_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_ITA_zendaya_coleman_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/ITA/portrait_zendaya_coleman_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_JAP_akira_toriyama_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/JAP/portrait_akira_toriyama_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_JAP_chiaki_kuriyama_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/JAP/portrait_chiaki_kuriyama_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_JAP_eren_jager_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/JAP/portrait_eren_jager_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_JAP_geisha_zhang_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/JAP/portrait_geisha_zhanga_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_JAP_jungkook_bts_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/JAP/portrait_jungkook_bts_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_JAP_mizuki_yamashita_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/JAP/portrait_mizuki_yamashita_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_JAP_monkey_luffy_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/JAP/portrait_monkey_luffy_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_JAP_uop_shisho_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/JAP/portrait_uop_shisho_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_KAZ_aruzhan_jazilbekova_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/KAZ/portrait_aruzhan_jazilbekova_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_KAZ_diana_saifullinai_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/KAZ/portrait_diana_saifullinai_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_KAZ_dmitry_balandin_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/KAZ/portrait_dmitry_balandin_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_KAZ_gennady_golovkin_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/KAZ/portrait_gennady_golovkin_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_KAZ_irina_aniri_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/KAZ/portrait_irina_aniri_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_KAZ_marina_devyatova_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/KAZ/portrait_marina_devyatova_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_KAZ_noursoultan_nazarbaiev_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/KAZ/portrait_noursoultan_nazarbaiev_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_KAZ_viktor_tsoi_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/KAZ/portrait_viktor_tsoi_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_KAZ_volodymyr_zelensky_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/KAZ/portrait_volodymyr_zelensky_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_MAN_bd_wong_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/MAN/portrait_bd_wong_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_MAN_frederic_chau_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/MAN/portrait_frederic_chau_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_MAN_jane_zhang_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/MAN/portrait_jane_zhang_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_MAN_kubo_sensei_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/MAN/portrait_kubo_sensei_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_MAN_leiong_leang_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/MAN/portrait_leiong_leang_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_MAN_tsing_shi_tao_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/MAN/portrait_tsing_shi_tao_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_MAN_wang_chuqin_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/MAN/portrait_wang_chuqin_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_MAN_wu_qian_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/MAN/portrait_wu_qian_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_MEX_marisol_nichols_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/MEX/portrait_marisol_nichols_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_MEX_mark_consuelos_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/MEX/portrait_mark_consuelos_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_MEX_roberto_dringo_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/MEX/portrait_roberto_dringo_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_MEX_sara_ramirez_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/MEX/portrait_sara_ramirez_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_MEX_senorita_ambra_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/MEX/portrait_senorita_ambra_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_MEX_tiago_santiago_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/MEX/portrait_tiago_santiago_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_MEX_zhanna_bark_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/MEX/portrait_zhanna_bark_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_RAJ_amita_saahva_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/RAJ/portrait_amita_saahva_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_RAJ_grand_vizir_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/RAJ/portrait_grand_vizir_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_RAJ_harman_baweja_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/RAJ/portrait_harman_baweja_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_RAJ_naema_sindoula_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/RAJ/portrait_naema_sindoula_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_RAJ_prince_de_bombay_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/RAJ/portrait_prince_de_bombay_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_RAJ_shah_rukh_khan_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/RAJ/portrait_shah_rukh_khan_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_RAJ_shruti_haasan_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/RAJ/portrait_shruti_haasan_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_ROM_albus_dumbledore_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/ROM/portrait_albus_dumbledore_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_ROM_anna_de_noailles_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/ROM/portrait_anna_de_noailles_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_ROM_compte_dracula_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/ROM/portrait_compte_dracula_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_ROM_cyprien_iov_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/ROM/portrait_cyprien_iov_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_ROM_mercredi_addams_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/ROM/portrait_mercredi_addams_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_ROM_mike_schmidt_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/ROM/portrait_mike_schmidt_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_ROM_severu_rogue_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/ROM/portrait_severu_rogue_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_ROM_vanessa_shelly_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/ROM/portrait_vanessa_shelly_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_SAF_candice_swanepoel_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/SAF/portrait_candice_swanepoel_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_SAF_cheslin_kolbe_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/SAF/portrait_cheslin_kolbe_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_SAF_elon_musk_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/SAF/portrait_elon_musk_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_SAF_gary_player_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/SAF/portrait_gary_player_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_SAF_le_bachelor_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/SAF/portrait_le_bachelor_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_SAF_minnie_dlamini_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/SAF/portrait_minnie_dlamini_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_SAF_nelson_mandela_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/SAF/portrait_nelson_mandela_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_SAF_thibault_bambini_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/SAF/portrait_thibault_bambini_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_SAF_zongo_le_dozo_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/SAF/portrait_zongo_le_dozo_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_SIA_makayuth_prudyawatt_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/SIA/portrait_makayuth_prudyawatt_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_SOV_Katyusha_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/SOV/portrait_Katyusha_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_SOV_Mita_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/SOV/portrait_Mita_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_SOV_amelia_moskova_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/SOV/portrait_amelia_moskova_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_SOV_anastasia_kirpichnikova_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/SOV/portrait_anastasia_kirpichnikova_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_SOV_marko_ramius_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/SOV/portrait_marko_ramius_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_SOV_nikita_khrouchtchev_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/SOV/portrait_nikita_khrouchtchev_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_SOV_nikolai_malinkov_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/SOV/portrait_nikolai_malinkov_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_SOV_piotr_fiodorov_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/SOV/portrait_piotr_fiodorov_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_SOV_roza_shanina_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/SOV/portrait_roza_shanina_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_SOV_vasili_borodin_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/SOV/portrait_vasili_borodin_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_SOV_viktor_reznov_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/SOV/portrait_viktor_reznov_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_SOV_vitali_makarov_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/SOV/portrait_vitali_makarov_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_SOV_yuliya_snigir_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/SOV/portrait_yuliya_snigir_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_SPR_aitana_morales_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/SPR/portrait_aitana_morales_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_SPR_felipe_vi_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/SPR/portrait_felipe_vi_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_SPR_general_mobutu_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/SPR/portrait_general_mobutu_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_SPR_hernan_cortes_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/SPR/portrait_hernan_cortes_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_SPR_pedro_gonzalez_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/SPR/portrait_pedro_gonzalez_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_SPR_rosalia_playa_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/SPR/portrait_rosalia_playa_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_SPR_sergent_garcia_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/SPR/portrait_sergent_garcia_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_SPR_sofia_de_borbon_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/SPR/portrait_sofia_de_borbon_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_USA_Taylor_Swift_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/USA/portrait_Taylor_Swift_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_USA_alexander_superarme_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/USA/portrait_alexander_superarme_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_USA_angelina_jolie_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/USA/portrait_angelina_jolie_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_USA_beyonce_knowles_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/USA/portrait_beyonce_knowles_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_USA_brad_pitt_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/USA/portrait_brad_pitt_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_USA_clint_eastwood_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/USA/portrait_clint_eastwood_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_USA_joe_biden_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/USA/portrait_joe_biden_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_USA_john_kennedy_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/USA/portrait_john_kennedy_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_USA_mel_gibson_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/USA/portrait_mel_gibson_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_USA_sabrina_carpenter_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/USA/portrait_sabrina_carpenter_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_USA_tom_postom_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/USA/portrait_tom_postom_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_YUG_aragon_ripenest_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/YUG/portrait_aragon_ripenest_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_YUG_arwen_liv_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/YUG/portrait_arwen_liv_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_YUG_arya_guillory_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/YUG/portrait_arya_guillory_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_YUG_eragon_speleers_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/YUG/portrait_eragon_speleers_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_YUG_frodon_sacquet_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/YUG/portrait_frodon_sacquet_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_YUG_madame_fierpied_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/YUG/portrait_madame_fierpied_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_YUG_samsagace_gamegie_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/YUG/portrait_samsagace_gamegie_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_AST_denis_brogniart_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/AST/portrait_denis_brogniart_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_AST_herr_magniez_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/AST/portrait_herr_magniez_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_AST_joel_edgerton_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/AST/portrait_joel_edgerton_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_AST_joel_parkinson_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/AST/portrait_joel_parkinson_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_AST_margot_robbie_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/AST/portrait_margot_robbie_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_AST_shanina_shaik_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/AST/portrait_shanina_shaik_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_AST_sydney_sarge_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/AST/portrait_sydney_sarge_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_AST_sydney_sweeney_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/AST/portrait_sydney_sweeney_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_BRA_alice_braga_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/BRA/portrait_alice_braga_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_BRA_angelina_lopez_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/BRA/portrait_angelina_lopez_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_BRA_fernand_de_magellan_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/BRA/portrait_fernand_de_magellan_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_BRA_jose_mourinho_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/BRA/portrait_jose_mourinho_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_BRA_morena_baccarin_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/BRA/portrait_morena_baccarin_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_BRA_neymar_jr_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/BRA/portrait_neymar_jr_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_BRA_roi_pele_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/BRA/portrait_roi_pele_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_BUL_alexandre_astier_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/BUL/portrait_alexandre_astier_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_BUL_cate_blanchett_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/BUL/portrait_cate_blanchett_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_BUL_jason_momoa_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/BUL/portrait_jason_momoa_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_BUL_merlin_prime_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/BUL/portrait_merlin_prime_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_BUL_morgane_berry_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/BUL/portrait_morgane_berry_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_BUL_rhaegar_targaryen_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/BUL/portrait_rhaegar_targaryen_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_BUL_robin_des_bois_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/BUL/portrait_robin_des_bois_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_BUL_sansa_stark_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/BUL/portrait_sansa_stark_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_BUL_vassil_levski_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/BUL/portrait_vassil_levski_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_CAN_Ryan_Gosling_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/CAN/portrait_Ryan_Gosling_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_CAN_ariane_lachance_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/CAN/portrait_ariane_lachance_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_CAN_emily_vancamp_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/CAN/portrait_emily_vancamp_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_CAN_james_cameron_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/CAN/portrait_james_cameron_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_CAN_john_nolan_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/CAN/portrait_john_nolan_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_CAN_justin_trudeau_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/CAN/portrait_justin_trudeau_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_CAN_summer_mcintosh_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/CAN/portrait_summer_mcintosh_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_ENG_anna_popplewell_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/ENG/portrait_anna_popplewell_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_ENG_cutler_becket_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/ENG/portrait_cutler_becket_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_ENG_ewan_mcgregor_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/ENG/portrait_ewan_mcgregor_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_ENG_hercule_poiroit_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/ENG/portrait_hercule_poiroit_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_ENG_kate_middleton_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/ENG/portrait_kate_middleton_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_ENG_mia_mckenna_bruce_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/ENG/portrait_mia_mckenna_bruce_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_ENG_roi_arthur_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/ENG/portrait_roi_arthur_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_ENG_sir_negan_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/ENG/portrait_sir_negan_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_ENG_taron_egerton_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/ENG/portrait_taron_egerton_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_FIN_howard_langston_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/FIN/portrait_howard_langston_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_FIN_kimi_raikkonen_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/FIN/portrait_kimi_raikkonen_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_FIN_liisa_sevsonn_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/FIN/portrait_liisa_sevsonn_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_FIN_lotta_hintsa_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/FIN/portrait_lotta_hintsa_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_FIN_peter_franzen_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/FIN/portrait_peter_franzen_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_FIN_saint_nicolas_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/FIN/portrait_saint_nicolas_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_FRA_claude_francois_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/FRA/portrait_claude_francois_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_FRA_coeur_pirate_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/FRA/portrait_coeur_pirate_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_FRA_emmanuel_macron_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/FRA/portrait_emmanuel_macron_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_FRA_jacques_bellec_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/FRA/portrait_jacques_bellec_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_FRA_johnny_hallyday_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/FRA/portrait_johnny_hallyday_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_FRA_joueur_du_grenier_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/FRA/portrait_joueur_du_grenier_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_FRA_lilou_therval_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/FRA/portrait_lilou_therval_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_FRA_lucien_dalsace_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/FRA/portrait_lucien_dalsace_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_FRA_ousmane_dembele_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/FRA/portrait_ousmane_dembele_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_FRA_rivenzi_france_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/FRA/portrait_rivenzi_france_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_FRA_teo_legrand_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/FRA/portrait_teo_legrand_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_FRA_zita_hauteville_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/FRA/portrait_zita_hauteville_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_GER_angela_krieg_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/GER/portrait_angela_krieg_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_GER_claus_von_stauffenberg_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/GER/portrait_claus_von_stauffenberg_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_GER_daniel_bruhl_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/GER/portrait_daniel_bruhl_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_GER_der_volkssturm_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/GER/portrait_der_volkssturm_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_GER_general_krebs_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/GER/portrait_general_krebs_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_GER_hans_landa_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/GER/portrait_hans_landa_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_GER_heinrich_amsel_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/GER/portrait_heinrich_amsel_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_GER_henry_gibson_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/GER/portrait_henry_gibson_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_GER_herr_schulz_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/GER/portrait_herr_schulz_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_GER_traudl_junge_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/GER/portrait_traudl_junge_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_HUN_anakin_skywalker_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/HUN/portrait_anakin_skywalker_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_HUN_commandant_cody_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/HUN/portrait_commandant_cody_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_HUN_comte_dooku_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/HUN/portrait_comte_dooku_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_HUN_daenerys_targaryen_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/HUN/portrait_daenerys_targaryen_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_HUN_han_solo_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/HUN/portrait_han_solo_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_HUN_john_snow_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/HUN/portrait_john_snow_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_HUN_jyn_erso_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/HUN/portrait_jyn_erso_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_HUN_shin_hati_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/HUN/portrait_shin_hati_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_ITA_abou_clement_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/ITA/portrait_abou_clement_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_ITA_caius_bonus_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/ITA/portrait_caius_bonus_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_ITA_giorgio_armani_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/ITA/portrait_giorgio_armani_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_ITA_jules_cesar_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/ITA/portrait_jules_cesar_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_ITA_leonardo_dicaprio_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/ITA/portrait_leonardo_dicaprio_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_ITA_ornella_muti_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/ITA/portrait_ornella_muti_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_ITA_roberto_benigni_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/ITA/portrait_roberto_benigni_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_ITA_zendaya_coleman_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/ITA/portrait_zendaya_coleman_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_JAP_akira_toriyama_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/JAP/portrait_akira_toriyama_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_JAP_chiaki_kuriyama_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/JAP/portrait_chiaki_kuriyama_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_JAP_eren_jager_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/JAP/portrait_eren_jager_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_JAP_geisha_zhang_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/JAP/portrait_geisha_zhang_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_JAP_jungkook_bts_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/JAP/portrait_jungkook_bts_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_JAP_mizuki_yamashita_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/JAP/portrait_mizuki_yamashita_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_JAP_monkey_luffy_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/JAP/portrait_monkey_luffy_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_JAP_uop_shisho_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/JAP/portrait_uop_shisho_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_KAZ_aruzhan_jazilbekova_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/KAZ/portrait_aruzhan_jazilbekova_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_KAZ_diana_saifullinai_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/KAZ/portrait_diana_saifullinai_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_KAZ_dmitry_balandin_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/KAZ/portrait_dmitry_balandin_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_KAZ_gennady_golovkin_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/KAZ/portrait_gennady_golovkin_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_KAZ_irina_aniri_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/KAZ/portrait_irina_aniri_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_KAZ_marina_devyatova_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/KAZ/portrait_marina_devyatova_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_KAZ_noursoultan_nazarbaiev_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/KAZ/portrait_noursoultan_nazarbaiev_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_KAZ_viktor_tsoi_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/KAZ/portrait_viktor_tsoi_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_KAZ_volodymyr_zelensky_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/KAZ/portrait_volodymyr_zelensky_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_MAN_bd_wong_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/MAN/portrait_bd_wong_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_MAN_frederic_chau_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/MAN/portrait_frederic_chau_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_MAN_jane_zhang_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/MAN/portrait_jane_zhang_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_MAN_kubo_sensei_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/MAN/portrait_kubo_sensei_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_MAN_leiong_leang_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/MAN/portrait_leiong_leang_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_MAN_tsing_shi_tao_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/MAN/portrait_tsing_shi_tao_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_MAN_wang_chuqin_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/MAN/portrait_wang_chuqin_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_MAN_wu_qian_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/MAN/portrait_wu_qian_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_MEX_marisol_nichols_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/MEX/portrait_marisol_nichols_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_MEX_mark_consuelos_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/MEX/portrait_mark_consuelos_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_MEX_roberto_dringo_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/MEX/portrait_roberto_dringo_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_MEX_sara_ramirez_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/MEX/portrait_sara_ramirez_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_MEX_senorita_ambra_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/MEX/portrait_senorita_ambra_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_MEX_tiago_santiago_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/MEX/portrait_tiago_santiago_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_MEX_zhanna_bark_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/MEX/portrait_zhanna_bark_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_RAJ_amita_saahva_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/RAJ/portrait_amita_saahva_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_RAJ_grand_vizir_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/RAJ/portrait_grand_vizir_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_RAJ_harman_baweja_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/RAJ/portrait_harman_baweja_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_RAJ_naema_sindoula_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/RAJ/portrait_naema_sindoula_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_RAJ_prince_de_bombay_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/RAJ/portrait_prince_de_bombay_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_RAJ_shah_rukh_khan_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/RAJ/portrait_shah_rukh_khan_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_RAJ_shruti_haasan_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/RAJ/portrait_shruti_haasan_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_ROM_albus_dumbledore_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/ROM/portrait_albus_dumbledore_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_ROM_anna_de_noailles_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/ROM/portrait_anna_de_noailles_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_ROM_compte_dracula_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/ROM/portrait_compte_dracula_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_ROM_cyprien_iov_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/ROM/portrait_cyprien_iov_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_ROM_mercredi_addams_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/ROM/portrait_mercredi_addams_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_ROM_mike_schmidt_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/ROM/portrait_mike_schmidt_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_ROM_severu_rogue_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/ROM/portrait_severu_rogue_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_ROM_vanessa_shelly_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/ROM/portrait_vanessa_shelly_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_SAF_candice_swanepoel_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/SAF/portrait_candice_swanepoel_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_SAF_cheslin_kolbe_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/SAF/portrait_cheslin_kolbe_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_SAF_elon_musk_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/SAF/portrait_elon_musk_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_SAF_gary_player_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/SAF/portrait_gary_player_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_SAF_le_bachelor_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/SAF/portrait_le_bachelor_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_SAF_minnie_dlamini_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/SAF/portrait_minnie_dlamini_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_SAF_nelson_mandela_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/SAF/portrait_nelson_mandela_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_SAF_thibault_bambini_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/SAF/portrait_thibault_bambini_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_SAF_zongo_le_dozo_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/SAF/portrait_zongo_le_dozo_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_SIA_makayuth_prudyawatt_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/SIA/portrait_makayuth_prudyawatt_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_SOV_Katyusha_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/SOV/portrait_Katyusha_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_SOV_Mita_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/SOV/portrait_Mita_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_SOV_amelia_moskova_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/SOV/portrait_amelia_moskova_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_SOV_anastasia_kirpichnikova_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/SOV/portrait_anastasia_kirpichnikova_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_SOV_marko_ramius_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/SOV/portrait_marko_ramius_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_SOV_nikita_khrouchtchev_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/SOV/portrait_nikita_khrouchtchev_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_SOV_nikolai_malinkov_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/SOV/portrait_nikolai_malinkov_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_SOV_piotr_fiodorov_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/SOV/portrait_piotr_fiodorov_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_SOV_roza_shanina_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/SOV/portrait_roza_shanina_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_SOV_vasili_borodin_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/SOV/portrait_vasili_borodin_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_SOV_viktor_reznov_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/SOV/portrait_viktor_reznov_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_SOV_vitali_makarov_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/SOV/portrait_vitali_makarov_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_SOV_yuliya_snigir_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/SOV/portrait_yuliya_snigir_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_SPR_aitana_morales_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/SPR/portrait_aitana_morales_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_SPR_felipe_vi_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/SPR/portrait_felipe_vi_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_SPR_general_mobutu_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/SPR/portrait_general_mobutu_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_SPR_hernan_cortes_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/SPR/portrait_hernan_cortes_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_SPR_pedro_gonzalez_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/SPR/portrait_pedro_gonzalez_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_SPR_rosalia_playa_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/SPR/portrait_rosalia_playa_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_SPR_sergent_garcia_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/SPR/portrait_sergent_garcia_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_SPR_sofia_de_borbon_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/SPR/portrait_sofia_de_borbon_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_USA_Taylor_Swift_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/USA/portrait_Taylor_Swift_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_USA_alexander_superarme_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/USA/portrait_alexander_superarme_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_USA_angelina_jolie_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/USA/portrait_angelina_jolie_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_USA_beyonce_knowles_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/USA/portrait_beyonce_knowles_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_USA_brad_pitt_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/USA/portrait_brad_pitt_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_USA_clint_eastwood_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/USA/portrait_clint_eastwood_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_USA_joe_biden_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/USA/portrait_joe_biden_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_USA_john_kennedy_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/USA/portrait_john_kennedy_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_USA_mel_gibson_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/USA/portrait_mel_gibson_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_USA_sabrina_carpenter_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/USA/portrait_sabrina_carpenter_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_USA_scarlett_johansson_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/USA/portrait_scarlett_johansson_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_USA_tom_postom_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/USA/portrait_tom_postom_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_YUG_aragon_ripenest_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/YUG/portrait_aragon_ripenest_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_YUG_arwen_liv_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/YUG/portrait_arwen_liv_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_YUG_arya_guillory_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/YUG/portrait_arya_guillory_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_YUG_eragon_speleers_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/YUG/portrait_eragon_speleers_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_YUG_frodon_sacquet_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/YUG/portrait_frodon_sacquet_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_YUG_madame_fierpied_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/YUG/portrait_madame_fierpied_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_YUG_samsagace_gamegie_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/YUG/portrait_samsagace_gamegie_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_ast_alexandra_casoy_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/AST/Alex.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_ast_clover_ewing_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/AST/Clover.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_ast_jerry_lewis_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/AST/jerry_lewis.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_ast_mandy_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/AST/Mandy.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_ast_samantha_simpson_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/AST/Sam.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_bra_elena_neves_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/bra/elena_neves.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_bra_marquinhos_correa_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/bra/marquinhos_correa.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_bra_rebeca_andrade_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/bra/rebeca_andrade.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_bra_tiago_silva_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/bra/tiago_silva.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_bra_yann_hawke_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/bra/yann_hawke.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_bul_cersei_lannister_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/bul/cersei_lannister.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_bul_jaime_lannister_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/bul/jaime_lannister.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_bul_lord_varys_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/bul/lord_varys.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_bul_mads_mikkelsen_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/bul/mads_mikkelsen.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_bul_robert_baratheon_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/bul/robert_baratheon.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_bul_tyrion_lannister_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/bul/tyrion_lannister.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_can_agent_drake_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/CAN/agent_drake.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_can_celine_dion_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/CAN/céline_dion.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_can_justin_bieber_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/CAN/justin_bieber.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_can_kelly_anne_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/CAN/kelly_anne.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_can_melissa_o_neil_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/CAN/melissa_o_neil.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_eng_daniel_craig_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/eng/daniel_craig.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_eng_emma_watson_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/eng/emma_watson.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_eng_jason_statham_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/eng/jason_statham.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_eng_lord_sarge_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/eng/lord_sarge.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_eng_mister_bean_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/eng/mister_bean.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_eng_rose_dawson_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/eng/rose_dawson.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_eng_shelly_thirdvall_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/eng/shelly_thirdvall.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_fin_agent_ragnarok_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/fin/agent_ragnarok.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_fin_cara_delevingne_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/fin/cara_delevingne.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_fin_pere_noel_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/fin/pere_noel.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_fin_ragnar_breton_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/fin/ragnar_breton.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_fin_sorciere_blanche_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/fin/sorciere_blanche.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_fra_ambre_therval_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/fra/ambre_therval.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_fra_francois_perrin_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/fra/françois_perrin.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_fra_jean_moulin_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/fra/jean_moulin.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_fra_jean_reno_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/fra/jean_reno.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_fra_liisa_hauteville_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/fra/liisa_hauteville.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_fra_oss_117_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/fra/oss_117.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_fra_serge_gainsbourg_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/fra/serge_gainsbourg.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_ger_adolfo_ramirez_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/ger/adolfo_ramirez.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_ger_alex_brandt_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/ger/alex_brandt.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_ger_claudia_schiffer_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/ger/claudia_schiffer.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_ger_frau_engel_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/ger/frau_engel.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_ger_gerhard_moeller_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/ger/gerhard_moeller.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_ger_gilles_lambert_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/ger/gilles_lambert.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_ger_manuel_nauer_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/ger/manuel_nauer.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_ger_romy_schneider_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/ger/romy_schneider.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_giorgio_armani_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/ITA/portrait_giorgio_armani_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_hun_leia_organa_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/hun/leia_organa.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_hun_luke_skywalker_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/hun/luke_skywalker.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_hun_mace_windu_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/hun/mace_windu.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_hun_padme_amidala_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/hun/padme_amidala.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_hun_seigneur_sidious_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/hun/seigneur_sidious.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_ita_carla_bruni_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/ita/carla_bruni.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_ita_cristina_dalida_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/ita/cristina_dalida.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_ita_damiano_maneskin_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/ita/damiano_maneskin.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_ita_ferruccio_lamborghini_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/ita/ferruccio_lamborghini.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_ita_khaby_lame_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/ita/khaby_lame.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_ita_lino_ventura_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/ita/lino_ventura.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_ita_monica_bellucci_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/ita/monica_bellucci.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_ita_valentina_ferragni_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/ita/valentina_ferragni.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_jap_aoi_miyazaki_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/jap/aoi_miyazaki.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_jap_erza_scarlet_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/jap/erza_scarlet.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_jap_nico_robin_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/jap/nico_robin.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_jap_shigeru_miyamoto_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/jap/shigeru_miyamoto.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_kaz_aya_shalkar_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/kaz/aya_shalkar.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_kaz_khloe_sergiva_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/kaz/khloe_sergiva.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_kaz_ruslana_korshunova_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/kaz/ruslana_korshunova.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_kaz_turar_mynbayev_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/kaz/turar_mynbayev.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_kaz_zlata_ivana_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/kaz/zlata_ivana.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_man_jack_ma_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/man/jack_ma.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_man_jackie_chan_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/man/jackie_chan.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_man_princesse_mulan_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/man/princesse_mulan.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_man_sou_yang_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/man/sou_yang.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_man_xi_jinping_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/man/xi_jinping.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_mex_bad_bunny_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/MEX/bad_bunny.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_mex_camila_cabello_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/MEX/camila_cabello.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_mex_camila_mendes_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/MEX/camila_mendes.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_mex_michael_pena_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/MEX/michael_pena.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_mex_pablo_escobar_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/MEX/pablo_escobar.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_raj_deepika_padukone_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/raj/deepika_padukone.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_raj_dj_snake_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/raj/dj_snake.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_raj_ezra_bridger_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/raj/ezra_bridger.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_raj_irfan_khan_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/raj/irfan_khan.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_raj_priyanka_chopra_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/raj/priyanka_chopra.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_rom_adrien_laurent_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/rom/adrien_laurent.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_rom_lea_mary_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/rom/lea_mary.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_rom_lena_mahfouf_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/rom/lena_mahfouf.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_rom_nabilla_vergara_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/rom/nabilla_vergara.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_rom_sebastien_dubois_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/rom/sebastien_dubois.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_rom_thibault_garcia_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/rom/thibault_garcia.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_saf_agent_gims_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/SAF/agent_gims.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_saf_agent_rihanna_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/SAF/agent_rihanna.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_saf_agent_theodora_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/SAF/agent_theodora.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_saf_fabrice_eboue_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/SAF/fabrice_eboue.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_saf_johnny_clegg_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/SAF/johnny_clegg.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_sov_cobra_ivanova_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/sov/cobra_ivanova.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_sov_kamila_zusje_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/sov/kamila_zusje.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_sov_liisa_sevrodonesk_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/sov/liisa_sevrodonesk.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_sov_naomia_brejnev_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/sov/naomia_brejnev.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_sov_natasha_poly_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/sov/natasha_poly.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_sov_sasha_luss_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/sov/sasha_luss.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_sov_sergei_cheffa_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/sov/sergei_cheffa.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_sov_tatiana_kurtukova_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/sov/tatiana_kurtukova.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_sov_vladimir_poutine_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/sov/vladimir_poutine.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_spr_diego_delavegas_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/spr/diego_delavegas.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_spr_enrique_iglesi_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/spr/enrique_iglesi.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_spr_kendji_girac_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/spr/kendji_girac.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_spr_lamine_yamal_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/spr/lamine_yamal.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_spr_leonor_borbon_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/spr/leonor_borbon.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_spr_penelope_cruz_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/spr/penelope_cruz.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_usa_agent_alix_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/usa/agent_alix.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_usa_amelia_cia_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/usa/amelia_cia.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_usa_ariana_grande_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/usa/ariana_grande.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_usa_billie_eilish_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/usa/billie_eilish.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_usa_fox_mulder_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/usa/fox_mulder.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_usa_jack_reacher_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/usa/jack_reacher.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_usa_jason_hudson_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/usa/jason_hudson.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_usa_jennifer_lawrence_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/usa/jennifer_lawrence.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_yug_ambra_sarajeva_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/yug/ambra_sarajeva.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_yug_luka_modric_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/yug/luka_modric.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_yug_marie_lazovic_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/yug/marie_lazovic.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_yug_melania_trump_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/yug/melania_trump.dds"
+	}
+	SpriteType = {
+		name = "GFX_portrait_yug_novak_djokovic_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/yug/novak_djokovic.dds"
+	}
+}

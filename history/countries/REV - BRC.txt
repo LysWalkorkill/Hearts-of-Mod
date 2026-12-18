@@ -1,0 +1,91 @@
+﻿# Resident Evil - Battle Royal Claude (tier B)
+
+capital = 376
+# oob charge par le script de demarrage Battle Royale (gamerule)
+
+set_technology = {
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_recon = 1
+	tech_mountaineers = 1
+	gw_artillery = 1
+	early_fighter = 1
+}
+
+set_research_slots = 6
+set_stability = 0.6
+set_war_support = 0.6
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1932.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	democratic = 10
+	communism = 10
+	fascism = 10
+	neutrality = 70
+}
+
+add_ideas = REV_aucune_peur
+
+recruit_character = REV_leon_kennedy
+
+### HOF : généraux, amiraux et espions (distribution aléatoire) ###
+recruit_character = BRC_HOF_REV_HUN_commandant_cody
+recruit_character = BRC_HOF_REV_AST_joel_edgerton
+recruit_character = BRC_HOF_REV_HUN_jyn_erso
+recruit_character = BRC_HOF_REV_HUN_daenerys_targaryen
+recruit_character = BRC_HOF_REV_USA_mel_gibson
+recruit_character = BRC_HOF_REV_GER_angela_krieg
+recruit_character = BRC_HOF_REV_GER_herr_schulz
+
+if = {
+	limit = { has_dlc = "La Resistance" }
+	create_operative_leader = {
+		name = "Claudia Schiffer"
+		GFX = GFX_portrait_ger_claudia_schiffer_large
+		traits = { operative_linguist }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		female = yes
+		nationalities = { REV }
+	}
+	create_operative_leader = {
+		name = "Agent Alix"
+		GFX = GFX_portrait_usa_agent_alix_large
+		traits = { operative_demolition_expert }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { REV }
+	}
+	create_operative_leader = {
+		name = "Marquinhos Corrêa"
+		GFX = GFX_portrait_bra_marquinhos_correa_large
+		traits = { operative_escape_artist }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { REV }
+	}
+	create_operative_leader = {
+		name = "Jason Hudson"
+		GFX = GFX_portrait_usa_jason_hudson_large
+		traits = { operative_demolition_expert }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { REV }
+	}
+	create_operative_leader = {
+		name = "Mélania Trump"
+		GFX = GFX_portrait_yug_melania_trump_large
+		traits = { operative_natural_orator }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		female = yes
+		nationalities = { REV }
+	}
+}
