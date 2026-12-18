@@ -1,0 +1,336 @@
+# Met le pays dans l'equipe bleue (et l'y remet s'il en est sorti)
+ddt_rejoindre_bleue = {
+	if = {
+		limit = { NOT = { has_faction_template = ddt_faction_bleue } }
+		# Autorisation le temps de l'operation (retiree a la fin)
+		set_rule = {
+			can_create_factions = yes
+			can_join_factions = yes
+		}
+		if = {
+			limit = { is_faction_leader = yes }
+			dismantle_faction = yes
+		}
+		else_if = {
+			limit = { is_in_faction = yes }
+			leave_faction = yes
+		}
+		# L'equipe existe deja (autre joueur) : on la rejoint. Sinon on la cree.
+		if = {
+			limit = {
+				any_other_country = {
+					is_faction_leader = yes
+					has_faction_template = ddt_faction_bleue
+				}
+			}
+			random_other_country = {
+				limit = {
+					is_faction_leader = yes
+					has_faction_template = ddt_faction_bleue
+				}
+				add_to_faction = PREV
+			}
+		}
+		else = {
+			create_faction_from_template = {
+				template = ddt_faction_bleue
+				name = ddt_equipe_bleue
+				icon = GFX_faction_logo_generic_2
+				color = { 0.1 0.3 0.9 }
+			}
+		}
+		# Les sujets du pays (dominions, colonies...) le suivent
+		every_subject_country = {
+			limit = { NOT = { has_faction_template = ddt_faction_bleue } }
+			if = {
+				limit = { is_in_faction = yes }
+				leave_faction = yes
+			}
+			PREV = { add_to_faction = PREV }
+		}
+	}
+	set_rule = {
+		can_create_factions = no
+		can_join_factions = no
+	}
+}
+
+# Debut de partie dans l'equipe bleue. Scope = pays final du joueur
+ddt_lancer_bleue = {
+	set_country_flag = ddt_joueur
+	ddt_activer_nation = yes
+	set_country_flag = ddt_membre
+	set_country_flag = ddt_equipe_bleue
+	# Un sujet ne peut pas choisir sa faction : il devient independant
+	if = {
+		limit = { is_subject = yes }
+		save_event_target_as = ddt_sujet
+		OVERLORD = {
+			set_autonomy = {
+				target = event_target:ddt_sujet
+				autonomous_state = autonomy_free
+			}
+		}
+	}
+	ddt_rejoindre_bleue = yes
+	country_event = { id = ddt.20 days = 5 }
+	news_event = { id = ddt.24 days = 20 }
+}
+
+# Tire un pays au hasard pour le joueur (ROOT) puis lance la partie
+ddt_pays_aleatoire_bleue = {
+	random_other_country = {
+		limit = {
+			exists = yes
+			is_ai = yes
+			NOT = { tag = ZZZ }
+			NOT = { tag = FFL }
+			is_subject = no
+			has_capitulated = no
+			num_of_controlled_states > 0
+			NOT = { has_country_flag = ddt_joueur }
+			NOT = { has_country_flag = ddt_base_bleue }
+			NOT = { has_country_flag = ddt_base_rouge }
+		}
+		if = {
+			limit = { ROOT = { has_country_flag = ddt_tirage_simple } }
+			set_country_flag = ddt_tirage_simple
+			ROOT = { clr_country_flag = ddt_tirage_simple }
+		}
+		if = {
+			limit = { ROOT = { has_country_flag = ddt_tirage_double } }
+			set_country_flag = ddt_tirage_double
+			ROOT = { clr_country_flag = ddt_tirage_double }
+		}
+		if = {
+			limit = { ROOT = { has_country_flag = ddt_tirage_triple } }
+			set_country_flag = ddt_tirage_triple
+			ROOT = { clr_country_flag = ddt_tirage_triple }
+		}
+		ddt_lancer_bleue = yes
+		# TOUJOURS EN DERNIER : le jeu perd le scope apres change_tag_from, rien ne s'execute ensuite
+		change_tag_from = ROOT
+	}
+}
+
+# Met le pays dans l'equipe rouge (et l'y remet s'il en est sorti)
+ddt_rejoindre_rouge = {
+	if = {
+		limit = { NOT = { has_faction_template = ddt_faction_rouge } }
+		# Autorisation le temps de l'operation (retiree a la fin)
+		set_rule = {
+			can_create_factions = yes
+			can_join_factions = yes
+		}
+		if = {
+			limit = { is_faction_leader = yes }
+			dismantle_faction = yes
+		}
+		else_if = {
+			limit = { is_in_faction = yes }
+			leave_faction = yes
+		}
+		# L'equipe existe deja (autre joueur) : on la rejoint. Sinon on la cree.
+		if = {
+			limit = {
+				any_other_country = {
+					is_faction_leader = yes
+					has_faction_template = ddt_faction_rouge
+				}
+			}
+			random_other_country = {
+				limit = {
+					is_faction_leader = yes
+					has_faction_template = ddt_faction_rouge
+				}
+				add_to_faction = PREV
+			}
+		}
+		else = {
+			create_faction_from_template = {
+				template = ddt_faction_rouge
+				name = ddt_equipe_rouge
+				icon = GFX_faction_logo_generic_3
+				color = { 0.85 0.1 0.1 }
+			}
+		}
+		# Les sujets du pays (dominions, colonies...) le suivent
+		every_subject_country = {
+			limit = { NOT = { has_faction_template = ddt_faction_rouge } }
+			if = {
+				limit = { is_in_faction = yes }
+				leave_faction = yes
+			}
+			PREV = { add_to_faction = PREV }
+		}
+	}
+	set_rule = {
+		can_create_factions = no
+		can_join_factions = no
+	}
+}
+
+# Debut de partie dans l'equipe rouge. Scope = pays final du joueur
+ddt_lancer_rouge = {
+	set_country_flag = ddt_joueur
+	ddt_activer_nation = yes
+	set_country_flag = ddt_membre
+	set_country_flag = ddt_equipe_rouge
+	# Un sujet ne peut pas choisir sa faction : il devient independant
+	if = {
+		limit = { is_subject = yes }
+		save_event_target_as = ddt_sujet
+		OVERLORD = {
+			set_autonomy = {
+				target = event_target:ddt_sujet
+				autonomous_state = autonomy_free
+			}
+		}
+	}
+	ddt_rejoindre_rouge = yes
+	country_event = { id = ddt.20 days = 5 }
+	news_event = { id = ddt.24 days = 20 }
+}
+
+# Tire un pays au hasard pour le joueur (ROOT) puis lance la partie
+ddt_pays_aleatoire_rouge = {
+	random_other_country = {
+		limit = {
+			exists = yes
+			is_ai = yes
+			NOT = { tag = ZZZ }
+			NOT = { tag = FFL }
+			is_subject = no
+			has_capitulated = no
+			num_of_controlled_states > 0
+			NOT = { has_country_flag = ddt_joueur }
+			NOT = { has_country_flag = ddt_base_bleue }
+			NOT = { has_country_flag = ddt_base_rouge }
+		}
+		if = {
+			limit = { ROOT = { has_country_flag = ddt_tirage_simple } }
+			set_country_flag = ddt_tirage_simple
+			ROOT = { clr_country_flag = ddt_tirage_simple }
+		}
+		if = {
+			limit = { ROOT = { has_country_flag = ddt_tirage_double } }
+			set_country_flag = ddt_tirage_double
+			ROOT = { clr_country_flag = ddt_tirage_double }
+		}
+		if = {
+			limit = { ROOT = { has_country_flag = ddt_tirage_triple } }
+			set_country_flag = ddt_tirage_triple
+			ROOT = { clr_country_flag = ddt_tirage_triple }
+		}
+		ddt_lancer_rouge = yes
+		# TOUJOURS EN DERNIER : le jeu perd le scope apres change_tag_from, rien ne s'execute ensuite
+		change_tag_from = ROOT
+	}
+}
+
+# Choisit (une seule fois) le pays ou atterrit l'equipe bleue, jamais un pays de joueur
+ddt_choisir_base_bleue = {
+	if = {
+		limit = { NOT = { has_global_flag = ddt_base_bleue_choisie } }
+		random_country = {
+			limit = {
+				OR = { tag = USA tag = FRA tag = JAP tag = GER tag = ENG tag = ITA tag = SOV }
+				exists = yes
+				is_ai = yes
+				NOT = { tag = ZZZ }
+				NOT = { tag = FFL }
+				has_capitulated = no
+				NOT = { has_country_flag = ddt_joueur }
+				NOT = { has_country_flag = ddt_base_bleue }
+				NOT = { has_country_flag = ddt_base_rouge }
+			}
+			set_global_flag = ddt_base_bleue_choisie
+			set_country_flag = ddt_base_bleue
+			save_global_event_target_as = ddt_base_bleue
+			ddt_activer_nation = yes
+			set_country_flag = ddt_membre
+			set_country_flag = ddt_equipe_bleue
+			ddt_rejoindre_bleue = yes
+			ddt_notifier = yes
+		}
+	}
+	# Secours : les 7 grandes nations sont toutes prises par des joueurs
+	if = {
+		limit = { NOT = { has_global_flag = ddt_base_bleue_choisie } }
+		random_country = {
+			limit = {
+				is_subject = no
+				exists = yes
+				is_ai = yes
+				NOT = { tag = ZZZ }
+				NOT = { tag = FFL }
+				has_capitulated = no
+				NOT = { has_country_flag = ddt_joueur }
+				NOT = { has_country_flag = ddt_base_bleue }
+				NOT = { has_country_flag = ddt_base_rouge }
+			}
+			set_global_flag = ddt_base_bleue_choisie
+			set_country_flag = ddt_base_bleue
+			save_global_event_target_as = ddt_base_bleue
+			ddt_activer_nation = yes
+			set_country_flag = ddt_membre
+			set_country_flag = ddt_equipe_bleue
+			ddt_rejoindre_bleue = yes
+			ddt_notifier = yes
+		}
+	}
+}
+
+# Choisit (une seule fois) le pays ou atterrit l'equipe rouge, jamais un pays de joueur
+ddt_choisir_base_rouge = {
+	if = {
+		limit = { NOT = { has_global_flag = ddt_base_rouge_choisie } }
+		random_country = {
+			limit = {
+				OR = { tag = USA tag = FRA tag = JAP tag = GER tag = ENG tag = ITA tag = SOV }
+				exists = yes
+				is_ai = yes
+				NOT = { tag = ZZZ }
+				NOT = { tag = FFL }
+				has_capitulated = no
+				NOT = { has_country_flag = ddt_joueur }
+				NOT = { has_country_flag = ddt_base_bleue }
+				NOT = { has_country_flag = ddt_base_rouge }
+			}
+			set_global_flag = ddt_base_rouge_choisie
+			set_country_flag = ddt_base_rouge
+			save_global_event_target_as = ddt_base_rouge
+			ddt_activer_nation = yes
+			set_country_flag = ddt_membre
+			set_country_flag = ddt_equipe_rouge
+			ddt_rejoindre_rouge = yes
+			ddt_notifier = yes
+		}
+	}
+	# Secours : les 7 grandes nations sont toutes prises par des joueurs
+	if = {
+		limit = { NOT = { has_global_flag = ddt_base_rouge_choisie } }
+		random_country = {
+			limit = {
+				is_subject = no
+				exists = yes
+				is_ai = yes
+				NOT = { tag = ZZZ }
+				NOT = { tag = FFL }
+				has_capitulated = no
+				NOT = { has_country_flag = ddt_joueur }
+				NOT = { has_country_flag = ddt_base_bleue }
+				NOT = { has_country_flag = ddt_base_rouge }
+			}
+			set_global_flag = ddt_base_rouge_choisie
+			set_country_flag = ddt_base_rouge
+			save_global_event_target_as = ddt_base_rouge
+			ddt_activer_nation = yes
+			set_country_flag = ddt_membre
+			set_country_flag = ddt_equipe_rouge
+			ddt_rejoindre_rouge = yes
+			ddt_notifier = yes
+		}
+	}
+}
+

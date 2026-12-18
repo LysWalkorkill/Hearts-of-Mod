@@ -1,0 +1,164 @@
+# Modification Carliste - conditions de la Sainte-Alliance
+# Scope : le pays invite. Vrai s'il s'agit d'une monarchie non alignee eligible.
+FRA_holy_alliance_eligible = {
+	has_government = neutrality
+	is_subject = no
+	OR = {
+		# Allemagne : retour du Kaiser
+		AND = {
+			original_tag = GER
+			OR = {
+				has_completed_focus = GER_revive_the_kaiserreich
+				has_completed_focus = GER_revive_the_kaiserreich_ww
+			}
+		}
+		# Autriche : restauration des Habsbourg
+		AND = {
+			original_tag = AUS
+			OR = {
+				has_completed_focus = AUS_bring_back_the_habsburg_rule
+				has_completed_focus = AUS_repeal_the_habsburgergesetz
+			}
+		}
+		# Hongrie : un roi sur le trone de Saint-Etienne
+		AND = {
+			original_tag = HUN
+			OR = {
+				has_completed_focus = wuw_HUN_invite_otto_to_the_throne
+				has_completed_focus = wuw_HUN_the_old_habsburg_king
+				has_completed_focus = wuw_HUN_establishing_a_new_dynasty
+				has_completed_focus = HUN_invite_the_habsburg_prince
+			}
+		}
+		# Italie : Royaume d'Italie (pouvoir au roi) ou soutien du Pape
+		AND = {
+			original_tag = ITA
+			OR = {
+				has_completed_focus = ITA_power_to_the_king
+				has_completed_focus = ITA_seek_papal_support
+			}
+		}
+		# Yougoslavie : tant que la monarchie n'est pas abolie
+		AND = {
+			original_tag = YUG
+			NOT = {
+				OR = {
+					has_completed_focus = YUG_abolish_the_monarchy
+					has_completed_focus = YUG_form_the_federal_republic
+				}
+			}
+		}
+		# Roumanie : tant que le roi n'est pas depose
+		AND = {
+			original_tag = ROM
+			NOT = {
+				OR = {
+					has_completed_focus = ROM_depose_the_king
+					has_completed_focus = ROM_fate_of_the_monarchy
+				}
+			}
+		}
+		# Bulgarie : tant que le tsar est sur le trone
+		AND = {
+			original_tag = BUL
+			NOT = {
+				OR = {
+					has_completed_focus = BUL_abolish_the_monarchy
+					has_completed_focus = BUL_overthrow_the_tsar
+					has_completed_focus = BUL_the_peoples_republic_of_bulgaria
+				}
+			}
+		}
+		# Grece : tant que les republicains ne sont pas revenus
+		AND = {
+			original_tag = GRE
+			NOT = { has_completed_focus = GRE_bring_home_the_exiled_republicans }
+		}
+		# Albanie : le roi Zog
+		original_tag = ALB
+		# --- Ajouts : autres monarchies europeennes ---
+		# Suede : le parti du Roi prend le pouvoir
+		AND = {
+			original_tag = SWE
+			has_completed_focus = SWE_king_in_council
+			NOT = { has_completed_focus = SWE_liquidate_the_monarchy }
+		}
+		# Norvege : le roi Haakon prend le pouvoir
+		AND = {
+			original_tag = NOR
+			OR = {
+				has_completed_focus = NOR_demand_king_haakons_rise_to_power
+				has_completed_focus = NOR_the_kingdom_of_norway
+			}
+			NOT = { has_completed_focus = NOR_send_the_king_back_to_denmark }
+		}
+		# Danemark : le roi prend le pouvoir
+		AND = {
+			original_tag = DEN
+			has_completed_focus = DEN_king_assumes_power
+		}
+		# Islande : Royaume d'Islande
+		AND = {
+			original_tag = ICE
+			has_completed_focus = ICE_the_kingdom_of_iceland
+		}
+		# Finlande : le trone de Finlande
+		AND = {
+			original_tag = FIN
+			has_completed_focus = FIN_the_finnish_throne
+		}
+		# Tchecoslovaquie : restauration de la monarchie
+		AND = {
+			original_tag = CZE
+			has_completed_focus = CZE_restore_the_monarchy
+			NOT = { has_completed_focus = CZE_topple_the_king }
+		}
+		# Pologne : un roi (Habsbourg, Hohenzollern, Romanov ou cosaque)
+		AND = {
+			original_tag = POL
+			OR = {
+				has_completed_focus = POL_habsburg
+				has_completed_focus = POL_hohenzollern
+				has_completed_focus = POL_romanov
+				has_completed_focus = POL_cossack_king
+				has_completed_focus = POL_restoration_of_the_royal_sejm
+			}
+		}
+		# Lituanie : un roi pour notre peuple
+		AND = {
+			original_tag = LIT
+			has_completed_focus = LIT_a_king_for_our_people
+		}
+		# Belgique : le Roi prend les choses en main
+		AND = {
+			original_tag = BEL
+			OR = {
+				has_completed_focus = BEL_king_law_freedom
+				has_completed_focus = BEL_king_of_the_belgians
+			}
+		}
+		# Portugal : restauration de la monarchie
+		AND = {
+			original_tag = POR
+			has_completed_focus = POR_restoration_of_the_monarchy
+		}
+		# Royaume-Uni : uniquement le Parti du Roi
+		AND = {
+			original_tag = ENG
+			has_completed_focus = ENG_the_kings_party
+		}
+		# Russie : uniquement si les Blancs ont restaure le Tsar
+		AND = {
+			original_tag = SOV
+			OR = {
+				has_completed_focus = SOV_the_true_tsars
+				has_completed_focus = SOV_romanov_reconstruction
+			}
+		}
+		# Turquie : retour du Sultan
+		AND = {
+			original_tag = TUR
+			has_completed_focus = TUR_return_of_the_sultan
+		}
+	}
+}

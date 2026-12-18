@@ -1,0 +1,1376 @@
+add_namespace = MCTAH
+
+country_event = {
+	id = MCTAH.1
+	title = MCTAH.1.t
+	desc = MCTAH.1.d
+	picture = GFX_report_event_MCTAH_superviseur
+
+	is_triggered_only = yes
+
+	option = {
+		name = MCTAH.1.a
+		hidden_effect = {
+			country_event = {
+				id = MCTAH.10
+				days = 60
+			}
+			country_event = {
+				id = MCTAH.20
+				days = 5
+			}
+		}
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCTAH.11
+	title = MCTAH.11.t
+	desc = MCTAH.11.d
+	picture = GFX_report_event_MCTAH_superviseur
+
+	is_triggered_only = yes
+
+	option = {
+		name = MCTAH.11.a
+		custom_effect_tooltip = TAH_dem_delai_tt
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCTAH.12
+	title = MCTAH.12.t
+	desc = MCTAH.12.d
+	picture = GFX_report_event_MCTAH_superviseur
+
+	is_triggered_only = yes
+
+	option = {
+		name = MCTAH.12.a
+		custom_effect_tooltip = TAH_dem_delai_tt
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCTAH.13
+	title = MCTAH.13.t
+	desc = MCTAH.13.d
+	picture = GFX_report_event_MCTAH_superviseur
+
+	is_triggered_only = yes
+
+	option = {
+		name = MCTAH.13.a
+		custom_effect_tooltip = TAH_dem_delai_tt
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCTAH.14
+	title = MCTAH.14.t
+	desc = MCTAH.14.d
+	picture = GFX_report_event_MCTAH_superviseur
+
+	is_triggered_only = yes
+
+	option = {
+		name = MCTAH.14.a
+		custom_effect_tooltip = TAH_dem_delai_tt
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCTAH.15
+	title = MCTAH.15.t
+	desc = MCTAH.15.d
+	picture = GFX_report_event_MCTAH_superviseur
+
+	is_triggered_only = yes
+
+	option = {
+		name = MCTAH.15.a
+		custom_effect_tooltip = TAH_dem_delai_tt
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCTAH.16
+	title = MCTAH.16.t
+	desc = MCTAH.16.d
+	picture = GFX_report_event_MCTAH_superviseur
+
+	is_triggered_only = yes
+
+	option = {
+		name = MCTAH.16.a
+		custom_effect_tooltip = TAH_dem_delai_tt
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCTAH.17
+	title = MCTAH.17.t
+	desc = MCTAH.17.d
+	picture = GFX_report_event_MCTAH_superviseur
+
+	is_triggered_only = yes
+
+	option = {
+		name = MCTAH.17.a
+		custom_effect_tooltip = TAH_dem_delai_tt
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+# Cycle secret : une demande tous les 60 jours, 200 jours pour la satisfaire
+country_event = {
+	id = MCTAH.10
+	hidden = yes
+	is_triggered_only = yes
+
+	trigger = {
+		original_tag = TAH
+		exists = yes
+		NOT = { check_variable = { TAH_dem_ok > 4 } }
+	}
+
+	immediate = {
+		set_temp_variable = { w1 = 0 }
+		if = {
+			limit = {
+				NOT = { has_country_flag = TAH_dem_1_pending }
+				NOT = { has_country_flag = TAH_dem_1_ok }
+			}
+			set_temp_variable = { w1 = 1 }
+		}
+		set_temp_variable = { w2 = 0 }
+		if = {
+			limit = {
+				NOT = { has_country_flag = TAH_dem_2_pending }
+				NOT = { has_country_flag = TAH_dem_2_ok }
+			}
+			set_temp_variable = { w2 = 1 }
+		}
+		set_temp_variable = { w3 = 0 }
+		if = {
+			limit = {
+				NOT = { has_country_flag = TAH_dem_3_pending }
+				NOT = { has_country_flag = TAH_dem_3_ok }
+			}
+			set_temp_variable = { w3 = 1 }
+		}
+		set_temp_variable = { w4 = 0 }
+		if = {
+			limit = {
+				NOT = { has_country_flag = TAH_dem_4_pending }
+				NOT = { has_country_flag = TAH_dem_4_ok }
+			}
+			set_temp_variable = { w4 = 1 }
+		}
+		set_temp_variable = { w5 = 0 }
+		if = {
+			limit = {
+				NOT = { has_country_flag = TAH_dem_5_pending }
+				NOT = { has_country_flag = TAH_dem_5_ok }
+			}
+			set_temp_variable = { w5 = 1 }
+		}
+		set_temp_variable = { w6 = 0 }
+		if = {
+			limit = {
+				NOT = { has_country_flag = TAH_dem_6_pending }
+				NOT = { has_country_flag = TAH_dem_6_ok }
+			}
+			set_temp_variable = { w6 = 1 }
+		}
+		set_temp_variable = { w7 = 0 }
+		if = {
+			limit = {
+				NOT = { has_country_flag = TAH_dem_7_pending }
+				NOT = { has_country_flag = TAH_dem_7_ok }
+			}
+			set_temp_variable = { w7 = 1 }
+		}
+		random_list = {
+			w1 = {
+				set_country_flag = TAH_dem_1_pending
+				set_variable = { TAH_dem_1_left = 40 }
+				set_variable = { TAH_dem_1_jours = 200 }
+				set_country_flag = {
+					flag = TAH_dem_1_actif
+					days = 200
+				}
+				activate_mission = TAH_mission_dem_1
+				if = {
+					limit = { is_ai = yes }
+					set_country_flag = {
+						flag = TAH_dem_1_ia_wait
+						days = 100
+					}
+				}
+				country_event = { id = MCTAH.11 }
+			}
+			w2 = {
+				set_country_flag = TAH_dem_2_pending
+				set_variable = { TAH_dem_2_left = 40 }
+				set_variable = { TAH_dem_2_jours = 200 }
+				set_country_flag = {
+					flag = TAH_dem_2_actif
+					days = 200
+				}
+				activate_mission = TAH_mission_dem_2
+				if = {
+					limit = { is_ai = yes }
+					set_country_flag = {
+						flag = TAH_dem_2_ia_wait
+						days = 100
+					}
+				}
+				country_event = { id = MCTAH.12 }
+			}
+			w3 = {
+				set_country_flag = TAH_dem_3_pending
+				set_variable = { TAH_dem_3_left = 40 }
+				set_variable = { TAH_dem_3_jours = 200 }
+				set_country_flag = {
+					flag = TAH_dem_3_actif
+					days = 200
+				}
+				activate_mission = TAH_mission_dem_3
+				if = {
+					limit = { is_ai = yes }
+					set_country_flag = {
+						flag = TAH_dem_3_ia_wait
+						days = 100
+					}
+				}
+				country_event = { id = MCTAH.13 }
+			}
+			w4 = {
+				set_country_flag = TAH_dem_4_pending
+				set_variable = { TAH_dem_4_left = 40 }
+				set_variable = { TAH_dem_4_jours = 200 }
+				set_country_flag = {
+					flag = TAH_dem_4_actif
+					days = 200
+				}
+				activate_mission = TAH_mission_dem_4
+				if = {
+					limit = { is_ai = yes }
+					set_country_flag = {
+						flag = TAH_dem_4_ia_wait
+						days = 100
+					}
+				}
+				country_event = { id = MCTAH.14 }
+			}
+			w5 = {
+				set_country_flag = TAH_dem_5_pending
+				set_variable = { TAH_dem_5_left = 40 }
+				set_variable = { TAH_dem_5_jours = 200 }
+				set_country_flag = {
+					flag = TAH_dem_5_actif
+					days = 200
+				}
+				activate_mission = TAH_mission_dem_5
+				if = {
+					limit = { is_ai = yes }
+					set_country_flag = {
+						flag = TAH_dem_5_ia_wait
+						days = 100
+					}
+				}
+				country_event = { id = MCTAH.15 }
+			}
+			w6 = {
+				set_country_flag = TAH_dem_6_pending
+				set_variable = { TAH_dem_6_left = 40 }
+				set_variable = { TAH_dem_6_jours = 200 }
+				set_country_flag = {
+					flag = TAH_dem_6_actif
+					days = 200
+				}
+				activate_mission = TAH_mission_dem_6
+				if = {
+					limit = { is_ai = yes }
+					set_country_flag = {
+						flag = TAH_dem_6_ia_wait
+						days = 100
+					}
+				}
+				country_event = { id = MCTAH.16 }
+			}
+			w7 = {
+				set_country_flag = TAH_dem_7_pending
+				set_variable = { TAH_dem_7_left = 40 }
+				set_variable = { TAH_dem_7_jours = 200 }
+				set_country_flag = {
+					flag = TAH_dem_7_actif
+					days = 200
+				}
+				activate_mission = TAH_mission_dem_7
+				if = {
+					limit = { is_ai = yes }
+					set_country_flag = {
+						flag = TAH_dem_7_ia_wait
+						days = 100
+					}
+				}
+				country_event = { id = MCTAH.17 }
+			}
+		}
+		country_event = {
+			id = MCTAH.10
+			days = 60
+		}
+	}
+}
+
+# Verification (cachee) toutes les 5 jours : succes ou echec apres 200 jours
+country_event = {
+	id = MCTAH.20
+	hidden = yes
+	is_triggered_only = yes
+
+	trigger = {
+		original_tag = TAH
+		exists = yes
+		NOT = { check_variable = { TAH_dem_ok > 4 } }
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				is_ai = yes
+				has_country_flag = TAH_dem_1_pending
+				check_variable = { TAH_dem_1_left < 21 }
+			}
+			clr_country_flag = TAH_dem_1_pending
+			set_country_flag = TAH_dem_1_ok
+			if = {
+				limit = { has_active_mission = TAH_mission_dem_1 }
+				remove_mission = TAH_mission_dem_1
+			}
+			add_to_variable = { TAH_dem_ok = 1 }
+			country_event = { id = MCTAH.31 }
+		}
+		if = {
+			limit = {
+				has_country_flag = TAH_dem_1_pending
+				democratic > 0.699
+			}
+			clr_country_flag = TAH_dem_1_pending
+			set_country_flag = TAH_dem_1_ok
+			if = {
+				limit = { has_active_mission = TAH_mission_dem_1 }
+				remove_mission = TAH_mission_dem_1
+			}
+			add_to_variable = { TAH_dem_ok = 1 }
+			country_event = { id = MCTAH.31 }
+		}
+		else_if = {
+			limit = { has_country_flag = TAH_dem_1_pending }
+			add_to_variable = { TAH_dem_1_left = -1 }
+			add_to_variable = { TAH_dem_1_jours = -5 }
+			if = {
+				limit = { check_variable = { TAH_dem_1_left < 1 } }
+				clr_country_flag = TAH_dem_1_pending
+				add_to_variable = { TAH_dem_ko = 1 }
+				if = {
+					limit = { has_active_mission = TAH_mission_dem_1 }
+					remove_mission = TAH_mission_dem_1
+				}
+				country_event = { id = MCTAH.30 }
+			}
+		}
+		if = {
+			limit = {
+				is_ai = yes
+				has_country_flag = TAH_dem_2_pending
+				check_variable = { TAH_dem_2_left < 21 }
+			}
+			clr_country_flag = TAH_dem_2_pending
+			set_country_flag = TAH_dem_2_ok
+			if = {
+				limit = { has_active_mission = TAH_mission_dem_2 }
+				remove_mission = TAH_mission_dem_2
+			}
+			add_to_variable = { TAH_dem_ok = 1 }
+			country_event = { id = MCTAH.31 }
+		}
+		if = {
+			limit = {
+				has_country_flag = TAH_dem_2_pending
+				amount_research_slots > 2
+			}
+			clr_country_flag = TAH_dem_2_pending
+			set_country_flag = TAH_dem_2_ok
+			if = {
+				limit = { has_active_mission = TAH_mission_dem_2 }
+				remove_mission = TAH_mission_dem_2
+			}
+			add_to_variable = { TAH_dem_ok = 1 }
+			country_event = { id = MCTAH.31 }
+		}
+		else_if = {
+			limit = { has_country_flag = TAH_dem_2_pending }
+			add_to_variable = { TAH_dem_2_left = -1 }
+			add_to_variable = { TAH_dem_2_jours = -5 }
+			if = {
+				limit = { check_variable = { TAH_dem_2_left < 1 } }
+				clr_country_flag = TAH_dem_2_pending
+				add_to_variable = { TAH_dem_ko = 1 }
+				if = {
+					limit = { has_active_mission = TAH_mission_dem_2 }
+					remove_mission = TAH_mission_dem_2
+				}
+				country_event = { id = MCTAH.30 }
+			}
+		}
+		if = {
+			limit = {
+				is_ai = yes
+				has_country_flag = TAH_dem_3_pending
+				check_variable = { TAH_dem_3_left < 21 }
+			}
+			clr_country_flag = TAH_dem_3_pending
+			set_country_flag = TAH_dem_3_ok
+			if = {
+				limit = { has_active_mission = TAH_mission_dem_3 }
+				remove_mission = TAH_mission_dem_3
+			}
+			add_to_variable = { TAH_dem_ok = 1 }
+			country_event = { id = MCTAH.31 }
+		}
+		if = {
+			limit = {
+				has_country_flag = TAH_dem_3_pending
+				has_equipment = { infantry_equipment > 3499 }
+			}
+			clr_country_flag = TAH_dem_3_pending
+			set_country_flag = TAH_dem_3_ok
+			if = {
+				limit = { has_active_mission = TAH_mission_dem_3 }
+				remove_mission = TAH_mission_dem_3
+			}
+			add_to_variable = { TAH_dem_ok = 1 }
+			country_event = { id = MCTAH.31 }
+		}
+		else_if = {
+			limit = { has_country_flag = TAH_dem_3_pending }
+			add_to_variable = { TAH_dem_3_left = -1 }
+			add_to_variable = { TAH_dem_3_jours = -5 }
+			if = {
+				limit = { check_variable = { TAH_dem_3_left < 1 } }
+				clr_country_flag = TAH_dem_3_pending
+				add_to_variable = { TAH_dem_ko = 1 }
+				if = {
+					limit = { has_active_mission = TAH_mission_dem_3 }
+					remove_mission = TAH_mission_dem_3
+				}
+				country_event = { id = MCTAH.30 }
+			}
+		}
+		if = {
+			limit = {
+				is_ai = yes
+				has_country_flag = TAH_dem_4_pending
+				check_variable = { TAH_dem_4_left < 21 }
+			}
+			clr_country_flag = TAH_dem_4_pending
+			set_country_flag = TAH_dem_4_ok
+			if = {
+				limit = { has_active_mission = TAH_mission_dem_4 }
+				remove_mission = TAH_mission_dem_4
+			}
+			add_to_variable = { TAH_dem_ok = 1 }
+			country_event = { id = MCTAH.31 }
+		}
+		if = {
+			limit = {
+				has_country_flag = TAH_dem_4_pending
+				has_idea = free_trade
+			}
+			clr_country_flag = TAH_dem_4_pending
+			set_country_flag = TAH_dem_4_ok
+			if = {
+				limit = { has_active_mission = TAH_mission_dem_4 }
+				remove_mission = TAH_mission_dem_4
+			}
+			add_to_variable = { TAH_dem_ok = 1 }
+			country_event = { id = MCTAH.31 }
+		}
+		else_if = {
+			limit = { has_country_flag = TAH_dem_4_pending }
+			add_to_variable = { TAH_dem_4_left = -1 }
+			add_to_variable = { TAH_dem_4_jours = -5 }
+			if = {
+				limit = { check_variable = { TAH_dem_4_left < 1 } }
+				clr_country_flag = TAH_dem_4_pending
+				add_to_variable = { TAH_dem_ko = 1 }
+				if = {
+					limit = { has_active_mission = TAH_mission_dem_4 }
+					remove_mission = TAH_mission_dem_4
+				}
+				country_event = { id = MCTAH.30 }
+			}
+		}
+		if = {
+			limit = {
+				is_ai = yes
+				has_country_flag = TAH_dem_5_pending
+				check_variable = { TAH_dem_5_left < 21 }
+			}
+			clr_country_flag = TAH_dem_5_pending
+			set_country_flag = TAH_dem_5_ok
+			if = {
+				limit = { has_active_mission = TAH_mission_dem_5 }
+				remove_mission = TAH_mission_dem_5
+			}
+			add_to_variable = { TAH_dem_ok = 1 }
+			country_event = { id = MCTAH.31 }
+		}
+		if = {
+			limit = {
+				has_country_flag = TAH_dem_5_pending
+				has_idea = limited_conscription
+				has_idea = low_economic_mobilisation
+			}
+			clr_country_flag = TAH_dem_5_pending
+			set_country_flag = TAH_dem_5_ok
+			if = {
+				limit = { has_active_mission = TAH_mission_dem_5 }
+				remove_mission = TAH_mission_dem_5
+			}
+			add_to_variable = { TAH_dem_ok = 1 }
+			country_event = { id = MCTAH.31 }
+		}
+		else_if = {
+			limit = { has_country_flag = TAH_dem_5_pending }
+			add_to_variable = { TAH_dem_5_left = -1 }
+			add_to_variable = { TAH_dem_5_jours = -5 }
+			if = {
+				limit = { check_variable = { TAH_dem_5_left < 1 } }
+				clr_country_flag = TAH_dem_5_pending
+				add_to_variable = { TAH_dem_ko = 1 }
+				if = {
+					limit = { has_active_mission = TAH_mission_dem_5 }
+					remove_mission = TAH_mission_dem_5
+				}
+				country_event = { id = MCTAH.30 }
+			}
+		}
+		if = {
+			limit = {
+				is_ai = yes
+				has_country_flag = TAH_dem_6_pending
+				check_variable = { TAH_dem_6_left < 21 }
+			}
+			clr_country_flag = TAH_dem_6_pending
+			set_country_flag = TAH_dem_6_ok
+			if = {
+				limit = { has_active_mission = TAH_mission_dem_6 }
+				remove_mission = TAH_mission_dem_6
+			}
+			add_to_variable = { TAH_dem_ok = 1 }
+			country_event = { id = MCTAH.31 }
+		}
+		if = {
+			limit = {
+				has_country_flag = TAH_dem_6_pending
+				OR = {
+					has_tech = early_transport_plane
+					has_tech = bba_early_transport_plane
+				}
+			}
+			clr_country_flag = TAH_dem_6_pending
+			set_country_flag = TAH_dem_6_ok
+			if = {
+				limit = { has_active_mission = TAH_mission_dem_6 }
+				remove_mission = TAH_mission_dem_6
+			}
+			add_to_variable = { TAH_dem_ok = 1 }
+			country_event = { id = MCTAH.31 }
+		}
+		else_if = {
+			limit = { has_country_flag = TAH_dem_6_pending }
+			add_to_variable = { TAH_dem_6_left = -1 }
+			add_to_variable = { TAH_dem_6_jours = -5 }
+			if = {
+				limit = { check_variable = { TAH_dem_6_left < 1 } }
+				clr_country_flag = TAH_dem_6_pending
+				add_to_variable = { TAH_dem_ko = 1 }
+				if = {
+					limit = { has_active_mission = TAH_mission_dem_6 }
+					remove_mission = TAH_mission_dem_6
+				}
+				country_event = { id = MCTAH.30 }
+			}
+		}
+		if = {
+			limit = {
+				is_ai = yes
+				has_country_flag = TAH_dem_7_pending
+				check_variable = { TAH_dem_7_left < 21 }
+			}
+			clr_country_flag = TAH_dem_7_pending
+			set_country_flag = TAH_dem_7_ok
+			if = {
+				limit = { has_active_mission = TAH_mission_dem_7 }
+				remove_mission = TAH_mission_dem_7
+			}
+			add_to_variable = { TAH_dem_ok = 1 }
+			country_event = { id = MCTAH.31 }
+		}
+		if = {
+			limit = {
+				has_country_flag = TAH_dem_7_pending
+				has_tech = armored_train
+			}
+			clr_country_flag = TAH_dem_7_pending
+			set_country_flag = TAH_dem_7_ok
+			if = {
+				limit = { has_active_mission = TAH_mission_dem_7 }
+				remove_mission = TAH_mission_dem_7
+			}
+			add_to_variable = { TAH_dem_ok = 1 }
+			country_event = { id = MCTAH.31 }
+		}
+		else_if = {
+			limit = { has_country_flag = TAH_dem_7_pending }
+			add_to_variable = { TAH_dem_7_left = -1 }
+			add_to_variable = { TAH_dem_7_jours = -5 }
+			if = {
+				limit = { check_variable = { TAH_dem_7_left < 1 } }
+				clr_country_flag = TAH_dem_7_pending
+				add_to_variable = { TAH_dem_ko = 1 }
+				if = {
+					limit = { has_active_mission = TAH_mission_dem_7 }
+					remove_mission = TAH_mission_dem_7
+				}
+				country_event = { id = MCTAH.30 }
+			}
+		}
+		country_event = {
+			id = MCTAH.20
+			days = 5
+		}
+	}
+}
+
+# Echec d'une exigence : saisie francaise
+country_event = {
+	id = MCTAH.30
+	title = MCTAH.30.t
+	desc = MCTAH.30.d
+	picture = GFX_report_event_MCTAH_saisie
+	is_triggered_only = yes
+
+	option = {
+		name = MCTAH.30.a
+		add_timed_idea = {
+			idea = TAH_saisie_francaise_idee
+			days = 50
+		}
+	}
+}
+
+# Reussite d'une exigence : le Superviseur est satisfait
+country_event = {
+	id = MCTAH.31
+	title = MCTAH.31.t
+	desc = MCTAH.31.d
+	picture = GFX_report_event_MCTAH_satisfait
+	is_triggered_only = yes
+
+	option = {
+		name = MCTAH.31.a
+		add_political_power = 25
+		add_stability = 0.05
+	}
+}
+
+# Refus francais de l'independance
+country_event = {
+	id = MCTAH.40
+	title = MCTAH.40.t
+	desc = MCTAH.40.d
+	picture = GFX_report_event_MCTAH_refus
+	is_triggered_only = yes
+
+	option = {
+		name = MCTAH.40.a
+	}
+}
+
+# Victoire de Moetai Brotherson
+country_event = {
+	id = MCTAH.60
+	title = MCTAH.60.t
+	desc = MCTAH.60.d
+	picture = GFX_report_event_MCTAH_foule
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = { NOT = { has_character = TAH_moetai_brotherson } }
+				recruit_character = TAH_moetai_brotherson
+			}
+			if = {
+				limit = { NOT = { has_character = TAH_hinano_tahiti } }
+				recruit_character = TAH_hinano_tahiti
+			}
+			if = {
+				limit = { NOT = { has_character = TAH_hinaupoko_deveze } }
+				recruit_character = TAH_hinaupoko_deveze
+			}
+			if = {
+				limit = { NOT = { has_character = TAH_maori } }
+				recruit_character = TAH_maori
+			}
+			if = {
+				limit = { NOT = { has_character = TAH_yves_edouard_malaki } }
+				recruit_character = TAH_yves_edouard_malaki
+			}
+			if = {
+				limit = { NOT = { has_character = TAH_jacques_brel } }
+				recruit_character = TAH_jacques_brel
+			}
+			promote_character = TAH_moetai_brotherson
+		}
+	}
+
+	option = {
+		name = MCTAH.60.a
+	}
+}
+
+# Rotation aleatoire des dirigeants
+country_event = {
+	id = MCTAH.50
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { NOT = { has_character = TAH_moetai_brotherson } }
+			recruit_character = TAH_moetai_brotherson
+		}
+		if = {
+			limit = { NOT = { has_character = TAH_hinano_tahiti } }
+			recruit_character = TAH_hinano_tahiti
+		}
+		if = {
+			limit = { NOT = { has_character = TAH_hinaupoko_deveze } }
+			recruit_character = TAH_hinaupoko_deveze
+		}
+		if = {
+			limit = { NOT = { has_character = TAH_maori } }
+			recruit_character = TAH_maori
+		}
+		if = {
+			limit = { NOT = { has_character = TAH_yves_edouard_malaki } }
+			recruit_character = TAH_yves_edouard_malaki
+		}
+		if = {
+			limit = { NOT = { has_character = TAH_jacques_brel } }
+			recruit_character = TAH_jacques_brel
+		}
+		set_temp_variable = { w1 = 1 }
+		if = {
+			limit = { has_country_leader = { character = TAH_moetai_brotherson } }
+			set_temp_variable = { w1 = 0 }
+		}
+		set_temp_variable = { w2 = 1 }
+		if = {
+			limit = { has_country_leader = { character = TAH_hinano_tahiti } }
+			set_temp_variable = { w2 = 0 }
+		}
+		set_temp_variable = { w3 = 1 }
+		if = {
+			limit = { has_country_leader = { character = TAH_hinaupoko_deveze } }
+			set_temp_variable = { w3 = 0 }
+		}
+		set_temp_variable = { w4 = 1 }
+		if = {
+			limit = { has_country_leader = { character = TAH_maori } }
+			set_temp_variable = { w4 = 0 }
+		}
+		set_temp_variable = { w5 = 1 }
+		if = {
+			limit = { has_country_leader = { character = TAH_yves_edouard_malaki } }
+			set_temp_variable = { w5 = 0 }
+		}
+		set_temp_variable = { w6 = 1 }
+		if = {
+			limit = { has_country_leader = { character = TAH_jacques_brel } }
+			set_temp_variable = { w6 = 0 }
+		}
+		random_list = {
+			w1 = {
+				promote_character = TAH_moetai_brotherson
+			}
+			w2 = {
+				promote_character = TAH_hinano_tahiti
+			}
+			w3 = {
+				promote_character = TAH_hinaupoko_deveze
+			}
+			w4 = {
+				promote_character = TAH_maori
+			}
+			w5 = {
+				promote_character = TAH_yves_edouard_malaki
+			}
+			w6 = {
+				promote_character = TAH_jacques_brel
+			}
+		}
+		country_event = { id = MCTAH.61 }
+		if = {
+			limit = { has_country_flag = TAH_mandat_3 }
+			country_event = {
+				id = MCTAH.50
+				days = 90
+			}
+		}
+		if = {
+			limit = { has_country_flag = TAH_mandat_6 }
+			country_event = {
+				id = MCTAH.50
+				days = 180
+			}
+		}
+		if = {
+			limit = { has_country_flag = TAH_mandat_12 }
+			country_event = {
+				id = MCTAH.50
+				days = 365
+			}
+		}
+	}
+}
+
+# Nouveau president elu (rotation)
+country_event = {
+	id = MCTAH.61
+	title = MCTAH.61.t
+	desc = MCTAH.61.d
+	picture = GFX_report_event_MCTAH_foule
+	is_triggered_only = yes
+
+	option = {
+		name = MCTAH.61.a
+		if = {
+			limit = {
+				has_country_leader = { character = TAH_hinaupoko_deveze }
+				NOT = { has_country_flag = TAH_offsite_ok }
+			}
+			set_country_flag = TAH_offsite_ok
+			add_offsite_building = {
+				type = industrial_complex
+				level = 3
+			}
+		}
+	}
+}
+
+# Arrestation de l'ancien Superviseur
+country_event = {
+	id = MCTAH.70
+	title = MCTAH.70.t
+	desc = MCTAH.70.d
+	picture = GFX_report_event_MCTAH_arrestation
+	is_triggered_only = yes
+
+	option = {
+		name = MCTAH.70.a
+		add_offsite_building = {
+			type = industrial_complex
+			level = 4
+		}
+	}
+	option = {
+		name = MCTAH.70.b
+		add_stability = -0.02
+		set_country_flag = TAH_scandale_dispo
+	}
+}
+
+# Scandale politique : le president est ecarte
+country_event = {
+	id = MCTAH.71
+	title = MCTAH.71.t
+	desc = MCTAH.71.d
+	picture = GFX_report_event_MCTAH_scandale
+	is_triggered_only = yes
+
+
+	option = {
+		name = MCTAH.71.a
+		if = {
+			limit = {
+				has_country_leader = { character = TAH_hinaupoko_deveze }
+				NOT = { has_country_flag = TAH_offsite_ok }
+			}
+			set_country_flag = TAH_offsite_ok
+			add_offsite_building = {
+				type = industrial_complex
+				level = 3
+			}
+		}
+	}
+}
+
+# Rotation du dirigeant apres scandale (cachee), puis affichage de l'evenement
+country_event = {
+	id = MCTAH.72
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = { NOT = { has_character = TAH_moetai_brotherson } }
+				recruit_character = TAH_moetai_brotherson
+			}
+			if = {
+				limit = { NOT = { has_character = TAH_hinano_tahiti } }
+				recruit_character = TAH_hinano_tahiti
+			}
+			if = {
+				limit = { NOT = { has_character = TAH_hinaupoko_deveze } }
+				recruit_character = TAH_hinaupoko_deveze
+			}
+			if = {
+				limit = { NOT = { has_character = TAH_maori } }
+				recruit_character = TAH_maori
+			}
+			if = {
+				limit = { NOT = { has_character = TAH_yves_edouard_malaki } }
+				recruit_character = TAH_yves_edouard_malaki
+			}
+			if = {
+				limit = { NOT = { has_character = TAH_jacques_brel } }
+				recruit_character = TAH_jacques_brel
+			}
+			set_temp_variable = { w1 = 1 }
+			if = {
+				limit = { has_country_leader = { character = TAH_moetai_brotherson } }
+				set_temp_variable = { w1 = 0 }
+			}
+			set_temp_variable = { w2 = 1 }
+			if = {
+				limit = { has_country_leader = { character = TAH_hinano_tahiti } }
+				set_temp_variable = { w2 = 0 }
+			}
+			set_temp_variable = { w3 = 1 }
+			if = {
+				limit = { has_country_leader = { character = TAH_hinaupoko_deveze } }
+				set_temp_variable = { w3 = 0 }
+			}
+			set_temp_variable = { w4 = 1 }
+			if = {
+				limit = { has_country_leader = { character = TAH_maori } }
+				set_temp_variable = { w4 = 0 }
+			}
+			set_temp_variable = { w5 = 1 }
+			if = {
+				limit = { has_country_leader = { character = TAH_yves_edouard_malaki } }
+				set_temp_variable = { w5 = 0 }
+			}
+			set_temp_variable = { w6 = 1 }
+			if = {
+				limit = { has_country_leader = { character = TAH_jacques_brel } }
+				set_temp_variable = { w6 = 0 }
+			}
+			random_list = {
+				w1 = {
+					promote_character = TAH_moetai_brotherson
+				}
+				w2 = {
+					promote_character = TAH_hinano_tahiti
+				}
+				w3 = {
+					promote_character = TAH_hinaupoko_deveze
+				}
+				w4 = {
+					promote_character = TAH_maori
+				}
+				w5 = {
+					promote_character = TAH_yves_edouard_malaki
+				}
+				w6 = {
+					promote_character = TAH_jacques_brel
+				}
+			}
+		}
+		country_event = { id = MCTAH.71 }
+	}
+}
+
+country_event = {
+	id = MCTAH.80
+	title = MCTAH.80.t
+	desc = MCTAH.80.d
+	picture = GFX_report_event_MCTAH_perles
+
+	is_triggered_only = yes
+
+	option = {
+		name = MCTAH.80.a
+		hidden_effect = {
+			set_country_flag = TAH_ressources_ok
+		}
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCTAH.81
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		clr_country_flag = TAH_vente_attente
+	}
+}
+
+country_event = {
+	id = MCTAH.90
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				has_idea = TAH_integration_natifs_idee
+				check_variable = { TAH_natifs_left > 0 }
+			}
+			add_manpower = 250
+			add_to_variable = { TAH_natifs_left = -1 }
+			if = {
+				limit = { check_variable = { TAH_natifs_left > 0 } }
+				country_event = {
+					id = MCTAH.90
+					days = 7
+				}
+			}
+			else = {
+				remove_ideas = TAH_integration_natifs_idee
+			}
+		}
+	}
+}
+
+country_event = {
+	id = MCTAH.91
+	title = MCTAH.91.t
+	desc = MCTAH.91.d
+	picture = GFX_report_event_MCTAH_pirogues
+
+	is_triggered_only = yes
+
+	option = {
+		name = MCTAH.91.a
+		add_manpower = 93224
+		hidden_effect = {
+			country_event = {
+				id = MCTAH.92
+				days = 200
+			}
+		}
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCTAH.100
+	title = MCTAH.100.t
+	desc = MCTAH.100.d
+	picture = GFX_report_event_MCTAH_tribu
+
+	is_triggered_only = yes
+
+	option = {
+		name = MCTAH.100.a
+		add_manpower = 95000
+		ai_chance = {
+			base = 100
+		}
+	}
+}
+
+country_event = {
+	id = MCTAH.101
+	title = MCTAH.101.t
+	desc = MCTAH.101.d
+	picture = GFX_report_event_MCTAH_cartel
+
+	is_triggered_only = yes
+
+	option = {
+		name = MCTAH.101.a
+		add_manpower = 81000
+		641 = {
+			remove_building = {
+				type = industrial_complex
+				level = 3
+			}
+		}
+		if = {
+			limit = { has_stability < 0.70 }
+			hidden_effect = {
+				country_event = {
+					id = MCTAH.102
+					days = 25
+				}
+			}
+		}
+		ai_chance = {
+			base = 100
+		}
+	}
+	option = {
+		name = MCTAH.101.b
+		ai_chance = {
+			base = 0
+		}
+	}
+}
+
+country_event = {
+	id = MCTAH.102
+	title = MCTAH.102.t
+	desc = MCTAH.102.d
+	picture = GFX_report_event_MCTAH_cartel
+
+	is_triggered_only = yes
+
+	option = {
+		name = MCTAH.102.a
+		add_manpower = -68520
+		ai_chance = {
+			base = 100
+		}
+	}
+}
+
+country_event = {
+	id = MCTAH.103
+	title = MCTAH.103.t
+	desc = MCTAH.103.d
+	picture = GFX_report_event_MCTAH_imbrules
+
+	is_triggered_only = yes
+
+	option = {
+		name = MCTAH.103.a
+		add_manpower = 81650
+		add_stability = -0.20
+		ai_chance = {
+			base = 100
+		}
+	}
+	option = {
+		name = MCTAH.103.b
+		add_stability = 0.03
+		add_war_support = 0.03
+		ai_chance = {
+			base = 0
+		}
+	}
+}
+
+country_event = {
+	id = MCTAH.104
+	title = MCTAH.104.t
+	desc = MCTAH.104.d
+	picture = GFX_report_event_MCTAH_gooners
+
+	is_triggered_only = yes
+
+	option = {
+		name = MCTAH.104.a
+		add_ideas = TAH_gooner_idee
+		hidden_effect = {
+			country_event = {
+				id = MCTAH.107
+				days = 365
+			}
+		}
+		ai_chance = {
+			base = 100
+		}
+	}
+	option = {
+		name = MCTAH.104.b
+		add_stability = 0.05
+		add_war_support = 0.05
+		ai_chance = {
+			base = 0
+		}
+	}
+}
+
+country_event = {
+	id = MCTAH.105
+	title = MCTAH.105.t
+	desc = MCTAH.105.d
+	picture = GFX_report_event_MCTAH_kingfishers
+
+	is_triggered_only = yes
+
+	option = {
+		name = MCTAH.105.a
+		add_manpower = 115000
+		if = {
+			limit = { has_war_support < 0.50 }
+			hidden_effect = {
+				country_event = {
+					id = MCTAH.106
+					days = 25
+				}
+			}
+		}
+		ai_chance = {
+			base = 100
+		}
+	}
+	option = {
+		name = MCTAH.105.b
+		add_stability = 0.05
+		ai_chance = {
+			base = 0
+		}
+	}
+}
+
+country_event = {
+	id = MCTAH.106
+	title = MCTAH.106.t
+	desc = MCTAH.106.d
+	picture = GFX_report_event_MCTAH_kingfishers
+
+	is_triggered_only = yes
+
+	option = {
+		name = MCTAH.106.a
+		add_manpower = -100000
+		ai_chance = {
+			base = 100
+		}
+	}
+}
+
+country_event = {
+	id = MCTAH.107
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { has_idea = TAH_gooner_idee }
+			remove_ideas = TAH_gooner_idee
+		}
+	}
+}
+
+country_event = {
+	id = MCTAH.92
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		set_temp_variable = { w100 = 1 }
+		if = {
+			limit = { has_country_flag = TAH_tribu_100_done }
+			set_temp_variable = { w100 = 0 }
+		}
+		set_temp_variable = { w101 = 1 }
+		if = {
+			limit = { has_country_flag = TAH_tribu_101_done }
+			set_temp_variable = { w101 = 0 }
+		}
+		set_temp_variable = { w103 = 1 }
+		if = {
+			limit = { has_country_flag = TAH_tribu_103_done }
+			set_temp_variable = { w103 = 0 }
+		}
+		set_temp_variable = { w104 = 1 }
+		if = {
+			limit = { has_country_flag = TAH_tribu_104_done }
+			set_temp_variable = { w104 = 0 }
+		}
+		set_temp_variable = { w105 = 1 }
+		if = {
+			limit = { has_country_flag = TAH_tribu_105_done }
+			set_temp_variable = { w105 = 0 }
+		}
+		random_list = {
+			w100 = {
+				set_country_flag = TAH_tribu_100_done
+				country_event = { id = MCTAH.100 }
+			}
+			w101 = {
+				set_country_flag = TAH_tribu_101_done
+				country_event = { id = MCTAH.101 }
+			}
+			w103 = {
+				set_country_flag = TAH_tribu_103_done
+				country_event = { id = MCTAH.103 }
+			}
+			w104 = {
+				set_country_flag = TAH_tribu_104_done
+				country_event = { id = MCTAH.104 }
+			}
+			w105 = {
+				set_country_flag = TAH_tribu_105_done
+				country_event = { id = MCTAH.105 }
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+				NOT = { has_country_flag = TAH_tribu_100_done }
+				NOT = { has_country_flag = TAH_tribu_101_done }
+				NOT = { has_country_flag = TAH_tribu_103_done }
+				NOT = { has_country_flag = TAH_tribu_104_done }
+				NOT = { has_country_flag = TAH_tribu_105_done }
+				}
+			}
+			country_event = {
+				id = MCTAH.92
+				days = 200
+			}
+		}
+	}
+}

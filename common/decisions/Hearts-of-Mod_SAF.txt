@@ -292,3 +292,897 @@ economy_decisions = {
 		}
 	}
 }
+
+
+MCSAF_cat_eco = {
+	MCSAF_eco_1 = {
+		icon = GFX_decision_generic_construction
+
+		allowed = {
+			original_tag = SAF
+		}
+
+		visible = {
+			original_tag = SAF
+		}
+
+		available = {
+			always = yes
+		}
+
+		cost = 25
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCSAF_eco.1 }
+		}
+	}
+
+	MCSAF_eco_2 = {
+		icon = GFX_decision_generic_construction
+
+		allowed = {
+			original_tag = SAF
+		}
+
+		visible = {
+			original_tag = SAF
+			has_country_flag = MCSAF_eco_1_fait
+		}
+
+		available = {
+			has_country_flag = MCSAF_eco_1_fait
+		}
+
+		cost = 50
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCSAF_eco.2 }
+		}
+	}
+
+	MCSAF_eco_3 = {
+		icon = GFX_decision_generic_construction
+
+		allowed = {
+			original_tag = SAF
+		}
+
+		visible = {
+			original_tag = SAF
+			has_country_flag = MCSAF_eco_2_fait
+		}
+
+		available = {
+			has_country_flag = MCSAF_eco_2_fait
+		}
+
+		cost = 75
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCSAF_eco.3 }
+		}
+	}
+
+	MCSAF_eco_4 = {
+		icon = GFX_decision_generic_construction
+
+		allowed = {
+			original_tag = SAF
+		}
+
+		visible = {
+			original_tag = SAF
+			has_country_flag = MCSAF_eco_3_fait
+		}
+
+		available = {
+			has_country_flag = MCSAF_eco_3_fait
+		}
+
+		cost = 100
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCSAF_eco.4 }
+		}
+	}
+
+	MCSAF_eco_5 = {
+		icon = GFX_decision_generic_construction
+
+		allowed = {
+			original_tag = SAF
+		}
+
+		visible = {
+			original_tag = SAF
+			has_country_flag = MCSAF_eco_4_fait
+		}
+
+		available = {
+			has_country_flag = MCSAF_eco_4_fait
+		}
+
+		cost = 125
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCSAF_eco.5 }
+		}
+	}
+
+	MCSAF_eco_6 = {
+		icon = GFX_decision_generic_construction
+
+		allowed = {
+			original_tag = SAF
+		}
+
+		visible = {
+			original_tag = SAF
+			has_country_flag = MCSAF_eco_5_fait
+		}
+
+		available = {
+			has_country_flag = MCSAF_eco_5_fait
+		}
+
+		cost = 150
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCSAF_eco.6 }
+		}
+	}
+
+}
+
+MCSAF_cat_pol_eco = {
+	MCSAF_ind_1 = {
+		icon = GFX_decision_generic_factory
+
+		allowed = {
+			original_tag = SAF
+		}
+
+		visible = {
+			original_tag = SAF
+		}
+
+		available = {
+			command_power > 49
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+		complete_effect = {
+			add_command_power = -50
+		}
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCSAF_ind.1 }
+		}
+	}
+
+	MCSAF_ind_2 = {
+		icon = GFX_decision_generic_factory
+
+		allowed = {
+			original_tag = SAF
+		}
+
+		visible = {
+			original_tag = SAF
+			has_country_flag = MCSAF_ind_1_fait
+		}
+
+		available = {
+			command_power > 69
+			has_country_flag = MCSAF_ind_1_fait
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+		complete_effect = {
+			add_command_power = -70
+		}
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCSAF_ind.2 }
+		}
+	}
+
+	MCSAF_ind_3 = {
+		icon = GFX_decision_generic_factory
+
+		allowed = {
+			original_tag = SAF
+		}
+
+		visible = {
+			original_tag = SAF
+			has_country_flag = MCSAF_ind_2_fait
+		}
+
+		available = {
+			command_power > 89
+			has_country_flag = MCSAF_ind_2_fait
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+		complete_effect = {
+			add_command_power = -90
+		}
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCSAF_ind.3 }
+		}
+	}
+
+	MCSAF_ind_4 = {
+		icon = GFX_decision_generic_factory
+
+		allowed = {
+			original_tag = SAF
+		}
+
+		visible = {
+			original_tag = SAF
+			has_country_flag = MCSAF_ind_3_fait
+		}
+
+		available = {
+			command_power > 119
+			has_country_flag = MCSAF_ind_3_fait
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+		complete_effect = {
+			add_command_power = -120
+		}
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCSAF_ind.4 }
+		}
+	}
+
+	MCSAF_ind_5 = {
+		icon = GFX_decision_generic_factory
+
+		allowed = {
+			original_tag = SAF
+		}
+
+		visible = {
+			original_tag = SAF
+			has_country_flag = MCSAF_ind_4_fait
+		}
+
+		available = {
+			command_power > 149
+			has_country_flag = MCSAF_ind_4_fait
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+		complete_effect = {
+			add_command_power = -150
+		}
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCSAF_ind.5 }
+		}
+	}
+
+}
+
+MCSAF_cat_action = {
+	MCSAF_act_1 = {
+		icon = GFX_decision_generic_police_action
+
+		allowed = {
+			original_tag = SAF
+		}
+
+		visible = {
+			original_tag = SAF
+		}
+
+		available = {
+			has_army_experience > 99
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+		complete_effect = {
+			army_experience = -100
+		}
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCSAF_act.1 }
+		}
+	}
+
+	MCSAF_act_2 = {
+		icon = GFX_decision_generic_police_action
+
+		allowed = {
+			original_tag = SAF
+		}
+
+		visible = {
+			original_tag = SAF
+			has_country_flag = MCSAF_act_1_fait
+		}
+
+		available = {
+			has_country_flag = MCSAF_act_1_fait
+		}
+
+		cost = 150
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCSAF_act.2 }
+		}
+	}
+
+	MCSAF_act_3 = {
+		icon = GFX_decision_generic_police_action
+
+		allowed = {
+			original_tag = SAF
+		}
+
+		visible = {
+			original_tag = SAF
+			has_country_flag = MCSAF_act_2_fait
+		}
+
+		available = {
+			has_army_experience > 199
+			has_country_flag = MCSAF_act_2_fait
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+		complete_effect = {
+			army_experience = -200
+		}
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCSAF_act.3 }
+		}
+	}
+
+	MCSAF_act_4 = {
+		icon = GFX_decision_generic_police_action
+
+		allowed = {
+			original_tag = SAF
+		}
+
+		visible = {
+			original_tag = SAF
+			has_country_flag = MCSAF_act_3_fait
+		}
+
+		available = {
+			command_power > 119
+			has_country_flag = MCSAF_act_3_fait
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+		complete_effect = {
+			add_command_power = -120
+		}
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCSAF_act.4 }
+		}
+	}
+
+	MCSAF_act_5 = {
+		icon = GFX_decision_generic_police_action
+
+		allowed = {
+			original_tag = SAF
+		}
+
+		visible = {
+			original_tag = SAF
+			has_country_flag = MCSAF_act_4_fait
+		}
+
+		available = {
+			has_country_flag = MCSAF_act_4_fait
+		}
+
+		cost = 200
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCSAF_act.5 }
+		}
+	}
+
+}
+
+MCSAF_cat_guerre = {
+	MCSAF_war_1 = {
+		icon = GFX_decision_generic_military
+
+		allowed = {
+			original_tag = SAF
+		}
+
+		visible = {
+			original_tag = SAF
+		}
+
+		available = {
+			num_of_naval_factories > 2
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCSAF_war.1 }
+		}
+	}
+
+	MCSAF_war_2 = {
+		icon = GFX_decision_generic_industry
+
+		allowed = {
+			original_tag = SAF
+		}
+
+		visible = {
+			original_tag = SAF
+			has_country_flag = MCSAF_war_1_fait
+		}
+
+		available = {
+			has_country_flag = MCSAF_war_1_fait
+		}
+
+		cost = 200
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCSAF_war.2 }
+		}
+	}
+
+	MCSAF_sec_1 = {
+		icon = GFX_decision_generic_military
+
+		allowed = {
+			original_tag = SAF
+		}
+
+		visible = {
+			original_tag = SAF
+		}
+
+		available = {
+			always = yes
+		}
+
+		cost = 200
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCSAF_sec.1 }
+		}
+	}
+
+	MCSAF_sec_2 = {
+		icon = GFX_decision_generic_military
+
+		allowed = {
+			original_tag = SAF
+		}
+
+		visible = {
+			original_tag = SAF
+			has_country_flag = MCSAF_sec_1_fait
+		}
+
+		available = {
+			has_country_flag = MCSAF_sec_1_fait
+		}
+
+		cost = 250
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCSAF_sec.2 }
+		}
+	}
+
+	MCSAF_sec_3 = {
+		icon = GFX_decision_generic_military
+
+		allowed = {
+			original_tag = SAF
+		}
+
+		visible = {
+			original_tag = SAF
+			has_country_flag = MCSAF_sec_2_fait
+		}
+
+		available = {
+			has_country_flag = MCSAF_sec_2_fait
+		}
+
+		cost = 300
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCSAF_sec.3 }
+		}
+	}
+
+	MCSAF_int_1 = {
+		icon = GFX_decision_generic_industry
+
+		allowed = {
+			original_tag = SAF
+		}
+
+		visible = {
+			original_tag = SAF
+			has_country_flag = MCSAF_sec_3_fait
+		}
+
+		available = {
+			has_army_experience > 149
+			has_country_flag = MCSAF_sec_3_fait
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+		complete_effect = {
+			army_experience = -150
+		}
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCSAF_int.1 }
+		}
+	}
+
+	MCSAF_int_2 = {
+		icon = GFX_decision_generic_industry
+
+		allowed = {
+			original_tag = SAF
+		}
+
+		visible = {
+			original_tag = SAF
+			has_country_flag = MCSAF_int_1_fait
+		}
+
+		available = {
+			has_army_experience > 149
+			has_country_flag = MCSAF_int_1_fait
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+		complete_effect = {
+			army_experience = -150
+		}
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCSAF_int.2 }
+		}
+	}
+
+	MCSAF_int_3 = {
+		icon = GFX_decision_generic_industry
+
+		allowed = {
+			original_tag = SAF
+		}
+
+		visible = {
+			original_tag = SAF
+			has_country_flag = MCSAF_int_2_fait
+		}
+
+		available = {
+			has_army_experience > 149
+			has_country_flag = MCSAF_int_2_fait
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+		complete_effect = {
+			army_experience = -150
+		}
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCSAF_int.3 }
+		}
+	}
+
+}
+
+MCSAF_cat_res = {
+	MCSAF_dia_1 = {
+		icon = GFX_decision_generic_research
+
+		allowed = {
+			original_tag = SAF
+		}
+
+		visible = {
+			original_tag = SAF
+		}
+
+		available = {
+			has_army_experience > 99
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+		complete_effect = {
+			army_experience = -100
+		}
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCSAF_dia.1 }
+		}
+	}
+
+	MCSAF_dia_2 = {
+		icon = GFX_decision_generic_research
+
+		allowed = {
+			original_tag = SAF
+		}
+
+		visible = {
+			original_tag = SAF
+		}
+
+		available = {
+			has_navy_experience > 99
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+		complete_effect = {
+			navy_experience = -100
+		}
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCSAF_dia.1 }
+		}
+	}
+
+	MCSAF_dia_3 = {
+		icon = GFX_decision_generic_research
+
+		allowed = {
+			original_tag = SAF
+		}
+
+		visible = {
+			original_tag = SAF
+		}
+
+		available = {
+			has_air_experience > 99
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+		complete_effect = {
+			air_experience = -100
+		}
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCSAF_dia.1 }
+		}
+	}
+
+}
+

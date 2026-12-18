@@ -9,8 +9,6 @@ country_event = {
 	timeout_days = 10
 	option = {
 		name = useful-events-quarior-demand-territory.1.a
-		trigger = {
-		}
 		ai_chance = {
 			base = 50
 			modifier = {
@@ -113,8 +111,6 @@ country_event = {
 	}
 	option = {
 		name = useful-events-quarior-demand-territory.1.b
-		trigger = {
-		}
 		ai_chance = {
 			base = 50
 			modifier = {
@@ -235,8 +231,6 @@ news_event = {
 				}
 			}
 		}
-		hidden_effect = {
-		}
 	}
 	option = {
 		name = useful-events-quarior-demand-territory.2.b
@@ -251,8 +245,6 @@ news_event = {
 		ai_chance = {
 			base = 100
 		}
-		hidden_effect = {
-		}
 	}
 	option = {
 		name = useful-events-quarior-demand-territory.2.c
@@ -261,8 +253,6 @@ news_event = {
 		}
 		ai_chance = {
 			base = 100
-		}
-		hidden_effect = {
 		}
 	}
 }
@@ -293,8 +283,6 @@ news_event = {
 			target = FROM
 			expire = 730
 		}
-		hidden_effect = {
-		}
 	}
 	option = {
 		name = useful-events-quarior-demand-territory.3.b
@@ -309,8 +297,6 @@ news_event = {
 		ai_chance = {
 			base = 100
 		}
-		hidden_effect = {
-		}
 	}
 	option = {
 		name = useful-events-quarior-demand-territory.3.c
@@ -319,8 +305,6 @@ news_event = {
 		}
 		ai_chance = {
 			base = 100
-		}
-		hidden_effect = {
 		}
 	}
 }

@@ -1,0 +1,6 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_report_event_MCUAE_nasser3"
+		texturefile = "gfx/event_pictures/MCUAE_nasser3.dds"
+	}
+}

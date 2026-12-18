@@ -9,3 +9,587 @@ country_event = {
         name = Hearts-of-Mod_SAF_amenagement.1.a
     }
 }
+
+
+add_namespace = MCSAF_act
+add_namespace = MCSAF_dia
+add_namespace = MCSAF_eco
+add_namespace = MCSAF_ind
+add_namespace = MCSAF_int
+add_namespace = MCSAF_sec
+add_namespace = MCSAF_war
+
+country_event = {
+	id = MCSAF_eco.1
+	title = MCSAF_eco.t
+	desc = MCSAF_eco.d
+	picture = GFX_report_event_MCSAF_saf1
+
+	is_triggered_only = yes
+	option = {
+		name = MCSAF_eco.a
+			275 = {
+				add_extra_state_shared_building_slots = 1
+			}
+			set_country_flag = MCSAF_eco_1_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCSAF_eco.2
+	title = MCSAF_eco.t
+	desc = MCSAF_eco.d
+	picture = GFX_report_event_MCSAF_saf1
+
+	is_triggered_only = yes
+	option = {
+		name = MCSAF_eco.a
+			719 = {
+				add_extra_state_shared_building_slots = 1
+			}
+			set_country_flag = MCSAF_eco_2_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCSAF_eco.3
+	title = MCSAF_eco.t
+	desc = MCSAF_eco.d
+	picture = GFX_report_event_MCSAF_saf1
+
+	is_triggered_only = yes
+	option = {
+		name = MCSAF_eco.a
+			681 = {
+				add_extra_state_shared_building_slots = 1
+			}
+			set_country_flag = MCSAF_eco_3_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCSAF_eco.4
+	title = MCSAF_eco.t
+	desc = MCSAF_eco.d
+	picture = GFX_report_event_MCSAF_saf1
+
+	is_triggered_only = yes
+	option = {
+		name = MCSAF_eco.a
+			541 = {
+				add_extra_state_shared_building_slots = 1
+			}
+			set_country_flag = MCSAF_eco_4_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCSAF_eco.5
+	title = MCSAF_eco.t
+	desc = MCSAF_eco.d
+	picture = GFX_report_event_MCSAF_saf1
+
+	is_triggered_only = yes
+	option = {
+		name = MCSAF_eco.a
+			893 = {
+				add_extra_state_shared_building_slots = 1
+			}
+			set_country_flag = MCSAF_eco_5_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCSAF_eco.6
+	title = MCSAF_eco.t
+	desc = MCSAF_eco.d
+	picture = GFX_report_event_MCSAF_saf1
+
+	is_triggered_only = yes
+	option = {
+		name = MCSAF_eco.a
+			275 = {
+				add_extra_state_shared_building_slots = 1
+			}
+			set_country_flag = MCSAF_eco_6_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCSAF_ind.1
+	title = MCSAF_ind.t
+	desc = MCSAF_ind.d
+	picture = GFX_report_event_MCSAF_saf2
+
+	is_triggered_only = yes
+	option = {
+		name = MCSAF_ind.a
+			275 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			set_country_flag = MCSAF_ind_1_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCSAF_ind.2
+	title = MCSAF_ind.t
+	desc = MCSAF_ind.d
+	picture = GFX_report_event_MCSAF_saf2
+
+	is_triggered_only = yes
+	option = {
+		name = MCSAF_ind.a
+			719 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			set_country_flag = MCSAF_ind_2_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCSAF_ind.3
+	title = MCSAF_ind.t
+	desc = MCSAF_ind.d
+	picture = GFX_report_event_MCSAF_saf2
+
+	is_triggered_only = yes
+	option = {
+		name = MCSAF_ind.a
+			681 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			set_country_flag = MCSAF_ind_3_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCSAF_ind.4
+	title = MCSAF_ind.t
+	desc = MCSAF_ind.d
+	picture = GFX_report_event_MCSAF_saf2
+
+	is_triggered_only = yes
+	option = {
+		name = MCSAF_ind.a
+			893 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			set_country_flag = MCSAF_ind_4_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCSAF_ind.5
+	title = MCSAF_ind.t
+	desc = MCSAF_ind.d
+	picture = GFX_report_event_MCSAF_saf2
+
+	is_triggered_only = yes
+	option = {
+		name = MCSAF_ind.a
+			541 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			set_country_flag = MCSAF_ind_5_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCSAF_act.1
+	title = MCSAF_act1.t
+	desc = MCSAF_act1.d
+	picture = GFX_report_event_MCSAF_saf3
+
+	is_triggered_only = yes
+	option = {
+		name = MCSAF_act1.a
+			add_stability = 0.1
+			add_war_support = 0.05
+			set_country_flag = MCSAF_act_1_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCSAF_act.2
+	title = MCSAF_act2.t
+	desc = MCSAF_act2.d
+	picture = GFX_report_event_MCSAF_saf4
+
+	is_triggered_only = yes
+	option = {
+		name = MCSAF_act2.a
+			275 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = industrial_complex
+					level = 3
+					instant_build = yes
+				}
+			}
+			set_country_flag = MCSAF_act_2_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCSAF_act.3
+	title = MCSAF_act3.t
+	desc = MCSAF_act3.d
+	picture = GFX_report_event_MCSAF_saf5
+
+	is_triggered_only = yes
+	option = {
+		name = MCSAF_act3.a
+			add_stability = -0.15
+			275 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = industrial_complex
+					level = 3
+					instant_build = yes
+				}
+			}
+			275 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = arms_factory
+					level = 3
+					instant_build = yes
+				}
+			}
+			set_country_flag = MCSAF_act_3_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+	option = {
+		name = MCSAF_act3.b
+			add_stability = 0.15
+			add_political_power = 300
+			set_country_flag = MCSAF_act_3_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCSAF_act.4
+	title = MCSAF_act4.t
+	desc = MCSAF_act4.d
+	picture = GFX_report_event_MCSAF_saf6
+
+	is_triggered_only = yes
+	option = {
+		name = MCSAF_act4.a
+			add_ideas = MCSAF_science_idee
+			set_country_flag = MCSAF_act_4_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+	option = {
+		name = MCSAF_act4.b
+			add_ideas = MCSAF_production_idee
+			set_country_flag = MCSAF_act_4_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCSAF_act.5
+	title = MCSAF_act5.t
+	desc = MCSAF_act5.d
+	picture = GFX_report_event_MCSAF_saf7
+
+	is_triggered_only = yes
+	option = {
+		name = MCSAF_act5.a
+			275 = {
+				add_extra_state_shared_building_slots = 6
+				add_building_construction = {
+					type = arms_factory
+					level = 6
+					instant_build = yes
+				}
+			}
+			add_manpower = 85000
+			set_country_flag = MCSAF_act_5_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+	option = {
+		name = MCSAF_act5.b
+			add_stability = 0.1
+			add_war_support = 0.1
+			275 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			set_country_flag = MCSAF_act_5_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCSAF_war.1
+	title = MCSAF_war1.t
+	desc = MCSAF_war1.d
+	picture = GFX_report_event_MCSAF_saf8
+
+	is_triggered_only = yes
+	option = {
+		name = MCSAF_war1.a
+			704 = {
+				transfer_state_to = SAF
+			}
+			add_stability = -0.05
+			set_country_flag = MCSAF_war_1_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCSAF_war.2
+	title = MCSAF_war2.t
+	desc = MCSAF_war2.d
+	picture = GFX_report_event_MCSAF_saf9
+
+	is_triggered_only = yes
+	option = {
+		name = MCSAF_war2.a
+			704 = {
+				add_resource = {
+					type = steel
+					amount = 20
+					state = 704
+				}
+			}
+			set_country_flag = MCSAF_war_2_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCSAF_sec.1
+	title = MCSAF_sec.t
+	desc = MCSAF_sec.d
+	picture = GFX_report_event_MCSAF_saf10
+
+	is_triggered_only = yes
+	option = {
+		name = MCSAF_sec.a
+			891 = {
+				transfer_state_to = SAF
+			}
+			add_stability = -0.05
+			set_country_flag = MCSAF_sec_1_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCSAF_sec.2
+	title = MCSAF_sec.t
+	desc = MCSAF_sec.d
+	picture = GFX_report_event_MCSAF_saf10
+
+	is_triggered_only = yes
+	option = {
+		name = MCSAF_sec.a
+			892 = {
+				transfer_state_to = SAF
+			}
+			add_stability = -0.05
+			set_country_flag = MCSAF_sec_2_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCSAF_sec.3
+	title = MCSAF_sec.t
+	desc = MCSAF_sec.d
+	picture = GFX_report_event_MCSAF_saf10
+
+	is_triggered_only = yes
+	option = {
+		name = MCSAF_sec.a
+			544 = {
+				transfer_state_to = SAF
+			}
+			add_stability = -0.05
+			set_country_flag = MCSAF_sec_3_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCSAF_int.1
+	title = MCSAF_int.t
+	desc = MCSAF_int.d
+	picture = GFX_report_event_MCSAF_saf9
+
+	is_triggered_only = yes
+	option = {
+		name = MCSAF_int.a
+			891 = {
+				add_resource = {
+					type = rubber
+					amount = 8
+					state = 891
+				}
+			}
+			set_country_flag = MCSAF_int_1_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCSAF_int.2
+	title = MCSAF_int.t
+	desc = MCSAF_int.d
+	picture = GFX_report_event_MCSAF_saf9
+
+	is_triggered_only = yes
+	option = {
+		name = MCSAF_int.a
+			892 = {
+				add_resource = {
+					type = coal
+					amount = 30
+					state = 892
+				}
+			}
+			set_country_flag = MCSAF_int_2_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCSAF_int.3
+	title = MCSAF_int.t
+	desc = MCSAF_int.d
+	picture = GFX_report_event_MCSAF_saf9
+
+	is_triggered_only = yes
+	option = {
+		name = MCSAF_int.a
+			544 = {
+				add_resource = {
+					type = steel
+					amount = 20
+					state = 544
+				}
+			}
+			set_country_flag = MCSAF_int_3_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCSAF_dia.1
+	title = MCSAF_dia.t
+	desc = MCSAF_dia.d
+	picture = GFX_report_event_MCSAF_saf11
+
+	is_triggered_only = yes
+	option = {
+		name = MCSAF_dia.a
+			add_political_power = 150
+			set_country_flag = MCSAF_dia_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+

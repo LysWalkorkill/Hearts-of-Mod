@@ -1,0 +1,171 @@
+ideas = {
+	country = {
+
+		UAE_fragile_democratie_idee = {
+			allowed = { always = yes }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_local_self_management
+			modifier = {
+				democratic_drift = 0.05
+			}
+		}
+
+		UAE_democratie_limitee_idee = {
+			allowed = { always = yes }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_disjointed_gov
+			modifier = {
+				political_power_gain = -0.25
+			}
+		}
+
+		UAE_democratie_construction_idee = {
+			allowed = { always = yes }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_build_infrastructure
+			modifier = {
+				production_speed_buildings_factor = -0.15
+			}
+		}
+
+		UAE_universite_idee = {
+			allowed = { always = yes }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_research_bonus
+			modifier = {
+				research_speed_factor = 0.05
+			}
+		}
+
+		UAE_reseau_electrique_idee = {
+			allowed = { always = yes }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_electronics_concern_2
+			modifier = {
+				industrial_capacity_factory = 0.1
+			}
+		}
+
+		UAE_investisseurs_idee = {
+			allowed = { always = yes }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_deal_with_the_devil2
+			modifier = {
+				consumer_goods_factor = -0.15
+			}
+		}
+
+		UAE_democratie_solide_idee = {
+			allowed = { always = yes }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_wall_line
+			modifier = {
+				political_power_gain = 0.1
+				production_speed_buildings_factor = 0.1
+			}
+		}
+
+		UAE_fortune_nasser_idee = {
+			allowed = { always = yes }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_industrial_concern_2
+			modifier = {
+				research_speed_factor = 0.1
+				industrial_capacity_factory = 0.1
+			}
+		}
+
+		UAE_mercenaires_idee = {
+			allowed = { always = yes }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_war_preparation
+			modifier = {
+				weekly_manpower = 100
+			}
+		}
+
+		UAE_implication_idee = {
+			allowed = { always = yes }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_infantry_equipment_manufacturer_1
+			modifier = {
+				production_factory_max_efficiency_factor = 0.1
+				production_speed_arms_factory_factor = 0.1
+			}
+		}
+
+	
+
+		UAE_ormuz_taxe_idee = {
+			allowed = { always = yes }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = export_focus
+			modifier = {
+				consumer_goods_factor = -0.15
+			}
+		}
+
+		UAE_personnel_qualifie_idee = {
+			allowed = { always = yes }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_industrial_concern_3
+			modifier = {
+				production_speed_buildings_factor = 0.05
+			}
+		}
+	
+
+		UAE_commandos_marins_idee = {
+			allowed = { always = yes }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_coastal_navy
+			modifier = {
+				special_forces_cap_flat = 20
+			}
+		}
+	
+
+		UAE_recrutement_idee = {
+			allowed = { always = yes }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = extensive_conscription
+			modifier = {
+				conscription = 0.01
+			}
+		}
+
+		UAE_espions_idee = {
+			allowed = { always = yes }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_intel_bonus
+			modifier = {
+				operative_slot = 1
+			}
+		}
+
+		UAE_desert_idee = {
+			allowed = { always = yes }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_agrarian_society
+			modifier = {
+				production_lack_of_resource_penalty_factor = -0.15
+			}
+		}
+	}
+}

@@ -1,0 +1,6 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_report_event_MCUAE_emir"
+		texturefile = "gfx/event_pictures/MCUAE_emir.dds"
+	}
+}

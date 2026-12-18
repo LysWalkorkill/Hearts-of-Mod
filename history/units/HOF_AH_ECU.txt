@@ -1,0 +1,15 @@
+# Divisions de depart du jeu de base, chargees uniquement en mode non historique (zzz_HOF_on_actions.txt)
+units = {
+	##### Ejercito de Ecuador #####
+	division= {	# "1era División de Infantería"
+		division_name = {
+				is_name_ordered = yes
+				name_order = 1
+		}
+		location = 12798 # Quito
+		division_template = "División de Infanteria"
+		start_experience_factor = 0.1
+		start_equipment_factor = 0.3
+
+	}
+}

@@ -1,0 +1,221 @@
+add_namespace = CUB_extremisation
+
+# LE RETOUR DE L'EXTREMISATION DES CUBAINS
+# Un evenement par choix de la priorite 6, meme titre et meme texte.
+# .1 = communistes / .2 = centre monarchique / .3 = milices fascistes
+
+# 1 - suite a la priorite : communistes
+country_event = {
+	id = CUB_extremisation.1
+	title = CUB_extremisation.t
+	desc = CUB_extremisation.d
+	picture = GFX_report_event_CUB_extremisation
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = CUB_extremisation.a
+		add_stability = -0.05
+		add_timed_idea = {
+			idea = CUB_extremisme_communiste_idee
+			days = 200
+		}
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+# 2 - suite a la priorite : centre monarchique
+country_event = {
+	id = CUB_extremisation.2
+	title = CUB_extremisation.t
+	desc = CUB_extremisation.d
+	picture = GFX_report_event_CUB_extremisation
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = CUB_extremisation.a
+		add_stability = -0.05
+		add_timed_idea = {
+			idea = CUB_extremisme_monarchiste_idee
+			days = 200
+		}
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+# 3 - suite a la priorite : milices fascistes
+country_event = {
+	id = CUB_extremisation.3
+	title = CUB_extremisation.t
+	desc = CUB_extremisation.d
+	picture = GFX_report_event_CUB_extremisation
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = CUB_extremisation.a
+		add_stability = -0.05
+		add_timed_idea = {
+			idea = CUB_extremisme_fasciste_idee
+			days = 200
+		}
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+
+add_namespace = CUB_fraude
+
+# LA VOZ DE LA HABANA - Accusation de fraude electorale
+country_event = {
+	id = CUB_fraude.1
+	title = CUB_fraude.1.t
+	desc = CUB_fraude.1.d
+	picture = GFX_report_event_CUB_fraude_manifestation
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	# a) Maintenir les elections
+	option = {
+		name = CUB_fraude.1.a
+		add_stability = -0.3
+		set_country_flag = CUB_fraude_resolue
+		ai_chance = {
+			base = 1
+		}
+	}
+
+	# b) Reporter les elections
+	option = {
+		name = CUB_fraude.1.b
+		add_stability = 0.1
+		add_political_power = 150
+		set_country_flag = CUB_fraude_resolue
+		# Esprit national visible 120 jours : la victoire electorale est bloquee tant qu'il est actif
+		add_timed_idea = {
+			idea = CUB_elections_reportees_idee
+			days = 120
+		}
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+
+add_namespace = CUB_raid
+add_namespace = CUB_curacao
+add_namespace = CUB_cartels
+add_namespace = CUB_porto
+
+# DEBARQUEMENT DES CUBAINS : se declenche 10 jours apres chaque raid (a, b, c). Cumulable.
+country_event = {
+	id = CUB_raid.1
+	title = CUB_raid.t
+	desc = CUB_raid.d
+	picture = GFX_report_event_CUB_debarquement
+
+	is_triggered_only = yes
+
+	option = {
+		name = CUB_raid.a
+		add_stability = -0.05
+		add_political_power = -25
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+# CUBA VOLE L'ESSENCE DES PAYS-BAS : 10 jours apres l'invasion de Curacao
+country_event = {
+	id = CUB_curacao.1
+	title = CUB_curacao.t
+	desc = CUB_curacao.d
+	picture = GFX_report_event_CUB_curacao
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	# a) accepter la sanction : malus pour Cuba, bonus pour les Pays-Bas (1 an)
+	option = {
+		name = CUB_curacao.a
+		add_timed_idea = {
+			idea = CUB_sanction_compensation_idee
+			days = 365
+		}
+		if = {
+			limit = {
+				country_exists = HOL
+			}
+			HOL = {
+				add_timed_idea = {
+					idea = CUB_compensation_recue_idee
+					days = 365
+				}
+			}
+		}
+		ai_chance = {
+			base = 1
+		}
+	}
+
+	# b) refuser les compensations
+	option = {
+		name = CUB_curacao.b
+		add_stability = -0.2
+		add_political_power = -150
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+# OFFENSIVE CONTRE LES CARTELS : 10 jours apres l'intervention a Haiti ou en Rep. dominicaine. Cumulable.
+country_event = {
+	id = CUB_cartels.1
+	title = CUB_cartels.t
+	desc = CUB_cartels.d
+	picture = GFX_report_event_CUB_cartels
+
+	is_triggered_only = yes
+
+	option = {
+		name = CUB_cartels.a
+		add_manpower = -5000
+		add_political_power = -25
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+# PORTO RICO LIBERE : 7 jours apres la priorite "Assurer la democratie de Porto Rico"
+country_event = {
+	id = CUB_porto.1
+	title = CUB_porto.t
+	desc = CUB_porto.d
+	picture = GFX_report_event_CUB_porto_rico
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = CUB_porto.a
+		add_political_power = 50
+		ai_chance = {
+			base = 1
+		}
+	}
+}

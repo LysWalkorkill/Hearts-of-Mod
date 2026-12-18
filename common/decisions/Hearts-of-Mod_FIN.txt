@@ -88,8 +88,6 @@ political_actions = {
 		
 		fire_only_once = yes
 		fixed_random_seed = no
-		available = {
-		}
 		
 		ai_will_do = {
 			base = 2
@@ -162,8 +160,6 @@ political_actions = {
 		
 		fire_only_once = yes
 		fixed_random_seed = no
-		available = {
-		}
 		
 		ai_will_do = {
 			base = 2
@@ -220,8 +216,6 @@ political_actions = {
 		
 		fire_only_once = yes
 		fixed_random_seed = no
-		available = {
-		}
 		
 		ai_will_do = {
 			base = 2
@@ -295,8 +289,6 @@ political_actions = {
 		
 		fire_only_once = yes
 		fixed_random_seed = no
-		available = {
-		}
 		
 		ai_will_do = {
 			base = 2

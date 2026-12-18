@@ -1,0 +1,86 @@
+characters = {
+	TAH_moetai_brotherson = {
+		name = "Moetai Brotherson"
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/TAH/TAH_moetai_brotherson.dds"
+			}
+		}
+		country_leader = {
+			ideology = socialism
+			traits = { TAH_premier_president_trait }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	TAH_hinano_tahiti = {
+		name = "Hinano Tahiti"
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/TAH/TAH_hinano_tahiti.dds"
+			}
+		}
+		country_leader = {
+			ideology = liberalism
+			traits = { TAH_joyeuse_buveuse_trait }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	TAH_hinaupoko_deveze = {
+		name = "Hinaupoko Devèze"
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/TAH/TAH_hinaupoko_deveze.dds"
+			}
+		}
+		country_leader = {
+			ideology = liberalism
+			traits = { TAH_relation_internationale_trait }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	TAH_maori = {
+		name = "Maori"
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/TAH/TAH_maori.dds"
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			traits = { TAH_heros_legendaire_trait }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	TAH_yves_edouard_malaki = {
+		name = "Yves-Édouard Malaki"
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/TAH/TAH_yves_edouard_malaki.dds"
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			traits = { TAH_muscles_balles_trait }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	TAH_jacques_brel = {
+		name = "Jacques Brel"
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/TAH/TAH_jacques_brel.dds"
+			}
+		}
+		country_leader = {
+			ideology = socialism
+			traits = { TAH_mots_beaux_trait }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+}

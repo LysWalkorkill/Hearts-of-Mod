@@ -1,0 +1,86 @@
+TAH_exigences_cat = {
+
+	TAH_mission_dem_1 = {
+		icon = decision_generic_civil_support
+		days_mission_timeout = 200
+		is_good = no
+		selectable_mission = no
+		activation = { always = no }
+		available = { always = no }
+
+		timeout_effect = {
+		}
+	}
+
+	TAH_mission_dem_2 = {
+		icon = decision_generic_civil_support
+		days_mission_timeout = 200
+		is_good = no
+		selectable_mission = no
+		activation = { always = no }
+		available = { always = no }
+
+		timeout_effect = {
+		}
+	}
+
+	TAH_mission_dem_3 = {
+		icon = decision_generic_civil_support
+		days_mission_timeout = 200
+		is_good = no
+		selectable_mission = no
+		activation = { always = no }
+		available = { always = no }
+
+		timeout_effect = {
+		}
+	}
+
+	TAH_mission_dem_4 = {
+		icon = decision_generic_civil_support
+		days_mission_timeout = 200
+		is_good = no
+		selectable_mission = no
+		activation = { always = no }
+		available = { always = no }
+
+		timeout_effect = {
+		}
+	}
+
+	TAH_mission_dem_5 = {
+		icon = decision_generic_civil_support
+		days_mission_timeout = 200
+		is_good = no
+		selectable_mission = no
+		activation = { always = no }
+		available = { always = no }
+
+		timeout_effect = {
+		}
+	}
+
+	TAH_mission_dem_6 = {
+		icon = decision_generic_civil_support
+		days_mission_timeout = 200
+		is_good = no
+		selectable_mission = no
+		activation = { always = no }
+		available = { always = no }
+
+		timeout_effect = {
+		}
+	}
+
+	TAH_mission_dem_7 = {
+		icon = decision_generic_civil_support
+		days_mission_timeout = 200
+		is_good = no
+		selectable_mission = no
+		activation = { always = no }
+		available = { always = no }
+
+		timeout_effect = {
+		}
+	}
+}

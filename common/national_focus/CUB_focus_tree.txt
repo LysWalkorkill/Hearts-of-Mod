@@ -1,0 +1,1941 @@
+focus_tree = {
+	id = CUB_focus_tree
+
+	# Cet arbre remplace l'arbre generique uniquement pour Cuba
+	country = {
+		# Arbre charge par la regle de jeu (zzz_Hearts-of-Mod_new_focus_on_actions.txt)
+		factor = 0
+	}
+
+	default = no
+	reset_on_civilwar = no
+
+	initial_show_position = {
+		focus = CUB_preserver_democratie
+	}
+
+	########################################
+	# BRANCHE POLITIQUE (centre de l'arbre)
+	########################################
+
+	# 1 - Preserver la Democratie Cubaine
+	focus = {
+		id = CUB_preserver_democratie
+		icon = GFX_goal_support_democracy
+		x = 15
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			add_political_power = 50
+			add_timed_idea = {
+				idea = CUB_preserver_democratie_idee
+				days = 365
+			}
+		}
+	}
+
+	# 2 - Promettre d'accelerer la transition du President Barnet
+	focus = {
+		id = CUB_promesse_transition_barnet
+		icon = GFX_goal_generic_political_pressure
+		prerequisite = { focus = CUB_preserver_democratie }
+		x = 15
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 25
+		}
+	}
+
+	# 3 - Lancer la campagne presidentielle
+	focus = {
+		id = CUB_lancer_campagne
+		icon = GFX_goal_generic_propaganda
+		prerequisite = { focus = CUB_promesse_transition_barnet }
+		x = 15
+		y = 2
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			add_timed_idea = {
+				idea = CUB_campagne_presidentielle_idee
+				days = 90
+			}
+		}
+	}
+
+	# 4a - Promettre l'unite du pays (choix exclusif)
+	focus = {
+		id = CUB_promesse_unite
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = CUB_lancer_campagne }
+		mutually_exclusive = { focus = CUB_promesse_evolution }
+		x = 14
+		y = 3
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			add_stability = 0.1
+			# Evenement "secret" : le joueur n'est pas prevenu
+			hidden_effect = {
+				country_event = {
+					id = CUB_fraude.1
+					days = 15
+				}
+			}
+		}
+	}
+
+	# 4b - Promettre l'evolution du pays (choix exclusif)
+	focus = {
+		id = CUB_promesse_evolution
+		icon = GFX_goal_generic_production
+		prerequisite = { focus = CUB_lancer_campagne }
+		mutually_exclusive = { focus = CUB_promesse_unite }
+		x = 16
+		y = 3
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			add_political_power = 150
+			# Evenement "secret" : le joueur n'est pas prevenu
+			hidden_effect = {
+				country_event = {
+					id = CUB_fraude.1
+					days = 15
+				}
+			}
+		}
+	}
+
+	# 5 - La victoire electorale : double choix (A ou B)
+	# Accessibles uniquement si l'accusation de fraude a ete traitee
+	# ET si les elections n'ont pas ete reportees (esprit national actif 120 jours)
+
+	# 5a - Promettre l'industrialisation
+	focus = {
+		id = CUB_promesse_industrialisation
+		icon = GFX_goal_generic_construct_civ_factory
+		# Un seul des deux choix de la priorite 4 suffit (OR)
+		prerequisite = { focus = CUB_promesse_unite focus = CUB_promesse_evolution }
+		mutually_exclusive = { focus = CUB_promesse_production }
+		x = 14
+		y = 4
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		available = {
+			has_country_flag = CUB_fraude_resolue
+			NOT = { has_idea = CUB_elections_reportees_idee }
+		}
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			add_ideas = CUB_industrialisation_idee
+			set_country_flag = CUB_victoire_choix_a
+		}
+	}
+
+	# 5b - Promettre la production
+	focus = {
+		id = CUB_promesse_production
+		icon = GFX_goal_generic_production
+		prerequisite = { focus = CUB_promesse_unite focus = CUB_promesse_evolution }
+		mutually_exclusive = { focus = CUB_promesse_industrialisation }
+		x = 16
+		y = 4
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		available = {
+			has_country_flag = CUB_fraude_resolue
+			NOT = { has_idea = CUB_elections_reportees_idee }
+		}
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			add_ideas = CUB_production_idee
+			set_country_flag = CUB_victoire_choix_b
+		}
+	}
+
+	# 6 - Triple choix (un seul)
+
+	# 6a - Cooperer avec les candidats communistes
+	focus = {
+		id = CUB_cooperer_communistes
+		icon = GFX_goal_support_communism
+		# Un seul des deux choix de la priorite 5 suffit (OR)
+		prerequisite = { focus = CUB_promesse_industrialisation focus = CUB_promesse_production }
+		mutually_exclusive = { focus = CUB_alliance_centre_monarchique focus = CUB_entente_milices_fascistes }
+		x = 13
+		y = 5
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+			modifier = {
+				factor = 0
+				has_country_flag = CUB_ia5_centre
+			}
+			modifier = {
+				factor = 0
+				has_country_flag = CUB_ia5_droite
+			}
+		}
+
+		completion_reward = {
+			add_ideas = CUB_cooperation_communistes_idee
+			# Evenement "secret" apres 10 jours
+			hidden_effect = {
+				country_event = {
+					id = CUB_extremisation.1
+					days = 10
+				}
+			}
+		}
+	}
+
+	# 6b - Alliance avec le centre monarchique
+	focus = {
+		id = CUB_alliance_centre_monarchique
+		icon = GFX_goal_generic_neutrality_focus
+		# Un seul des deux choix de la priorite 5 suffit (OR)
+		prerequisite = { focus = CUB_promesse_industrialisation focus = CUB_promesse_production }
+		mutually_exclusive = { focus = CUB_cooperer_communistes focus = CUB_entente_milices_fascistes }
+		x = 15
+		y = 5
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+			modifier = {
+				factor = 0
+				has_country_flag = CUB_ia5_gauche
+			}
+			modifier = {
+				factor = 0
+				has_country_flag = CUB_ia5_droite
+			}
+		}
+
+		completion_reward = {
+			add_timed_idea = {
+				idea = CUB_alliance_centre_monarchique_idee
+				days = 250
+			}
+			# Evenement "secret" apres 10 jours
+			hidden_effect = {
+				country_event = {
+					id = CUB_extremisation.2
+					days = 10
+				}
+			}
+		}
+	}
+
+	# 6c - Entente avec les milices fascistes
+	focus = {
+		id = CUB_entente_milices_fascistes
+		icon = GFX_goal_support_fascism
+		# Un seul des deux choix de la priorite 5 suffit (OR)
+		prerequisite = { focus = CUB_promesse_industrialisation focus = CUB_promesse_production }
+		mutually_exclusive = { focus = CUB_cooperer_communistes focus = CUB_alliance_centre_monarchique }
+		x = 17
+		y = 5
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+			modifier = {
+				factor = 0
+				has_country_flag = CUB_ia5_gauche
+			}
+			modifier = {
+				factor = 0
+				has_country_flag = CUB_ia5_centre
+			}
+		}
+
+		completion_reward = {
+			add_timed_idea = {
+				idea = CUB_entente_milices_idee
+				days = 250
+			}
+			# Evenement "secret" apres 10 jours
+			hidden_effect = {
+				country_event = {
+					id = CUB_extremisation.3
+					days = 10
+				}
+			}
+		}
+	}
+
+	# 7 - Resultat des elections (un seul) : un nouveau dirigeant prend la tete du pays
+
+	# 7a - Victoire de la Gauche
+	focus = {
+		id = CUB_victoire_gauche
+		icon = GFX_goal_support_communism
+		# Un seul des trois choix de la priorite 6 suffit (OR)
+		prerequisite = { focus = CUB_cooperer_communistes focus = CUB_alliance_centre_monarchique focus = CUB_entente_milices_fascistes }
+		mutually_exclusive = { focus = CUB_victoire_centre focus = CUB_victoire_droite }
+		x = 13
+		y = 6
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+			modifier = {
+				factor = 0
+				has_country_flag = CUB_ia_centre
+			}
+			modifier = {
+				factor = 0
+				has_country_flag = CUB_ia_droite
+			}
+		}
+
+		completion_reward = {
+			recruit_character = CUB_lucia_caminos
+			promote_character = CUB_lucia_caminos
+		}
+	}
+
+	# 7b - Victoire du Centre
+	focus = {
+		id = CUB_victoire_centre
+		icon = GFX_goal_support_democracy
+		# Un seul des trois choix de la priorite 6 suffit (OR)
+		prerequisite = { focus = CUB_cooperer_communistes focus = CUB_alliance_centre_monarchique focus = CUB_entente_milices_fascistes }
+		mutually_exclusive = { focus = CUB_victoire_gauche focus = CUB_victoire_droite }
+		x = 15
+		y = 6
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+			modifier = {
+				factor = 0
+				has_country_flag = CUB_ia_gauche
+			}
+			modifier = {
+				factor = 0
+				has_country_flag = CUB_ia_droite
+			}
+		}
+
+		completion_reward = {
+			recruit_character = CUB_andy_garcia
+			promote_character = CUB_andy_garcia
+		}
+	}
+
+	# 7c - Victoire de la Droite
+	focus = {
+		id = CUB_victoire_droite
+		icon = GFX_goal_generic_national_unity
+		# Un seul des trois choix de la priorite 6 suffit (OR)
+		prerequisite = { focus = CUB_cooperer_communistes focus = CUB_alliance_centre_monarchique focus = CUB_entente_milices_fascistes }
+		mutually_exclusive = { focus = CUB_victoire_gauche focus = CUB_victoire_centre }
+		x = 17
+		y = 6
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+			modifier = {
+				factor = 0
+				has_country_flag = CUB_ia_gauche
+			}
+			modifier = {
+				factor = 0
+				has_country_flag = CUB_ia_centre
+			}
+		}
+
+		completion_reward = {
+			recruit_character = CUB_barry_seal
+			promote_character = CUB_barry_seal
+		}
+	}
+
+	# 8 - Expansion dans les Caraibes (cumulables, au moins une victoire requise)
+
+	focus = {
+		id = CUB_raid_bahamas_nord
+		icon = GFX_goal_generic_amphibious_assault
+		prerequisite = { focus = CUB_victoire_gauche focus = CUB_victoire_centre focus = CUB_victoire_droite }
+		x = 10
+		y = 8
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			690 = {
+				transfer_state_to = CUB
+				# Petite ile : on change la categorie pour permettre des usines
+				set_state_category = rural
+				add_core_of = CUB
+				add_extra_state_shared_building_slots = 5
+			}
+			hidden_effect = {
+				country_event = {
+					id = CUB_raid.1
+					days = 3
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = CUB_raid_bahamas_sud
+		icon = GFX_goal_generic_amphibious_assault
+		prerequisite = { focus = CUB_victoire_gauche focus = CUB_victoire_centre focus = CUB_victoire_droite }
+		x = 12
+		y = 8
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			693 = {
+				transfer_state_to = CUB
+				# Petite ile : on change la categorie pour permettre des usines
+				set_state_category = rural
+				add_core_of = CUB
+				add_extra_state_shared_building_slots = 5
+			}
+			hidden_effect = {
+				country_event = {
+					id = CUB_raid.1
+					days = 3
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = CUB_raid_jamaique
+		icon = GFX_goal_generic_amphibious_assault
+		prerequisite = { focus = CUB_victoire_gauche focus = CUB_victoire_centre focus = CUB_victoire_droite }
+		x = 14
+		y = 8
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			689 = {
+				transfer_state_to = CUB
+				add_core_of = CUB
+				add_extra_state_shared_building_slots = 1
+			}
+			hidden_effect = {
+				country_event = {
+					id = CUB_raid.1
+					days = 3
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = CUB_envahir_curacao
+		icon = GFX_goal_generic_oil_refinery
+		prerequisite = { focus = CUB_victoire_gauche focus = CUB_victoire_centre focus = CUB_victoire_droite }
+		x = 16
+		y = 8
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			695 = {
+				transfer_state_to = CUB
+				add_core_of = CUB
+				add_extra_state_shared_building_slots = 1
+			}
+			hidden_effect = {
+				country_event = {
+					id = CUB_curacao.1
+					days = 3
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = CUB_intervenir_haiti
+		icon = GFX_goal_generic_special_forces
+		prerequisite = { focus = CUB_victoire_gauche focus = CUB_victoire_centre focus = CUB_victoire_droite }
+		x = 18
+		y = 8
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			318 = {
+				transfer_state_to = CUB
+				add_core_of = CUB
+				add_extra_state_shared_building_slots = 1
+			}
+			hidden_effect = {
+				country_event = {
+					id = CUB_cartels.1
+					days = 3
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = CUB_intervenir_dominicaine
+		icon = GFX_goal_generic_special_forces
+		prerequisite = { focus = CUB_victoire_gauche focus = CUB_victoire_centre focus = CUB_victoire_droite }
+		x = 20
+		y = 8
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			319 = {
+				transfer_state_to = CUB
+				add_core_of = CUB
+				add_extra_state_shared_building_slots = 1
+			}
+			hidden_effect = {
+				country_event = {
+					id = CUB_cartels.1
+					days = 3
+				}
+			}
+		}
+	}
+
+	# 9 - Rejoindre les Allies (il faut avoir fait les 6 expansions : un bloc prerequisite par priorite = ET)
+	focus = {
+		id = CUB_rejoindre_allies
+		icon = GFX_goal_generic_allies_build_infantry
+		prerequisite = { focus = CUB_raid_bahamas_nord }
+		prerequisite = { focus = CUB_raid_bahamas_sud }
+		prerequisite = { focus = CUB_raid_jamaique }
+		prerequisite = { focus = CUB_envahir_curacao }
+		prerequisite = { focus = CUB_intervenir_haiti }
+		prerequisite = { focus = CUB_intervenir_dominicaine }
+		x = 15
+		y = 10
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			if = {
+				limit = {
+					country_exists = ENG
+					ENG = { is_faction_leader = yes }
+				}
+				ENG = {
+					add_to_faction = CUB
+				}
+			}
+		}
+	}
+
+	# 10 - Porto Rico devient un etat fantoche democratique de Cuba (apres "Rejoindre les Allies")
+	focus = {
+		id = CUB_assurer_democratie_porto_rico
+		icon = GFX_goal_support_democracy
+		prerequisite = { focus = CUB_rejoindre_allies }
+		x = 17
+		y = 12
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			# Si Porto Rico n'existe pas encore : Cuba prend l'etat puis le libere en fantoche
+			if = {
+				limit = {
+					NOT = { country_exists = PUE }
+				}
+				686 = {
+					transfer_state_to = CUB
+				}
+				release_puppet = PUE
+			}
+			else_if = {
+				limit = {
+					country_exists = PUE
+				}
+				puppet = PUE
+			}
+			686 = {
+				add_extra_state_shared_building_slots = 10
+				add_building_construction = {
+					type = industrial_complex
+					level = 5
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = arms_factory
+					level = 5
+					instant_build = yes
+				}
+			}
+			PUE = {
+				recruit_character = CUB_le_poto_rico
+				promote_character = CUB_le_poto_rico
+				division_template = {
+					name = "Infantry Division"
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 0 y = 2 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 1 y = 2 }
+						infantry = { x = 2 y = 0 }
+						infantry = { x = 2 y = 1 }
+						infantry = { x = 2 y = 2 }
+					}
+					support = {
+						artillery = { x = 0 y = 0 }
+						engineer = { x = 0 y = 1 }
+					}
+				}
+				division_template = {
+					name = "National Guard Division"
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 0 y = 2 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 1 y = 2 }
+						infantry = { x = 2 y = 0 }
+						infantry = { x = 2 y = 1 }
+						infantry = { x = 2 y = 2 }
+						infantry = { x = 3 y = 0 }
+						infantry = { x = 3 y = 1 }
+						infantry = { x = 3 y = 2 }
+					}
+					support = {
+						artillery = { x = 0 y = 0 }
+						engineer = { x = 0 y = 1 }
+					}
+				}
+				division_template = {
+					name = "Cavalry Division"
+					regiments = {
+						cavalry = { x = 0 y = 0 }
+						cavalry = { x = 0 y = 1 }
+						cavalry = { x = 0 y = 2 }
+						cavalry = { x = 0 y = 3 }
+						cavalry = { x = 1 y = 0 }
+						cavalry = { x = 1 y = 1 }
+						cavalry = { x = 1 y = 2 }
+						cavalry = { x = 1 y = 3 }
+					}
+					support = {
+						light_tank_recon = { x = 0 y = 0 }
+						engineer = { x = 0 y = 1 }
+					}
+				}
+				division_template = {
+					name = "Garrison Brigade"
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 0 y = 2 }
+					}
+					support = {
+						engineer = { x = 0 y = 0 }
+					}
+					priority = 0
+				}
+				division_template = {
+					name = "Marine Brigade"
+					regiments = {
+						marine = { x = 0 y = 0 }
+						marine = { x = 0 y = 1 }
+						marine = { x = 1 y = 0 }
+						marine = { x = 1 y = 1 }
+					}
+					support = {
+						engineer = { x = 0 y = 0 }
+					}
+					priority = 2
+				}
+			}
+			hidden_effect = {
+				country_event = {
+					id = CUB_porto.1
+					days = 7
+				}
+			}
+		}
+	}
+
+	# 11 - Bermudes puis Trinite (a gauche de "Rejoindre les Allies")
+
+	focus = {
+		id = CUB_assurer_bermudes
+		icon = GFX_goal_generic_occupy_states_coastal
+		prerequisite = { focus = CUB_rejoindre_allies }
+		x = 13
+		y = 12
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			696 = {
+				transfer_state_to = CUB
+				# Petite ile : on change la categorie pour permettre des usines
+				set_state_category = rural
+				add_core_of = CUB
+				add_extra_state_shared_building_slots = 5
+			}
+		}
+	}
+
+	focus = {
+		id = CUB_negocier_trinite
+		icon = GFX_goal_generic_production
+		prerequisite = { focus = CUB_assurer_bermudes }
+		x = 13
+		y = 13
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			691 = {
+				transfer_state_to = CUB
+				add_core_of = CUB
+				add_extra_state_shared_building_slots = 5
+			}
+		}
+	}
+
+	# 12 - Porto Rico recoit les Antilles, l'Ile du vent et l'Ile sous le vent (sous "Assurer la democratie de Porto Rico")
+	focus = {
+		id = CUB_droits_porto_rico
+		icon = GFX_goal_support_democracy
+		prerequisite = { focus = CUB_assurer_democratie_porto_rico }
+		x = 17
+		y = 13
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			if = {
+				limit = {
+					country_exists = PUE
+				}
+				694 = {
+					transfer_state_to = PUE
+					add_core_of = PUE
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+				692 = {
+					transfer_state_to = PUE
+					# Petite ile : on change la categorie pour permettre des usines
+					set_state_category = rural
+					add_core_of = PUE
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+				308 = {
+					transfer_state_to = PUE
+					# Petite ile : on change la categorie pour permettre des usines
+					set_state_category = rural
+					add_core_of = PUE
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+				686 = {
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+				hidden_effect = {
+					PUE = {
+						add_equipment_to_stockpile = {
+							type = convoy_1
+							amount = 300
+						}
+					}
+					686 = {
+						add_extra_state_shared_building_slots = 3
+						add_building_construction = {
+							type = dockyard
+							level = 3
+							instant_build = yes
+						}
+					}
+				}
+			}
+		}
+	}
+
+	# 13 - Choix final : respecter la democratie des Caraibes OU former l'Union des Caraibes
+	# (il faut avoir fait Trinite ET les droits de Porto Rico : deux blocs prerequisite = ET)
+	focus = {
+		id = CUB_respecter_democratie_caraibes
+		icon = GFX_goal_support_democracy
+		prerequisite = { focus = CUB_negocier_trinite }
+		prerequisite = { focus = CUB_droits_porto_rico }
+		mutually_exclusive = { focus = CUB_union_caraibes_focus }
+		x = 14
+		y = 15
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			add_ideas = CUB_aide_porto_rico_idee
+			if = {
+				limit = {
+					country_exists = PUE
+				}
+				PUE = {
+					add_manpower = 200000
+					add_research_slot = 2
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = CUB_union_caraibes_focus
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = CUB_negocier_trinite }
+		prerequisite = { focus = CUB_droits_porto_rico }
+		mutually_exclusive = { focus = CUB_respecter_democratie_caraibes }
+		x = 16
+		y = 15
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1000
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = CUB_union_annexe_pr_tt
+			if = {
+				limit = {
+					country_exists = PUE
+				}
+				# Les regions de Porto Rico deviennent aussi des regions nationales de Cuba
+				PUE = {
+					every_owned_state = {
+						add_core_of = CUB
+					}
+				}
+				annex_country = {
+					target = PUE
+					transfer_troops = yes
+				}
+			}
+			add_stability = -0.2
+			add_war_support = -0.1
+		}
+	}
+
+	########################################
+	# BRANCHE INDUSTRIELLE (a gauche)
+	########################################
+
+	focus = {
+		id = CUB_ind_amenager
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 6
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 100
+		}
+
+		completion_reward = {
+			315 = {
+				add_extra_state_shared_building_slots = 4
+			}
+		}
+	}
+
+	focus = {
+		id = CUB_ind_routes
+		icon = GFX_goal_generic_construct_infrastructure
+		prerequisite = { focus = CUB_ind_amenager }
+		mutually_exclusive = { focus = CUB_ind_usines }
+		x = 4
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 100
+		}
+
+		completion_reward = {
+			315 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = CUB_ind_usines
+		icon = GFX_goal_generic_construct_civ_factory
+		prerequisite = { focus = CUB_ind_amenager }
+		mutually_exclusive = { focus = CUB_ind_routes }
+		x = 8
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 100
+		}
+
+		completion_reward = {
+			315 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = CUB_ind_mines_centrales
+		icon = GFX_goal_generic_oil_refinery
+		prerequisite = { focus = CUB_ind_routes focus = CUB_ind_usines }
+		mutually_exclusive = { focus = CUB_ind_diversifier }
+		x = 4
+		y = 2
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 100
+		}
+
+		completion_reward = {
+			315 = {
+				add_resource = {
+					type = steel
+					amount = 35
+					state = 315
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = CUB_ind_diversifier
+		icon = GFX_goal_generic_oil_refinery
+		prerequisite = { focus = CUB_ind_routes focus = CUB_ind_usines }
+		mutually_exclusive = { focus = CUB_ind_mines_centrales }
+		x = 8
+		y = 2
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 100
+		}
+
+		completion_reward = {
+			315 = {
+				add_resource = {
+					type = steel
+					amount = 15
+					state = 315
+				}
+				add_resource = {
+					type = coal
+					amount = 10
+					state = 315
+				}
+				add_resource = {
+					type = tungsten
+					amount = 10
+					state = 315
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = CUB_ind_continuer
+		icon = GFX_goal_generic_construct_civ_factory
+		prerequisite = { focus = CUB_ind_mines_centrales focus = CUB_ind_diversifier }
+		x = 6
+		y = 3
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 100
+		}
+
+		completion_reward = {
+			315 = {
+				add_extra_state_shared_building_slots = 6
+			}
+		}
+	}
+
+	focus = {
+		id = CUB_ind_comite
+		icon = GFX_goal_generic_scientific_exchange
+		prerequisite = { focus = CUB_ind_continuer }
+		x = 6
+		y = 4
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 100
+		}
+
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
+
+	focus = {
+		id = CUB_ind_final_ressources
+		icon = GFX_goal_generic_oil_refinery
+		prerequisite = { focus = CUB_ind_comite }
+		mutually_exclusive = { focus = CUB_ind_final_usines focus = CUB_ind_final_partenaires }
+		x = 4
+		y = 6
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 100
+		}
+
+		completion_reward = {
+			315 = {
+				add_resource = {
+					type = steel
+					amount = 10
+					state = 315
+				}
+				add_resource = {
+					type = coal
+					amount = 7
+					state = 315
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = CUB_ind_final_usines
+		icon = GFX_goal_generic_construct_mil_factory
+		prerequisite = { focus = CUB_ind_comite }
+		mutually_exclusive = { focus = CUB_ind_final_ressources focus = CUB_ind_final_partenaires }
+		x = 6
+		y = 6
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 100
+		}
+
+		completion_reward = {
+			315 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = CUB_ind_final_partenaires
+		icon = GFX_goal_generic_construct_civ_factory
+		prerequisite = { focus = CUB_ind_comite }
+		mutually_exclusive = { focus = CUB_ind_final_ressources focus = CUB_ind_final_usines }
+		x = 8
+		y = 6
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 100
+		}
+
+		completion_reward = {
+			689 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			690 = {
+				set_state_category = rural
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			693 = {
+				set_state_category = rural
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			318 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			319 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	########################################
+	# BRANCHE MILITAIRE (a droite)
+	########################################
+
+	focus = {
+		id = CUB_mil_usa
+		icon = GFX_goal_generic_military_sphere
+		mutually_exclusive = { focus = CUB_mil_europe }
+		x = 22
+		y = 0
+		cost = 10
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = CUB_mio_usa_tt
+			hidden_effect = {
+				set_country_flag = CUB_mio_usa_flag
+			}
+		}
+	}
+
+	focus = {
+		id = CUB_mil_europe
+		icon = GFX_goal_generic_military_sphere
+		mutually_exclusive = { focus = CUB_mil_usa }
+		x = 26
+		y = 0
+		cost = 10
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = CUB_mio_fra_tt
+			hidden_effect = {
+				set_country_flag = CUB_mio_fra_flag
+			}
+		}
+	}
+
+	focus = {
+		id = CUB_mil_militarisation
+		icon = GFX_goal_generic_construct_mil_factory
+		prerequisite = { focus = CUB_mil_usa focus = CUB_mil_europe }
+		x = 24
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			315 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = CUB_mil_peuple
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = CUB_mil_militarisation }
+		x = 24
+		y = 2
+		cost = 5
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_ideas = CUB_peuple_guerre_idee
+		}
+	}
+
+	focus = {
+		id = CUB_mil_equipements
+		icon = GFX_goal_generic_army_artillery
+		prerequisite = { focus = CUB_mil_peuple }
+		x = 22
+		y = 3
+		cost = 5
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = CUB_bonus_equipements
+				bonus = 1.0
+				uses = 1
+				category = infantry_weapons
+				category = artillery
+				category = armor
+				category = motorized_equipment
+			}
+		}
+	}
+
+	focus = {
+		id = CUB_mil_supports
+		icon = GFX_goal_generic_small_arms
+		prerequisite = { focus = CUB_mil_peuple }
+		x = 26
+		y = 3
+		cost = 5
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = CUB_bonus_supports
+				bonus = 1.0
+				uses = 1
+				category = support_tech
+				category = engineers_tech
+				category = recon_tech
+			}
+		}
+	}
+
+	focus = {
+		id = CUB_mil_radio
+		icon = GFX_goal_generic_air_fighter
+		prerequisite = { focus = CUB_mil_equipements focus = CUB_mil_supports }
+		x = 24
+		y = 5
+		cost = 10
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			315 = {
+				construct_building_in_random_province = {
+					air_facility = 1
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = CUB_mil_science
+		icon = GFX_goal_generic_scientific_exchange
+		prerequisite = { focus = CUB_mil_radio }
+		x = 24
+		y = 7
+		cost = 10
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
+
+	focus = {
+		id = CUB_nav_port
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 34
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			315 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = dockyard
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = CUB_nav_speciales
+		icon = GFX_goal_generic_special_forces
+		prerequisite = { focus = CUB_nav_port }
+		x = 34
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			set_technology = { marines = 1 }
+		}
+	}
+
+	focus = {
+		id = CUB_nav_invasion
+		icon = GFX_goal_generic_amphibious_assault
+		prerequisite = { focus = CUB_nav_speciales }
+		x = 34
+		y = 2
+		cost = 5
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = CUB_bonus_invasion
+				bonus = 2.0
+				uses = 1
+				technology = mtg_landing_craft
+				technology = landing_craft
+			}
+		}
+	}
+
+	focus = {
+		id = CUB_nav_vitesse
+		icon = GFX_goal_generic_build_navy
+		prerequisite = { focus = CUB_nav_invasion }
+		x = 31
+		y = 3
+		cost = 5
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_ideas = CUB_chantier_vitesse_idee
+		}
+	}
+
+	focus = {
+		id = CUB_nav_convois
+		icon = GFX_goal_generic_navy_anti_submarine
+		prerequisite = { focus = CUB_nav_invasion }
+		x = 34
+		y = 3
+		cost = 5
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				type = convoy_1
+				amount = 150
+			}
+		}
+	}
+
+	focus = {
+		id = CUB_nav_port2
+		icon = GFX_goal_generic_construct_naval_dockyard
+		prerequisite = { focus = CUB_nav_invasion }
+		x = 37
+		y = 3
+		cost = 5
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			315 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = dockyard
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = CUB_nav_blackpearl
+		icon = GFX_goal_generic_navy_battleship
+		prerequisite = { focus = CUB_nav_vitesse }
+		prerequisite = { focus = CUB_nav_convois }
+		prerequisite = { focus = CUB_nav_port2 }
+		x = 34
+		y = 4
+		cost = 10
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			set_technology = {
+				advanced_ship_hull_heavy = 1
+				improved_heavy_armor_scheme = 1
+				advanced_heavy_battery = 1
+				basic_light_battery = 1
+			}
+			create_equipment_variant = {
+				name = "Black Pearl"
+				type = ship_hull_heavy_4
+				allow_without_tech = yes
+				modules = {
+					fixed_ship_battery_slot = ship_heavy_battery_4
+					fixed_ship_secondaries_slot = ship_secondaries_2
+					fixed_ship_armor_slot = ship_armor_bb_3
+					fixed_ship_engine_slot = heavy_ship_engine_4
+					front_1_custom_slot = ship_heavy_battery_4
+					mid_1_custom_slot = ship_secondaries_2
+					mid_2_custom_slot = ship_secondaries_2
+					mid_3_custom_slot = ship_secondaries_2
+				}
+			}
+			create_ship = {
+				type = ship_hull_heavy_4
+				equipment_variant = "Black Pearl"
+				name = "Black Pearl"
+				amount = 1
+			}
+		}
+	}
+
+	focus = {
+		id = CUB_nav_production_convois
+		icon = GFX_goal_generic_build_navy
+		prerequisite = { focus = CUB_nav_blackpearl }
+		x = 34
+		y = 5
+		cost = 5
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_ideas = CUB_convois_production_idee
+		}
+	}
+
+	focus = {
+		id = CUB_air_aviation
+		icon = GFX_goal_generic_build_airforce
+		x = 44
+		y = 0
+		cost = 10
+		
+		search_filters = {   FOCUS_FILTER_AIR_XP }
+
+		available_if_capitulated = yes
+
+
+		complete_tooltip = {
+			air_experience = 25
+			if = { limit = { has_country_flag = CUB_air_AB1 }
+				add_building_construction = {
+					type = air_base
+					level = 2
+					instant_build = yes
+				}
+			}			
+			add_doctrine_cost_reduction = {
+				name = air_doc_bonus
+				cost_reduction = 0.5
+				uses = 1
+				category = air_doctrine
+			}			
+		}
+
+		completion_reward = {
+			air_experience = 25
+
+			if = {
+				limit = {
+					capital_scope = {
+						NOT = {
+							free_building_slots = {
+								building = air_base
+								size > 1
+							}
+						}
+					}
+				}
+				random_owned_controlled_state = {
+					limit = {
+						free_building_slots = {
+							building = air_base
+							size > 1
+						}
+					}
+					add_building_construction = {
+						type = air_base
+						level = 2
+						instant_build = yes
+					}
+					ROOT = { set_country_flag = CUB_air_AB1 }
+				}
+			}
+			if = {
+				limit = {
+					capital_scope = {
+						free_building_slots = {
+							building = air_base
+							size > 1
+						}
+					}
+				}
+				capital_scope = {
+					add_building_construction = {
+						type = air_base
+						level = 2
+						instant_build = yes
+					}
+					ROOT = { set_country_flag = CUB_air_AB1 }
+				}
+			}
+			add_doctrine_cost_reduction = {
+				name = air_doc_bonus
+				cost_reduction = 0.5
+				uses = 1
+				category = air_doctrine
+			}
+		}
+	}
+
+	focus = {
+		id = CUB_air_fighter
+		icon = GFX_goal_generic_air_fighter
+		prerequisite = { focus = CUB_air_aviation }
+		mutually_exclusive = { focus = CUB_air_bomber }
+		x = 43
+		y = 1
+		cost = 10
+
+		search_filters = {  FOCUS_FILTER_AIR_XP }
+		
+		available_if_capitulated = yes
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = fighter_bonus
+				bonus = 1.0
+				uses = 2
+				category = light_fighter
+				category = cat_heavy_fighter
+			}
+		}
+	}
+
+	focus = {
+		id = CUB_air_bomber
+		icon = GFX_goal_generic_air_bomber
+		prerequisite = { focus = CUB_air_aviation }
+		mutually_exclusive = { focus = CUB_air_fighter }
+		x = 45
+		y = 1
+		cost = 10
+
+		search_filters = {  FOCUS_FILTER_AIR_XP }
+		
+		available_if_capitulated = yes
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = bomber_bonus
+				bonus = 1.0
+				uses = 2
+				category = cat_strategic_bomber
+				category = tactical_bomber
+			}
+		}
+	}
+
+	focus = {
+		id = CUB_air_aviation2
+		icon = GFX_goal_generic_air_doctrine
+		prerequisite = { focus = CUB_air_bomber focus = CUB_air_fighter }
+		x = 44
+		y = 2
+		cost = 10
+
+		search_filters = {   FOCUS_FILTER_AIR_XP }
+		
+		available_if_capitulated = yes
+
+
+		complete_tooltip = {
+			air_experience = 25
+			if = { limit = { has_country_flag = CUB_air_AB2 }
+				add_building_construction = {
+					type = air_base
+					level = 2
+					instant_build = yes
+				}
+			}
+			add_doctrine_cost_reduction = {
+				name =  air_doc_bonus
+				cost_reduction = 0.5
+				uses = 1
+				category = air_doctrine
+			}
+		}
+		completion_reward = {
+			air_experience = 25
+			if = {
+				limit = {
+					capital_scope = {
+						OR = {
+							NOT = { is_controlled_by = ROOT }
+							NOT = {
+								free_building_slots = {
+									building = air_base
+									size > 1
+								}
+							}
+						}
+					}
+				}
+				random_owned_controlled_state = {
+					limit = {
+						free_building_slots = {
+							building = air_base
+							size > 1
+						}
+					}
+					add_building_construction = {
+						type = air_base
+						level = 2
+						instant_build = yes
+					}
+					ROOT = { set_country_flag = CUB_air_AB2 }
+				}
+			}
+			if = {
+				limit = {
+					capital_scope = {
+						is_controlled_by = ROOT
+						free_building_slots = {
+							building = air_base
+							size > 1
+						}
+					}
+				}
+				capital_scope = {
+					add_building_construction = {
+						type = air_base
+						level = 2
+						instant_build = yes
+					}				
+					ROOT = { set_country_flag = CUB_air_AB2 }
+				}
+			}
+			add_doctrine_cost_reduction = {
+				name =  air_doc_bonus
+				cost_reduction = 0.5
+				uses = 1
+				category = air_doctrine
+			}
+		}
+	}
+
+	focus = {
+		id = CUB_air_cas
+		icon = GFX_goal_generic_CAS
+		prerequisite = { focus = CUB_air_aviation2 }
+		x = 43
+		y = 3
+		cost = 10
+
+		search_filters = {  FOCUS_FILTER_AIR_XP }
+		
+		available_if_capitulated = yes
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = CAS_bonus
+				bonus = 1.0
+				ahead_reduction = 2
+				uses = 1
+				category = cas_bomber
+			}
+		}
+	}
+
+	focus = {
+		id = CUB_air_rocket
+		icon = GFX_focus_rocketry
+		prerequisite = { focus = CUB_air_aviation2 }
+		x = 44
+		y = 4
+		cost = 10
+
+		search_filters = {  FOCUS_FILTER_AIR_XP }
+		
+		available_if_capitulated = yes
+
+		completion_reward = {
+
+			add_breakthrough_progress = {
+				specialization = specialization_air
+				value = 0.5
+			}
+
+			add_tech_bonus = {
+				name = jet_rocket_bonus
+				ahead_reduction = 2
+				uses = 1 # was 2
+				category = rocketry
+				category = jet_technology
+			}
+
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0.25
+				always = yes
+			}
+		}
+	}
+
+	focus = {
+		id = CUB_air_nav
+		icon = GFX_goal_generic_air_naval_bomber
+		prerequisite = { focus = CUB_air_aviation2 }
+		x = 45
+		y = 3
+		cost = 10
+
+		search_filters = { FOCUS_FILTER_AIR_XP }
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = nav_bomber_bonus
+				bonus = 1.0
+				ahead_reduction = 2
+				uses = 1
+				category = naval_bomber
+			}
+		}
+	}
+}

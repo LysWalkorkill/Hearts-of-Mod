@@ -10,8 +10,6 @@ country_event = {
 	timeout_days = 14
     
     immediate = {
-        hidden_effect = {
-        }
     }
     
     option = {
@@ -263,8 +261,6 @@ country_event = {
 	timeout_days = 14
     
     immediate = {
-        hidden_effect = {
-        }
     }
     
     option = {
@@ -434,8 +430,6 @@ country_event = {
 	timeout_days = 14
     
     immediate = {
-        hidden_effect = {
-        }
     }
     
     option = {
@@ -522,8 +516,6 @@ country_event = {
 	timeout_days = 14
     
     immediate = {
-        hidden_effect = {
-        }
     }
     
     option = {

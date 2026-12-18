@@ -1,0 +1,17 @@
+leader_traits = {
+	VIC_impot_foncier = {
+		random = no
+		political_power_gain = 0.1
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	VIC_ville_thermale = {
+		random = no
+		industrial_capacity_factory = 0.02
+		ai_will_do = {
+			factor = 1
+		}
+	}
+}

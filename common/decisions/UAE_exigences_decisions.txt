@@ -1,0 +1,538 @@
+UAE_exigences_cat = {
+
+	UAE_exig_fusils = {
+		icon = decision_generic_civil_support
+
+		allowed = {
+			original_tag = UAE
+		}
+
+		visible = {
+			has_country_flag = UAE_qatar_libere
+			country_exists = QAT
+		}
+
+		available = {
+			has_equipment = { infantry_equipment > 9999 }
+		}
+
+		fire_only_once = yes
+
+		complete_effect = {
+			send_equipment = {
+				equipment = infantry_equipment
+				amount = 10000
+				target = QAT
+			}
+			add_to_variable = { UAE_exigences_faites = 1 }
+			if = {
+				limit = {
+					check_variable = { UAE_exigences_faites = 5 }
+				}
+				QAT = {
+					recruit_character = QAT_nasser_alkhelaifi
+					promote_character = QAT_nasser_alkhelaifi
+				}
+				country_event = {
+					id = MCUAE.23
+					days = 10
+				}
+				country_event = {
+					id = MCUAE.24
+					days = 33
+				}
+			}
+			if = {
+				limit = {
+					check_variable = { UAE_exigences_faites = 8 }
+				}
+				country_event = {
+					id = MCUAE.25
+					days = 10
+				}
+				country_event = {
+					id = MCUAE.26
+					days = 33
+				}
+			}
+			set_country_flag = {
+				flag = UAE_exig_recent
+				days = 25
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	UAE_exig_convois = {
+		icon = decision_generic_civil_support
+
+		allowed = {
+			original_tag = UAE
+		}
+
+		visible = {
+			has_country_flag = UAE_qatar_libere
+			country_exists = QAT
+		}
+
+		available = {
+			has_equipment = { convoy_1 > 299 }
+		}
+
+		fire_only_once = yes
+
+		complete_effect = {
+			add_equipment_to_stockpile = {
+				type = convoy_1
+				amount = -300
+			}
+			QAT = {
+				add_equipment_to_stockpile = {
+					type = convoy_1
+					amount = 300
+				}
+			}
+			add_to_variable = { UAE_exigences_faites = 1 }
+			if = {
+				limit = {
+					check_variable = { UAE_exigences_faites = 5 }
+				}
+				QAT = {
+					recruit_character = QAT_nasser_alkhelaifi
+					promote_character = QAT_nasser_alkhelaifi
+				}
+				country_event = {
+					id = MCUAE.23
+					days = 10
+				}
+				country_event = {
+					id = MCUAE.24
+					days = 33
+				}
+			}
+			if = {
+				limit = {
+					check_variable = { UAE_exigences_faites = 8 }
+				}
+				country_event = {
+					id = MCUAE.25
+					days = 10
+				}
+				country_event = {
+					id = MCUAE.26
+					days = 33
+				}
+			}
+			set_country_flag = {
+				flag = UAE_exig_recent
+				days = 25
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	UAE_exig_camions = {
+		icon = decision_generic_civil_support
+
+		allowed = {
+			original_tag = UAE
+		}
+
+		visible = {
+			has_country_flag = UAE_qatar_libere
+			country_exists = QAT
+		}
+
+		available = {
+			has_equipment = { motorized_equipment > 299 }
+		}
+
+		fire_only_once = yes
+
+		complete_effect = {
+			send_equipment = {
+				equipment = motorized_equipment
+				amount = 300
+				target = QAT
+			}
+			add_to_variable = { UAE_exigences_faites = 1 }
+			if = {
+				limit = {
+					check_variable = { UAE_exigences_faites = 5 }
+				}
+				QAT = {
+					recruit_character = QAT_nasser_alkhelaifi
+					promote_character = QAT_nasser_alkhelaifi
+				}
+				country_event = {
+					id = MCUAE.23
+					days = 10
+				}
+				country_event = {
+					id = MCUAE.24
+					days = 33
+				}
+			}
+			if = {
+				limit = {
+					check_variable = { UAE_exigences_faites = 8 }
+				}
+				country_event = {
+					id = MCUAE.25
+					days = 10
+				}
+				country_event = {
+					id = MCUAE.26
+					days = 33
+				}
+			}
+			set_country_flag = {
+				flag = UAE_exig_recent
+				days = 25
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	UAE_exig_trains = {
+		icon = decision_generic_civil_support
+
+		allowed = {
+			original_tag = UAE
+		}
+
+		visible = {
+			has_country_flag = UAE_qatar_libere
+			country_exists = QAT
+		}
+
+		available = {
+			has_equipment = { train_equipment > 99 }
+		}
+
+		fire_only_once = yes
+
+		complete_effect = {
+			send_equipment = {
+				equipment = train_equipment
+				amount = 100
+				target = QAT
+			}
+			add_to_variable = { UAE_exigences_faites = 1 }
+			if = {
+				limit = {
+					check_variable = { UAE_exigences_faites = 5 }
+				}
+				QAT = {
+					recruit_character = QAT_nasser_alkhelaifi
+					promote_character = QAT_nasser_alkhelaifi
+				}
+				country_event = {
+					id = MCUAE.23
+					days = 10
+				}
+				country_event = {
+					id = MCUAE.24
+					days = 33
+				}
+			}
+			if = {
+				limit = {
+					check_variable = { UAE_exigences_faites = 8 }
+				}
+				country_event = {
+					id = MCUAE.25
+					days = 10
+				}
+				country_event = {
+					id = MCUAE.26
+					days = 33
+				}
+			}
+			set_country_flag = {
+				flag = UAE_exig_recent
+				days = 25
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	UAE_exig_usines = {
+		icon = decision_generic_civil_support
+
+		allowed = {
+			original_tag = UAE
+		}
+
+		visible = {
+			has_country_flag = UAE_qatar_libere
+			country_exists = QAT
+		}
+
+		available = {
+			num_of_military_factories > 4
+		}
+
+		fire_only_once = yes
+
+		complete_effect = {
+			add_offsite_building = {
+				type = arms_factory
+				level = -5
+			}
+			QAT = {
+				add_offsite_building = {
+					type = arms_factory
+					level = 5
+				}
+			}
+			add_to_variable = { UAE_exigences_faites = 1 }
+			if = {
+				limit = {
+					check_variable = { UAE_exigences_faites = 5 }
+				}
+				QAT = {
+					recruit_character = QAT_nasser_alkhelaifi
+					promote_character = QAT_nasser_alkhelaifi
+				}
+				country_event = {
+					id = MCUAE.23
+					days = 10
+				}
+				country_event = {
+					id = MCUAE.24
+					days = 33
+				}
+			}
+			if = {
+				limit = {
+					check_variable = { UAE_exigences_faites = 8 }
+				}
+				country_event = {
+					id = MCUAE.25
+					days = 10
+				}
+				country_event = {
+					id = MCUAE.26
+					days = 33
+				}
+			}
+			set_country_flag = {
+				flag = UAE_exig_recent
+				days = 25
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	UAE_exig_recherche = {
+		icon = decision_generic_civil_support
+
+		allowed = {
+			original_tag = UAE
+		}
+
+		visible = {
+			has_country_flag = UAE_qatar_libere
+			country_exists = QAT
+		}
+
+		available = {
+			check_variable = { UAE_exigences_faites > -1 }
+		}
+
+		fire_only_once = yes
+
+		complete_effect = {
+			add_research_slot = -1
+			QAT = {
+				add_research_slot = 1
+			}
+			add_to_variable = { UAE_exigences_faites = 1 }
+			if = {
+				limit = {
+					check_variable = { UAE_exigences_faites = 5 }
+				}
+				QAT = {
+					recruit_character = QAT_nasser_alkhelaifi
+					promote_character = QAT_nasser_alkhelaifi
+				}
+				country_event = {
+					id = MCUAE.23
+					days = 10
+				}
+				country_event = {
+					id = MCUAE.24
+					days = 33
+				}
+			}
+			if = {
+				limit = {
+					check_variable = { UAE_exigences_faites = 8 }
+				}
+				country_event = {
+					id = MCUAE.25
+					days = 10
+				}
+				country_event = {
+					id = MCUAE.26
+					days = 33
+				}
+			}
+			set_country_flag = {
+				flag = UAE_exig_recent
+				days = 25
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	UAE_exig_pp = {
+		icon = decision_generic_civil_support
+
+		allowed = {
+			original_tag = UAE
+		}
+
+		visible = {
+			has_country_flag = UAE_qatar_libere
+			country_exists = QAT
+		}
+
+		available = {
+			has_political_power > 299
+		}
+
+		fire_only_once = yes
+
+		complete_effect = {
+			add_political_power = -300
+			QAT = {
+				add_political_power = 300
+			}
+			add_to_variable = { UAE_exigences_faites = 1 }
+			if = {
+				limit = {
+					check_variable = { UAE_exigences_faites = 5 }
+				}
+				QAT = {
+					recruit_character = QAT_nasser_alkhelaifi
+					promote_character = QAT_nasser_alkhelaifi
+				}
+				country_event = {
+					id = MCUAE.23
+					days = 10
+				}
+				country_event = {
+					id = MCUAE.24
+					days = 33
+				}
+			}
+			if = {
+				limit = {
+					check_variable = { UAE_exigences_faites = 8 }
+				}
+				country_event = {
+					id = MCUAE.25
+					days = 10
+				}
+				country_event = {
+					id = MCUAE.26
+					days = 33
+				}
+			}
+			set_country_flag = {
+				flag = UAE_exig_recent
+				days = 25
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	UAE_exig_stabilite = {
+		icon = decision_generic_civil_support
+
+		allowed = {
+			original_tag = UAE
+		}
+
+		visible = {
+			has_country_flag = UAE_qatar_libere
+			country_exists = QAT
+		}
+
+		available = {
+			has_stability > 0.3
+		}
+
+		fire_only_once = yes
+
+		complete_effect = {
+			add_stability = -0.2
+			QAT = {
+				add_stability = 0.2
+			}
+			add_to_variable = { UAE_exigences_faites = 1 }
+			if = {
+				limit = {
+					check_variable = { UAE_exigences_faites = 5 }
+				}
+				QAT = {
+					recruit_character = QAT_nasser_alkhelaifi
+					promote_character = QAT_nasser_alkhelaifi
+				}
+				country_event = {
+					id = MCUAE.23
+					days = 10
+				}
+				country_event = {
+					id = MCUAE.24
+					days = 33
+				}
+			}
+			if = {
+				limit = {
+					check_variable = { UAE_exigences_faites = 8 }
+				}
+				country_event = {
+					id = MCUAE.25
+					days = 10
+				}
+				country_event = {
+					id = MCUAE.26
+					days = 33
+				}
+			}
+			set_country_flag = {
+				flag = UAE_exig_recent
+				days = 25
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+}

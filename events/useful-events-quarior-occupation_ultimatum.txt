@@ -43,8 +43,6 @@ country_event = {
 	}
 	option = {
 		name = useful-events-quarior-occupation_ultimatum.1.a
-		trigger = {
-		}
 		ai_chance = {
 			base = 10
 			modifier = {
@@ -131,8 +129,6 @@ country_event = {
 	}
 	option = {
 		name = useful-events-quarior-occupation_ultimatum.1.b
-		trigger = {
-		}
 		ai_chance = {
 			base = 1
 			modifier = {
@@ -242,8 +238,6 @@ news_event = {
 				}
 			}
 		}
-		hidden_effect = {
-		}
 	}
 	option = {
 		name = useful-events-quarior-occupation_ultimatum.2.b
@@ -258,8 +252,6 @@ news_event = {
 		ai_chance = {
 			base = 100
 		}
-		hidden_effect = {
-		}
 	}
 	option = {
 		name = useful-events-quarior-occupation_ultimatum.2.c
@@ -268,8 +260,6 @@ news_event = {
 		}
 		ai_chance = {
 			base = 100
-		}
-		hidden_effect = {
 		}
 	}
 }
@@ -300,8 +290,6 @@ news_event = {
 			target = FROM
 			expire = 0
 		}
-		hidden_effect = {
-		}
 	}
 	option = {
 		name = useful-events-quarior-occupation_ultimatum.3.b
@@ -316,8 +304,6 @@ news_event = {
 		ai_chance = {
 			base = 100
 		}
-		hidden_effect = {
-		}
 	}
 	option = {
 		name = useful-events-quarior-occupation_ultimatum.3.c
@@ -326,8 +312,6 @@ news_event = {
 		}
 		ai_chance = {
 			base = 100
-		}
-		hidden_effect = {
 		}
 	}
 }

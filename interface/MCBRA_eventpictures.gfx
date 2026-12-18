@@ -1,0 +1,30 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_report_event_MCBRA_bra1"
+		texturefile = "gfx/event_pictures/MCBRA_bra1.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_MCBRA_bra2"
+		texturefile = "gfx/event_pictures/MCBRA_bra2.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_MCBRA_bra3"
+		texturefile = "gfx/event_pictures/MCBRA_bra3.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_MCBRA_bra4"
+		texturefile = "gfx/event_pictures/MCBRA_bra4.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_MCBRA_bra5"
+		texturefile = "gfx/event_pictures/MCBRA_bra5.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_MCBRA_bra6"
+		texturefile = "gfx/event_pictures/MCBRA_bra6.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_MCBRA_bra7"
+		texturefile = "gfx/event_pictures/MCBRA_bra7.dds"
+	}
+}

@@ -15,54 +15,24 @@ SOV = {
 }
 CAN = {
 	recruit_character = CAN_Ryan_Gosling
-	
-}
-USA = {
-	recruit_character = USA_Taylor_Swift
-	
-}
-CAN = {
 	recruit_character = CAN_ariane_lachance
-	
-}
-CAN = {
 	recruit_character = CAN_john_nolan
 	recruit_character = CAN_james_cameron
 	recruit_character = CAN_emily_vancamp
-	
-}
-CAN = {
 	recruit_character = CAN_justin_trudeau
-	
-}
-CAN = {
 	recruit_character = CAN_summer_mcintosh
 }
 USA = {
+	recruit_character = USA_Taylor_Swift
 	recruit_character = USA_tom_postom
-}
-USA = {
 	recruit_character = USA_scarlett_johansson
-}
-USA = {
 	recruit_character = USA_mel_gibson
-}
-USA = {
 	recruit_character = USA_john_kennedy
-}
-USA = {
 	recruit_character = USA_clint_eastwood
-}
 USA = {
 	recruit_character = USA_brad_pitt
-}
-USA = {
 	recruit_character = USA_beyonce_knowles
-}
-USA = {
 	recruit_character = USA_angelina_jolie
-}
-USA = {
 	recruit_character = USA_alexander_superarme
 	recruit_character = USA_joe_biden
 	recruit_character = USA_sabrina_carpenter
@@ -125,7 +95,6 @@ ENG = {
 	recruit_character = ENG_roi_arthur
 	recruit_character = ENG_sir_negan
 	recruit_character = ENG_taron_egerton
-	
 }
 
 BUL = { 
@@ -260,5 +229,6 @@ BRA = {
 	recruit_character = BRA_neymar_jr
 	recruit_character = BRA_roi_pele
 }
-
-
+CUB = {
+	recruit_character = CUB_liisa_sevrodona
+}

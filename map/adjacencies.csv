@@ -71,9 +71,6 @@ From;To;Type;Through;start_x;start_y;stop_x;stop_y;adjacency_rule_name;Comment
 10094;4135;impassable;-1;-1;-1;-1;-1;;SPR-GIBRALTAR;;;;
 7153;4135;impassable;-1;-1;-1;-1;-1;;SPR-GIBRALTAR;;;;
 
-3761;6521;sea;;-1;-1;-1;-1;;Berlin-Madrid;;;;
-6955;11666;sea;;-1;-1;-1;-1;;Vienna-Madrid;;;;
-
 5014;1822;impassable;-1;-1;-1;-1;-1;;IRQ-PER;;;;
 6826;1822;impassable;-1;-1;-1;-1;-1;;IRQ-PER;;;;
 6826;4943;impassable;-1;-1;-1;-1;-1;;IRQ-PER;;;;

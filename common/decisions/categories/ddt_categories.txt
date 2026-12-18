@@ -1,0 +1,9 @@
+ddt_categorie = {
+	icon = generic_operation
+	priority = 200
+	allowed = { always = yes }
+	visible = {
+		is_ai = no
+		has_country_flag = ddt_joueur
+	}
+}

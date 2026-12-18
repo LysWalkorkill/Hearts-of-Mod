@@ -1,0 +1,26 @@
+# Divisions de depart du jeu de base, chargees uniquement en mode non historique (zzz_HOF_on_actions.txt)
+units = {
+	##### Alto Mando de Paraguayo #####
+	division= {	# "1era División de Infanteria"
+		division_name = {
+				is_name_ordered = yes
+				name_order = 1
+		}
+		location = 2152 # Asuncion
+		division_template = "División de Infanteria"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.3
+
+	}
+	division= {	# "2da División de Infanteria"
+		division_name = {
+				is_name_ordered = yes
+				name_order = 2
+		}
+		location = 2152 # Asuncion
+		division_template = "División de Infanteria"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.3
+
+	}
+}

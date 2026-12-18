@@ -1,0 +1,145 @@
+# Generaux de l'equipe et Vichy (repris de la version Non Historique)
+on_actions = {
+	on_startup = {
+		effect = {
+			# Generaux de l'equipe
+			if = { limit = { country_exists = JAP } JAP = { recruit_character = JAP_general_uop } }
+			if = { limit = { country_exists = FRA } FRA = { recruit_character = FRA_general_sarge recruit_character = FRA_general_serieux recruit_character = FRA_general_tanker } }
+			if = { limit = { country_exists = YEM } YEM = { recruit_character = YEM_general_camila } }
+			if = { limit = { country_exists = CAN } CAN = { recruit_character = CAN_general_klovis } }
+			# ===== Option "Inclure les objectifs non historiques" =====
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				# Vichy n'existe pas : la ville est francaise (Vichy renait normalement a l'armistice)
+				if = {
+					limit = { country_exists = VIC country_exists = FRA }
+					FRA = { annex_country = { target = VIC transfer_troops = no } }
+				}
+				# Seigneurs de guerre chinois : ils existent, on leur donne leur arbre
+				if = { limit = { country_exists = YUN has_dlc = "No Compromise, No Surrender" } YUN = { load_focus_tree = { tree = china_warlord_sea_focus keep_completed = no } } }
+				if = { limit = { country_exists = SIK has_dlc = "No Compromise, No Surrender" } SIK = { load_focus_tree = { tree = china_warlord_sea_focus keep_completed = no } } }
+				if = { limit = { country_exists = GXC has_dlc = "No Compromise, No Surrender" } GXC = { load_focus_tree = { tree = china_warlord_sea_focus keep_completed = no } } }
+				if = { limit = { country_exists = SHX has_dlc = "No Compromise, No Surrender" } SHX = { load_focus_tree = { tree = china_warlord_sea_focus keep_completed = no } } }
+				if = { limit = { country_exists = XSM has_dlc = "No Compromise, No Surrender" } XSM = { load_focus_tree = { tree = china_warlord_sea_focus keep_completed = no } } }
+				if = { limit = { country_exists = GDC has_dlc = "No Compromise, No Surrender" } GDC = { load_focus_tree = { tree = china_warlord_sea_focus keep_completed = no } } }
+				if = { limit = { country_exists = XIC has_dlc = "No Compromise, No Surrender" } XIC = { load_focus_tree = { tree = china_warlord_sea_focus keep_completed = no } } }
+				if = { limit = { country_exists = SND has_dlc = "No Compromise, No Surrender" } SND = { load_focus_tree = { tree = china_warlord_sea_focus keep_completed = no } } }
+				if = { limit = { country_exists = KHM has_dlc = "No Compromise, No Surrender" } KHM = { load_focus_tree = { tree = china_warlord_sea_focus keep_completed = no } } }
+				if = { limit = { country_exists = NXM has_dlc = "No Compromise, No Surrender" } NXM = { load_focus_tree = { tree = china_warlord_sea_focus keep_completed = no } } }
+				if = { limit = { country_exists = GSM has_dlc = "No Compromise, No Surrender" } GSM = { load_focus_tree = { tree = china_warlord_sea_focus keep_completed = no } } }
+				if = { limit = { country_exists = SIC has_dlc = "No Compromise, No Surrender" } SIC = { load_focus_tree = { tree = china_warlord_sea_focus keep_completed = no } } }
+				if = { limit = { country_exists = HBC has_dlc = "No Compromise, No Surrender" } HBC = { load_focus_tree = { tree = china_warlord_sea_focus keep_completed = no } } }
+				# Securite : arbre generique a la place de l'arbre "IA desactivee"
+				every_country = {
+					limit = {
+						has_focus_tree = ai_disabled_focus
+						NOT = { tag = ZZZ }
+						NOT = { tag = FFL }
+						NOT = { tag = LBA }
+					}
+					load_focus_tree = { tree = generic_focus keep_completed = no }
+				}
+				# Divisions de depart du jeu de base
+				if = { limit = { country_exists = AFG } AFG = { load_oob = "HOF_AH_AFG" } }
+				if = { limit = { country_exists = ARG } ARG = { load_oob = "HOF_AH_ARG" } }
+				if = { limit = { country_exists = BOL } BOL = { load_oob = "HOF_AH_BOL" } }
+				if = { limit = { country_exists = BUL } BUL = { load_oob = "HOF_AH_BUL" } }
+				if = { limit = { country_exists = CHI } CHI = { load_oob = "HOF_AH_CHI" } }
+				if = { limit = { country_exists = CHL } CHL = { load_oob = "HOF_AH_CHL" } }
+				if = { limit = { country_exists = COG } COG = { load_oob = "HOF_AH_COG" } }
+				if = { limit = { country_exists = COL } COL = { load_oob = "HOF_AH_COL" } }
+				if = { limit = { country_exists = CUB } CUB = { load_oob = "HOF_AH_CUB" } }
+				if = { limit = { country_exists = DOM } DOM = { load_oob = "HOF_AH_DOM" } }
+				if = { limit = { country_exists = ECU } ECU = { load_oob = "HOF_AH_ECU" } }
+				if = { limit = { country_exists = ELS } ELS = { load_oob = "HOF_AH_ELS" } }
+				if = { limit = { country_exists = GUA } GUA = { load_oob = "HOF_AH_GUA" } }
+				if = { limit = { country_exists = HAI } HAI = { load_oob = "HOF_AH_HAI" } }
+				if = { limit = { country_exists = HON } HON = { load_oob = "HOF_AH_HON" } }
+				if = { limit = { country_exists = INS } INS = { load_oob = "HOF_AH_INS" } }
+				if = { limit = { country_exists = LIB } LIB = { load_oob = "HOF_AH_LIB" } }
+				if = { limit = { country_exists = NEP } NEP = { load_oob = "HOF_AH_NEP" } }
+				if = { limit = { country_exists = NIC } NIC = { load_oob = "HOF_AH_NIC" } }
+				if = { limit = { country_exists = PAR } PAR = { load_oob = "HOF_AH_PAR" } }
+				if = { limit = { country_exists = POR } POR = { load_oob = "HOF_AH_POR" } }
+				if = { limit = { country_exists = PRU } PRU = { load_oob = "HOF_AH_PRU" } }
+				if = { limit = { country_exists = SAU } SAU = { load_oob = "HOF_AH_SAU" } }
+				if = { limit = { country_exists = TIB } TIB = { load_oob = "HOF_AH_TIB" } }
+				if = { limit = { country_exists = URG } URG = { load_oob = "HOF_AH_URG" } }
+				if = { limit = { country_exists = VEN } VEN = { load_oob = "HOF_AH_VEN" } }
+				if = { limit = { country_exists = YEM } YEM = { load_oob = "HOF_AH_YEM" } }
+				# Espagne : elements de depart necessaires aux branches non historiques
+				if = {
+					limit = { country_exists = SPR has_dlc = "La Resistance" }
+					SPR = {
+						set_variable = { var = spa_civil_war_divisions_counter_var value = 17 }
+						set_variable = { var = spr_civil_war_divisions_counter_var value = 66 }
+						add_ideas = SPR_military_disloyalty
+						add_ideas = SPR_political_violence
+						recruit_character = SPR_anarchist_commune
+					}
+					165 = { add_dynamic_modifier = { modifier = autonomous_state } }
+					171 = { add_dynamic_modifier = { modifier = autonomous_state } }
+					792 = { add_dynamic_modifier = { modifier = autonomous_state } }
+				}
+				if = {
+					limit = { country_exists = RAJ has_dlc = "Graveyard of Empires" }
+					RAJ = { recruit_character = RAJ_GOE_vallabhbhai_patel recruit_character = RAJ_GOE_subbier_appadurai_ayer }
+				}
+			}
+			# Vichy rejoint les Allies (mode historique seulement : sinon Vichy n'existe pas)
+			if = {
+				limit = {
+					NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+					country_exists = VIC
+					country_exists = ENG
+					ENG = { is_faction_leader = yes }
+					VIC = { is_subject = no is_in_faction = no }
+				}
+				ENG = { add_to_faction = VIC }
+			}
+		}
+	}
+	on_capitulation = {
+		effect = {
+			# ROOT = pays qui capitule. Vichy capitule face a l'Allemagne avant la France : paix blanche, sortie des Allies
+			# (l'armistice francais france.10 -> france.14 se declenchera normalement quand la France capitulera)
+			if = {
+				limit = {
+					tag = VIC
+					has_war_with = GER
+					# Mode Tirage : Vichy reste dans son equipe
+					NOT = { has_game_rule = { rule = hearts_of_mod_game_mode_draw option = ENABLED } }
+					country_exists = FRA
+					NOT = { has_global_flag = achievement_france_surrender }
+				}
+				leave_faction = yes
+				every_enemy_country = { white_peace = ROOT }
+			}
+		}
+	}
+	on_ruling_party_change = {
+		effect = {
+			# Vichy : couleur de la France tant qu'il est democrate, couleur de Vichy sinon (avant l'armistice)
+			if = {
+				limit = {
+					tag = VIC
+					NOT = { has_country_flag = vichy_france }
+				}
+				if = {
+					limit = {
+						has_government = democratic
+						has_cosmetic_tag = VIC_HOF
+					}
+					drop_cosmetic_tag = yes
+				}
+				else_if = {
+					limit = {
+						NOT = { has_government = democratic }
+						NOT = { has_cosmetic_tag = VIC_HOF }
+					}
+					set_cosmetic_tag = VIC_HOF
+				}
+			}
+		}
+	}
+}

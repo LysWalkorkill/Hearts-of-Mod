@@ -1,0 +1,48 @@
+leader_traits = {
+	CUB_liisa_sevrodona_trait = {
+		sprite = 10
+		random = no
+
+		stability_factor = 0.2
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	CUB_lucia_caminos_trait = {
+		random = no
+		industrial_capacity_factory = 0.1
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	CUB_andy_garcia_trait = {
+		random = no
+		stability_weekly = 0.005
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	CUB_barry_seal_trait = {
+		random = no
+		political_power_gain = 0.25
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	CUB_le_poto_rico_trait = {
+		random = no
+		political_power_gain = 0.25
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+}

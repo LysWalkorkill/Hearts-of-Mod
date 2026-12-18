@@ -1,0 +1,76 @@
+# Divisions de depart du jeu de base, chargees uniquement en mode non historique (zzz_HOF_on_actions.txt)
+units = {
+	##### Ejército de Chile #####
+	division = {	# "1era División del Ejercito"
+		division_name = {
+			is_name_ordered = yes
+			name_order = 1
+		}
+		location = 8222 # Valparaiso
+		division_template = "División de Infanteria"
+		start_experience_factor = 0.1
+		start_equipment_factor = 0.3
+
+	}
+
+	division = {	# "2da División del Ejercito"
+		division_name = {
+			is_name_ordered = yes
+			name_order = 2
+		}
+		location = 12994 # Antofagasta
+		division_template = "División de Infanteria"
+		start_experience_factor = 0.1
+		start_equipment_factor = 0.3
+
+	}
+
+	division = {	# "3era División del Ejercito"
+		division_name = {
+			is_name_ordered = yes
+			name_order = 3
+		}
+		location = 5121 # Temuco
+		division_template = "División de Infanteria"
+		start_experience_factor = 0.1
+		start_equipment_factor = 0.3
+
+	}
+
+	division = {	
+		name = "División de Caballería"
+		location = 8194 # Coquimbo
+		division_template = "División de Caballería"
+		start_experience_factor = 0.1
+		start_equipment_factor = 0.3
+
+	}
+
+	division = {	
+		name = "Regimiento de Caballería Blindada N.1 Granaderos"
+		location = 650 # Santiago
+		division_template = "Regimiento Escolta Presidencial"
+		start_experience_factor = 0.1
+		start_equipment_factor = 1.0
+
+	}
+
+	division = {	
+		name = "5a Regimiento de Carabineros"
+		location = 5131 # Arica
+		division_template = "Regimiento de Carabineros"
+		start_experience_factor = 0.1
+		start_equipment_factor = 0.5
+
+	}
+
+	division = {	
+		name = "Cuerpo de Gendarmería 1a Bulnes Battalion"
+		location = 5169 # Puerto Montt
+		division_template = "Cuerpo de Gendarmería de Prisiones"
+		start_experience_factor = 0.1
+		start_equipment_factor = 0.2
+
+	}
+
+}

@@ -1,0 +1,16 @@
+characters = {
+	TAH_superviseur_democratique = {
+		name = "Le Superviseur Français"
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/TAH/TAH_superviseur_democratique.dds"
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			traits = { TAH_representant_trait }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+}

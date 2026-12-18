@@ -16,10 +16,10 @@ focus_tree = {
 		#	has_dlc = "Together for Victory"
 		#}
 	}
+
+	continuous_focus_position = { x = 50 y = 1200 }
 	
 	default = no
-
-	continuous_focus_position = { x = 50 y = 900 }
 
 
 
@@ -32,7 +32,7 @@ focus_tree = {
 #		y = 0
 #		relative_position_id = 
 #
-#		cost = 5
+#		cost = 10
 #
 #		ai_will_do = {
 #			factor = 1
@@ -68,11 +68,12 @@ focus_tree = {
 
 	focus = {
 		id = CAN_rowell_sirois_commission
+		cost = 5
 		icon = GFX_goal_generic_consumer_goods
 		x = 0
 		y = 0
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 24
@@ -138,6 +139,7 @@ focus_tree = {
 
 	focus = {
 		id = CAN_national_housing_act
+		cost = 5
 		icon = GFX_goal_generic_construct_civilian
 		prerequisite = { focus = CAN_rowell_sirois_commission }
 		prerequisite = { focus = CAN_crown_corporations }
@@ -145,7 +147,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = CAN_rowell_sirois_commission
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 75
@@ -240,13 +242,14 @@ focus_tree = {
 
 	focus = {
 		id = CAN_dollar_a_year_men
+		cost = 5
 		icon = GFX_goal_generic_construction
 		prerequisite = { focus = CAN_national_housing_act}
 		x = 2
 		y = 2
 		relative_position_id = CAN_rowell_sirois_commission
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 75
@@ -278,13 +281,14 @@ focus_tree = {
 
 	focus = {
 		id = CAN_canada_pacific_railway
+		cost = 5
 		icon = GFX_goal_generic_construct_infrastructure
 		prerequisite = { focus = CAN_rowell_sirois_commission }
 		x = 0
 		y = 2
 		relative_position_id = CAN_rowell_sirois_commission
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 75
@@ -349,13 +353,14 @@ focus_tree = {
 
 	focus = {
 		id = CAN_maritime_colonial_railway
+		cost = 5
 		icon = GFX_goal_generic_construct_infrastructure
 		prerequisite = { focus = CAN_canada_pacific_railway }
 		x = 0
 		y = 3
 		relative_position_id = CAN_rowell_sirois_commission
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 75
@@ -413,6 +418,7 @@ focus_tree = {
 
 	focus = {
 		id = CAN_retool_angus_shops
+		cost = 5
 		icon = GFX_goal_generic_construct_mil_factory
 		prerequisite = { focus = CAN_canada_pacific_railway }
 		prerequisite = { focus = CAN_bits_and_pieces_program }
@@ -420,7 +426,7 @@ focus_tree = {
 		y = 3
 		relative_position_id = CAN_rowell_sirois_commission
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 75
@@ -485,13 +491,14 @@ focus_tree = {
 
 	focus = {
 		id = CAN_imperial_oil
+		cost = 5
 		icon = GFX_goal_generic_oil_refinery
 		prerequisite = { focus = CAN_retool_angus_shops }
 		x = 2
 		y = 4
 		relative_position_id = CAN_rowell_sirois_commission
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 75
@@ -559,7 +566,10 @@ focus_tree = {
 		}
 
 		available = {
-			#threat > 0.2
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				threat > 0.2
+			}
 		}
 		
 		bypass = {
@@ -588,12 +598,13 @@ focus_tree = {
 
 	focus = {
 		id = CAN_war_bonds
+		cost = 5
 		icon = GFX_goal_generic_consumer_goods
 		x = -2
 		y = 0
 		relative_position_id = CAN_defence_of_canada_regulations
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 80
@@ -619,6 +630,7 @@ focus_tree = {
 
 	focus = {
 		id = CAN_department_of_munitions_and_supply
+		cost = 5
 		icon = GFX_goal_generic_build_tank
 		prerequisite = { focus = CAN_crown_corporations }
 		prerequisite = { focus = CAN_defence_of_canada_regulations }
@@ -627,7 +639,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = CAN_defence_of_canada_regulations
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 50
@@ -718,13 +730,14 @@ focus_tree = {
 
 	focus = {
 		id = CAN_national_resources_mobilization_act
+		cost = 5
 		icon = GFX_goal_generic_demand_territory
 		prerequisite = { focus = CAN_defence_of_canada_regulations }
 		x = -1
 		y = 1
 		relative_position_id = CAN_defence_of_canada_regulations
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -750,13 +763,14 @@ focus_tree = {
 
 	focus = {
 		id = CAN_wartime_prices_and_trade_board
+		cost = 5
 		icon = GFX_goal_generic_positive_trade_relations
 		prerequisite = { focus = CAN_defence_of_canada_regulations }
 		x = 2
 		y = 1
 		relative_position_id = CAN_defence_of_canada_regulations
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 50
@@ -782,13 +796,14 @@ focus_tree = {
 
 	focus = {
 		id = CAN_bits_and_pieces_program
+		cost = 5
 		icon = GFX_goal_generic_construct_mil_factory
 		prerequisite = { focus = CAN_department_of_munitions_and_supply }
 		x = -4
 		y = 2
 		relative_position_id = CAN_defence_of_canada_regulations
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -814,13 +829,14 @@ focus_tree = {
 
 	focus = {
 		id = CAN_fund_the_national_research_council
+		cost = 5
 		icon = GFX_focus_research
 		prerequisite = { focus = CAN_department_of_munitions_and_supply focus = CAN_national_resources_mobilization_act }
 		x = -1
 		y = 2
 		relative_position_id = CAN_defence_of_canada_regulations
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 75
@@ -846,13 +862,14 @@ focus_tree = {
 
 	focus = {
 		id = CAN_mine_the_shield
+		cost = 5
 		icon = GFX_goal_generic_construction2
 		prerequisite = { focus = CAN_national_resources_mobilization_act }
 		x = 1
 		y = 2
 		relative_position_id = CAN_defence_of_canada_regulations
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -915,13 +932,14 @@ focus_tree = {
 
 	focus = {
 		id = CAN_canada_wheat_board
+		cost = 5
 		icon = GFX_goal_generic_construction2
 		prerequisite = { focus = CAN_wartime_prices_and_trade_board }
 		x = 3
 		y = 2
 		relative_position_id = CAN_defence_of_canada_regulations
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -961,13 +979,15 @@ focus_tree = {
 
 	focus = {
 		id = CAN_victory_aircraft_limited
+		cost = 5
+		offset = { x = 1 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_goal_generic_production2
 		prerequisite = { focus = CAN_department_of_munitions_and_supply }
-		x = -2
+		x = -3
 		y = 3
 		relative_position_id = CAN_defence_of_canada_regulations
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -1064,6 +1084,7 @@ focus_tree = {
 
 	focus = {
 		id = CAN_alberta_coal_towns
+		cost = 5
 		icon = GFX_goal_generic_construct_civ_factory
 		prerequisite = { focus = CAN_mine_the_shield }
 		prerequisite = { focus = CAN_canada_wheat_board }		
@@ -1071,7 +1092,7 @@ focus_tree = {
 		y = 3
 		relative_position_id = CAN_defence_of_canada_regulations
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 50
@@ -1110,39 +1131,70 @@ focus_tree = {
 					level = 3
 					instant_build = yes
 				}
+				add_resource = {
+					type = coal
+					amount = 8
+				}	
 			}
 		}
 
 		completion_reward = {
-			random_owned_controlled_state = {
-				prioritize = { 470 }
-				limit = {
-					free_building_slots = {
-						building = industrial_complex
-						size > 2
-						include_locked = yes
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				random_owned_controlled_state = {
+					prioritize = { 470 }
+					limit = {
+						free_building_slots = {
+							building = industrial_complex
+							size > 2
+							include_locked = yes
+						}
 					}
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = {
+						type = industrial_complex
+						level = 3
+						instant_build = yes
+					}
+					add_resource = {
+						type = coal
+						amount = 8
+					}
+					set_state_flag = CAN_alberta_coal_towns_IC
 				}
-				add_extra_state_shared_building_slots = 3
-				add_building_construction = {
-					type = industrial_complex
-					level = 3
-					instant_build = yes
+			}
+			else = {
+				random_owned_controlled_state = {
+					prioritize = { 470 }
+					limit = {
+						free_building_slots = {
+							building = industrial_complex
+							size > 2
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = {
+						type = industrial_complex
+						level = 3
+						instant_build = yes
+					}
+					set_state_flag = CAN_alberta_coal_towns_IC
 				}
-				set_state_flag = CAN_alberta_coal_towns_IC
 			}
 		}
 	}
 
 	focus = {
 		id = CAN_commit_to_the_war
+		cost = 5
 		icon = GFX_goal_generic_attack_allies
 		prerequisite = { focus = CAN_canada_wheat_board }
 		x = 4
 		y = 3
 		relative_position_id = CAN_defence_of_canada_regulations
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -1168,13 +1220,14 @@ focus_tree = {
 
 	focus = {
 		id = CAN_john_inglis_and_company
+		cost = 5
 		icon = GFX_goal_generic_construct_military
 		prerequisite = { focus = CAN_bits_and_pieces_program }
 		x = -4
 		y = 4
 		relative_position_id = CAN_defence_of_canada_regulations
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -1271,13 +1324,14 @@ focus_tree = {
 
 	focus = {
 		id = CAN_polymer_corporation
+		cost = 5
 		icon = GFX_goal_generic_oil_refinery
 		prerequisite = { focus = CAN_victory_aircraft_limited focus = CAN_fund_the_national_research_council }
 		x = -1
 		y = 4
 		relative_position_id = CAN_defence_of_canada_regulations
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 50
@@ -1423,13 +1477,14 @@ focus_tree = {
 
 	focus = {
 		id = CAN_national_steel_car
+		cost = 5
 		icon = GFX_goal_generic_construct_infrastructure
 		prerequisite = { focus = CAN_alberta_coal_towns }
 		x = 1
 		y = 4
 		relative_position_id = CAN_defence_of_canada_regulations
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -1524,13 +1579,14 @@ focus_tree = {
 
 	focus = {
 		id = CAN_send_in_the_zombies
+		cost = 5
 		icon = GFX_goal_generic_demand_territory
 		prerequisite = { focus = CAN_commit_to_the_war }
 		x = 3
 		y = 4
 		relative_position_id = CAN_defence_of_canada_regulations
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -1556,14 +1612,16 @@ focus_tree = {
 
 	focus = {
 		id = CAN_if_day
+		cost = 5
+		offset = { x = 1 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_goal_generic_propaganda
 		prerequisite = { focus = CAN_john_inglis_and_company }
 		prerequisite = { focus = CAN_victory_aircraft_limited }
-		x = -2
+		x = -3
 		y = 5
 		relative_position_id = CAN_defence_of_canada_regulations
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -1596,34 +1654,32 @@ focus_tree = {
 
 	focus = {
 		id = CAN_defense_research_grants
+		cost = 5
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_focus_research
-		prerequisite = { focus = CAN_john_inglis_and_company }
 		prerequisite = { focus = CAN_if_day }
 		x = -3
 		y = 6
 		relative_position_id = CAN_defence_of_canada_regulations
 
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
-
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
 		}
 
 		available = {
-			num_of_factories > 50
-			is_subject = no
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				num_of_factories > 50
+				is_subject = no
+			}
+			else = {
+				num_of_factories > 50
+				is_subject = no
+
+				has_completed_focus = CAN_john_inglis_and_company
+			}
 		}
 		
 		bypass = {
@@ -1642,13 +1698,14 @@ focus_tree = {
 
 	focus = {
 		id = CAN_uranium_mining
+		cost = 5
 		icon = GFX_focus_wonderweapons
 		prerequisite = { focus = CAN_polymer_corporation focus = CAN_national_steel_car }
 		x = 0
 		y = 5
 		relative_position_id = CAN_defence_of_canada_regulations
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -1696,13 +1753,14 @@ focus_tree = {
 
 	focus = {
 		id = CAN_long_branch_arsenal
+		cost = 5
 		icon = GFX_goal_generic_small_arms
 		prerequisite = { focus = CAN_send_in_the_zombies }
 		x = 2
 		y = 5
 		relative_position_id = CAN_defence_of_canada_regulations
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -1734,6 +1792,7 @@ focus_tree = {
 
 	focus = {
 		id = CAN_independent_command
+		cost = 5
 		icon = GFX_goal_generic_army_doctrines
 		prerequisite = { focus = CAN_send_in_the_zombies }
 		prerequisite = { focus = CAN_red_deer_training_camp }
@@ -1741,7 +1800,7 @@ focus_tree = {
 		y = 5
 		relative_position_id = CAN_defence_of_canada_regulations
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -1773,6 +1832,7 @@ focus_tree = {
 
 	focus = {
 		id = CAN_forced_quebec_conscription
+		cost = 5
 		icon = GFX_goal_tfv_can_forced_quebec_conscription 
 		prerequisite = { focus = CAN_long_branch_arsenal focus = CAN_independent_command }
 		mutually_exclusive = { focus =  CAN_compromise_with_quebec }
@@ -1780,7 +1840,7 @@ focus_tree = {
 		y = 6
 		relative_position_id = CAN_defence_of_canada_regulations
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -1809,6 +1869,7 @@ focus_tree = {
 
 	focus = {
 		id = CAN_compromise_with_quebec
+		cost = 5
 		icon = GFX_goal_tfv_can_compromise_with_quebec
 		prerequisite = { focus = CAN_long_branch_arsenal focus = CAN_independent_command }
 		mutually_exclusive = { focus =  CAN_forced_quebec_conscription }
@@ -1816,7 +1877,7 @@ focus_tree = {
 		y = 6
 		relative_position_id = CAN_defence_of_canada_regulations
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -1845,6 +1906,7 @@ focus_tree = {
 
 	focus = {
 		id = CAN_war_fueled_economy
+		cost = 5
 		icon = GFX_goal_generic_trade
 		prerequisite = { focus = CAN_national_steel_car }
 		prerequisite = { focus = CAN_if_day }
@@ -1852,7 +1914,7 @@ focus_tree = {
 		y = 7
 		relative_position_id = CAN_defence_of_canada_regulations
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -1985,11 +2047,12 @@ focus_tree = {
 
 	focus = {
 		id = CAN_army_modernization
+		cost = 5
 		icon = GFX_goal_generic_army_doctrines
 		x = 15
 		y = 0
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 4
@@ -2021,13 +2084,14 @@ focus_tree = {
 
 	focus = {
 		id = CAN_canadian_infantry_corps
+		cost = 5
 		icon = GFX_goal_generic_allies_build_infantry
 		prerequisite = { focus = CAN_army_modernization }
 		x = -1
 		y = 1
 		relative_position_id = CAN_army_modernization
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -2059,13 +2123,14 @@ focus_tree = {
 
 	focus = {
 		id = CAN_cmp_truck
+		cost = 5
 		icon = GFX_goal_generic_army_motorized
 		prerequisite = { focus = CAN_army_modernization }
 		x = 1
 		y = 1
 		relative_position_id = CAN_army_modernization
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -2097,13 +2162,14 @@ focus_tree = {
 
 	focus = {
 		id = CAN_the_walkie_talkie
+		cost = 5
 		icon = GFX_goal_generic_radar
 		prerequisite = { focus = CAN_canadian_infantry_corps focus = CAN_cmp_truck }
 		x = 0
 		y = 2
 		relative_position_id = CAN_army_modernization 
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -2143,13 +2209,14 @@ focus_tree = {
 
 	focus = {
 		id = CAN_royal_regiment_of_canadian_artillery
+		cost = 5
 		icon = GFX_goal_generic_army_artillery2
 		prerequisite = { focus = CAN_canadian_infantry_corps }
 		x = -1
 		y = 3
 		relative_position_id = CAN_army_modernization
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -2184,13 +2251,14 @@ focus_tree = {
 
 	focus = {
 		id = CAN_a_motorized_army
+		cost = 5
 		icon = GFX_goal_generic_build_tank
 		prerequisite = { focus = CAN_cmp_truck }
 		x = 1
 		y = 3
 		relative_position_id = CAN_army_modernization 
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -2233,13 +2301,14 @@ focus_tree = {
 
 	focus = {
 		id = CAN_red_deer_training_camp
+		cost = 5
 		icon = GFX_goal_generic_military_sphere
 		prerequisite = { focus = CAN_royal_regiment_of_canadian_artillery focus = CAN_a_motorized_army }
 		x = -2
 		y = 4
 		relative_position_id = CAN_army_modernization 
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -2271,13 +2340,14 @@ focus_tree = {
 
 	focus = {
 		id = CAN_1st_canadian_parachute_battalion
+		cost = 5
 		icon = GFX_goal_generic_special_forces 
 		prerequisite = { focus = CAN_the_plan focus = CAN_a_motorized_army }
 		x = 2
 		y = 4
 		relative_position_id = CAN_army_modernization 
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -2316,13 +2386,14 @@ focus_tree = {
 
 	focus = {
 		id = CAN_the_black_devils
+		cost = 5
 		icon = GFX_goal_generic_special_forces
 		prerequisite = { focus = CAN_red_deer_training_camp }
 		x = -1
 		y = 5
 		relative_position_id = CAN_army_modernization 
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -2354,13 +2425,14 @@ focus_tree = {
 
 	focus = {
 		id = CAN_the_rocky_mountain_rangers
+		cost = 5
 		icon = GFX_goal_generic_special_forces
 		prerequisite = { focus = CAN_red_deer_training_camp }
 		x = 1
 		y = 5
 		relative_position_id = CAN_army_modernization 
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -2391,13 +2463,14 @@ focus_tree = {
 
 	focus = {
 		id = CAN_the_valentine_tank
+		cost = 5
 		icon = GFX_goal_generic_army_tanks
 		prerequisite = { focus = CAN_red_deer_training_camp }
 		x = 0
 		y = 6
 		relative_position_id = CAN_army_modernization 
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -2417,26 +2490,47 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_RESEARCH }
 
 		completion_reward = {
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				add_breakthrough_progress = {
+					specialization = specialization_land
+					value = 0.5
+				}
 
-			add_breakthrough_progress = {
-				specialization = specialization_land
-				value = 0.5
+				add_tech_bonus = {
+					name = CAN_the_valentine_tank
+					bonus = 1.0
+					uses = 1
+					category = armor
+				}
+				add_tech_bonus = {
+					name = CAN_the_valentine_tank
+					ahead_reduction = 2
+					bonus = 1.0
+					uses = 1
+					category = cat_medium_armor
+				}
 			}
+			else = {
+				add_breakthrough_progress = {
+					specialization = specialization_land
+					value = 0.5
+				}
 
-			add_tech_bonus = {
-				name = CAN_the_valentine_tank
-				bonus = 1.0
-				uses = 1
-				category = armor
+				add_tech_bonus = {
+					name = CAN_the_valentine_tank
+					bonus = 1.0
+					uses = 1
+					category = armor
+				}
+				add_tech_bonus = {
+					name = CAN_the_valentine_tank
+					ahead_reduction = 2
+					bonus = 1.0
+					uses = 1
+					category = armor
+				}
 			}
-			add_tech_bonus = {
-				name = CAN_the_valentine_tank
-				ahead_reduction = 2
-				bonus = 1.0
-				uses = 1
-				category = armor
-			}
-
 		}
 	}
 
@@ -2447,11 +2541,13 @@ focus_tree = {
 
 	focus = {
 		id = CAN_strengthen_the_commonwealth_ties
+		cost = 5
+		mutually_exclusive = { focus = CAN_patriation }
 		icon = GFX_goal_tfv_strengthen_commonwealth_ties
 		x = 21
 		y = 0
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 9
@@ -2491,13 +2587,14 @@ focus_tree = {
 
 	focus = {
 		id = CAN_shadow_factories
+		cost = 5
 		icon = GFX_goal_generic_construct_mil_factory
 		prerequisite = { focus = CAN_strengthen_the_commonwealth_ties }
 		x = -2
 		y = 1
 		relative_position_id = CAN_strengthen_the_commonwealth_ties
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 35
@@ -2615,13 +2712,14 @@ focus_tree = {
 
 	focus = {
 		id = CAN_montreal_laboratory_collaboration
+		cost = 5
 		icon = GFX_goal_tfv_generic_tech_sharing
 		prerequisite = { focus = CAN_strengthen_the_commonwealth_ties }
 		x = 0
 		y = 1
 		relative_position_id = CAN_strengthen_the_commonwealth_ties
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 35
@@ -2653,13 +2751,14 @@ focus_tree = {
 
 	focus = {
 		id = CAN_the_plan
+		cost = 5
 		icon = GFX_goal_generic_air_fighter
 		prerequisite = { focus = CAN_shadow_factories }
 		x = -2
 		y = 2
 		relative_position_id = CAN_strengthen_the_commonwealth_ties
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -2688,13 +2787,14 @@ focus_tree = {
 
 	focus = {
 		id = CAN_camp_x
+		cost = 5
 		icon = GFX_goal_generic_intelligence_exchange 
 		prerequisite = { focus = CAN_montreal_laboratory_collaboration focus = CAN_permanent_joint_defense_board }
 		x = 0
 		y = 2
 		relative_position_id = CAN_strengthen_the_commonwealth_ties
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -2741,6 +2841,7 @@ focus_tree = {
 
 	focus = {
 		id = CAN_supply_the_empire
+		cost = 5
 		icon = GFX_goal_generic_construction2
 		prerequisite = { focus = CAN_the_plan}
 		prerequisite = { focus = CAN_camp_x }
@@ -2748,7 +2849,7 @@ focus_tree = {
 		y = 3
 		relative_position_id = CAN_strengthen_the_commonwealth_ties
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -2783,13 +2884,14 @@ focus_tree = {
 
 	focus = {
 		id = CAN_aluminium_company_of_canada
+		cost = 5
 		icon = GFX_goal_generic_positive_trade_relations 
 		prerequisite = { focus = CAN_supply_the_empire }
 		x = -2
 		y = 4
 		relative_position_id = CAN_strengthen_the_commonwealth_ties
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -2834,13 +2936,14 @@ focus_tree = {
 
 	focus = {
 		id = CAN_turner_valley_oilfield
+		cost = 5
 		icon = GFX_goal_generic_oil_refinery
 		prerequisite = { focus = CAN_supply_the_empire }
 		x = 0
 		y = 4
 		relative_position_id = CAN_strengthen_the_commonwealth_ties
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -2876,24 +2979,15 @@ focus_tree = {
 
 	focus = {
 		id = CAN_patriation
+		cost = 5
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_goal_tfv_sever_ties_with_uk #GFX_goal_generic_demand_territory
+		mutually_exclusive = { focus = CAN_strengthen_the_commonwealth_ties }
 		x = 2
 		y = 0
 		relative_position_id = CAN_strengthen_the_commonwealth_ties
 
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
-
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 5
@@ -2937,6 +3031,7 @@ focus_tree = {
 	############################
 	focus = {
 		id = CAN_permanent_joint_defense_board
+		cost = 5
 		icon = GFX_goal_generic_improve_relations
 		prerequisite = { focus = CAN_patriation }
 		mutually_exclusive = { focus = CAN_burn_the_royal_portraits }
@@ -2945,7 +3040,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = CAN_patriation
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -2997,13 +3092,14 @@ focus_tree = {
 
 	focus = {
 		id = CAN_north_american_alliance
+		cost = 5
 		icon = GFX_goal_generic_major_alliance
 		prerequisite = { focus = CAN_permanent_joint_defense_board }
 		x = 0
 		y = 1
 		relative_position_id = CAN_permanent_joint_defense_board
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -3049,13 +3145,14 @@ focus_tree = {
 
 	focus = {
 		id = CAN_habakkuk_carrier
+		cost = 5
 		icon = GFX_goal_generic_navy_carrier
 		prerequisite = { focus = CAN_north_american_alliance }
 		x = -1
 		y = 2
 		relative_position_id = CAN_permanent_joint_defense_board
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -3126,13 +3223,14 @@ focus_tree = {
 
 	focus = {
 		id = CAN_refuge_for_scientists
+		cost = 5
 		icon = GFX_goal_tfv_generic_tech_sharing
 		prerequisite = { focus = CAN_north_american_alliance }
 		x = 1
 		y = 2
 		relative_position_id = CAN_permanent_joint_defense_board
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 35
@@ -3164,13 +3262,15 @@ focus_tree = {
 
 	focus = {
 		id = CAN_dominion_rifle_association
+		cost = 5
+		offset = { x = -2 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_focus_CAN_rifle_association
-		x = 0
+		x = 2
 		y = 1
 		prerequisite = { focus = CAN_permanent_joint_defense_board focus = CAN_shadow_factories focus = CAN_swastika_clubs }
 		relative_position_id = CAN_permanent_joint_defense_board
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 20
@@ -3200,13 +3300,14 @@ focus_tree = {
 
 	focus = {
 		id = CAN_canadian_citizenship_act
+		cost = 5
 		icon = GFX_focus_eng_decolonization
 		x = 3
 		y = 1
 		prerequisite = { focus = CAN_north_american_alliance focus = CAN_supply_the_empire }
 		relative_position_id = CAN_supply_the_empire
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 10
@@ -3237,13 +3338,14 @@ focus_tree = {
 
 	focus = {
 		id = CAN_newfoundland_act
+		cost = 5
 		icon = GFX_focus_chi_british_cooperation
 		x = 0
 		y = 1
 		prerequisite = { focus = CAN_canadian_citizenship_act }
 		relative_position_id = CAN_canadian_citizenship_act
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 10
@@ -3346,6 +3448,7 @@ focus_tree = {
 
 	focus = {
 		id = CAN_swastika_clubs
+		cost = 5
 		icon = GFX_goal_support_fascism
 		prerequisite = { focus = CAN_patriation }
 		mutually_exclusive = { focus = CAN_burn_the_royal_portraits }
@@ -3354,7 +3457,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = CAN_patriation
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -3392,13 +3495,14 @@ focus_tree = {
 
 	focus = {
 		id = CAN_support_the_blue_shirts
+		cost = 5
 		icon = GFX_goal_generic_more_territorial_claims
 		prerequisite = { focus = CAN_swastika_clubs }
 		x = 0
 		y = 1
 		relative_position_id = CAN_swastika_clubs
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -3429,6 +3533,7 @@ focus_tree = {
 
 	focus = {
 		id = CAN_join_germany
+		cost = 5
 		icon = GFX_goal_generic_major_alliance
 		prerequisite = { focus = CAN_support_the_blue_shirts }
 		mutually_exclusive = { focus = CAN_support_a_synarchist_baja }
@@ -3436,7 +3541,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = CAN_swastika_clubs
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -3478,6 +3583,7 @@ focus_tree = {
 
 	focus = {
 		id = CAN_support_a_synarchist_baja
+		cost = 5
 		icon = GFX_goal_generic_dangerous_deal
 		prerequisite = { focus = CAN_support_the_blue_shirts }
 		mutually_exclusive = { focus = CAN_join_germany }
@@ -3485,7 +3591,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = CAN_swastika_clubs
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -3516,13 +3622,14 @@ focus_tree = {
 
 	focus = {
 		id = CAN_pinion_the_eagle
+		cost = 5
 		icon = GFX_goal_generic_fortify_city
 		prerequisite = { focus = CAN_join_germany }
 		x = -1
 		y = 3
 		relative_position_id = CAN_swastika_clubs
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -3579,26 +3686,40 @@ focus_tree = {
 
 	focus = {
 		id = CAN_skewer_the_eagle
+		cost = 5
 		icon = GFX_goal_generic_military_deal
 		prerequisite = { focus = CAN_support_a_synarchist_baja }
 		x = 1
 		y = 3
 		relative_position_id = CAN_swastika_clubs
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
 		}
 
 		available = {
-			has_government = fascism
-			any_country = {
-				original_tag = MEX
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
 				has_government = fascism
-				NOT = { has_war_with = ROOT }
+				any_country_with_original_tag = {
+					exists = yes
+					original_tag_to_check = MEX
+					has_government = fascism
+					NOT = { has_war_with = ROOT }
+				}
+				NOT = { has_country_flag = britain_enforced_our_loyalty }
 			}
-			NOT = { has_country_flag = britain_enforced_our_loyalty }
+			else = {
+				has_government = fascism
+				any_country = {
+					original_tag = MEX
+					has_government = fascism
+					NOT = { has_war_with = ROOT }
+				}
+				NOT = { has_country_flag = britain_enforced_our_loyalty }
+			}
 		}
 		
 		bypass = {
@@ -3623,13 +3744,14 @@ focus_tree = {
 
 	focus = {
 		id = CAN_defence_scheme_no_1
+		cost = 5
 		icon = GFX_goal_generic_occupy_start_war
 		prerequisite = { focus = CAN_skewer_the_eagle focus = CAN_pinion_the_eagle focus = CAN_reject_authoritarianism }
 		x = 3
 		y = 4
 		relative_position_id = CAN_swastika_clubs
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -3674,6 +3796,7 @@ focus_tree = {
 
 	focus = {
 		id = CAN_demand_labrador_and_newfoundland
+		cost = 5
 		icon = GFX_goal_generic_territory_or_war
 		prerequisite = { focus = CAN_skewer_the_eagle focus = CAN_pinion_the_eagle focus = CAN_reject_authoritarianism }
 		x = 0
@@ -3681,7 +3804,7 @@ focus_tree = {
 		relative_position_id = CAN_swastika_clubs
 		mutually_exclusive = { focus = CAN_offer_concessions_for_labrador_and_newfoundland }
 		
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -3714,6 +3837,7 @@ focus_tree = {
 
 	focus = {
 		id = CAN_offer_concessions_for_labrador_and_newfoundland
+		cost = 5
 		icon = GFX_goal_tfv_strengthen_commonwealth_ties
 		prerequisite = { focus = CAN_skewer_the_eagle focus = CAN_pinion_the_eagle focus = CAN_reject_authoritarianism }
 		x = -2
@@ -3721,7 +3845,7 @@ focus_tree = {
 		relative_position_id = CAN_swastika_clubs
 		mutually_exclusive = { focus = CAN_demand_labrador_and_newfoundland }
 		
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -3768,6 +3892,7 @@ focus_tree = {
 
 	focus = {
 		id = CAN_burn_the_royal_portraits
+		cost = 5
 		icon = GFX_goal_tfv_burn_the_royal_portraits #GFX_goal_support_communism
 		prerequisite = { focus = CAN_patriation }
 		mutually_exclusive = { focus = CAN_swastika_clubs }
@@ -3776,7 +3901,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = CAN_patriation
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -3810,13 +3935,14 @@ focus_tree = {
 
 	focus = {
 		id = CAN_communist_labor_total_war_committee
+		cost = 5
 		icon = GFX_goal_generic_soviet_construction
 		prerequisite = { focus = CAN_burn_the_royal_portraits }
 		x = 0
 		y = 1
 		relative_position_id = CAN_burn_the_royal_portraits
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -3847,6 +3973,7 @@ focus_tree = {
 	
 	focus = {
 		id = CAN_mend_relations_with_the_trotskyites
+		cost = 5
 		icon = GFX_goal_generic_major_alliance
 		prerequisite = { focus = CAN_communist_labor_total_war_committee }
 		mutually_exclusive = { focus = CAN_supply_the_red_army focus = CAN_defence_scheme_no_2 }
@@ -3854,7 +3981,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = CAN_burn_the_royal_portraits
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -3903,13 +4030,14 @@ focus_tree = {
 	
 	focus = {
 		id = CAN_reject_authoritarianism
+		cost = 5
 		icon = GFX_goal_generic_propaganda
 		prerequisite = { focus = CAN_mend_relations_with_the_trotskyites }
 		x = 0
 		y = 1
 		relative_position_id = CAN_mend_relations_with_the_trotskyites
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -3947,13 +4075,14 @@ focus_tree = {
 	
 	focus = {
 		id = CAN_liberate_the_workers_of_the_world
+		cost = 5
 		icon = GFX_goal_generic_demand_territory
 		prerequisite = { focus = CAN_reject_authoritarianism }
 		x = 0
 		y = 1
 		relative_position_id = CAN_reject_authoritarianism
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -3978,13 +4107,14 @@ focus_tree = {
 	
 	focus = {
 		id = CAN_reactivate_farmers_unity_league
+		cost = 5
 		icon = GFX_goal_generic_soviet_construction
 		prerequisite = { focus = CAN_mend_relations_with_the_trotskyites }
 		x = -2
 		y = 1
 		relative_position_id = CAN_mend_relations_with_the_trotskyites
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -4055,6 +4185,7 @@ focus_tree = {
 	
 	focus = {
 		id = CAN_defence_scheme_no_2
+		cost = 5
 		icon = GFX_goal_generic_fortify_city
 		prerequisite = { focus = CAN_communist_labor_total_war_committee }
 		mutually_exclusive = { focus = CAN_supply_the_red_army focus = CAN_mend_relations_with_the_trotskyites }
@@ -4062,7 +4193,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = CAN_burn_the_royal_portraits
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -4126,6 +4257,7 @@ focus_tree = {
 
 	focus = {
 		id = CAN_supply_the_red_army
+		cost = 5
 		icon = GFX_goal_generic_dangerous_deal
 		prerequisite = { focus = CAN_communist_labor_total_war_committee }
 		mutually_exclusive = { focus = CAN_defence_scheme_no_2 focus = CAN_mend_relations_with_the_trotskyites }
@@ -4133,7 +4265,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = CAN_burn_the_royal_portraits
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -4215,13 +4347,14 @@ focus_tree = {
 
 	focus = {
 		id = CAN_canada_united
+		cost = 5
 		icon = GFX_goal_generic_demand_territory
 		prerequisite = { focus = CAN_defence_scheme_no_2 }
 		x = 0
 		y = 3
 		relative_position_id = CAN_burn_the_royal_portraits
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -4246,13 +4379,14 @@ focus_tree = {
 
 	focus = {
 		id = CAN_join_comintern
+		cost = 5
 		icon = GFX_goal_generic_major_alliance
 		prerequisite = { focus = CAN_supply_the_red_army }
 		x = 2
 		y = 3
 		relative_position_id = CAN_burn_the_royal_portraits
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -4306,13 +4440,14 @@ focus_tree = {
 
 	focus = {
 		id = CAN_support_the_world_revolution
+		cost = 5
 		icon = GFX_goal_generic_forceful_treaty
 		prerequisite = { focus = CAN_canada_united focus = CAN_join_comintern }
 		x = 1
 		y = 4
 		relative_position_id = CAN_burn_the_royal_portraits
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -4346,11 +4481,13 @@ focus_tree = {
 
 	focus = {
 		id = CAN_rcaf_station_borden
+		cost = 5
+		offset = { x = -14 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_goal_generic_build_airforce
-		x = 25
+		x = 39
 		y = 0
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 3
@@ -4416,13 +4553,14 @@ focus_tree = {
 
 	focus = {
 		id = CAN_we_have_the_hurricane
+		cost = 5
 		icon = GFX_goal_generic_air_fighter
 		prerequisite = { focus = CAN_rcaf_station_borden }
 		x = -1
 		y = 1
 		relative_position_id = CAN_rcaf_station_borden
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -4453,13 +4591,14 @@ focus_tree = {
 
 	focus = {
 		id = CAN_the_pacific_coast_air_defence_radar_system
+		cost = 5
 		icon = GFX_goal_generic_radar
 		prerequisite = { focus = CAN_rcaf_station_borden }
 		x = 1
 		y = 1
 		relative_position_id = CAN_rcaf_station_borden
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -4660,13 +4799,14 @@ focus_tree = {
 
 	focus = {
 		id = CAN_commonwealth_air_training_plan
+		cost = 5
 		icon = GFX_goal_generic_build_airforce
 		prerequisite = { focus = CAN_the_pacific_coast_air_defence_radar_system focus = CAN_we_have_the_hurricane }
 		x = 0
 		y = 2
 		relative_position_id = CAN_rcaf_station_borden
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -4732,13 +4872,14 @@ focus_tree = {
 
 	focus = {
 		id = CAN_fund_fairchilds_development
+		cost = 5
 		icon = GFX_goal_generic_air_bomber
 		prerequisite = { focus = CAN_commonwealth_air_training_plan }
 		x = -1
 		y = 3
 		relative_position_id = CAN_rcaf_station_borden
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -4792,13 +4933,14 @@ focus_tree = {
 
 	focus = {
 		id = CAN_cookie_carriers
+		cost = 5
 		icon = GFX_goal_generic_CAS
 		prerequisite = { focus = CAN_commonwealth_air_training_plan }
 		x = 1
 		y = 3
 		relative_position_id = CAN_rcaf_station_borden
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -4857,6 +4999,7 @@ focus_tree = {
 
 	focus = {
 		id = CAN_the_sabre_project
+		cost = 5
 		icon = GFX_focus_rocketry
 		prerequisite = { focus = CAN_cookie_carriers }
 		prerequisite = { focus = CAN_fund_fairchilds_development }
@@ -4864,7 +5007,7 @@ focus_tree = {
 		y = 4
 		relative_position_id = CAN_rcaf_station_borden
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -4908,11 +5051,13 @@ focus_tree = {
 
 	focus = {
 		id = CAN_halifax_shipyards
+		cost = 5
+		offset = { x = -14 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_goal_generic_construct_naval_dockyard
-		x = 29
+		x = 43
 		y = 0
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 9
@@ -4971,13 +5116,14 @@ focus_tree = {
 
 	focus = {
 		id = CAN_destroyer_effort
+		cost = 5
 		icon = GFX_goal_generic_navy_anti_submarine
 		prerequisite = { focus = CAN_halifax_shipyards }
 		x = 0
 		y = 1
 		relative_position_id = CAN_halifax_shipyards
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -5064,6 +5210,7 @@ focus_tree = {
 
 	focus = {
 		id = CAN_heavy_cruiser_effort
+		cost = 5
 		icon = GFX_goal_generic_occupy_states_coastal
 		prerequisite = { focus = CAN_destroyer_effort }
 		x = 1
@@ -5072,7 +5219,7 @@ focus_tree = {
 
 		mutually_exclusive = { focus = CAN_light_cruiser_effort }
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -5092,22 +5239,45 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_RESEARCH }
 
 		completion_reward = {
-			add_tech_bonus = {
-				name = CAN_heavy_cruiser_effort
-				bonus = 1.0
-				ahead_reduction = 1
-				uses = 1
-				category = ca_tech
-			}
-			IF = {
-				limit = {
-					has_dlc = "Man the Guns"
-				}
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
 				add_tech_bonus = {
 					name = CAN_heavy_cruiser_effort
-					bonus = 0.5
+					bonus = 1.0
+					ahead_reduction = 1
 					uses = 1
-					category = cat_ship_medium_battery
+					category = ca_tech
+				}
+				IF = {
+					limit = {
+						has_dlc = "Man the Guns"
+					}
+					add_tech_bonus = {
+						name = CAN_heavy_cruiser_effort
+						bonus = 0.5
+						uses = 1
+						category = cat_ship_heavy_battery
+					}
+				}
+			}
+			else = {
+				add_tech_bonus = {
+					name = CAN_heavy_cruiser_effort
+					bonus = 1.0
+					ahead_reduction = 1
+					uses = 1
+					category = ca_tech
+				}
+				IF = {
+					limit = {
+						has_dlc = "Man the Guns"
+					}
+					add_tech_bonus = {
+						name = CAN_heavy_cruiser_effort
+						bonus = 0.5
+						uses = 1
+						category = cat_ship_medium_battery
+					}
 				}
 			}
 		}
@@ -5115,6 +5285,7 @@ focus_tree = {
 
 	focus = {	
 		id = CAN_escort_fleet
+		cost = 5
 		icon = GFX_goal_generic_navy_doctrines_tactics
 		prerequisite = { focus = CAN_light_cruiser_effort focus = CAN_heavy_cruiser_effort }
 		mutually_exclusive = { focus = CAN_fleet_in_being }
@@ -5122,7 +5293,7 @@ focus_tree = {
 		y = 3
 		relative_position_id = CAN_halifax_shipyards
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -5146,29 +5317,67 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_RESEARCH }
 
 		completion_reward = {
-			navy_experience = 25
-			add_breakthrough_progress = {
-				specialization = specialization_naval
-				value = 0.15
-			}
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				navy_experience = 25
+				add_breakthrough_progress = {
+					specialization = specialization_naval
+					value = 0.15
+				}
+				if = {
+					limit = {
+						has_doctrine = convoy_escort
+					}
+					add_mastery_bonus = {
+						name = CAN_escort_fleet
+						bonus = 0.2
+						days = 180
+						sub_doctrine = convoy_escort
+					}
+				}
+				else = {
+					add_mastery_bonus = {
+						name = CAN_escort_fleet
+						bonus = 0.1
+						days = 180
+						track = screens
+					}
+				}
 
-			add_mastery_bonus = {
-				name = CAN_escort_fleet
-				bonus = 0.1
-				days = 180
-				sub_doctrine = convoy_escort
+
+				add_doctrine_cost_reduction = {
+					name = CAN_escort_fleet
+					cost_reduction = 0.25
+					uses = 2
+					category = naval_doctrine
+				}
 			}
-			add_doctrine_cost_reduction = {
-				name = CAN_escort_fleet
-				cost_reduction = 0.25
-				uses = 2
-				category = naval_doctrine
+			else = {
+				navy_experience = 25
+				add_breakthrough_progress = {
+					specialization = specialization_naval
+					value = 0.15
+				}
+
+				add_mastery_bonus = {
+					name = CAN_escort_fleet
+					bonus = 0.1
+					days = 180
+					sub_doctrine = convoy_escort
+				}
+				add_doctrine_cost_reduction = {
+					name = CAN_escort_fleet
+					cost_reduction = 0.25
+					uses = 2
+					category = naval_doctrine
+				}
 			}
 		}
 	}
 
 	focus = {
 		id = CAN_fleet_in_being
+		cost = 5
 		icon = GFX_goal_generic_navy_battleship
 		prerequisite = { focus = CAN_light_cruiser_effort focus = CAN_heavy_cruiser_effort }
 		mutually_exclusive = { focus = CAN_escort_fleet }
@@ -5176,7 +5385,7 @@ focus_tree = {
 		y = 3
 		relative_position_id = CAN_halifax_shipyards
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -5196,36 +5405,59 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_RESEARCH }
 
 		completion_reward = {
-			navy_experience = 25
-			add_breakthrough_progress = {
-				specialization = specialization_naval
-				value = 0.15
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				navy_experience = 25
+				add_breakthrough_progress = {
+					specialization = specialization_naval
+					value = 0.15
+				}
+				add_mastery_bonus = {
+					name = CAN_fleet_in_being
+					bonus = 0.1
+					days = 180
+					grand_doctrine = new_fleet_in_being
+				}
+				add_doctrine_cost_reduction = {
+					name = CAN_fleet_in_being
+					cost_reduction = 0.25
+					uses = 2
+					category = naval_doctrine
+				}
 			}
-			add_mastery_bonus = {
-				name = CAN_fleet_in_being
-				bonus = 0.1
-				days = 180
-				grand_doctrine = new_fleet_in_being
-				track = capital_ships
+			else = {
+				navy_experience = 25
+				add_breakthrough_progress = {
+					specialization = specialization_naval
+					value = 0.15
+				}
+				add_mastery_bonus = {
+					name = CAN_fleet_in_being
+					bonus = 0.1
+					days = 180
+					grand_doctrine = new_fleet_in_being
+					track = capital_ships
+				}
+				add_doctrine_cost_reduction = {
+					name = CAN_fleet_in_being
+					cost_reduction = 0.25
+					uses = 2
+					category = naval_doctrine
+				}
 			}
-			add_doctrine_cost_reduction = {
-				name = CAN_fleet_in_being
-				cost_reduction = 0.25
-				uses = 2
-				category = naval_doctrine
-			}			
 		}
 	}
 
 	focus = {
 		id = CAN_degauss_ship_hulls
+		cost = 5
 		icon = GFX_goal_generic_navy_anti_submarine
 		prerequisite = { focus = CAN_escort_fleet focus = CAN_fleet_in_being }
 		x = -1
 		y = 4
 		relative_position_id = CAN_halifax_shipyards
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -5280,13 +5512,14 @@ focus_tree = {
 
 	focus = {
 		id = CAN_trade_fleet
+		cost = 5
 		icon = GFX_goal_generic_positive_trade_relations
 		prerequisite = { focus = CAN_escort_fleet focus = CAN_fleet_in_being }
 		x = 1
 		y = 4
 		relative_position_id = CAN_halifax_shipyards
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -5312,13 +5545,14 @@ focus_tree = {
 
 	focus = {
 		id = CAN_united_shipyards
+		cost = 5
 		icon = GFX_goal_generic_construct_naval_dockyard
 		prerequisite = { focus = CAN_trade_fleet focus = CAN_degauss_ship_hulls }
 		x = 0
 		y = 5
 		relative_position_id = CAN_halifax_shipyards
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25

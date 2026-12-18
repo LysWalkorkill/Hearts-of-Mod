@@ -31,8 +31,6 @@ country_event = {
     is_triggered_only = yes
     
     immediate = {
-        hidden_effect = {
-        }
     }
     
     option = {
@@ -52,12 +50,25 @@ country_event = {
     is_triggered_only = yes
     
     immediate = {
-        hidden_effect = {
-        }
     }
     
     option = {
         name = Hearts-of-Mod_CAN_industrie.1.a
+    }
+}
+## Phase 2
+country_event = {
+    id = Hearts-of-Mod_CAN_industrie.2
+    title = Hearts-of-Mod_CAN_industrie.2.title
+    desc = Hearts-of-Mod_CAN_industrie.2.desc
+    picture = GFX_Hearts-of-Mod_report_event_can4
+    is_triggered_only = yes
+    
+    immediate = {
+    }
+    
+    option = {
+        name = Hearts-of-Mod_CAN_industrie.2.a
     }
 }
 
@@ -71,8 +82,6 @@ country_event = {
     is_triggered_only = yes
     
     immediate = {
-        hidden_effect = {
-        }
     }
     
     option = {

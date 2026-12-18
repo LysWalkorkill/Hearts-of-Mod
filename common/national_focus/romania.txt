@@ -14,7 +14,7 @@ focus_tree = {
 	
 	default = no
 
-	continuous_focus_position = { x = 50 y = 1000 }
+	continuous_focus_position = { x = 50 y = 1300 }
 
 #	focus = {
 #		id = ROM_
@@ -63,8 +63,10 @@ focus_tree = {
 
 	focus = {
 		id = ROM_preserve_greater_romania
+		offset = { x = -1 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_focus_rom_preserve_romania
-		x = 2
+		mutually_exclusive = { focus = ROM_balkans_dominance }
+		x = 3
 		y = 0
 
 		cost = 10
@@ -132,9 +134,10 @@ focus_tree = {
 
 	focus = {
 		id = ROM_form_peasant_militias
+		offset = { x = 1 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_goal_generic_political_pressure
 		prerequisite = { focus = ROM_a_deal_with_the_devil }
-		x = 0
+		x = -1
 		y = 1
 		relative_position_id = ROM_a_deal_with_the_devil
 
@@ -164,23 +167,12 @@ focus_tree = {
 
 	focus = {
 		id = ROM_basing_rights_for_soviet_union
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_focus_generic_soviet_politics
 		prerequisite = { focus = ROM_a_deal_with_the_devil }
 		x = 0
 		y = 2
 		relative_position_id = ROM_a_deal_with_the_devil
-
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
 
 		cost = 10
 
@@ -328,10 +320,11 @@ focus_tree = {
 
 	focus = {
 		id = ROM_invite_german_advisors
+		offset = { x = 0 y = -1 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_goal_generic_axis_build_infantry
 		prerequisite = { focus = ROM_trade_treaty_with_germany }
 		x = 0
-		y = 1
+		y = 2
 		relative_position_id = ROM_trade_treaty_with_germany
 
 		cost = 10
@@ -379,10 +372,11 @@ focus_tree = {
 
 	focus = {
 		id = ROM_license_german_equipment
+		offset = { x = 0 y = -1 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_focus_generic_license_production
 		prerequisite = { focus = ROM_invite_german_advisors }
 		x = 1
-		y = 2
+		y = 3
 		relative_position_id = ROM_trade_treaty_with_germany
 
 		cost = 10
@@ -417,10 +411,11 @@ focus_tree = {
 
 	focus = {
 		id = ROM_join_axis
+		offset = { x = 0 y = -1 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_goal_support_fascism
 		prerequisite = { focus = ROM_invite_german_advisors }
 		x = 0
-		y = 3
+		y = 4
 		relative_position_id = ROM_trade_treaty_with_germany
 
 		cost = 10
@@ -469,10 +464,11 @@ focus_tree = {
 
 	focus = {
 		id = ROM_german_romanian_oil_exploitation_company
+		offset = { x = 1 y = -1 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_goal_generic_oil_refinery
 		prerequisite = { focus = ROM_join_axis }
-		x = 0
-		y = 4
+		x = -1
+		y = 5
 		relative_position_id = ROM_trade_treaty_with_germany
 
 
@@ -526,23 +522,12 @@ focus_tree = {
 
 	focus = {
 		id = ROM_demand_transnistria
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_goal_generic_occupy_states_ongoing_war
 		prerequisite = { focus = ROM_join_axis }
 		x = 1
 		y = 5
 		relative_position_id = ROM_trade_treaty_with_germany
-
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
 
 		cost = 10
 
@@ -577,23 +562,12 @@ focus_tree = {
 
 	focus = {
 		id = ROM_renew_the_romanian_polish_alliance
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_goal_anschluss
 		prerequisite = { focus = ROM_preserve_greater_romania }
 		x = 2
 		y = 1
 		relative_position_id = ROM_preserve_greater_romania
-
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
 
 		cost = 10
 
@@ -924,9 +898,10 @@ focus_tree = {
 
 	focus = {
 		id = ROM_civil_works
+		offset = { x = -2 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_goal_generic_construction
 		prerequisite = { focus = ROM_preserve_greater_romania }
-		x = 3
+		x = 5
 		y = 1
 		relative_position_id = ROM_preserve_greater_romania
 
@@ -961,8 +936,9 @@ focus_tree = {
 
 	focus = {
 		id = ROM_national_defense_industry
+		prerequisite = { focus = ROM_balkans_dominance focus = ROM_preserve_greater_romania }
 		icon = GFX_goal_generic_construct_mil_factory
-		prerequisite = { focus = ROM_preserve_greater_romania }
+		
 		x = 2
 		y = 0
 		relative_position_id = ROM_civil_works
@@ -974,7 +950,10 @@ focus_tree = {
 		}
 
 		available = {
-
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				has_completed_focus = ROM_balkans_dominance
+			}
 		}
 
 		bypass = {
@@ -1472,23 +1451,12 @@ focus_tree = {
 
 	focus = {
 		id = ROM_expand_the_university_of_bucharest
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_focus_research
 		prerequisite = { focus = ROM_expand_ploiesti_oil_production }
 		x = 1
 		y = 6
 		relative_position_id = ROM_civil_works
-
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
 
 		cost = 10
 
@@ -1550,21 +1518,11 @@ focus_tree = {
 
 	focus = {
 		id = ROM_balkans_dominance
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_goal_demand_sudetenland
+		mutually_exclusive = { focus = ROM_preserve_greater_romania }
 		x = 15
 		y = 0
-
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
 
 		cost = 10
 
@@ -1650,28 +1608,65 @@ focus_tree = {
 		}
 
 		available = {
-			is_subject = no
-			BUL = {
-				exists = yes
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
 				is_subject = no
-				NOT = { has_war_with = ROM }
+				BUL = {
+					exists = yes
+					is_subject = no
+					has_war = no
+				}
+				strength_ratio = { tag = BUL ratio > 1.5 }
+				has_army_manpower = { size > 400000 }
 			}
-			strength_ratio = { tag = BUL ratio > 1.5 }
-			has_army_manpower = { size > 400000 }
+			else = {
+				is_subject = no
+				BUL = {
+					exists = yes
+					is_subject = no
+					NOT = { has_war_with = ROM }
+				}
+				strength_ratio = { tag = BUL ratio > 1.5 }
+				has_army_manpower = { size > 400000 }
+			}
 		}
 
 		bypass = {
-			BUL = {
-				OR = {
-					is_subject = yes
-					exists = no 
-					AND = {
-						has_war_with = ROM
-						has_capitulated = yes
-						ROM = {
-							controls_state = 48
-							controls_state = 212
-							controls_state = 211
+			OR = {
+				AND = {
+					has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					BUL = {
+						OR = {
+							is_subject = yes
+							exists = no
+							AND = {
+								has_war_with = ROM
+								has_capitulated = yes
+								ROM = {
+									controls_state = 48
+									controls_state = 212
+									controls_state = 211
+									controls_state = 801
+								}
+							}
+						}
+					}
+				}
+				AND = {
+					NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+					BUL = {
+						OR = {
+							is_subject = yes
+							exists = no
+							AND = {
+								has_war_with = ROM
+								has_capitulated = yes
+								ROM = {
+									controls_state = 48
+									controls_state = 212
+									controls_state = 211
+								}
+							}
 						}
 					}
 				}
@@ -1970,8 +1965,9 @@ focus_tree = {
 
 	focus = {
 		id = ROM_institute_royal_dictatorship
+		offset = { x = -10 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_focus_rom_royal_dictatorship
-		x = 11
+		x = 21
 		y = 0
 
 		cost = 10
@@ -2053,25 +2049,15 @@ focus_tree = {
 
 	focus = {
 		id = ROM_his_majestys_loyal_government
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_goal_generic_propaganda
 		prerequisite = { focus = ROM_fortify_the_borders }
 		prerequisite = { focus = ROM_align_hungary }
 		prerequisite = { focus = ROM_revise_the_constitution }
+		mutually_exclusive = { focus = ROM_flexible_foreign_policy }
 		x = -1
 		y = 1
 		relative_position_id = ROM_fortify_the_borders
-
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
 
 		cost = 10
 
@@ -2196,9 +2182,10 @@ focus_tree = {
 
 	focus = {
 		id = ROM_revise_the_constitution
+		offset = { x = -1 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_goal_generic_forceful_treaty
 		prerequisite = { focus = ROM_institute_royal_dictatorship }
-		x = 0
+		x = 1
 		y = 1
 		relative_position_id = ROM_institute_royal_dictatorship
 
@@ -2263,9 +2250,10 @@ focus_tree = {
 	
 	focus = {
 		id = ROM_crack_down_on_extremism
+		offset = { x = -1 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_goal_generic_political_pressure
 		prerequisite = { focus = ROM_institute_royal_dictatorship }
-		x = 2
+		x = 3
 		y = 1
 		relative_position_id = ROM_institute_royal_dictatorship
 
@@ -2319,9 +2307,11 @@ focus_tree = {
 	
 	focus = {
 		id = ROM_flexible_foreign_policy
+		offset = { x = -1 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_goal_generic_improve_relations
 		prerequisite = { focus = ROM_revise_the_constitution }
-		x = 0
+		mutually_exclusive = { focus = ROM_his_majestys_loyal_government }
+		x = 1
 		y = 2
 		relative_position_id = ROM_institute_royal_dictatorship
 
@@ -2350,23 +2340,12 @@ focus_tree = {
 
 	focus = {
 		id = ROM_appoint_soviet_friendly_government
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_goal_support_communism
 		prerequisite = { focus = ROM_flexible_foreign_policy }
 		x = 0
 		y = 1
 		relative_position_id = ROM_flexible_foreign_policy
-
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
 
 		cost = 10
 
@@ -2553,9 +2532,10 @@ focus_tree = {
 
 	focus = {
 		id = ROM_appoint_german_friendly_government
+		offset = { x = -3 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_goal_support_fascism
 		prerequisite = { focus = ROM_flexible_foreign_policy }
-		x = 0
+		x = 3
 		y = 1
 		relative_position_id = ROM_flexible_foreign_policy
 
@@ -2863,9 +2843,11 @@ focus_tree = {
 
 	focus = {
 		id = ROM_force_abdication
+		offset = { x = -1 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_focus_rom_abdicate
 		prerequisite = { focus = ROM_iron_guard focus = ROM_securitate focus = ROM_national_christian_party }
-		x = 0			
+		mutually_exclusive = { focus = ROM_handle_the_king }
+		x = 1				
 		y = 2
 		relative_position_id = ROM_appoint_soviet_friendly_government
 
@@ -2955,6 +2937,7 @@ focus_tree = {
 
 	focus = {
 		id = ROM_king_michaels_coup
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_focus_rom_coup
 		prerequisite = { focus = ROM_force_abdication }
 		x = 0
@@ -2962,18 +2945,6 @@ focus_tree = {
 		relative_position_id = ROM_force_abdication
 
 		cost = 10
-
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
 
 		ai_will_do = {
 			factor = 1
@@ -3058,23 +3029,12 @@ focus_tree = {
 
 	focus = {
 		id = ROM_appoint_allied_friendly_government
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_goal_support_democracy
 		prerequisite = { focus = ROM_flexible_foreign_policy }
 		x = -2
 		y = 1
 		relative_position_id = ROM_flexible_foreign_policy
-
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
 
 		cost = 10
 
@@ -3203,6 +3163,7 @@ focus_tree = {
 		id = ROM_handle_the_king
 		icon = GFX_focus_rom_handle_king
 		prerequisite = { focus = ROM_constitutional_guarantees }
+		mutually_exclusive = { focus = ROM_force_abdication }
 		x = 0
 		y = 2
 		relative_position_id = ROM_appoint_allied_friendly_government
@@ -3261,8 +3222,9 @@ focus_tree = {
 
 	focus = {
 		id = ROM_expand_the_air_force
+		offset = { x = -13 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_goal_generic_build_airforce
-		x = 19
+		x = 32
 		y = 0
 
 		cost = 10
@@ -3346,7 +3308,7 @@ focus_tree = {
 	
 	focus = {
 		id = ROM_white_squadron_focus
-		icon = GFX_goal_generic_build_airforce
+		icon = GFX_focus_SOV_women_in_aviation
 		x = 0
 		y = 1
 		prerequisite = { focus = ROM_expand_the_air_force }
@@ -3438,19 +3400,35 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		completion_reward = {
-
-			add_mastery_bonus = {
-				name = ROM_air_defense
-				bonus = 0.2
-				days = 240
-				grand_doctrine = new_operational_integrity
-				track = fighter_aircraft
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				add_mastery_bonus = {
+					name = ROM_air_defense
+					bonus = 0.2
+					days = 240
+					grand_doctrine = new_operational_integrity
+				}
+				add_doctrine_cost_reduction = {
+					name = ROM_air_defense
+					cost_reduction = 0.5
+					uses = 1
+					category = air_doctrine
+				}
 			}
-			add_doctrine_cost_reduction = {
-				name = ROM_air_defense
-				cost_reduction = 0.5
-				uses = 1
-				category = air_doctrine
+			else = {
+				add_mastery_bonus = {
+					name = ROM_air_defense
+					bonus = 0.2
+					days = 240
+					grand_doctrine = new_operational_integrity
+					track = fighter_aircraft
+				}
+				add_doctrine_cost_reduction = {
+					name = ROM_air_defense
+					cost_reduction = 0.5
+					uses = 1
+					category = air_doctrine
+				}
 			}
 		}
 	}
@@ -3483,19 +3461,35 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		completion_reward = {
-
-			add_mastery_bonus = {
-				name = ROM_ground_support
-				bonus = 0.2
-				days = 240
-				grand_doctrine = new_battlefield_support
-				track = strike_aircraft
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				add_mastery_bonus = {
+					name = ROM_ground_support
+					bonus = 0.2
+					days = 240
+					grand_doctrine = new_battlefield_support
+				}
+				add_doctrine_cost_reduction = {
+					name = ROM_ground_support
+					cost_reduction = 0.50
+					uses = 1
+					category = air_doctrine
+				}
 			}
-			add_doctrine_cost_reduction = {
-				name = ROM_ground_support
-				cost_reduction = 0.50
-				uses = 1
-				category = air_doctrine
+			else = {
+				add_mastery_bonus = {
+					name = ROM_ground_support
+					bonus = 0.2
+					days = 240
+					grand_doctrine = new_battlefield_support
+					track = strike_aircraft
+				}
+				add_doctrine_cost_reduction = {
+					name = ROM_ground_support
+					cost_reduction = 0.50
+					uses = 1
+					category = air_doctrine
+				}
 			}
 		}
 	}
@@ -3551,53 +3545,120 @@ focus_tree = {
 		}
 
 		available = {
-			NOT = {
-				has_tech = fighter3
-				has_tech = heavy_fighter3
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				if = {
+					limit = {
+						has_dlc = "By Blood Alone"
+					}
+					NOT = {
+						has_tech = advanced_small_airframe
+						has_tech = advanced_medium_airframe
+					}
+				}
+				else = {
+					NOT = {
+						has_tech = fighter3
+						has_tech = heavy_fighter3
+					}
+				}
+				OR = {
+					GER = {
+						custom_trigger_tooltip = {
+							tooltip = fighter_tt
+							OR = {
+								is_available_fighter_ROM = yes
+								is_available_heavy_fighter_ROM = yes
+							}
+						}
+					}
+					FRA = {
+						custom_trigger_tooltip = {
+							tooltip = fighter_tt
+							OR = {
+								is_available_fighter_ROM = yes
+								is_available_heavy_fighter_ROM = yes
+							}
+						}
+					}
+					ITA = {
+						custom_trigger_tooltip = {
+							tooltip = fighter_tt
+							OR = {
+								is_available_fighter_ROM = yes
+								is_available_heavy_fighter_ROM = yes
+							}
+						}
+					}
+					ENG = {
+						custom_trigger_tooltip = {
+							tooltip = fighter_tt
+							OR = {
+								is_available_fighter_ROM = yes
+								is_available_heavy_fighter_ROM = yes
+							}
+						}
+					}
+					USA = {
+						custom_trigger_tooltip = {
+							tooltip = fighter_tt
+							OR = {
+								is_available_fighter_ROM = yes
+								is_available_heavy_fighter_ROM = yes
+							}
+						}
+					}
+				}
 			}
-			OR = {
-				GER = {
-					custom_trigger_tooltip = {
-						tooltip = fighter_tt
-						OR = {
-							is_available_fighter_ROM = yes
-							is_available_heavy_fighter_ROM = yes
+			else = {
+				NOT = {
+					has_tech = fighter3
+					has_tech = heavy_fighter3
+				}
+				OR = {
+					GER = {
+						custom_trigger_tooltip = {
+							tooltip = fighter_tt
+							OR = {
+								is_available_fighter_ROM = yes
+								is_available_heavy_fighter_ROM = yes
+							}
 						}
 					}
-				}
-				FRA = {
-					custom_trigger_tooltip = {
-						tooltip = fighter_tt
-						OR = {
-							is_available_fighter_ROM = yes
-							is_available_heavy_fighter_ROM = yes
+					FRA = {
+						custom_trigger_tooltip = {
+							tooltip = fighter_tt
+							OR = {
+								is_available_fighter_ROM = yes
+								is_available_heavy_fighter_ROM = yes
+							}
 						}
 					}
-				}
-				ITA = {
-					custom_trigger_tooltip = {
-						tooltip = fighter_tt
-						OR = {
-							is_available_fighter_ROM = yes
-							is_available_heavy_fighter_ROM = yes
+					ITA = {
+						custom_trigger_tooltip = {
+							tooltip = fighter_tt
+							OR = {
+								is_available_fighter_ROM = yes
+								is_available_heavy_fighter_ROM = yes
+							}
 						}
 					}
-				}
-				ENG = {
-					custom_trigger_tooltip = {
-						tooltip = fighter_tt
-						OR = {
-							is_available_fighter_ROM = yes
-							is_available_heavy_fighter_ROM = yes
+					ENG = {
+						custom_trigger_tooltip = {
+							tooltip = fighter_tt
+							OR = {
+								is_available_fighter_ROM = yes
+								is_available_heavy_fighter_ROM = yes
+							}
 						}
 					}
-				}
-				USA = {
-					custom_trigger_tooltip = {
-						tooltip = fighter_tt
-						OR = {
-							is_available_fighter_ROM = yes
-							is_available_heavy_fighter_ROM = yes
+					USA = {
+						custom_trigger_tooltip = {
+							tooltip = fighter_tt
+							OR = {
+								is_available_fighter_ROM = yes
+								is_available_heavy_fighter_ROM = yes
+							}
 						}
 					}
 				}
@@ -3645,7 +3706,13 @@ focus_tree = {
 		available_if_capitulated = no
 
 		completion_reward = {
-			add_ideas = ROM_local_development
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				add_ideas = ROM_local_development_idea
+			}
+			else = {
+				add_ideas = ROM_local_development
+			}
 		}
 	}
 
@@ -3941,8 +4008,9 @@ focus_tree = {
 
 	focus = {
 		id = ROM_army_maneuvers
+		offset = { x = -13 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_goal_generic_army_doctrines
-		x = 27
+		x = 40
 		y = 0
 
 		cost = 10
@@ -4637,8 +4705,9 @@ focus_tree = {
 
 	focus = {
 		id = ROM_expand_the_galati_shipyards
+		offset = { x = -12 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_goal_generic_construct_naval_dockyard
-		x = 35
+		x = 47
 		y = 0
 
 		cost = 10

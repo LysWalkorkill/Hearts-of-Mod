@@ -1,0 +1,520 @@
+add_namespace = MCUAE
+
+country_event = {
+	id = MCUAE.1
+	title = MCUAE.1.t
+	desc = MCUAE.1.d
+	picture = GFX_report_event_MCUAE_emir
+
+	is_triggered_only = yes
+
+	option = {
+		name = MCUAE.1.a
+		set_country_flag = UAE_elections_reportees
+		set_politics = {
+			ruling_party = democratic
+			elections_allowed = no
+		}
+		if = {
+			limit = { is_ai = yes }
+			country_event = { id = MCUAE.40 days = 1 }
+		}
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCUAE.2
+	title = MCUAE.2.t
+	desc = MCUAE.2.d
+	picture = GFX_report_event_MCUAE_city1
+
+	is_triggered_only = yes
+
+	option = {
+		name = MCUAE.2.a
+		set_country_flag = UAE_city_achete
+		country_event = {
+			id = MCUAE.10
+			days = 80
+		}
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCUAE.3
+	title = MCUAE.3.t
+	desc = MCUAE.3.d
+	picture = GFX_report_event_MCUAE_city2
+
+	is_triggered_only = yes
+
+	option = {
+		name = MCUAE.3.a
+		add_stability = -0.10
+		add_political_power = -50
+		add_offsite_building = {
+			type = industrial_complex
+			level = -1
+		}
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCUAE.4
+	title = MCUAE.4.t
+	desc = MCUAE.4.d
+	picture = GFX_report_event_MCUAE_city3
+
+	is_triggered_only = yes
+
+	option = {
+		name = MCUAE.4.a
+		add_political_power = -50
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCUAE.5
+	title = MCUAE.5.t
+	desc = MCUAE.5.d
+	picture = GFX_report_event_MCUAE_city4
+
+	is_triggered_only = yes
+
+	option = {
+		name = MCUAE.5.a
+		add_offsite_building = {
+			type = industrial_complex
+			level = 1
+		}
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCUAE.6
+	title = MCUAE.6.t
+	desc = MCUAE.6.d
+	picture = GFX_report_event_MCUAE_city5
+
+	is_triggered_only = yes
+
+	option = {
+		name = MCUAE.6.a
+		add_offsite_building = {
+			type = industrial_complex
+			level = 1
+		}
+		add_offsite_building = {
+			type = arms_factory
+			level = 1
+		}
+		add_stability = 0.10
+		add_political_power = 50
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCUAE.10
+	hidden = yes
+	is_triggered_only = yes
+
+	trigger = {
+		exists = yes
+		original_tag = UAE
+	}
+
+	immediate = {
+		random_list = {
+			20 = { country_event = { id = MCUAE.3 } }
+			35 = { country_event = { id = MCUAE.4 } }
+			25 = { country_event = { id = MCUAE.5 } }
+			20 = { country_event = { id = MCUAE.6 } }
+		}
+		country_event = {
+			id = MCUAE.10
+			days = 80
+		}
+	}
+}
+
+country_event = {
+	id = MCUAE.20
+	title = MCUAE.20.t
+	desc = MCUAE.20.d
+	picture = GFX_report_event_MCUAE_ang
+
+	is_triggered_only = yes
+
+	option = {
+		name = MCUAE.20.a
+		set_country_flag = UAE_qatar_libere
+		if = {
+			limit = {
+				NOT = { country_exists = QAT }
+			}
+			765 = {
+				transfer_state_to = ROOT
+				add_core_of = QAT
+			}
+			release_puppet = QAT
+		}
+		if = {
+			limit = { country_exists = QAT }
+			QAT = {
+				if = {
+					limit = { has_idea = MIN_AI_disabled }
+					remove_ideas = MIN_AI_disabled
+				}
+				recruit_character = QAT_dirigeant_democratique
+				promote_character = QAT_dirigeant_democratique
+				if = {
+					limit = { NOT = { has_template = "Alfurqat Almasha" } }
+					division_template = {
+						name = "Alfurqat Almasha"
+						regiments = {
+							infantry = { x = 0 y = 0 }
+							infantry = { x = 0 y = 1 }
+							infantry = { x = 0 y = 2 }
+							infantry = { x = 1 y = 0 }
+							infantry = { x = 1 y = 1 }
+							infantry = { x = 1 y = 2 }
+						}
+					}
+				}
+				if = {
+					limit = { NOT = { has_template = "Alfurqat Alfursan" } }
+					division_template = {
+						name = "Alfurqat Alfursan"
+						regiments = {
+							cavalry = { x = 0 y = 0 }
+							cavalry = { x = 0 y = 1 }
+							cavalry = { x = 1 y = 0 }
+							cavalry = { x = 1 y = 1 }
+							cavalry = { x = 2 y = 0 }
+							cavalry = { x = 2 y = 1 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCUAE.21
+	title = MCUAE.21.t
+	desc = MCUAE.21.d
+	picture = GFX_report_event_MCUAE_nasser
+
+	is_triggered_only = yes
+
+	option = {
+		name = MCUAE.21.a
+		set_country_flag = {
+			flag = UAE_exig_recent
+			days = 25
+		}
+		country_event = {
+			id = MCUAE.30
+			days = 5
+		}
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCUAE.22
+	title = MCUAE.22.t
+	desc = MCUAE.22.d
+	picture = GFX_report_event_MCUAE_nasser2
+
+	is_triggered_only = yes
+
+	option = {
+		name = MCUAE.22.a
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCUAE.30
+	hidden = yes
+	is_triggered_only = yes
+
+	trigger = {
+		original_tag = UAE
+		exists = yes
+		country_exists = QAT
+		has_country_flag = UAE_qatar_libere
+		NOT = { check_variable = { UAE_exigences_faites > 4 } }
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { has_country_flag = UAE_exig_recent }
+				NOT = { has_country_flag = UAE_rappel_cd }
+			}
+			country_event = { id = MCUAE.22 }
+			set_country_flag = {
+				flag = UAE_rappel_cd
+				days = 25
+			}
+		}
+		country_event = {
+			id = MCUAE.30
+			days = 5
+		}
+	}
+}
+
+country_event = {
+	id = MCUAE.23
+	title = MCUAE.23.t
+	desc = MCUAE.23.d
+	picture = GFX_report_event_MCUAE_nasser3
+
+	is_triggered_only = yes
+
+	option = {
+		name = MCUAE.23.a
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCUAE.24
+	title = MCUAE.24.t
+	desc = MCUAE.24.d
+	picture = GFX_report_event_MCUAE_nasser4
+
+	is_triggered_only = yes
+
+	immediate = {
+		add_to_variable = { UAE_remb_n = 1 }
+		if = {
+			limit = {
+				check_variable = { UAE_remb_n < 5 }
+			}
+			country_event = {
+				id = MCUAE.24
+				days = 33
+			}
+		}
+	}
+
+	option = {
+		name = MCUAE.24.a
+		if = {
+			limit = {
+				check_variable = { UAE_remb_n = 1 }
+			}
+			add_offsite_building = {
+				type = industrial_complex
+				level = 5
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { UAE_remb_n = 2 }
+			}
+			add_offsite_building = {
+				type = arms_factory
+				level = 5
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { UAE_remb_n = 3 }
+			}
+			add_research_slot = 1
+		}
+		if = {
+			limit = {
+				check_variable = { UAE_remb_n = 4 }
+			}
+			add_manpower = 200000
+		}
+		if = {
+			limit = {
+				check_variable = { UAE_remb_n = 5 }
+			}
+			add_resource = {
+				type = steel
+				amount = 20
+				state = 656
+			}
+		}
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCUAE.25
+	title = MCUAE.25.t
+	desc = MCUAE.25.d
+	picture = GFX_report_event_MCUAE_nasser5
+
+	is_triggered_only = yes
+
+	option = {
+		name = MCUAE.25.a
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCUAE.26
+	title = MCUAE.26.t
+	desc = MCUAE.26.d
+	picture = GFX_report_event_MCUAE_nasser5
+
+	is_triggered_only = yes
+
+	immediate = {
+		add_to_variable = { UAE_remb2_n = 1 }
+		if = {
+			limit = {
+				check_variable = { UAE_remb2_n < 5 }
+			}
+			country_event = {
+				id = MCUAE.26
+				days = 33
+			}
+		}
+	}
+
+	option = {
+		name = MCUAE.26.a
+		if = {
+			limit = {
+				check_variable = { UAE_remb2_n = 1 }
+			}
+			add_offsite_building = {
+				type = industrial_complex
+				level = 10
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { UAE_remb2_n = 2 }
+			}
+			add_research_slot = 1
+		}
+		if = {
+			limit = {
+				check_variable = { UAE_remb2_n = 3 }
+			}
+			add_resource = {
+				type = steel
+				amount = 20
+				state = 658
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { UAE_remb2_n = 4 }
+			}
+			add_equipment_to_stockpile = {
+				type = convoy_1
+				amount = 300
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { UAE_remb2_n = 5 }
+			}
+			add_ideas = UAE_fortune_nasser_idee
+		}
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCUAE.27
+	title = MCUAE.27.t
+	desc = MCUAE.27.d
+	picture = GFX_report_event_MCUAE_ang2
+
+	is_triggered_only = yes
+
+	option = {
+		name = MCUAE.27.a
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+# Rotation des representants pour l'IA : un candidat fixe pendant 90 jours (Hamdan, Guardiola, Khalifa)
+country_event = {
+	id = MCUAE.40
+	hidden = yes
+	is_triggered_only = yes
+
+	trigger = {
+		original_tag = UAE
+		exists = yes
+		is_ai = yes
+		has_country_flag = UAE_elections_reportees
+	}
+
+	immediate = {
+		add_to_variable = { UAE_ia_rot = 1 }
+		if = {
+			limit = { check_variable = { UAE_ia_rot > 3 } }
+			set_variable = { UAE_ia_rot = 1 }
+		}
+		if = {
+			limit = { check_variable = { UAE_ia_rot = 1 } }
+			recruit_character = UAE_hamdan
+			promote_character = UAE_hamdan
+		}
+		else_if = {
+			limit = { check_variable = { UAE_ia_rot = 2 } }
+			recruit_character = UAE_guardiola
+			promote_character = UAE_guardiola
+		}
+		else = {
+			recruit_character = UAE_khalifa
+			promote_character = UAE_khalifa
+		}
+		country_event = {
+			id = MCUAE.40
+			days = 90
+		}
+	}
+}

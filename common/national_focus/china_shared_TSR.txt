@@ -7,7 +7,7 @@
 #		y = 0
 #		relative_position_id = 
 #
-#		cost = 5
+#		cost = 10
 #
 #		ai_will_do = {
 #			factor = 1
@@ -36,33 +36,42 @@
 
 
 shared_focus = {
-	id = CHI_sea_invite_foreign_investors 
-	icon = GFX_focus_generic_concessions
-	x = 40
-	y = 0
-	offset = {
+	id = CHI_sea_invite_foreign_investors
+		cost = 5
+		offset = {
 		x = -6
 		y = 0
 		trigger = {
 			tag = PRC
 		}
 	}
-	offset = {
-		x = -24
-		y = 0
-		trigger = {
-			tag = MAN 
-		}
-	}
-	offset = {
+		offset = {
 		x = 12
 		y = 0
 		trigger = {
 			has_focus_tree = china_nationalist_warlord_focus
 		}
 	}
+		offset = {
+		x = -8
+		y = 0
+		trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } 
+			tag = MAN }
+	}
+		offset = {
+		x = -24
+		y = 0
+		trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } 
+			tag = MAN }
+	} 
+	icon = GFX_focus_generic_concessions
+	x = 40
+	y = 0
+	
+	
+	
 
-	cost = 5
+	
 
 	ai_will_do = {
 		factor = 1
@@ -110,19 +119,36 @@ shared_focus = {
 	}
 
 	available = {
-		OR = {
-			has_government = neutrality
-			GER = { has_government = ROOT }
-			GER_will_support = yes
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				OR = {
+				has_government = neutrality
+				GER = { has_government = ROOT }
+				}
+				GER_will_support = yes
+				NOT = {
+				has_war_with = GER
+				}
+				GER = {
+				has_capitulated = no
+				}
+				NOT = { has_global_flag = falkenhausen_recalled }
+			}
+			else = {
+				OR = {
+				has_government = neutrality
+				GER = { has_government = ROOT }
+				GER_will_support = yes
+				}
+				NOT = {
+				has_war_with = GER
+				}
+				GER = {
+				has_capitulated = no
+				}
+				NOT = { has_global_flag = falkenhausen_recalled }
+			}
 		}
-		NOT = {
-			has_war_with = GER
-		}
-		GER = {
-			has_capitulated = no
-		}
-		NOT = { has_global_flag = falkenhausen_recalled }
-	}
 
 	bypass = {
 		is_in_faction_with = GER
@@ -215,6 +241,7 @@ shared_focus = {
 
 shared_focus = {
 	id = CHI_sea_chinese_general_staff
+		cost = 5
 	icon = GFX_goal_generic_axis_build_infantry
 	prerequisite = { focus = CHI_sea_give_falkenhausen_citizenship }
 	prerequisite = { focus = CHI_sea_closer_ties_with_germany }
@@ -222,7 +249,7 @@ shared_focus = {
 	y = 1
 	relative_position_id = CHI_sea_give_falkenhausen_citizenship
 
-	cost = 5
+	
 
 	ai_will_do = {
 		factor = 1
@@ -264,13 +291,14 @@ shared_focus = {
 
 shared_focus = {
 	id = CHI_sea_wargaming_division
+		cost = 5
 	icon = GFX_goal_generic_position_armies
 	prerequisite = { focus = CHI_sea_chinese_general_staff }
 	x = -1
 	y = 1
 	relative_position_id = CHI_sea_chinese_general_staff
 
-	cost = 5
+	
 
 	ai_will_do = {
 		factor = 1
@@ -302,6 +330,7 @@ shared_focus = {
 
 shared_focus = {
 	id = CHI_sea_closer_ties_with_germany
+		cost = 5
 	icon = GFX_goal_generic_improve_relations
 	prerequisite = { focus = CHI_sea_mission_to_germany }
 	mutually_exclusive = { focus = CHI_sea_rapprochement_with_soviet_union }
@@ -309,7 +338,7 @@ shared_focus = {
 	y = 1
 	relative_position_id = CHI_sea_mission_to_germany
 
-	cost = 5
+	
 
 	ai_will_do = {
 		factor = 1
@@ -344,13 +373,14 @@ shared_focus = {
 
 shared_focus = {
 	id = CHI_sea_purchase_tanks
+		cost = 5
 	icon = GFX_goal_generic_army_tanks
 	prerequisite = { focus = CHI_sea_closer_ties_with_germany focus = CHI_sea_rapprochement_with_soviet_union }
 	x = 1
 	y = 1
 	relative_position_id = CHI_sea_closer_ties_with_germany
 
-	cost = 5
+	
 
 	ai_will_do = {
 		factor = 1
@@ -475,6 +505,7 @@ shared_focus = {
 
 shared_focus = {
 	id = CHI_sea_chinese_panzers
+		cost = 5
 	icon = GFX_goal_generic_production2
 	prerequisite = { focus = CHI_sea_purchase_tanks }
 	prerequisite = { focus = CHI_sea_closer_ties_with_germany }
@@ -482,7 +513,7 @@ shared_focus = {
 	y = 1
 	relative_position_id = CHI_sea_purchase_tanks
 
-	cost = 5
+	
 
 	ai_will_do = {
 		factor = 1
@@ -536,13 +567,14 @@ shared_focus = {
 
 shared_focus = {
 	id = CHI_sea_tank_plant
+		cost = 5
 	icon = GFX_goal_generic_construct_mil_factory
 	prerequisite = { focus = CHI_sea_chinese_panzers }
 	x = -2
 	y = 3
 	relative_position_id = CHI_sea_purchase_tanks
 
-	cost = 5
+	
 
 	ai_will_do = {
 		factor = 1
@@ -597,13 +629,14 @@ shared_focus = {
 
 shared_focus = {
 	id = CHI_sea_experimental_mechanised_unit
+		cost = 5
 	icon = GFX_goal_generic_cavalry
 	prerequisite = { focus = CHI_sea_purchase_tanks }
 	x = 0
 	y = 2
 	relative_position_id = CHI_sea_purchase_tanks
 
-	cost = 5
+	
 
 	ai_will_do = {
 		factor = 1
@@ -912,13 +945,14 @@ shared_focus = {
 
 shared_focus = {
 	id = CHI_sea_combined_arms_warfare
+		cost = 5
 	icon = GFX_goal_generic_army_doctrines
 	prerequisite = { focus = CHI_sea_experimental_mechanised_unit }
 	x = 0
 	y = 4
 	relative_position_id = CHI_sea_purchase_tanks
 
-	cost = 5
+	
 
 	ai_will_do = {
 		factor = 1
@@ -955,6 +989,7 @@ shared_focus = {
 
 shared_focus = {
 	id = CHI_sea_hire_soviet_designer
+		cost = 5
 	icon = GFX_goal_generic_soviet_construction
 	prerequisite = { focus = CHI_sea_purchase_tanks }
 	prerequisite = { focus = CHI_sea_rapprochement_with_soviet_union }
@@ -962,7 +997,7 @@ shared_focus = {
 	y = 1
 	relative_position_id = CHI_sea_purchase_tanks
 
-	cost = 5
+	
 
 	ai_will_do = {
 		factor = 1
@@ -1013,13 +1048,14 @@ shared_focus = {
 
 shared_focus = {
 	id = CHI_sea_joint_tank_development
+		cost = 5
 	icon = GFX_goal_generic_scientific_exchange
 	prerequisite = { focus = CHI_sea_hire_soviet_designer }
 	x = 2
 	y = 3
 	relative_position_id = CHI_sea_purchase_tanks
 
-	cost = 5
+	
 
 	ai_will_do = {
 		factor = 1
@@ -1070,19 +1106,36 @@ shared_focus = {
 	}
 
 	available = {
-		SOV = { has_government = communism }
-		OR = {
-			has_government = neutrality
-			SOV = { has_government = ROOT }
-			SOV_will_support = yes
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				SOV = { has_government = communism }
+				OR = {
+				has_government = neutrality
+				SOV = { has_government = ROOT }
+				}
+				SOV_will_support = yes
+				NOT = {
+				has_War_with = SOV
+				}
+				SOV = {
+				has_capitulated = no
+				}
+			}
+			else = {
+				SOV = { has_government = communism }
+				OR = {
+				has_government = neutrality
+				SOV = { has_government = ROOT }
+				SOV_will_support = yes
+				}
+				not = {
+				has_War_with = SOV
+				}
+				SOV = {
+				has_capitulated = no
+				}
+			}
 		}
-		not = {
-			has_War_with = SOV
-		}
-		SOV = {
-			has_capitulated = no
-		}
-	}
 
 	bypass = {
 		is_in_faction_with = SOV
@@ -1227,13 +1280,14 @@ shared_focus = {
 
 shared_focus = {
 	id = CHI_sea_the_soviet_volunteer_group
+		cost = 5
 	icon = GFX_goal_demand_sudetenland
 	prerequisite = { focus = CHI_sea_invite_soviet_advisers }
 	x = 0
 	y = 1
 	relative_position_id = CHI_sea_invite_soviet_advisers
 
-	cost = 5
+	
 
 	ai_will_do = {
 		factor = 1
@@ -1282,18 +1336,34 @@ shared_focus = {
 	}
 
 	available = {
-		OR = {
-			has_government = neutrality
-			FRA = { has_government = ROOT }
-			FRA_will_support = yes
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				OR = {
+				has_government = neutrality
+				FRA = { has_government = ROOT }
+				}
+				FRA_will_support = yes
+				NOT = {
+				has_war_with = FRA
+				}
+				FRA = {
+				has_capitulated = no
+				}
+			}
+			else = {
+				OR = {
+				has_government = neutrality
+				FRA = { has_government = ROOT }
+				FRA_will_support = yes
+				}
+				not = {
+				has_war_with = FRA
+				}
+				FRA = {
+				has_capitulated = no
+				}
+			}
 		}
-		not = {
-			has_war_with = FRA
-		}
-		FRA = {
-			has_capitulated = no
-		}
-	}
 
 	bypass = {
 		
@@ -1335,13 +1405,14 @@ shared_focus = {
 
 shared_focus = {
 	id = CHI_sea_small_arms_expertise
+		cost = 5
 	icon = GFX_focus_secret_rearmament
 	prerequisite = { focus = CHI_sea_reach_out_to_france }
 	x = -2
 	y = 1
 	relative_position_id = CHI_sea_reach_out_to_france
 
-	cost = 5
+	
 
 	ai_will_do = {
 		factor = 1
@@ -1371,13 +1442,14 @@ shared_focus = {
 
 shared_focus = {
 	id = CHI_sea_elite_mountaineers
+		cost = 5
 	icon = GFX_goal_generic_allies_build_infantry
 	prerequisite = { focus = CHI_sea_invite_soviet_advisers focus = CHI_sea_small_arms_expertise }
 	x = 0
 	y = 1
 	relative_position_id = CHI_sea_small_arms_expertise
 
-	cost = 5
+	
 
 	ai_will_do = {
 		factor = 2
@@ -1447,13 +1519,14 @@ shared_focus = {
 
 shared_focus = {
 	id = CHI_sea_heavy_weapons
+		cost = 5
 	icon = GFX_goal_generic_army_artillery2
 	prerequisite = { focus = CHI_sea_elite_mountaineers }
 	x = 0
 	y = 2
 	relative_position_id = CHI_sea_small_arms_expertise
 	
-	cost = 5
+	
 
 	ai_will_do = {
 		factor = 1
@@ -1491,13 +1564,14 @@ shared_focus = {
 
 shared_focus = {
 	id = CHI_sea_guarantee_the_hanoi_route
+		cost = 5
 	icon = GFX_goal_generic_intelligence_exchange
 	prerequisite = { focus = CHI_sea_reach_out_to_france }
 	x = 0
 	y = 1
 	relative_position_id = CHI_sea_reach_out_to_france
 
-	cost = 5
+	
 
 	ai_will_do = {
 		factor = 1
@@ -1550,13 +1624,14 @@ shared_focus = {
 
 shared_focus = {
 	id = CHI_sea_construction_battalions
+		cost = 5
 	icon = GFX_goal_generic_construction2
 	prerequisite = { focus = CHI_sea_guarantee_the_hanoi_route focus = CHI_sea_burma_road }
 	x = 1
 	y = 1
 	relative_position_id = CHI_sea_guarantee_the_hanoi_route
 
-	cost = 5
+	
 
 	ai_will_do = {
 		factor = 1
@@ -1590,13 +1665,14 @@ shared_focus = {
 
 shared_focus = {
 	id = CHI_sea_french_military_mission
+		cost = 5
 	icon = GFX_goal_generic_defence
 	prerequisite = { focus = CHI_sea_guarantee_the_hanoi_route }
 	x = 0
 	y = 3
 	relative_position_id = CHI_sea_reach_out_to_france
 
-	cost = 5
+	
 
 	ai_will_do = {
 		factor = 1
@@ -1684,6 +1760,7 @@ shared_focus = {
 
 shared_focus = {
 	id = CHI_sea_french_drill
+		cost = 5
 	icon = GFX_goal_generic_build_tank
 	prerequisite = { focus = CHI_sea_heavy_weapons }
 	prerequisite = { focus = CHI_sea_french_military_mission }
@@ -1691,7 +1768,7 @@ shared_focus = {
 	y = 5
 	relative_position_id = CHI_sea_reach_out_to_france
 
-	cost = 5
+	
 
 	ai_will_do = {
 		factor = 1
@@ -1719,13 +1796,14 @@ shared_focus = {
 
 shared_focus = {
 	id = CHI_sea_modern_logistics
+		cost = 5
 	icon = GFX_goal_generic_army_motorized
 	prerequisite = { focus = CHI_sea_french_drill focus = CHI_sea_ledo_road }
 	x = 1
 	y = 1
 	relative_position_id = CHI_sea_french_drill
 
-	cost = 5
+	
 
 	ai_will_do = {
 		factor = 1
@@ -1773,13 +1851,14 @@ shared_focus = {
 
 shared_focus = {
 	id = CHI_sea_renegotiate_the_unequal_treaties
+		cost = 5
 	icon = GFX_focus_renounce_the_treaty_of_trianon
 	prerequisite = { focus = CHI_sea_modern_logistics focus = CHI_sea_combined_arms_warfare focus = CHI_sea_naval_aviation } 
 	x = 0
 	y = 1
 	relative_position_id = CHI_sea_modern_logistics
 
-	cost = 5
+	
 
 	ai_will_do = {
 		base = 1
@@ -1846,25 +1925,35 @@ shared_focus = {
 
 shared_focus = {
 	id = CHI_sea_one_china_policy
+		cost = 5
+		allow_branch = {
+			OR = {
+				AND = {
+					has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					 has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+				}
+				AND = {
+					NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+								if = {
+									limit = {
+										has_game_rule = {
+											rule = obsolete_focus_branches_visibility
+											option = HIDE
+										}
+									}
+									has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+								}
+				}
+			}
+		}
+	 # Hearts of Francophone : regle non historique
 	icon = GFX_focus_chi_one_china_policy
 	prerequisite = { focus = CHI_sea_renegotiate_the_unequal_treaties }
 	x = -3
 	y = 1
 	relative_position_id = CHI_sea_renegotiate_the_unequal_treaties
 
-	cost = 5
-
-	allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
+	
 
 	ai_will_do = {
 		factor = 1
@@ -2005,6 +2094,7 @@ shared_focus = {
 
 shared_focus = {
 	id = CHI_ncns_request_handover_of_coastal_cities
+		cost = 5
 
 	icon = GFX_focus_PRC_dare_to_struggle
 
@@ -2014,7 +2104,7 @@ shared_focus = {
 	y = 2
 	relative_position_id = CHI_sea_one_china_policy
 
-	cost = 5
+	
 
 	search_filters = { FOCUS_FILTER_ANNEXATION }
 
@@ -2134,6 +2224,7 @@ shared_focus = {
 
 shared_focus = {
 	id = CHI_sea_integrate_tibet
+		cost = 5
 	icon = GFX_focus_PRC_reclaim_tibet
 	prerequisite = { focus = CHI_sea_one_china_policy }
 	mutually_exclusive = { focus = CHI_sea_conquer_tibet }
@@ -2141,7 +2232,7 @@ shared_focus = {
 	y = 1
 	relative_position_id = CHI_sea_one_china_policy
 
-	cost = 5
+	
 
 	ai_will_do = {
 		factor = 1
@@ -2159,9 +2250,23 @@ shared_focus = {
 	}
 
 	bypass = {
-		NOT = { country_exists = TIB }
-		TIB = { is_subject_of = ROOT }
-	}
+			OR = {
+				AND = {
+					has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					TIB = {
+					OR = {
+						exists = no
+						is_subject_of = ROOT
+					}
+					}
+				}
+				AND = {
+					NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+					NOT = { country_exists = TIB }
+					TIB = { is_subject_of = ROOT }
+				}
+			}
+		}
 
 	cancel_if_invalid = yes
 	continue_if_invalid = no
@@ -2174,6 +2279,7 @@ shared_focus = {
 
 shared_focus = {
 	id = CHI_sea_conquer_tibet
+		cost = 5
 	icon = GFX_focus_CHI_empower_mtac
 	prerequisite = { focus = CHI_sea_one_china_policy }
 	mutually_exclusive = { focus = CHI_sea_integrate_tibet }
@@ -2181,13 +2287,13 @@ shared_focus = {
 	y = 1
 	relative_position_id = CHI_sea_one_china_policy
 
-	cost = 5
+	
 
 	ai_will_do = {
 		factor = 1
 		modifier = {
-			any_country = {
-				is_major = yes
+			any_collection_element = {
+				collection = game:all_majors
 				is_in_faction_with = TIB
 			}
 			factor = 0
@@ -2205,12 +2311,27 @@ shared_focus = {
 	}
 
 	bypass = {
-		OR = {
-			NOT = { country_exists = TIB }	
-			has_war_with = TIB
-			has_wargoal_against = TIB
+			OR = {
+				AND = {
+					has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					OR = {
+					TIB = {
+						exists = no
+					}
+					has_war_with = TIB
+					has_wargoal_against = TIB
+					}
+				}
+				AND = {
+					NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+					OR = {
+					NOT = { country_exists = TIB }
+					has_war_with = TIB
+					has_wargoal_against = TIB
+					}
+				}
+			}
 		}
-	}
 
 	cancel_if_invalid = yes
 	continue_if_invalid = no
@@ -2242,6 +2363,7 @@ shared_focus = {
 
 shared_focus = {
 	id = CHI_sea_renounce_the_mcmahon_line
+		cost = 5
 	icon = GFX_focus_RAJ_clamp_down_on_corruption
 	prerequisite = { focus = CHI_sea_integrate_tibet focus = CHI_sea_conquer_tibet }
 	mutually_exclusive = { focus = CHI_sea_indian_cooperation }
@@ -2249,7 +2371,7 @@ shared_focus = {
 	y = 2
 	relative_position_id = CHI_sea_one_china_policy
 
-	cost = 5
+	
 
 	ai_will_do = {
 		factor = 1
@@ -2285,19 +2407,20 @@ shared_focus = {
 
 shared_focus = {
 	id = CHI_sea_demand_mongolia
+		cost = 5
 	icon = GFX_focus_generic_attack_mongolia
 	prerequisite = { focus = CHI_sea_renounce_the_mcmahon_line }
 	x = 0
 	y = 3
 	relative_position_id = CHI_sea_one_china_policy
 
-	cost = 5
+	
 
 	ai_will_do = {
 		factor = 1
 		modifier = {
-			any_country = {
-				is_major = yes
+			any_collection_element = {
+				collection = game:all_majors
 				is_in_faction_with = MON
 			}
 			factor = 0
@@ -2375,8 +2498,8 @@ shared_focus = {
 	ai_will_do = {
 		factor = 1
 		modifier = {
-			any_country = {
-				is_major = yes
+			any_collection_element = {
+				collection = game:all_majors
 				is_in_faction_with = TAN
 			}
 			factor = 0
@@ -2420,25 +2543,36 @@ shared_focus = {
 
 shared_focus = {
 	id = CHI_sea_anti_imperialism
+		cost = 5
+		allow_branch = {
+			OR = {
+				AND = {
+					has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					 has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+				}
+				AND = {
+					NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+								if = {
+									limit = {
+										has_game_rule = {
+											rule = obsolete_focus_branches_visibility
+											option = HIDE
+										}
+									}
+									has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+								}
+				}
+			}
+		}
+	 # Hearts of Francophone : regle non historique
 	icon = GFX_goal_generic_military_deal
 	prerequisite = { focus = CHI_sea_renegotiate_the_unequal_treaties }
+	mutually_exclusive = { focus = CHI_sea_imperial_legacy }
 	x = 0
 	y = 1
 	relative_position_id = CHI_sea_renegotiate_the_unequal_treaties
 
-	allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
-
-	cost = 5
+	
 
 	ai_will_do = {
 		factor = 1
@@ -2465,13 +2599,14 @@ shared_focus = {
 
 shared_focus = {
 	id = CHI_sea_guidance_and_support
+		cost = 5
 	icon = GFX_goal_generic_forceful_treaty
 	prerequisite = { focus = CHI_sea_anti_imperialism }
 	x = 1
 	y = 1
 	relative_position_id = CHI_sea_anti_imperialism
 
-	cost = 5
+	
 
 	ai_will_do = {
 		factor = 1
@@ -2497,46 +2632,88 @@ shared_focus = {
 	available_if_capitulated = no
 
 	completion_reward = {
-		every_other_country = {
-			limit = {
-				OR = {
-					owns_state = 671
-					owns_state = 670
-					owns_state = 286
-					owns_state = 741
-					owns_state = 1017
-					controls_state = 671
-					controls_state = 670
-					controls_state = 286
-					controls_state = 741
-					controls_state = 1017
-				}
-			}
-			custom_effect_tooltip = CHI_overlordship_over_indochina_tt
-			hidden_effect = {
-				ROOT = {
-					create_wargoal = {
-						type = take_state_focus
-						target = PREV
-						expire = 0
-						generator = { 671 670 286 741 1017 } #TODO_WTT_CODE - ignore states that are not owned or controlled by country
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				every_other_country = {
+				limit = {
+					OR = {
+						owns_state = 671
+						owns_state = 670
+						owns_state = 286
+						owns_state = 741
+						owns_state = 1017
+						owns_state = 1066
+						owns_state = 1067
+						owns_state = 1069
+						owns_state = 1068
+						controls_state = 671
+						controls_state = 670
+						controls_state = 286
+						controls_state = 741
+						controls_state = 1017
+						controls_state = 1066
+						controls_state = 1067
+						controls_state = 1069
+						controls_state = 1068
 					}
 				}
+				custom_effect_tooltip = CHI_overlordship_over_indochina_tt
+				hidden_effect = {
+					ROOT = {
+						create_wargoal = {
+							type = take_state_focus
+							target = PREV
+							expire = 0
+							generator = { 671 670 286 741 1017 1066 1067 1068 1069 }
+						}
+					}
+				}
+				}
+				unlock_decision_tooltip = CHI_free_indochina_tsr
+			}
+			else = {
+				every_other_country = {
+				limit = {
+					OR = {
+						owns_state = 671
+						owns_state = 670
+						owns_state = 286
+						owns_state = 741
+						owns_state = 1017
+						controls_state = 671
+						controls_state = 670
+						controls_state = 286
+						controls_state = 741
+						controls_state = 1017
+					}
+				}
+				custom_effect_tooltip = CHI_overlordship_over_indochina_tt
+				hidden_effect = {
+					ROOT = {
+						create_wargoal = {
+							type = take_state_focus
+							target = PREV
+							expire = 0
+							generator = { 671 670 286 741 1017 } #TODO_WTT_CODE - ignore states that are not owned or controlled by country
+						}
+					}
+				}
+				}
+				unlock_decision_tooltip = CHI_free_indochina_tsr
 			}
 		}
-		unlock_decision_tooltip = CHI_free_indochina_tsr
-	}
 }
 
 shared_focus = {
 	id = CHI_sea_commit_to_korean_independence
+		cost = 5
 	icon = GFX_focus_JAP_build_up_korean_industries
 	prerequisite = { focus = CHI_sea_guidance_and_support }
 	x = 1
 	y = 2
 	relative_position_id = CHI_sea_anti_imperialism
 
-	cost = 5
+	
 
 	ai_will_do = {
 		factor = 1
@@ -2649,6 +2826,7 @@ shared_focus = {
 
 shared_focus = {
 	id = CHI_sea_indian_cooperation
+		cost = 5
 	icon = GFX_focus_RAJ_a_congress_resurgent
 	prerequisite = { focus = CHI_sea_anti_imperialism }
 	mutually_exclusive = { focus = CHI_sea_renounce_the_mcmahon_line }
@@ -2656,7 +2834,7 @@ shared_focus = {
 	y = 2
 	relative_position_id = CHI_sea_anti_imperialism
 
-	cost = 5
+	
 
 	ai_will_do = {
 		factor = 1
@@ -2694,13 +2872,14 @@ shared_focus = {
 
 shared_focus = {
 	id = CHI_sea_influence_mongolia
+		cost = 5
 	icon = GFX_goal_generic_neutrality_focus
 	prerequisite = { focus = CHI_sea_indian_cooperation }
 	x = 0
 	y = 1
 	relative_position_id = CHI_sea_indian_cooperation
 
-	cost = 5
+	
 
 	ai_will_do = {
 		factor = 1
@@ -2738,25 +2917,36 @@ shared_focus = {
 
 shared_focus = {
 	id = CHI_sea_imperial_legacy
+		cost = 5
+		allow_branch = {
+			OR = {
+				AND = {
+					has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					 has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+				}
+				AND = {
+					NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+								if = {
+									limit = {
+										has_game_rule = {
+											rule = obsolete_focus_branches_visibility
+											option = HIDE
+										}
+									}
+									has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+								}
+				}
+			}
+		}
+	 # Hearts of Francophone : regle non historique
 	icon = GFX_focus_CHI_the_southern_mandate
 	prerequisite = { focus = CHI_sea_renegotiate_the_unequal_treaties }
+	mutually_exclusive = { focus = CHI_sea_anti_imperialism }
 	x = 3
 	y = 1
 	relative_position_id = CHI_sea_renegotiate_the_unequal_treaties
 
-	allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
-
-	cost = 5
+	
 
 	ai_will_do = {
 		factor = 1
@@ -2781,13 +2971,14 @@ shared_focus = {
 
 shared_focus = {
 	id = CHI_sea_overlordship_over_indochina
+		cost = 5
 	icon = GFX_focus_JAP_occupy_indochina
 	prerequisite = { focus = CHI_sea_imperial_legacy }
 	x = 0
 	y = 1
 	relative_position_id = CHI_sea_imperial_legacy
 
-	cost = 5
+	
 
 	ai_will_do = {
 		factor = 1
@@ -2803,60 +2994,121 @@ shared_focus = {
 	}
 
 	bypass = {
-		controls_state = 671
-		controls_state = 670
-		controls_state = 286
-		controls_state = 741
-	}
+			OR = {
+				AND = {
+					has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					controls_state = 671
+					controls_state = 670
+					controls_state = 286
+					controls_state = 741
+					controls_state = 1066
+					controls_state = 1067
+					controls_state = 1068
+					controls_state = 1069
+				}
+				AND = {
+					NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+					controls_state = 671
+					controls_state = 670
+					controls_state = 286
+					controls_state = 741
+				}
+			}
+		}
 
 	cancel_if_invalid = yes
 	continue_if_invalid = no
 	available_if_capitulated = no
 
 	completion_reward = {
-		every_other_country = {
-			limit = {
-				OR = {
-					owns_state = 671
-					owns_state = 670
-					owns_state = 286
-					owns_state = 741
-					owns_state = 1017
-					controls_state = 671
-					controls_state = 670
-					controls_state = 286
-					controls_state = 741
-					controls_state = 1017
-				}
-			}
-			custom_effect_tooltip = CHI_overlordship_over_indochina_tt
-			hidden_effect = {
-				ROOT = {
-					create_wargoal = {
-						type = take_state_focus
-						target = PREV
-						expire = 0
-						generator = { 671 670 286 741 1017 } #TODO_WTT_CODE - ignore states that are not owned or controlled by country
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				every_other_country = {
+				limit = {
+					OR = {
+						owns_state = 671
+						owns_state = 670
+						owns_state = 286
+						owns_state = 741
+						owns_state = 1017
+						owns_state = 1066
+						owns_state = 1067
+						owns_state = 1068
+						owns_state = 1069
+						controls_state = 671
+						controls_state = 670
+						controls_state = 286
+						controls_state = 741
+						controls_state = 1017
+						controls_state = 1066
+						controls_state = 1067
+						controls_state = 1068
+						controls_state = 1069
 					}
 				}
+				custom_effect_tooltip = CHI_overlordship_over_indochina_tt
+				hidden_effect = {
+					ROOT = {
+						create_wargoal = {
+							type = take_state_focus
+							target = PREV
+							expire = 0
+							generator = { 671 670 286 741 1017 1066 1067 1068 1069 }
+						}
+					}
+				}
+				}
+				unlock_decision_tooltip = CHI_overlordship_over_indochina_tsr
+				hidden_effect = {
+				news_event = { id = wtt_news.47 days = 3}
+				}
+			}
+			else = {
+				every_other_country = {
+				limit = {
+					OR = {
+						owns_state = 671
+						owns_state = 670
+						owns_state = 286
+						owns_state = 741
+						owns_state = 1017
+						controls_state = 671
+						controls_state = 670
+						controls_state = 286
+						controls_state = 741
+						controls_state = 1017
+					}
+				}
+				custom_effect_tooltip = CHI_overlordship_over_indochina_tt
+				hidden_effect = {
+					ROOT = {
+						create_wargoal = {
+							type = take_state_focus
+							target = PREV
+							expire = 0
+							generator = { 671 670 286 741 1017 } #TODO_WTT_CODE - ignore states that are not owned or controlled by country
+						}
+					}
+				}
+				}
+				unlock_decision_tooltip = CHI_overlordship_over_indochina_tsr
+				hidden_effect = {
+				news_event = { id = wtt_news.47 days = 3}
+				}
 			}
 		}
-		unlock_decision_tooltip = CHI_overlordship_over_indochina_tsr
-		hidden_effect = {
-			news_event = { id = wtt_news.47 days = 3}
-		}
-	}
 }
 
 shared_focus = {
 	id = CHI_sea_dominate_japan
+		cost = 5
 	icon = GFX_focus_AST_war_japan
 	prerequisite = { focus = CHI_sea_imperial_legacy }
 	x = 2
 	y = 1
 	relative_position_id = CHI_sea_imperial_legacy
 
-	cost = 5
+	
 
 	ai_will_do = {
 		factor = 1
@@ -2886,13 +3138,14 @@ shared_focus = {
 
 shared_focus = {
 	id = CHI_sea_secure_the_peninsula
+		cost = 5
 	icon = GFX_focus_generic_invade_korea
 	prerequisite = { focus = CHI_sea_overlordship_over_indochina }
 	x = 0
 	y = 2
 	relative_position_id = CHI_sea_imperial_legacy
 
-	cost = 5
+	
 
 	ai_will_do = {
 		factor = 1
@@ -3010,13 +3263,14 @@ shared_focus = {
 
 shared_focus = {
 	id = CHI_sea_push_into_manchuria
+		cost = 5
 	icon = GFX_focus_CHI_the_northern_mandate
 	prerequisite = { focus = CHI_sea_secure_the_peninsula }
 	x = 0
 	y = 1
 	relative_position_id = CHI_sea_secure_the_peninsula
 
-	cost = 5
+	
 
 	ai_will_do = {
 		factor = 1
@@ -3067,13 +3321,14 @@ shared_focus = {
 
 shared_focus = {
 	id = CHI_sea_dominate_siam
+		cost = 5
 	icon = GFX_focus_generic_attack_siam
 	prerequisite = { focus = CHI_sea_overlordship_over_indochina }
 	x = 2
 	y = 1
 	relative_position_id = CHI_sea_overlordship_over_indochina
 
-	cost = 5
+	
 
 	ai_will_do = {
 		factor = 1
@@ -3131,18 +3386,34 @@ shared_focus = {
 	}
 
 	available = {
-		OR = {
-			has_government = neutrality
-			ENG = { has_government = ROOT }
-			ENG_will_support = yes
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				OR = {
+				has_government = neutrality
+				ENG = { has_government = ROOT }
+				}
+				ENG_will_support = yes
+				NOT = {
+				has_War_with = ENG
+				}
+				ENG = {
+				has_capitulated = no
+				}
+			}
+			else = {
+				OR = {
+				has_government = neutrality
+				ENG = { has_government = ROOT }
+				ENG_will_support = yes
+				}
+				not = {
+				has_War_with = ENG
+				}
+				ENG = {
+				has_capitulated = no
+				}
+			}
 		}
-		not = {
-			has_War_with = ENG
-		}
-		ENG = {
-			has_capitulated = no
-		}
-	}
 
 	bypass = {
 
@@ -3184,13 +3455,14 @@ shared_focus = {
 
 shared_focus = {
 	id = CHI_sea_burma_road
+		cost = 5
 	icon = GFX_goal_generic_army_motorized
 	prerequisite = { focus = CHI_sea_british_cooperation }
 	x = 0
 	y = 1
 	relative_position_id = CHI_sea_british_cooperation
 
-	cost = 5
+	
 
 	ai_will_do = {
 		factor = 1		
@@ -3266,6 +3538,7 @@ shared_focus = {
 
 shared_focus = {
 	id = CHI_sea_ledo_road
+		cost = 5
 	icon = GFX_goal_generic_construction2
 	prerequisite = { focus = CHI_sea_burma_road }
 	prerequisite = { focus = CHI_sea_the_hump }
@@ -3273,7 +3546,7 @@ shared_focus = {
 	y = 5
 	relative_position_id = CHI_sea_british_cooperation
 
-	cost = 5
+	
 
 	ai_will_do = {
 		factor = 1
@@ -3337,29 +3610,47 @@ shared_focus = {
 	available_if_capitulated = no
 
 	completion_reward = {
-		432 = { #Assam
-			set_state_flag = CHI_needed_for_ledo_road
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				432 = { #Assam
+				set_state_flag = CHI_needed_for_ledo_road
+				}
+				325 = { #Yunnan
+				set_state_flag = CHI_needed_for_ledo_road
+				}
+				640 = { #Mandalay
+				set_state_flag = CHI_needed_for_ledo_road
+				}
+				set_variable = { CHI_ledo_road_current_level = 1 }
+				add_offsite_building = { type = arms_factory level = 1 }
+				set_global_flag = CHI_ledo_road_focus_taken
+			}
+			else = {
+				432 = { #Assam
+				set_state_flag = CHI_needed_for_ledo_road
+				}
+				325 = { #Yunnan
+				set_state_flag = CHI_needed_for_ledo_road
+				}
+				640 = { #Mandalay
+				set_state_flag = CHI_needed_for_ledo_road
+				}
+				set_variable = { CHI_ledo_road_current_level = 1 }
+				add_offsite_building = { type = arms_factory level = 1 }
+			}
 		}
-		325 = { #Yunnan
-			set_state_flag = CHI_needed_for_ledo_road
-		}
-		640 = { #Mandalay
-			set_state_flag = CHI_needed_for_ledo_road
-		}
-		set_variable = { CHI_ledo_road_current_level = 1 }
-		add_offsite_building = { type = arms_factory level = 1 }
-	}
 }
 
 shared_focus = {
 	id = CHI_sea_fighter_purchases
+		cost = 5
 	icon = GFX_goal_generic_build_airforce
 	prerequisite = { focus = CHI_sea_british_cooperation focus = CHI_sea_mission_to_the_us }
 	x = 3
 	y = 1
 	relative_position_id = CHI_sea_british_cooperation
 
-	cost = 5
+	
 
 	ai_will_do = {
 		factor = 1
@@ -3490,13 +3781,14 @@ shared_focus = {
 
 shared_focus = {
 	id = CHI_sea_camco
+		cost = 5
 	icon = GFX_goal_generic_construct_mil_factory
 	prerequisite = { focus = CHI_sea_fighter_purchases }
 	x = 0
 	y = 1
 	relative_position_id = CHI_sea_fighter_purchases
 
-	cost = 5
+	
 
 	ai_will_do = {
 		factor = 1
@@ -3551,6 +3843,7 @@ shared_focus = {
 
 shared_focus = {
 	id = CHI_sea_local_fighter_production
+		cost = 5
 	icon = GFX_goal_generic_air_fighter2
 	prerequisite = { focus = CHI_sea_burma_road }
 	prerequisite = { focus = CHI_sea_camco }
@@ -3558,7 +3851,7 @@ shared_focus = {
 	y = 2
 	relative_position_id = CHI_sea_fighter_purchases
 
-	cost = 5
+	
 
 	ai_will_do = {
 		factor = 1
@@ -3609,13 +3902,14 @@ shared_focus = {
 
 shared_focus = {
 	id = CHI_sea_local_bomber_production
+		cost = 5
 	icon = GFX_goal_generic_air_bomber
 	prerequisite = { focus = CHI_sea_local_fighter_production }
 	x = 0
 	y = 1
 	relative_position_id =  CHI_sea_local_fighter_production
 
-	cost = 5
+	
 
 	ai_will_do = {
 		factor = 1
@@ -3666,6 +3960,7 @@ shared_focus = {
 
 shared_focus = {
 	id = CHI_sea_the_hump
+		cost = 5
 	icon = GFX_goal_generic_air_production
 	prerequisite = { focus = CHI_sea_camco }
 	prerequisite = { focus = CHI_sea_hire_chennault }
@@ -3673,7 +3968,7 @@ shared_focus = {
 	y = 3
 	relative_position_id = CHI_sea_fighter_purchases
 
-	cost = 5
+	
 
 	ai_will_do = {
 		factor = 1
@@ -3750,13 +4045,14 @@ shared_focus = {
 
 shared_focus = {
 	id = CHI_sea_chinese_expeditionary_force
+		cost = 5
 	icon = GFX_goal_generic_alliance
 	prerequisite = { focus = CHI_sea_the_hump }
 	x = 0
 	y = 1
 	relative_position_id = CHI_sea_the_hump
 
-	cost = 5
+	
 
 	ai_will_do = {
 		factor = 1
@@ -3794,13 +4090,14 @@ shared_focus = {
 
 shared_focus = {
 	id = CHI_sea_the_chu_x_po
+		cost = 5
 	icon = GFX_goal_generic_air_fighter
 	prerequisite = { focus = CHI_sea_camco }
 	x = 0
 	y = 1
 	relative_position_id = CHI_sea_camco
 
-	cost = 5
+	
 
 	ai_will_do = {
 		factor = 1
@@ -3871,18 +4168,34 @@ shared_focus = {
 	}
 
 	available = {
-		OR = {
-			USA_will_support = yes
-			has_government = neutrality
-			USA = { has_government = ROOT }
-		}
-		USA = {
-			has_capitulated = no
-			NOT = {
-				has_War_with = ROOT
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				OR = {
+				has_government = neutrality
+				USA = { has_government = ROOT }
+				}
+				USA_will_support = yes
+				USA = {
+				has_capitulated = no
+				NOT = {
+					has_War_with = ROOT
+				}
+				}
+			}
+			else = {
+				OR = {
+				USA_will_support = yes
+				has_government = neutrality
+				USA = { has_government = ROOT }
+				}
+				USA = {
+				has_capitulated = no
+				NOT = {
+					has_War_with = ROOT
+				}
+				}
 			}
 		}
-	}
 
 	bypass = {
 
@@ -3893,35 +4206,78 @@ shared_focus = {
 	available_if_capitulated = no
 
 	completion_reward = {
-		USA = {
-			add_opinion_modifier = {
-				target = ROOT
-				modifier = CHI_mission_to_the_us
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				USA = {
+				add_opinion_modifier = {
+					target = ROOT
+					modifier = CHI_mission_to_the_us
+				}
+				add_ai_strategy = {
+					type = alliance
+					id = ROOT
+					value = 100
+				}
+				add_ai_strategy = {
+					type = protect
+					id = ROOT
+					value = 100
+				}
+				add_ai_strategy = {
+					type = send_volunteers_desire
+					id = ROOT
+					value = 100
+				}
+				add_ai_strategy = {
+					type = support
+					id = ROOT
+					value = 100
+				}
+				}
+				if = {
+				limit = {
+					USA = {
+						has_government = democratic
+					}
+					NOT = {
+						original_tag = RNG
+					}
+				}
+				USA = { unlock_decision_tooltip = USA_support_the_anti_fascist_war }
+				#custom_effect_tooltip = CHI_mission_to_the_us_soong_us_decision	#only CHI has this advisor but doesn't use these shared focuses
+				}
 			}
-			add_ai_strategy = {
-				type = alliance
-				id = ROOT
-				value = 100
-			}
-			add_ai_strategy = {
-				type = protect
-				id = ROOT
-				value = 100
-			}
-			add_ai_strategy = {
-				type = send_volunteers_desire
-				id = ROOT
-				value = 100
-			}
-			add_ai_strategy = {
-				type = support
-				id = ROOT
-				value = 100
+			else = {
+				USA = {
+				add_opinion_modifier = {
+					target = ROOT
+					modifier = CHI_mission_to_the_us
+				}
+				add_ai_strategy = {
+					type = alliance
+					id = ROOT
+					value = 100
+				}
+				add_ai_strategy = {
+					type = protect
+					id = ROOT
+					value = 100
+				}
+				add_ai_strategy = {
+					type = send_volunteers_desire
+					id = ROOT
+					value = 100
+				}
+				add_ai_strategy = {
+					type = support
+					id = ROOT
+					value = 100
+				}
+				}
+				USA = { unlock_decision_tooltip = USA_support_the_anti_fascist_war }
+				custom_effect_tooltip = CHI_mission_to_the_us_soong_us_decision
 			}
 		}
-		USA = { unlock_decision_tooltip = USA_support_the_anti_fascist_war }
-		custom_effect_tooltip = CHI_mission_to_the_us_soong_us_decision
-	}
 }
 
 shared_focus = {
@@ -3977,13 +4333,14 @@ shared_focus = {
 
 shared_focus = {
 	id = CHI_sea_invite_the_flying_tigers
+		cost = 5
 	icon = GFX_focus_chi_flying_tigers
 	prerequisite = { focus = CHI_sea_hire_chennault }
 	x = 1
 	y = 1
 	relative_position_id = CHI_sea_hire_chennault
 
-	cost = 5
+	
 
 	ai_will_do = {
 		factor = 1
@@ -4017,13 +4374,14 @@ shared_focus = {
 
 shared_focus = {
 	id = CHI_sea_sino_american_cooperative_organization
+		cost = 5
 	icon = GFX_focus_generic_paratrooper
 	prerequisite = { focus = CHI_sea_invite_the_flying_tigers }
 	x = 1
 	y = 2
 	relative_position_id = CHI_sea_hire_chennault
 
-	cost = 5
+	
 
 	ai_will_do = {
 		factor = 1
@@ -4058,6 +4416,7 @@ shared_focus = {
 
 shared_focus = {
 	id = CHI_sea_light_cruiser_project
+		cost = 5
 	icon = GFX_goal_generic_navy_cruiser
 	prerequisite = { focus = CHI_sea_mission_to_the_us }
 	prerequisite = { focus = CHI_sea_order_destroyers }
@@ -4065,7 +4424,7 @@ shared_focus = {
 	y = 3
 	relative_position_id = CHI_sea_mission_to_the_us
 
-	cost = 5
+	
 
 	ai_will_do = {
 		factor = 1
@@ -4095,13 +4454,14 @@ shared_focus = {
 
 shared_focus = {
 	id = CHI_sea_heavy_cruiser_project
+		cost = 5
 	icon = GFX_goal_generic_navy_battleship
 	prerequisite = { focus = CHI_sea_light_cruiser_project }
 	x = 0
 	y = 2
 	relative_position_id = CHI_sea_light_cruiser_project
 
-	cost = 5
+	
 
 	ai_will_do = {
 		factor = 1
@@ -4131,13 +4491,14 @@ shared_focus = {
 
 shared_focus = {
 	id = CHI_sea_naval_aviation
+		cost = 5
 	icon = GFX_goal_generic_navy_carrier
 	prerequisite = { focus = CHI_sea_heavy_cruiser_project focus = CHI_sea_coastal_patrol_planes }
 	x = 1
 	y = 1
 	relative_position_id = CHI_sea_heavy_cruiser_project
 
-	cost = 5
+	
 
 	ai_will_do = {
 		factor = 1
@@ -4175,13 +4536,14 @@ shared_focus = {
 
 shared_focus = {
 	id = CHI_sea_carrier_air_wing
+		cost = 5
 	icon = GFX_goal_generic_occupy_start_war
 	prerequisite = { focus = CHI_sea_naval_aviation }
 	x = 0
 	y = 1
 	relative_position_id = CHI_sea_naval_aviation
 
-	cost = 5
+	
 
 	ai_will_do = {
 		factor = 1
@@ -4214,13 +4576,14 @@ shared_focus = {
 
 shared_focus = {
 	id = CHI_sea_investment_into_shipbuilding
+		cost = 5
 	icon = GFX_goal_generic_construct_naval_dockyard
 	prerequisite = { focus = CHI_sea_mission_to_the_us focus = CHI_sea_collaboration_with_the_japanese }
 	x = 1
 	y = 1
 	relative_position_id = CHI_sea_mission_to_the_us
 
-	cost = 5
+	
 
 	ai_will_do = {
 		factor = 1
@@ -4275,13 +4638,14 @@ shared_focus = {
 
 shared_focus = {
 	id = CHI_sea_order_destroyers
+		cost = 5
 	icon = GFX_goal_generic_navy_anti_submarine
 	prerequisite = { focus = CHI_sea_investment_into_shipbuilding }
 	x = 0
 	y = 1
 	relative_position_id = CHI_sea_investment_into_shipbuilding
 
-	cost = 5
+	
 
 	ai_will_do = {
 		factor = 1
@@ -4314,13 +4678,14 @@ shared_focus = {
 
 shared_focus = {
 	id = CHI_sea_train_marines
+		cost = 5
 	icon = GFX_goal_generic_amphibious_assault
 	prerequisite = { focus = CHI_sea_order_destroyers }
 	x = 0
 	y = 3
 	relative_position_id = CHI_sea_investment_into_shipbuilding
 
-	cost = 5
+	
 
 	ai_will_do = {
 		factor = 1
@@ -4368,16 +4733,35 @@ shared_focus = {
 	}
 
 	available = {
-		OR = {
-			JAP = { has_government = ROOT }
-			JAP_will_support = yes
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				OR = {
+				JAP = {
+					AND = {
+						has_government = ROOT
+						exists = yes
+					}
+				}
+				JAP_will_support = yes
+				}
+				NOT = { has_wargoal_against = JAP }
+				NOT = { has_war_with = JAP }
+				JAP = {
+				has_capitulated = no
+				}
+			}
+			else = {
+				OR = {
+				JAP = { has_government = ROOT }
+				JAP_will_support = yes
+				}
+				NOT = { has_wargoal_against = JAP }
+				NOT = { has_war_with = JAP }
+				JAP = {
+				has_capitulated = no
+				}
+			}
 		}
-		NOT = { has_wargoal_against = JAP }
-		NOT = { has_war_with = JAP }
-		JAP = {
-			has_capitulated = no
-		}
-	}
 
 	bypass = {
 
@@ -4419,6 +4803,7 @@ shared_focus = {
 
 shared_focus = {
 	id = CHI_sea_modern_submarines
+		cost = 5
 	icon = GFX_goal_generic_navy_submarine
 	prerequisite = { focus = CHI_sea_collaboration_with_the_japanese }
 	prerequisite = { focus = CHI_sea_order_destroyers }
@@ -4426,7 +4811,7 @@ shared_focus = {
 	y = 3
 	relative_position_id = CHI_sea_collaboration_with_the_japanese
 
-	cost = 5
+	
 
 	ai_will_do = {
 		factor = 1
@@ -4456,13 +4841,14 @@ shared_focus = {
 
 shared_focus = {
 	id = CHI_sea_coastal_patrol_planes
+		cost = 5
 	icon = GFX_goal_generic_air_naval_bomber
 	prerequisite = { focus = CHI_sea_modern_submarines }
 	x = 0
 	y = 2
 	relative_position_id = CHI_sea_modern_submarines
 
-	cost = 5
+	
 
 	ai_will_do = {
 		factor = 1

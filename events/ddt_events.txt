@@ -1,0 +1,688 @@
+add_namespace = ddt
+
+# 1) Bienvenue : choix du tirage
+country_event = {
+	id = ddt.1
+	title = ddt.1.t
+	desc = ddt.1.d
+	picture = GFX_ddt_bon_match
+	is_triggered_only = yes
+
+	option = {
+		name = ddt.1.a
+		hidden_effect = { set_country_flag = ddt_tirage_simple country_event = { id = ddt.3 } }
+	}
+
+	option = {
+		name = ddt.1.b
+		hidden_effect = { set_country_flag = ddt_tirage_double country_event = { id = ddt.3 } }
+	}
+
+	option = {
+		name = ddt.1.c
+		hidden_effect = { set_country_flag = ddt_tirage_triple country_event = { id = ddt.2 } }
+	}
+}
+
+# 2) Tirage triple : la classe !
+country_event = {
+	id = ddt.2
+	title = ddt.2.t
+	desc = ddt.2.d
+	picture = GFX_ddt_chapeau
+	is_triggered_only = yes
+
+	option = {
+		name = ddt.2.a
+		hidden_effect = { country_event = { id = ddt.3 } }
+	}
+}
+
+# 3) Choix de l'equipe
+country_event = {
+	id = ddt.3
+	title = ddt.3.t
+	desc = ddt.3.d
+	picture = GFX_ddt_rouge_vs_bleu
+	is_triggered_only = yes
+
+	option = {
+		name = ddt.3.a
+		hidden_effect = { country_event = { id = ddt.4 } }
+	}
+
+	option = {
+		name = ddt.3.b
+		hidden_effect = { country_event = { id = ddt.5 } }
+	}
+}
+
+# 4) Equipe bleue : choix du pays
+country_event = {
+	id = ddt.4
+	title = ddt.4.t
+	desc = ddt.4.d
+	picture = GFX_ddt_equipe_bleue
+	is_triggered_only = yes
+
+	option = {
+		name = ddt.4.a
+		hidden_effect = { ddt_lancer_bleue = yes }
+	}
+
+	option = {
+		name = ddt.4.b
+		hidden_effect = { ddt_pays_aleatoire_bleue = yes }
+	}
+}
+
+# 5) Equipe rouge : choix du pays
+country_event = {
+	id = ddt.5
+	title = ddt.5.t
+	desc = ddt.5.d
+	picture = GFX_ddt_equipe_rouge
+	is_triggered_only = yes
+
+	option = {
+		name = ddt.5.a
+		hidden_effect = { ddt_lancer_rouge = yes }
+	}
+
+	option = {
+		name = ddt.5.b
+		hidden_effect = { ddt_pays_aleatoire_rouge = yes }
+	}
+}
+
+# 20) Cache, 5 jours apres le debut : choisit le pays ou atterrit l'equipe adverse
+country_event = {
+	id = ddt.20
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { has_country_flag = ddt_equipe_bleue }
+			ddt_choisir_base_rouge = yes
+		}
+		else = {
+			ddt_choisir_base_bleue = yes
+		}
+		country_event = { id = ddt.21 }
+	}
+}
+
+# 21) L'equipe adverse a atterri
+country_event = {
+	id = ddt.21
+	title = {
+		text = ddt.21.t.rouge.USA
+		trigger = { has_country_flag = ddt_equipe_bleue USA = { has_country_flag = ddt_base_rouge } }
+	}
+	title = {
+		text = ddt.21.t.rouge.FRA
+		trigger = { has_country_flag = ddt_equipe_bleue FRA = { has_country_flag = ddt_base_rouge } }
+	}
+	title = {
+		text = ddt.21.t.rouge.JAP
+		trigger = { has_country_flag = ddt_equipe_bleue JAP = { has_country_flag = ddt_base_rouge } }
+	}
+	title = {
+		text = ddt.21.t.rouge.GER
+		trigger = { has_country_flag = ddt_equipe_bleue GER = { has_country_flag = ddt_base_rouge } }
+	}
+	title = {
+		text = ddt.21.t.rouge.ENG
+		trigger = { has_country_flag = ddt_equipe_bleue ENG = { has_country_flag = ddt_base_rouge } }
+	}
+	title = {
+		text = ddt.21.t.rouge.ITA
+		trigger = { has_country_flag = ddt_equipe_bleue ITA = { has_country_flag = ddt_base_rouge } }
+	}
+	title = {
+		text = ddt.21.t.rouge.SOV
+		trigger = { has_country_flag = ddt_equipe_bleue SOV = { has_country_flag = ddt_base_rouge } }
+	}
+	title = {
+		text = ddt.21.t.rouge.autre
+		trigger = { has_country_flag = ddt_equipe_bleue NOT = { USA = { has_country_flag = ddt_base_rouge } } NOT = { FRA = { has_country_flag = ddt_base_rouge } } NOT = { JAP = { has_country_flag = ddt_base_rouge } } NOT = { GER = { has_country_flag = ddt_base_rouge } } NOT = { ENG = { has_country_flag = ddt_base_rouge } } NOT = { ITA = { has_country_flag = ddt_base_rouge } } NOT = { SOV = { has_country_flag = ddt_base_rouge } } }
+	}
+	title = {
+		text = ddt.21.t.bleue.USA
+		trigger = { has_country_flag = ddt_equipe_rouge USA = { has_country_flag = ddt_base_bleue } }
+	}
+	title = {
+		text = ddt.21.t.bleue.FRA
+		trigger = { has_country_flag = ddt_equipe_rouge FRA = { has_country_flag = ddt_base_bleue } }
+	}
+	title = {
+		text = ddt.21.t.bleue.JAP
+		trigger = { has_country_flag = ddt_equipe_rouge JAP = { has_country_flag = ddt_base_bleue } }
+	}
+	title = {
+		text = ddt.21.t.bleue.GER
+		trigger = { has_country_flag = ddt_equipe_rouge GER = { has_country_flag = ddt_base_bleue } }
+	}
+	title = {
+		text = ddt.21.t.bleue.ENG
+		trigger = { has_country_flag = ddt_equipe_rouge ENG = { has_country_flag = ddt_base_bleue } }
+	}
+	title = {
+		text = ddt.21.t.bleue.ITA
+		trigger = { has_country_flag = ddt_equipe_rouge ITA = { has_country_flag = ddt_base_bleue } }
+	}
+	title = {
+		text = ddt.21.t.bleue.SOV
+		trigger = { has_country_flag = ddt_equipe_rouge SOV = { has_country_flag = ddt_base_bleue } }
+	}
+	title = {
+		text = ddt.21.t.bleue.autre
+		trigger = { has_country_flag = ddt_equipe_rouge NOT = { USA = { has_country_flag = ddt_base_bleue } } NOT = { FRA = { has_country_flag = ddt_base_bleue } } NOT = { JAP = { has_country_flag = ddt_base_bleue } } NOT = { GER = { has_country_flag = ddt_base_bleue } } NOT = { ENG = { has_country_flag = ddt_base_bleue } } NOT = { ITA = { has_country_flag = ddt_base_bleue } } NOT = { SOV = { has_country_flag = ddt_base_bleue } } }
+	}
+	desc = {
+		text = ddt.21.d.rouge.USA
+		trigger = { has_country_flag = ddt_equipe_bleue USA = { has_country_flag = ddt_base_rouge } }
+	}
+	desc = {
+		text = ddt.21.d.rouge.FRA
+		trigger = { has_country_flag = ddt_equipe_bleue FRA = { has_country_flag = ddt_base_rouge } }
+	}
+	desc = {
+		text = ddt.21.d.rouge.JAP
+		trigger = { has_country_flag = ddt_equipe_bleue JAP = { has_country_flag = ddt_base_rouge } }
+	}
+	desc = {
+		text = ddt.21.d.rouge.GER
+		trigger = { has_country_flag = ddt_equipe_bleue GER = { has_country_flag = ddt_base_rouge } }
+	}
+	desc = {
+		text = ddt.21.d.rouge.ENG
+		trigger = { has_country_flag = ddt_equipe_bleue ENG = { has_country_flag = ddt_base_rouge } }
+	}
+	desc = {
+		text = ddt.21.d.rouge.ITA
+		trigger = { has_country_flag = ddt_equipe_bleue ITA = { has_country_flag = ddt_base_rouge } }
+	}
+	desc = {
+		text = ddt.21.d.rouge.SOV
+		trigger = { has_country_flag = ddt_equipe_bleue SOV = { has_country_flag = ddt_base_rouge } }
+	}
+	desc = {
+		text = ddt.21.d.rouge.autre
+		trigger = { has_country_flag = ddt_equipe_bleue NOT = { USA = { has_country_flag = ddt_base_rouge } } NOT = { FRA = { has_country_flag = ddt_base_rouge } } NOT = { JAP = { has_country_flag = ddt_base_rouge } } NOT = { GER = { has_country_flag = ddt_base_rouge } } NOT = { ENG = { has_country_flag = ddt_base_rouge } } NOT = { ITA = { has_country_flag = ddt_base_rouge } } NOT = { SOV = { has_country_flag = ddt_base_rouge } } }
+	}
+	desc = {
+		text = ddt.21.d.bleue.USA
+		trigger = { has_country_flag = ddt_equipe_rouge USA = { has_country_flag = ddt_base_bleue } }
+	}
+	desc = {
+		text = ddt.21.d.bleue.FRA
+		trigger = { has_country_flag = ddt_equipe_rouge FRA = { has_country_flag = ddt_base_bleue } }
+	}
+	desc = {
+		text = ddt.21.d.bleue.JAP
+		trigger = { has_country_flag = ddt_equipe_rouge JAP = { has_country_flag = ddt_base_bleue } }
+	}
+	desc = {
+		text = ddt.21.d.bleue.GER
+		trigger = { has_country_flag = ddt_equipe_rouge GER = { has_country_flag = ddt_base_bleue } }
+	}
+	desc = {
+		text = ddt.21.d.bleue.ENG
+		trigger = { has_country_flag = ddt_equipe_rouge ENG = { has_country_flag = ddt_base_bleue } }
+	}
+	desc = {
+		text = ddt.21.d.bleue.ITA
+		trigger = { has_country_flag = ddt_equipe_rouge ITA = { has_country_flag = ddt_base_bleue } }
+	}
+	desc = {
+		text = ddt.21.d.bleue.SOV
+		trigger = { has_country_flag = ddt_equipe_rouge SOV = { has_country_flag = ddt_base_bleue } }
+	}
+	desc = {
+		text = ddt.21.d.bleue.autre
+		trigger = { has_country_flag = ddt_equipe_rouge NOT = { USA = { has_country_flag = ddt_base_bleue } } NOT = { FRA = { has_country_flag = ddt_base_bleue } } NOT = { JAP = { has_country_flag = ddt_base_bleue } } NOT = { GER = { has_country_flag = ddt_base_bleue } } NOT = { ENG = { has_country_flag = ddt_base_bleue } } NOT = { ITA = { has_country_flag = ddt_base_bleue } } NOT = { SOV = { has_country_flag = ddt_base_bleue } } }
+	}
+	picture = GFX_ddt_parachutiste
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = { news_event = { id = ddt.22 days = 10 } }
+	}
+
+	option = {
+		name = ddt.21.a
+	}
+}
+
+# 22) World News, 10 jours plus tard : poignee de main
+news_event = {
+	id = ddt.22
+	title = ddt.22.t
+	desc = ddt.22.d
+	picture = GFX_ddt_news_poignee
+	is_triggered_only = yes
+
+	option = {
+		name = ddt.22.a
+	}
+
+	option = {
+		name = ddt.22.b
+		hidden_effect = { news_event = { id = ddt.23 } }
+	}
+}
+
+# 23) Manque de fair-play
+news_event = {
+	id = ddt.23
+	title = ddt.23.t
+	desc = ddt.23.d
+	picture = GFX_ddt_news_portrait
+	is_triggered_only = yes
+
+	option = {
+		name = ddt.23.a
+		add_stability = -0.10
+	}
+}
+
+# 24) 20 jours apres le debut : pile ou face (50/50 quel que soit le choix)
+# 25 = pile gagne, 26 = face gagne, 27 = pile perdu, 28 = face perdu
+news_event = {
+	id = ddt.24
+	title = ddt.24.t
+	desc = ddt.24.d
+	picture = GFX_ddt_news_tirage
+	is_triggered_only = yes
+
+	option = {
+		name = ddt.24.a
+		hidden_effect = { random_list = { 50 = { news_event = { id = ddt.25 } } 50 = { news_event = { id = ddt.28 } } } }
+	}
+
+	option = {
+		name = ddt.24.b
+		hidden_effect = { random_list = { 50 = { news_event = { id = ddt.26 } } 50 = { news_event = { id = ddt.27 } } } }
+	}
+}
+
+news_event = {
+	id = ddt.25
+	title = ddt.25.t
+	desc = ddt.25.d
+	picture = GFX_ddt_news_pile
+	is_triggered_only = yes
+
+	option = {
+		name = ddt.25.a
+		hidden_effect = { ddt_demarrer_joueur = yes }
+	}
+
+	option = {
+		name = ddt.25.b
+		hidden_effect = { ddt_demarrer_adversaire = yes country_event = { id = ddt.31 } }
+	}
+}
+
+news_event = {
+	id = ddt.26
+	title = ddt.26.t
+	desc = ddt.26.d
+	picture = GFX_ddt_news_face
+	is_triggered_only = yes
+
+	option = {
+		name = ddt.26.a
+		hidden_effect = { ddt_demarrer_joueur = yes }
+	}
+
+	option = {
+		name = ddt.26.b
+		hidden_effect = { ddt_demarrer_adversaire = yes country_event = { id = ddt.31 } }
+	}
+}
+
+news_event = {
+	id = ddt.27
+	title = ddt.27.t
+	desc = ddt.27.d
+	picture = GFX_ddt_news_pile
+	is_triggered_only = yes
+
+	option = {
+		name = ddt.27.a
+		hidden_effect = { random_list = { 30 = { ddt_demarrer_joueur = yes country_event = { id = ddt.32 } } 70 = { ddt_demarrer_adversaire = yes } } }
+	}
+}
+
+news_event = {
+	id = ddt.28
+	title = ddt.28.t
+	desc = ddt.28.d
+	picture = GFX_ddt_news_face
+	is_triggered_only = yes
+
+	option = {
+		name = ddt.28.a
+		hidden_effect = { random_list = { 30 = { ddt_demarrer_joueur = yes country_event = { id = ddt.32 } } 70 = { ddt_demarrer_adversaire = yes } } }
+	}
+}
+
+# 31) Le joueur a cede l'avantage
+country_event = {
+	id = ddt.31
+	title = ddt.31.t
+	desc = ddt.31.d
+	picture = GFX_ddt_chapeau
+	is_triggered_only = yes
+
+	option = {
+		name = ddt.31.a
+		add_stability = 0.10
+	}
+}
+
+# 32) L'adversaire cede l'avantage (30 %)
+country_event = {
+	id = ddt.32
+	title = ddt.32.t
+	desc = ddt.32.d
+	picture = GFX_ddt_bon_match
+	is_triggered_only = yes
+
+	option = {
+		name = ddt.32.a
+	}
+}
+
+# 40) Cache, tous les 40 jours : un tirage, chacun son tour
+country_event = {
+	id = ddt.40
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		# En premier : programme le tirage suivant
+		country_event = { id = ddt.40 days = 40 }
+		if = {
+			limit = { has_country_flag = ddt_equipe_bleue }
+			if = {
+				limit = { has_country_flag = ddt_tour_joueur }
+				clr_country_flag = ddt_tour_joueur
+				ddt_compteur_joueur_80 = yes
+				ddt_remplir_roue_bleue = yes
+				if = {
+					limit = { check_variable = { ddt_n > 2 } }
+					country_event = { id = ddt.41 }
+				}
+			}
+			else = {
+				set_country_flag = ddt_tour_joueur
+				ddt_compteur_adversaire_80 = yes
+				# Si un humain joue en face, il a sa propre roue : pas de tirage automatique
+				if = {
+					limit = { ddt_humain_en_face = no }
+					ddt_tirage_bot_rouge = yes
+				}
+			}
+		}
+		else_if = {
+			limit = { has_country_flag = ddt_equipe_rouge }
+			if = {
+				limit = { has_country_flag = ddt_tour_joueur }
+				clr_country_flag = ddt_tour_joueur
+				ddt_compteur_joueur_80 = yes
+				ddt_remplir_roue_rouge = yes
+				if = {
+					limit = { check_variable = { ddt_n > 2 } }
+					country_event = { id = ddt.41 }
+				}
+			}
+			else = {
+				set_country_flag = ddt_tour_joueur
+				ddt_compteur_adversaire_80 = yes
+				# Si un humain joue en face, il a sa propre roue : pas de tirage automatique
+				if = {
+					limit = { ddt_humain_en_face = no }
+					ddt_tirage_bot_bleue = yes
+				}
+			}
+		}
+	}
+}
+
+# 41) La roue du joueur
+country_event = {
+	id = ddt.41
+	title = ddt.41.t
+	desc = {
+		text = ddt.41.d
+		trigger = { OR = { event_target:ddt_roue_fort = { ddt_pays_majeur = yes } event_target:ddt_roue_normal = { ddt_pays_majeur = yes } event_target:ddt_roue_doux = { ddt_pays_majeur = yes } } }
+	}
+	desc = {
+		text = ddt.41.d.normal
+		trigger = { NOT = { OR = { event_target:ddt_roue_fort = { ddt_pays_majeur = yes } event_target:ddt_roue_normal = { ddt_pays_majeur = yes } event_target:ddt_roue_doux = { ddt_pays_majeur = yes } } } }
+	}
+	picture = GFX_ddt_roue
+	is_triggered_only = yes
+
+	option = {
+		name = ddt.41.a
+		hidden_effect = { event_target:ddt_roue_fort = { save_event_target_as = ddt_gagnant } country_event = { id = ddt.42 days = 1 } }
+	}
+
+	option = {
+		name = ddt.41.b
+		hidden_effect = { event_target:ddt_roue_normal = { save_event_target_as = ddt_gagnant } country_event = { id = ddt.42 days = 1 } }
+	}
+
+	option = {
+		name = ddt.41.c
+		hidden_effect = { event_target:ddt_roue_doux = { save_event_target_as = ddt_gagnant } country_event = { id = ddt.42 days = 1 } }
+	}
+}
+
+# 42) Cache, 1 jour apres : le pays gagne rejoint l'equipe
+country_event = {
+	id = ddt.42
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { has_country_flag = ddt_equipe_bleue }
+			ddt_resultat_roue_bleue = yes
+		}
+		else = {
+			ddt_resultat_roue_rouge = yes
+		}
+		news_event = { id = ddt.43 }
+	}
+}
+
+# 43) Resultat de la roue
+news_event = {
+	id = ddt.43
+	title = {
+		text = ddt.43.t.clutch
+		trigger = { event_target:ddt_gagnant = { ddt_pays_majeur = yes } }
+	}
+	title = {
+		text = ddt.43.t.normal
+		trigger = { NOT = { event_target:ddt_gagnant = { ddt_pays_majeur = yes } } }
+	}
+	desc = {
+		text = ddt.43.d.clutch
+		trigger = { event_target:ddt_gagnant = { ddt_pays_majeur = yes } }
+	}
+	desc = {
+		text = ddt.43.d.normal
+		trigger = { NOT = { event_target:ddt_gagnant = { ddt_pays_majeur = yes } } }
+	}
+	picture = GFX_ddt_news_allie
+	is_triggered_only = yes
+
+	option = {
+		name = ddt.43.a
+	}
+}
+
+# 44-46) Le bot a recu 1, 2 ou 3 pays (textes selon le nombre de majeurs)
+news_event = {
+	id = ddt.44
+	title = {
+		text = ddt.44.t.0
+		trigger = { check_variable = { ddt_majeurs_bot = 0 } }
+	}
+	title = {
+		text = ddt.44.t.1
+		trigger = { check_variable = { ddt_majeurs_bot = 1 } }
+	}
+	desc = {
+		text = ddt.44.d.0
+		trigger = { check_variable = { ddt_majeurs_bot = 0 } }
+	}
+	desc = {
+		text = ddt.44.d.1
+		trigger = { check_variable = { ddt_majeurs_bot = 1 } }
+	}
+	picture = GFX_ddt_news_roue
+	is_triggered_only = yes
+
+	option = {
+		name = ddt.44.a
+	}
+}
+
+news_event = {
+	id = ddt.45
+	title = {
+		text = ddt.45.t.0
+		trigger = { check_variable = { ddt_majeurs_bot = 0 } }
+	}
+	title = {
+		text = ddt.45.t.1
+		trigger = { check_variable = { ddt_majeurs_bot = 1 } }
+	}
+	title = {
+		text = ddt.45.t.2
+		trigger = { check_variable = { ddt_majeurs_bot = 2 } }
+	}
+	desc = {
+		text = ddt.45.d.0
+		trigger = { check_variable = { ddt_majeurs_bot = 0 } }
+	}
+	desc = {
+		text = ddt.45.d.1
+		trigger = { check_variable = { ddt_majeurs_bot = 1 } }
+	}
+	desc = {
+		text = ddt.45.d.2
+		trigger = { check_variable = { ddt_majeurs_bot = 2 } }
+	}
+	picture = GFX_ddt_news_roue
+	is_triggered_only = yes
+
+	option = {
+		name = ddt.45.a
+	}
+}
+
+news_event = {
+	id = ddt.46
+	title = {
+		text = ddt.46.t.0
+		trigger = { check_variable = { ddt_majeurs_bot = 0 } }
+	}
+	title = {
+		text = ddt.46.t.1
+		trigger = { check_variable = { ddt_majeurs_bot = 1 } }
+	}
+	title = {
+		text = ddt.46.t.2
+		trigger = { check_variable = { ddt_majeurs_bot = 2 } }
+	}
+	title = {
+		text = ddt.46.t.3
+		trigger = { check_variable = { ddt_majeurs_bot = 3 } }
+	}
+	desc = {
+		text = ddt.46.d.0
+		trigger = { check_variable = { ddt_majeurs_bot = 0 } }
+	}
+	desc = {
+		text = ddt.46.d.1
+		trigger = { check_variable = { ddt_majeurs_bot = 1 } }
+	}
+	desc = {
+		text = ddt.46.d.2
+		trigger = { check_variable = { ddt_majeurs_bot = 2 } }
+	}
+	desc = {
+		text = ddt.46.d.3
+		trigger = { check_variable = { ddt_majeurs_bot = 3 } }
+	}
+	picture = GFX_ddt_news_roue
+	is_triggered_only = yes
+
+	option = {
+		name = ddt.46.a
+	}
+}
+
+# 47) 2 jours avant la 1ere roue du bot
+country_event = {
+	id = ddt.47
+	title = ddt.47.t
+	desc = ddt.47.d
+	picture = GFX_ddt_renforts
+	is_triggered_only = yes
+
+	option = {
+		name = ddt.47.a
+	}
+}
+
+# 50) Cache : tous les coequipiers de ROOT entrent dans ses guerres
+country_event = {
+	id = ddt.50
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { ddt_dans_une_equipe = yes }
+			every_enemy_country = {
+				limit = { NOT = { is_in_faction_with = ROOT } }
+				# Scope = coequipier, PREV = ennemi
+				every_other_country = {
+					limit = {
+						is_in_faction_with = ROOT
+						NOT = { tag = ROOT }
+						NOT = { has_war_with = PREV }
+						has_capitulated = no
+					}
+					add_to_war = {
+						targeted_alliance = ROOT
+						enemy = PREV
+						hostility_reason = ally
+						single_target_only = yes
+					}
+				}
+			}
+		}
+	}
+}
+
+# 30) Cache : controle des factions du pays
+country_event = {
+	id = ddt.30
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		ddt_controle_factions = yes
+	}
+}

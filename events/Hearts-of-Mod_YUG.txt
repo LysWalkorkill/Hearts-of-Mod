@@ -9,3 +9,523 @@ country_event = {
         name = Hearts-of-Mod_YUG_industrie.1.a
     }
 }
+
+
+add_namespace = MCYUG_eco
+add_namespace = MCYUG_off
+add_namespace = MCYUG_pol
+add_namespace = MCYUG_unite
+
+country_event = {
+	id = MCYUG_eco.1
+	title = MCYUG_eco.t
+	desc = MCYUG_eco.d
+	picture = GFX_report_event_MCYUG_yug1
+
+	is_triggered_only = yes
+	option = {
+		name = MCYUG_eco.a
+			107 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			set_country_flag = MCYUG_eco_1_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCYUG_eco.2
+	title = MCYUG_eco.t
+	desc = MCYUG_eco.d
+	picture = GFX_report_event_MCYUG_yug1
+
+	is_triggered_only = yes
+	option = {
+		name = MCYUG_eco.a
+			104 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			set_country_flag = MCYUG_eco_2_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCYUG_eco.3
+	title = MCYUG_eco.t
+	desc = MCYUG_eco.d
+	picture = GFX_report_event_MCYUG_yug1
+
+	is_triggered_only = yes
+	option = {
+		name = MCYUG_eco.a
+			109 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			set_country_flag = MCYUG_eco_3_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCYUG_eco.4
+	title = MCYUG_eco.t
+	desc = MCYUG_eco.d
+	picture = GFX_report_event_MCYUG_yug1
+
+	is_triggered_only = yes
+	option = {
+		name = MCYUG_eco.a
+			802 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			set_country_flag = MCYUG_eco_4_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCYUG_eco.5
+	title = MCYUG_eco.t
+	desc = MCYUG_eco.d
+	picture = GFX_report_event_MCYUG_yug1
+
+	is_triggered_only = yes
+	option = {
+		name = MCYUG_eco.a
+			108 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			set_country_flag = MCYUG_eco_5_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCYUG_pol.1
+	title = MCYUG_pol1.t
+	desc = MCYUG_pol1.d
+	picture = GFX_report_event_MCYUG_yug2
+
+	is_triggered_only = yes
+	option = {
+		name = MCYUG_pol1.a
+			add_stability = -0.2
+			add_manpower = 135000
+			set_country_flag = MCYUG_pol_1_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+	option = {
+		name = MCYUG_pol1.b
+			add_stability = 0.1
+			107 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			set_country_flag = MCYUG_pol_1_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCYUG_pol.2
+	title = MCYUG_pol2.t
+	desc = MCYUG_pol2.d
+	picture = GFX_report_event_MCYUG_yug3
+
+	is_triggered_only = yes
+	option = {
+		name = MCYUG_pol2.a
+			add_stability = -0.1
+			104 = {
+				add_resource = {
+					type = steel
+					amount = 20
+					state = 104
+				}
+			}
+			set_country_flag = MCYUG_pol_2_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+	option = {
+		name = MCYUG_pol2.b
+			add_stability = 0.1
+			107 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = industrial_complex
+					level = 3
+					instant_build = yes
+				}
+			}
+			set_country_flag = MCYUG_pol_2_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCYUG_pol.3
+	title = MCYUG_pol3.t
+	desc = MCYUG_pol3.d
+	picture = GFX_report_event_MCYUG_yug4
+
+	is_triggered_only = yes
+	option = {
+		name = MCYUG_pol3.a
+			add_stability = 0.15
+			set_country_flag = MCYUG_pol_3_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+	option = {
+		name = MCYUG_pol3.b
+			107 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			set_country_flag = MCYUG_pol_3_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCYUG_pol.4
+	title = MCYUG_pol4.t
+	desc = MCYUG_pol4.d
+	picture = GFX_report_event_MCYUG_yug5
+
+	is_triggered_only = yes
+	option = {
+		name = MCYUG_pol4.a
+			103 = {
+				add_extra_state_shared_building_slots = 8
+				add_building_construction = {
+					type = dockyard
+					level = 8
+					instant_build = yes
+				}
+			}
+			103 = {
+				add_resource = {
+					type = steel
+					amount = 15
+					state = 103
+				}
+			}
+			set_country_flag = MCYUG_pol_4_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+	option = {
+		name = MCYUG_pol4.b
+			107 = {
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = {
+					type = arms_factory
+					level = 4
+					instant_build = yes
+				}
+			}
+			add_stability = 0.1
+			set_country_flag = MCYUG_pol_4_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCYUG_pol.5
+	title = MCYUG_pol5.t
+	desc = MCYUG_pol5.d
+	picture = GFX_report_event_MCYUG_yug6
+
+	is_triggered_only = yes
+	option = {
+		name = MCYUG_pol5.a
+			add_stability = -0.3
+			add_research_slot = 1
+			set_country_flag = MCYUG_pol_5_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+	option = {
+		name = MCYUG_pol5.b
+			add_stability = 0.1
+			107 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			set_country_flag = MCYUG_pol_5_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCYUG_pol.6
+	title = MCYUG_pol6.t
+	desc = MCYUG_pol6.d
+	picture = GFX_report_event_MCYUG_yug7
+
+	is_triggered_only = yes
+	option = {
+		name = MCYUG_pol6.a
+			add_manpower = -75000
+			804 = {
+				add_extra_state_shared_building_slots = 5
+				add_building_construction = {
+					type = arms_factory
+					level = 5
+					instant_build = yes
+				}
+			}
+			set_country_flag = MCYUG_pol_6_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+	option = {
+		name = MCYUG_pol6.b
+			add_war_support = 0.05
+			add_stability = 0.1
+			set_country_flag = MCYUG_pol_6_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCYUG_unite.1
+	title = MCYUG_unite.t
+	desc = MCYUG_unite.d
+	picture = GFX_report_event_MCYUG_yug8
+
+	is_triggered_only = yes
+	option = {
+		name = MCYUG_unite.a
+			add_stability = 0.03
+			set_country_flag = MCYUG_unite_1_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCYUG_unite.2
+	title = MCYUG_unite.t
+	desc = MCYUG_unite.d
+	picture = GFX_report_event_MCYUG_yug8
+
+	is_triggered_only = yes
+	option = {
+		name = MCYUG_unite.a
+			add_stability = 0.03
+			set_country_flag = MCYUG_unite_2_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCYUG_unite.3
+	title = MCYUG_unite.t
+	desc = MCYUG_unite.d
+	picture = GFX_report_event_MCYUG_yug8
+
+	is_triggered_only = yes
+	option = {
+		name = MCYUG_unite.a
+			add_stability = 0.03
+			set_country_flag = MCYUG_unite_3_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCYUG_unite.4
+	title = MCYUG_unite.t
+	desc = MCYUG_unite.d
+	picture = GFX_report_event_MCYUG_yug8
+
+	is_triggered_only = yes
+	option = {
+		name = MCYUG_unite.a
+			add_stability = 0.03
+			set_country_flag = MCYUG_unite_4_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCYUG_unite.5
+	title = MCYUG_unite.t
+	desc = MCYUG_unite.d
+	picture = GFX_report_event_MCYUG_yug8
+
+	is_triggered_only = yes
+	option = {
+		name = MCYUG_unite.a
+			add_stability = 0.03
+			set_country_flag = MCYUG_unite_5_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCYUG_off.1
+	title = MCYUG_off.t
+	desc = MCYUG_off.d
+	picture = GFX_report_event_MCYUG_yug9
+
+	is_triggered_only = yes
+	option = {
+		name = MCYUG_off.a
+			if = {
+				limit = { any_army_leader = { skill > 4 skill < 6 } }
+				random_army_leader = {
+					limit = { skill > 4 skill < 6 }
+					add_skill_level = 1
+				}
+			}
+			else = {
+				random_army_leader = {
+					limit = { skill < 5 }
+					add_skill_level = 1
+				}
+			}
+			set_country_flag = MCYUG_off_1_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCYUG_off.2
+	title = MCYUG_off.t
+	desc = MCYUG_off.d
+	picture = GFX_report_event_MCYUG_yug9
+
+	is_triggered_only = yes
+	option = {
+		name = MCYUG_off.a
+			if = {
+				limit = { any_army_leader = { skill > 5 skill < 7 } }
+				random_army_leader = {
+					limit = { skill > 5 skill < 7 }
+					add_skill_level = 1
+				}
+			}
+			else = {
+				random_army_leader = {
+					limit = { skill < 6 }
+					add_skill_level = 1
+				}
+			}
+			set_country_flag = MCYUG_off_2_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCYUG_off.3
+	title = MCYUG_off.t
+	desc = MCYUG_off.d
+	picture = GFX_report_event_MCYUG_yug9
+
+	is_triggered_only = yes
+	option = {
+		name = MCYUG_off.a
+			if = {
+				limit = { any_army_leader = { skill > 6 skill < 8 } }
+				random_army_leader = {
+					limit = { skill > 6 skill < 8 }
+					add_skill_level = 1
+				}
+			}
+			else = {
+				random_army_leader = {
+					limit = { skill < 7 }
+					add_skill_level = 1
+				}
+			}
+			set_country_flag = MCYUG_off_3_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+

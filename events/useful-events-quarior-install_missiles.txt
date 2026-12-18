@@ -8,8 +8,6 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name = useful-events-quarior-install_missiles.1.a
-		trigger = {
-		}
 		ai_chance = {
 			base = 50
 			modifier = {
@@ -102,8 +100,6 @@ country_event = {
 	}
 	option = {
 		name = useful-events-quarior-install_missiles.1.b
-		trigger = {
-		}
 		ai_chance = {
 			base = 50
 			modifier = {
@@ -227,8 +223,6 @@ news_event = {
 				}
 			}
 		}
-		hidden_effect = {
-		}
 	}
 	option = {
 		name = useful-events-quarior-install_missiles.2.b
@@ -237,8 +231,6 @@ news_event = {
 		}
 		ai_chance = {
 			factor = 100
-		}
-		hidden_effect = {
 		}
 	}
 	option = {
@@ -252,8 +244,6 @@ news_event = {
 		ai_chance = {
 			factor = 100
 		}
-		hidden_effect = {
-		}
 	}
 }
 
@@ -266,8 +256,6 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name = useful-events-quarior-install_missiles.3.a
-		trigger = {
-		}
 		ai_chance = {
 			factor = 50
 		}
@@ -294,21 +282,15 @@ country_event = {
 			target = FROM
 			expire = 730
 		}
-		hidden_effect = {
-		}
 	}
 	option = {
 		name = useful-events-quarior-install_missiles.3.b
-		trigger = {
-		}
 		ai_chance = {
 			factor = 50
 		}
 		add_opinion_modifier = {
 			target = FROM
 			modifier = rejected_demands
-		}
-		hidden_effect = {
 		}
 	}
 }

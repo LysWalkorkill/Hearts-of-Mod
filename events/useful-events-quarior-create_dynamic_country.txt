@@ -8,8 +8,6 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name = useful-events-quarior-create_dynamic_country.1.a
-		trigger = {
-		}
 		ai_chance = {
 			base = 1
 		}
@@ -29,8 +27,6 @@ country_event = {
 	}
 	option = {
 		name = useful-events-quarior-create_dynamic_country.1.b
-		trigger = {
-		}
 		ai_chance = {
 			base = 1
 		}

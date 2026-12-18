@@ -56,3 +56,415 @@ country_event = {
         add_stability = 0.05
     }
 }
+
+
+add_namespace = MCROM_eco
+add_namespace = MCROM_dracula
+add_namespace = MCROM_bucarest
+add_namespace = MCROM_science
+
+country_event = {
+	id = MCROM_eco.1
+	title = MCROM_eco.t
+	desc = MCROM_eco.d
+	picture = GFX_report_event_MCROM_rom1
+
+	is_triggered_only = yes
+	option = {
+		name = MCROM_eco.a
+			46 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			set_country_flag = MCROM_eco_1_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCROM_eco.2
+	title = MCROM_eco.t
+	desc = MCROM_eco.d
+	picture = GFX_report_event_MCROM_rom1
+
+	is_triggered_only = yes
+	option = {
+		name = MCROM_eco.a
+			79 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			set_country_flag = MCROM_eco_2_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCROM_eco.3
+	title = MCROM_eco.t
+	desc = MCROM_eco.d
+	picture = GFX_report_event_MCROM_rom1
+
+	is_triggered_only = yes
+	option = {
+		name = MCROM_eco.a
+			77 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			set_country_flag = MCROM_eco_3_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCROM_eco.4
+	title = MCROM_eco.t
+	desc = MCROM_eco.d
+	picture = GFX_report_event_MCROM_rom1
+
+	is_triggered_only = yes
+	option = {
+		name = MCROM_eco.a
+			81 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			set_country_flag = MCROM_eco_4_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCROM_eco.5
+	title = MCROM_eco.t
+	desc = MCROM_eco.d
+	picture = GFX_report_event_MCROM_rom1
+
+	is_triggered_only = yes
+	option = {
+		name = MCROM_eco.a
+			82 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			set_country_flag = MCROM_eco_5_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCROM_eco.6
+	title = MCROM_eco6.t
+	desc = MCROM_eco6.d
+	picture = GFX_report_event_MCROM_rom2
+
+	is_triggered_only = yes
+	option = {
+		name = MCROM_eco6.a
+			46 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = industrial_complex
+					level = 3
+					instant_build = yes
+				}
+			}
+			46 = {
+				add_resource = {
+					type = steel
+					amount = 15
+					state = 46
+				}
+			}
+			set_country_flag = MCROM_eco_6_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCROM_dracula.1
+	title = MCROM_dracula1.t
+	desc = MCROM_dracula1.d
+	picture = GFX_report_event_MCROM_rom3
+
+	is_triggered_only = yes
+	option = {
+		name = MCROM_dracula1.a
+			add_stability = 0.05
+			set_country_flag = MCROM_dracula_1_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCROM_dracula.2
+	hidden = yes
+
+	is_triggered_only = yes
+	immediate = {
+		clr_country_flag = MCROM_dracula_en_cours
+		random_list = {
+			30 = {
+				country_event = { id = MCROM_dracula.3 }
+			}
+			70 = {
+				country_event = { id = MCROM_dracula.4 }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = MCROM_dracula.3
+	title = MCROM_dracula3.t
+	desc = MCROM_dracula3.d
+	picture = GFX_report_event_MCROM_rom4
+
+	is_triggered_only = yes
+	option = {
+		name = MCROM_dracula3.a
+			add_political_power = 250
+			army_experience = 100
+			46 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			set_country_flag = MCROM_dracula_resolu
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCROM_dracula.4
+	title = MCROM_dracula4.t
+	desc = MCROM_dracula4.d
+	picture = GFX_report_event_MCROM_rom5
+
+	is_triggered_only = yes
+	option = {
+		name = MCROM_dracula4.a
+			add_stability = -0.02
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCROM_bucarest.1
+	title = MCROM_bucarest.t
+	desc = MCROM_bucarest.d
+	picture = GFX_report_event_MCROM_rom6
+
+	is_triggered_only = yes
+	option = {
+		name = MCROM_bucarest.a
+			add_ideas = MCROM_bucarest_culture_idee
+		ai_chance = {
+			base = 1
+		}
+	}
+	option = {
+		name = MCROM_bucarest.b
+			add_political_power = 300
+		ai_chance = {
+			base = 1
+		}
+	}
+	option = {
+		name = MCROM_bucarest.c
+			46 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = arms_factory
+					level = 3
+					instant_build = yes
+				}
+			}
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCROM_science.1
+	title = MCROM_science1.t
+	desc = MCROM_science1.d
+	picture = GFX_report_event_MCROM_rom7
+
+	is_triggered_only = yes
+	option = {
+		name = MCROM_science1.a
+			46 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			set_country_flag = MCROM_res_1_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCROM_science.2
+	title = MCROM_science2.t
+	desc = MCROM_science2.d
+	picture = GFX_report_event_MCROM_rom8
+
+	is_triggered_only = yes
+	option = {
+		name = MCROM_science2.a
+			971 = {
+				add_resource = {
+					type = steel
+					amount = 15
+					state = 971
+				}
+			}
+			set_country_flag = MCROM_res_2_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCROM_science.3
+	title = MCROM_science3.t
+	desc = MCROM_science3.d
+	picture = GFX_report_event_MCROM_rom9
+
+	is_triggered_only = yes
+	option = {
+		name = MCROM_science3.a
+			add_ideas = MCROM_foudre_idee
+			set_country_flag = MCROM_res_3_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = MCROM_science.4
+	title = MCROM_science4.t
+	desc = MCROM_science4.d
+	picture = GFX_report_event_MCROM_rom10
+
+	is_triggered_only = yes
+	option = {
+		name = MCROM_science4.a
+			46 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = synthetic_refinery
+					level = 3
+					instant_build = yes
+				}
+			}
+			79 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = synthetic_refinery
+					level = 2
+					instant_build = yes
+				}
+			}
+			81 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = synthetic_refinery
+					level = 2
+					instant_build = yes
+				}
+			}
+			set_country_flag = MCROM_res_4_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+	option = {
+		name = MCROM_science4.b
+			77 = {
+				add_resource = {
+					type = steel
+					amount = 6
+					state = 77
+				}
+			}
+			971 = {
+				add_resource = {
+					type = steel
+					amount = 6
+					state = 971
+				}
+			}
+			78 = {
+				add_resource = {
+					type = steel
+					amount = 6
+					state = 78
+				}
+			}
+			set_country_flag = MCROM_res_4_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+	option = {
+		name = MCROM_science4.c
+			add_ideas = MCROM_fusion_concret_idee
+			set_country_flag = MCROM_res_4_fait
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+

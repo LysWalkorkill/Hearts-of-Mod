@@ -1,0 +1,25 @@
+scripted_gui = {
+	ddt_notification = {
+		context_type = player_context
+		window_name = "ddt_notification_window"
+		visible = { has_country_flag = ddt_notif_visible }
+		ai_enabled = { always = no }
+		dynamic_lists = {
+			ddt_notif_liste = {
+				array = global.ddt_notif_pays
+				entry_container = ddt_notif_entree
+				change_scope = yes
+			}
+		}
+		properties = {
+			ddt_notif_drapeau = { image = [THIS.GetFlag] }
+		}
+		triggers = {
+			ddt_notif_texte_bleue_visible = { has_country_flag = ddt_equipe_bleue }
+			ddt_notif_texte_rouge_visible = { has_country_flag = ddt_equipe_rouge }
+		}
+		effects = {
+			ddt_notif_fermer_click = { clr_country_flag = ddt_notif_visible }
+		}
+	}
+}

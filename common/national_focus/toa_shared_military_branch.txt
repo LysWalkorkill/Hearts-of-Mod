@@ -1,6 +1,171 @@
+### search_filters = { FOCUS_FILTER_POLITICAL }
+### search_filters = { FOCUS_FILTER_RESEARCH }
+### search_filters = { FOCUS_FILTER_INDUSTRY }
+### search_filters = { FOCUS_FILTER_STABILITY }
+### search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+### search_filters = { FOCUS_FILTER_MANPOWER }
+### search_filters = { FOCUS_FILTER_ANNEXATION }
+### search_filters = { FOCUS_FILTER_ARMY_XP }
+### search_filters = { FOCUS_FILTER_NAVY_XP }
+### search_filters = { FOCUS_FILTER_AIR_XP }
+### search_filters = { FOCUS_FILTER_BALANCE_OF_POWER }
+### search_filters = { FOCUS_FILTER_POLITICAL_CHARACTER }
+### search_filters = { FOCUS_FILTER_MILITARY_CHARACTER }
+### search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+### search_filters = { FOCUS_FILTER_HISTORICAL }
 
 shared_focus = {
 	id = SMB_army
+		offset = {
+		x = 48
+		y = 0
+		trigger = {
+			tag = ARG 
+		}
+	}
+		offset = {
+		x = 74
+		y = 0
+		trigger = {
+			tag = CHL
+		}
+	}
+		offset = {
+		x = 56
+		y = 0
+		trigger = {
+			tag = PAR
+		}
+	}
+		offset = {
+		x = 51
+		y = 0
+		trigger = {
+			tag = URG
+		}
+	}
+		offset = {
+		x = -29
+		y = 0
+		trigger = {
+			has_game_rule = {
+				rule = obsolete_focus_branches_visibility
+				option = HIDE
+			}
+			tag = CHL
+			has_completed_focus = CHL_look_to_tradition
+		}	
+	}
+		offset = {
+		x = -15
+		y = 0
+		trigger = {
+			has_game_rule = {
+				rule = obsolete_focus_branches_visibility
+				option = HIDE
+			}
+			tag = CHL
+			has_completed_focus = CHL_address_the_mapuche_conflict
+		}
+	}
+		offset = {
+		x = -38
+		y = 0
+		trigger = {
+			has_game_rule = {
+				rule = obsolete_focus_branches_visibility
+				option = HIDE
+			}
+			has_completed_focus = CHL_endorse_the_constitution
+		}
+	}
+		offset = {
+		x = -42
+		y = 0
+		trigger = {
+			has_game_rule = {
+				rule = obsolete_focus_branches_visibility
+				option = HIDE
+			}
+			has_completed_focus = CHL_denounce_the_anarchy
+		}
+	}
+		offset = {
+		x = -7
+		y = 0
+		trigger = {
+			has_game_rule = {
+				rule = obsolete_focus_branches_visibility
+				option = HIDE
+			}
+			has_completed_focus = CHL_rule_by_decree
+		}
+	}
+		offset = {
+		x = -33
+		y = 0
+		trigger = {
+			has_game_rule = {
+				rule = obsolete_focus_branches_visibility
+				option = HIDE
+			}
+			has_completed_focus = BRA_prepare_for_second_intentona
+		}	
+	}
+		offset = {
+			x = -21
+			y = 0
+			trigger = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = ARG_the_clean_election 
+			}
+		}
+		offset = {
+			x = -33
+			y = 0
+			trigger = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = ARG_a_call_to_reform 
+			}
+		}
+		offset = {
+		x = 26
+		y = 0
+		trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } 
+			tag = BRA }
+	}
+		offset = {
+		x = -15
+		y = 0
+		trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } 
+			has_game_rule = {
+				rule = obsolete_focus_branches_visibility
+				option = HIDE
+			}
+			has_completed_focus = BRA_end_the_state_of_emergency }	
+	}
+		offset = {
+		x = 8
+		y = 0
+		trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } 
+			tag = BRA }
+	}
+		offset = {
+		x = 0
+		y = 0
+		trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } 
+			has_game_rule = {
+				rule = obsolete_focus_branches_visibility
+				option = HIDE
+			}
+			has_completed_focus = BRA_end_the_state_of_emergency }	
+	}
 	#icon = GFX_goal_panzerwaffe
 
 	dynamic = yes
@@ -20,154 +185,32 @@ shared_focus = {
 
 	x = 0
 	y = 0
-	offset = {
-		x = 8
-		y = 0
-		trigger = {
-			tag = BRA
-		}
-	}
-	offset = {
-		x = 48
-		y = 0
-		trigger = {
-			tag = ARG 
-		}
-	}
+	
+	
 
-	offset = {
-		x = 74
-		y = 0
-		trigger = {
-			tag = CHL
-		}
-	}
+	
 
-	offset = {
-		x = 56
-		y = 0
-		trigger = {
-			tag = PAR
-		}
-	}
+	
 
-	offset = {
-		x = 51
-		y = 0
-		trigger = {
-			tag = URG
-		}
-	}
+	
 
-	offset = {
-		x = -29
-		y = 0
-		trigger = {
-			has_game_rule = {
-				rule = obsolete_focus_branches_visibility
-				option = HIDE
-			}
-			tag = CHL
-			has_completed_focus = CHL_look_to_tradition
-		}	
-	}
+	
 
-	offset = {
-		x = -15
-		y = 0
-		trigger = {
-			has_game_rule = {
-				rule = obsolete_focus_branches_visibility
-				option = HIDE
-			}
-			tag = CHL
-			has_completed_focus = CHL_address_the_mapuche_conflict
-		}
-	}
+	
 
-	offset = {
-		x = -38
-		y = 0
-		trigger = {
-			has_game_rule = {
-				rule = obsolete_focus_branches_visibility
-				option = HIDE
-			}
-			has_completed_focus = CHL_endorse_the_constitution
-		}
-	}
+	
 
-	offset = {
-		x = -42
-		y = 0
-		trigger = {
-			has_game_rule = {
-				rule = obsolete_focus_branches_visibility
-				option = HIDE
-			}
-			has_completed_focus = CHL_denounce_the_anarchy
-		}
-	}
+	
 
-	offset = {
-		x = -7
-		y = 0
-		trigger = {
-			has_game_rule = {
-				rule = obsolete_focus_branches_visibility
-				option = HIDE
-			}
-			has_completed_focus = CHL_rule_by_decree
-		}
-	}
+	
 
-	offset = {
-		x = -33
-		y = 0
-		trigger = {
-			has_game_rule = {
-				rule = obsolete_focus_branches_visibility
-				option = HIDE
-			}
-			has_completed_focus = BRA_prepare_for_second_intentona
-		}	
-	}
+	
 
-	offset = {
-		x = 0
-		y = 0
-		trigger = {
-			has_game_rule = {
-				rule = obsolete_focus_branches_visibility
-				option = HIDE
-			}
-			has_completed_focus = BRA_end_the_state_of_emergency
-		}	
-	}
+	
 
-	offset = {
-			x = -21
-			y = 0
-			trigger = {
-				has_game_rule = {
-					rule = obsolete_focus_branches_visibility
-					option = HIDE
-				}
-				has_completed_focus = ARG_the_clean_election 
-			}
-		}
+	
 
-		offset = {
-			x = -33
-			y = 0
-			trigger = {
-				has_game_rule = {
-					rule = obsolete_focus_branches_visibility
-					option = HIDE
-				}
-				has_completed_focus = ARG_a_call_to_reform 
-			}
-		}
+		
 
 	cost = 5
 
@@ -260,6 +303,7 @@ shared_focus = {
 			add_dynamic_modifier = { modifier = south_american_army_modifier }
 		}
 	}
+	search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_INDUSTRY }
 }
 
 shared_focus = {
@@ -371,6 +415,7 @@ shared_focus = {
 		}
 
 	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
 }
 
 shared_focus = {
@@ -416,6 +461,7 @@ shared_focus = {
 		}
 
 	}
+	search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_POLITICAL }
 }
 
 shared_focus = {  
@@ -558,6 +604,7 @@ shared_focus = {
 			}
 		#}
 	}
+	search_filters = { FOCUS_FILTER_RESEARCH }
 }
 
 shared_focus = {
@@ -688,6 +735,7 @@ shared_focus = {
 			}
 		}
 	}
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
 }
 
 shared_focus = {
@@ -722,6 +770,7 @@ shared_focus = {
 
 		custom_effect_tooltip = SMB_tank_warfare_tt
 	}
+	search_filters = { FOCUS_FILTER_RESEARCH }
 }
 
 shared_focus = {
@@ -803,6 +852,7 @@ shared_focus = {
 			add_to_variable = { JUNO_army_modifier_industrial_capacity_factory = 0.05 tooltip = industrial_capacity_factory_tt }
 		}
 	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
 }
 
 shared_focus = {
@@ -960,6 +1010,7 @@ shared_focus = {
 		custom_effect_tooltip = GRE_mountain_training_effect
 		hidden_effect = { set_technology = { mountain_warfare = 1 } }
 	}
+	search_filters = { FOCUS_FILTER_RESEARCH }
 }
 
 shared_focus = {
@@ -999,6 +1050,7 @@ shared_focus = {
 			category = motorized_equipment
 		}
 	}
+	search_filters = { FOCUS_FILTER_RESEARCH }
 }
 
 shared_focus = {
@@ -1088,6 +1140,7 @@ shared_focus = {
 			add_to_variable = { JUNO_army_modifier_army_org_factor = 0.03 tooltip = army_org_factor_tt }
 		}
 	}
+	search_filters = { FOCUS_FILTER_ARMY_XP }
 }
 
 shared_focus = {
@@ -1168,6 +1221,7 @@ shared_focus = {
 			category = infantry_weapons
 		}
 	}
+	search_filters = { FOCUS_FILTER_RESEARCH }
 }
 
 shared_focus = {
@@ -1206,6 +1260,7 @@ shared_focus = {
 			hours = 0
 		}	
 	}
+	search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
 }
 
 shared_focus = {
@@ -1458,6 +1513,7 @@ shared_focus = {
 			add_to_variable = { JUNO_army_modifier_conscription = 0.015 tooltip = conscription_tt }
 		}
 	}
+	search_filters = { FOCUS_FILTER_MANPOWER }
 }
 
 shared_focus = {
@@ -1503,6 +1559,7 @@ shared_focus = {
 		#}
 
 	}
+	search_filters = { FOCUS_FILTER_RESEARCH }
 }
 
 shared_focus = {
@@ -1555,7 +1612,8 @@ shared_focus = {
 			}
 		}
 
-	}   
+	}
+	search_filters = { FOCUS_FILTER_RESEARCH }
 }  
  
 shared_focus = {
@@ -1707,6 +1765,7 @@ shared_focus = {
 			}
 		}
 	}
+	search_filters = { FOCUS_FILTER_RESEARCH }
 }
 
 shared_focus = {
@@ -1778,6 +1837,7 @@ shared_focus = {
 			}
 		}
 	}
+	search_filters = { FOCUS_FILTER_RESEARCH }
 }
 
 shared_focus = {
@@ -1851,6 +1911,7 @@ shared_focus = {
 			}
 		}
 	}
+	search_filters = { FOCUS_FILTER_RESEARCH }
 }
 
 shared_focus = {
@@ -1974,6 +2035,7 @@ shared_focus = {
 		army_experience = 15
 		air_experience = 15
 	}
+	search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_AIR_XP FOCUS_FILTER_RESEARCH }
 }
 
 shared_focus = {
@@ -2111,6 +2173,7 @@ shared_focus = {
 		navy_experience = 15
 		army_experience = 15
 	}
+	search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_NAVY_XP FOCUS_FILTER_RESEARCH }
 }
 
 shared_focus = {
@@ -2195,6 +2258,7 @@ shared_focus = {
 
 		army_experience = 30
 	}
+	search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
 }
 
 shared_focus = {
@@ -2239,6 +2303,7 @@ shared_focus = {
 		}
 
 	}
+	search_filters = { FOCUS_FILTER_RESEARCH }
 }
 
 shared_focus = {
@@ -2320,6 +2385,7 @@ shared_focus = {
 
 		add_ideas = JUNO_hidden_aa_production_ns_2
 	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
 }
 
 shared_focus = {
@@ -2439,6 +2505,7 @@ shared_focus = {
 			add_dynamic_modifier = { modifier = south_american_airforce_modifier }
 		}
 	}
+	search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_INDUSTRY }
 }
 
 shared_focus = {
@@ -2591,6 +2658,7 @@ shared_focus = {
 			}
 		}
 	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
 }
 
 shared_focus = {
@@ -2659,6 +2727,7 @@ shared_focus = {
 		}
 		
 	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
 }
 
 shared_focus = {
@@ -2779,23 +2848,32 @@ shared_focus = {
 
 shared_focus = {
 	id = SMB_establish_aircraft_industry
+		allow_branch = {
+			OR = {
+				AND = {
+					has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					 has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+				}
+				AND = {
+					NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+								if = {
+									limit = {
+										has_game_rule = {
+											rule = obsolete_focus_branches_visibility
+											option = HIDE
+										}
+									}
+									has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+								}
+				}
+			}
+		}
+	 # Hearts of Francophone : regle non historique
 	icon = GFX_focus_generic_aircraft_production
 	relative_position_id = SMB_license_designs
 	prerequisite = { focus = SMB_license_designs focus = SMB_domestic_designs focus = SMB_purchase_aircraft }
 	x = 0
 	y = 1
-
-	allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
 
 	cost = 10
 
@@ -2852,6 +2930,7 @@ shared_focus = {
 			}
 		}
 	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
 }
 
 shared_focus = {
@@ -2885,6 +2964,7 @@ shared_focus = {
 			category = heavy_air
 		}
 	}
+	search_filters = { FOCUS_FILTER_RESEARCH }
 }
 
 shared_focus = {
@@ -2918,6 +2998,7 @@ shared_focus = {
 			category = medium_air
 		}
 	}
+	search_filters = { FOCUS_FILTER_RESEARCH }
 }
 
 shared_focus = {
@@ -2951,6 +3032,7 @@ shared_focus = {
 			category = light_air
 		}
 	}
+	search_filters = { FOCUS_FILTER_RESEARCH }
 }
 
 shared_focus = {
@@ -3416,6 +3498,7 @@ shared_focus = {
 			category = jet_technology
 		} 
 	}
+	search_filters = { FOCUS_FILTER_RESEARCH }
 }
 
 shared_focus = {
@@ -3451,6 +3534,7 @@ shared_focus = {
 			category = air_doctrine
 		}
 	}
+	search_filters = { FOCUS_FILTER_AIR_XP }
 }
 
 shared_focus = {
@@ -3494,6 +3578,7 @@ shared_focus = {
 			tooltip = refit_speed_tt
 		}
 	}
+	search_filters = { FOCUS_FILTER_RESEARCH }
 }
 
 
@@ -3643,6 +3728,7 @@ shared_focus = {
 			add_to_variable = { JUNO_army_modifier_planning_speed_factor = 0.15 tooltip = planning_speed_factor_tt }
 		}
 	}
+	search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_AIR_XP FOCUS_FILTER_NAVY_XP }
 }
 
 shared_focus = {
@@ -3718,6 +3804,7 @@ shared_focus = {
 			add_to_variable = { JUNO_airforce_modifier_conscription_factor = 0.1 tooltip = conscription_factor_tt }
 		}
 	}
+	search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_MANPOWER }
 }
 
 shared_focus = {
@@ -3826,6 +3913,7 @@ shared_focus = {
 		}
 
 	}
+	search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_INDUSTRY }
 }
 
 shared_focus = {
@@ -3888,6 +3976,7 @@ shared_focus = {
 			}
 		}
 	}
+	search_filters = { FOCUS_FILTER_NAVY_XP }
 }
 
 shared_focus = {
@@ -3955,6 +4044,7 @@ shared_focus = {
 			}
 		}
 	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
 }
 
 
@@ -4095,6 +4185,7 @@ shared_focus = {
 			}
 		}
 	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
 }
 
 shared_focus = {
@@ -4130,6 +4221,7 @@ shared_focus = {
 			category = bb_tech
 		}
 	}
+	search_filters = { FOCUS_FILTER_RESEARCH }
 }
 
 shared_focus = {
@@ -4171,6 +4263,7 @@ shared_focus = {
 			category = dd_tech
 		}
 	}
+	search_filters = { FOCUS_FILTER_RESEARCH }
 }
 
 shared_focus = {
@@ -4256,6 +4349,7 @@ shared_focus = {
 			tooltip = naval_mines_effect_reduction_tt
 		}
 	}
+	search_filters = { FOCUS_FILTER_RESEARCH }
 }
 
 shared_focus = {
@@ -4318,6 +4412,7 @@ shared_focus = {
 		}
 		
 	}
+	search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_RESEARCH }
 }
 
 shared_focus = {
@@ -4378,6 +4473,7 @@ shared_focus = {
 		}
 
 	}
+	search_filters = { FOCUS_FILTER_NAVY_XP }
 }
 
 shared_focus = {
@@ -4428,7 +4524,8 @@ shared_focus = {
 				}
 			add_ideas = CAN_degauss_ship_hulls
 		}
-	}	
+	}
+	search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_RESEARCH }
 }
 
 shared_focus = {
@@ -4508,6 +4605,7 @@ shared_focus = {
 			add_ideas = cruiser_submarine_specialization
 		}
 	}
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
 }
 
 shared_focus = {
@@ -4562,6 +4660,7 @@ shared_focus = {
 		}
 
 	}
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
 }
 
 shared_focus = {
@@ -4597,6 +4696,7 @@ shared_focus = {
 			tooltip = repair_speed_factor_tt
 		}
 	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
 }
 
 shared_focus = {
@@ -4765,6 +4865,7 @@ shared_focus = {
 			}
 		}
 	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
 }
 
 shared_focus = {
@@ -4793,6 +4894,7 @@ shared_focus = {
 	completion_reward = {
 		add_ideas = POR_convoy_build_efficiency
 	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
 }
 
 shared_focus = {
@@ -4879,6 +4981,7 @@ shared_focus = {
 			}
 		}
 	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
 }
 
 shared_focus = {  
@@ -4935,6 +5038,7 @@ shared_focus = {
 		add_to_variable = { JUNO_army_modifier_experience_gain_army_factor = 0.02 tooltip = experience_gain_army_factor_tt }
 		add_to_variable = { JUNO_army_modifier_army_org_factor = 0.03 tooltip = army_org_factor_tt }
 	}
+	search_filters = { FOCUS_FILTER_MILITARY_CHARACTER }
 }
 
 shared_focus = {  
@@ -4976,6 +5080,7 @@ shared_focus = {
 		}
 		custom_effect_tooltip = SMB_jungle_pioneers_tt
 	}
+	search_filters = { FOCUS_FILTER_RESEARCH }
 }
 
 shared_focus = {  
@@ -5015,4 +5120,5 @@ shared_focus = {
 		#show_ideas_tooltip = BRA_brown_water_navy_idea
 		add_ideas = BRA_brown_water_navy_idea
 	}
+	search_filters = { FOCUS_FILTER_RESEARCH }
 }

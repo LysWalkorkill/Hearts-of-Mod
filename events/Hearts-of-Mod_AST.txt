@@ -83,8 +83,6 @@ country_event = {
     is_triggered_only = yes
     
     immediate = {
-        hidden_effect = {
-        }
     }
     
     option = {
@@ -102,8 +100,6 @@ country_event = {
     is_triggered_only = yes
     
     immediate = {
-        hidden_effect = {
-        }
     }
     
     option = {
@@ -119,8 +115,6 @@ country_event = {
     is_triggered_only = yes
     
     immediate = {
-        hidden_effect = {
-        }
     }
     
     option = {

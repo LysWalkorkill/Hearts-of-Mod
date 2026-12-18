@@ -1003,11 +1003,7 @@ political_actions = {
 		fire_only_once = yes
 		fixed_random_seed = no
 		
-		available = {
-		}
 		
-		cancel_trigger = {
-		}
 		
 		ai_will_do = {
 			base = 2
@@ -1068,11 +1064,7 @@ political_actions = {
 		fire_only_once = yes
 		fixed_random_seed = no
 		
-		available = {
-		}
 		
-		cancel_trigger = {
-		}
 		
 		ai_will_do = {
 			base = 2
@@ -1138,11 +1130,7 @@ military_actions_category = {
 		fire_only_once = yes
 		fixed_random_seed = no
 		
-		available = {
-		}
 		
-		cancel_trigger = {
-		}
 		
 		ai_will_do = {
 			base = 2
@@ -1200,11 +1188,7 @@ military_actions_category = {
 		fire_only_once = yes
 		fixed_random_seed = no
 		
-		available = {
-		}
 		
-		cancel_trigger = {
-		}
 		
 		ai_will_do = {
 			base = 2

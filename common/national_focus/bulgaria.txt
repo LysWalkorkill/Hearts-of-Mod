@@ -309,21 +309,39 @@ focus_tree = {
 		mutually_exclusive = { focus = BUL_utmost_optimization }
 
 		available = {
-			NOT = { has_government = democratic }
-			NOT = { has_idea = BUL_second_national_catastrophe }
-			any_country = {
-				OR = {
-					tag = GER
-					tag = ENG
-					tag = SOV
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				NOT = { has_government = democratic }
+				NOT = { has_idea = BUL_second_national_catastrophe }
+				any_country_with_original_tag_of = {
+					exists = yes
+					target = {GER ENG SOV}
+
+					#BUL_country_can_influence_bulgaria = yes
+					custom_trigger_tooltip = {
+						tooltip = BUL_industrial_investments_in_bulgaria_flag
+						has_country_flag = BUL_industrial_investments_in_bulgaria_flag
+					}
 				}
-				#BUL_country_can_influence_bulgaria = yes
-				custom_trigger_tooltip = {
-					tooltip = BUL_industrial_investments_in_bulgaria_flag
-					has_country_flag = BUL_industrial_investments_in_bulgaria_flag
-				}
+				is_subject = no
 			}
-			is_subject = no
+			else = {
+				NOT = { has_government = democratic }
+				NOT = { has_idea = BUL_second_national_catastrophe }
+				any_country = {
+					OR = {
+						tag = GER
+						tag = ENG
+						tag = SOV
+					}
+					#BUL_country_can_influence_bulgaria = yes
+					custom_trigger_tooltip = {
+						tooltip = BUL_industrial_investments_in_bulgaria_flag
+						has_country_flag = BUL_industrial_investments_in_bulgaria_flag
+					}
+				}
+				is_subject = no
+			}
 		}
 
 		search_filters = {FOCUS_FILTER_INDUSTRY}
@@ -1763,37 +1781,74 @@ focus_tree = {
 
 		available = {
 			if = {
-				limit = {
-					has_dlc = "Arms Against Tyranny"
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				if = {
+					limit = {
+						has_dlc = "Arms Against Tyranny"
+					}
+					NOT = {
+						has_idea = BUL_army_restrictions_aat
+					}
 				}
-				NOT = {
-					has_idea = BUL_army_restrictions_aat
+				else = {
+					NOT = {
+						has_idea = BUL_army_restrictions
+					}
+				}
+				OR = {
+					AND = {
+						BUL = {
+							has_full_control_of_state = 341 #EDIRNE
+							has_full_control_of_state = 797 #ISTANBUL
+						}
+					}
+					AND = {
+						is_faction_leader = yes
+						any_allied_country = {
+							has_full_control_of_state = 341 #EDIRNE
+							has_full_control_of_state = 797 #ISTANBUL
+						}
+					}
+					any_subject_country = {
+						has_full_control_of_state = 341 #EDIRNE
+						has_full_control_of_state = 797 #ISTANBUL
+					}
 				}
 			}
 			else = {
-				NOT = {
-					has_idea = BUL_army_restrictions
-				}
-			}
-			OR = {
-				AND = {
-					BUL = {
-						has_full_control_of_state = 341 #EDIRNE
-						has_full_control_of_state = 797 #ISTANBUL
+				if = {
+					limit = {
+						has_dlc = "Arms Against Tyranny"
+					}
+					NOT = {
+						has_idea = BUL_army_restrictions_aat
 					}
 				}
-				AND = {
-					is_faction_leader = yes
+				else = {
+					NOT = {
+						has_idea = BUL_army_restrictions
+					}
+				}
+				OR = {
+					AND = {
+						BUL = {
+							has_full_control_of_state = 341 #EDIRNE
+							has_full_control_of_state = 797 #ISTANBUL
+						}
+					}
+					AND = {
+						is_faction_leader = yes
+						any_country = {
+							is_in_faction_with = ROOT
+							has_full_control_of_state = 341 #EDIRNE
+							has_full_control_of_state = 797 #ISTANBUL
+						}
+					}
 					any_country = {
-						is_in_faction_with = ROOT
+						is_subject_of = ROOT
 						has_full_control_of_state = 341 #EDIRNE
 						has_full_control_of_state = 797 #ISTANBUL
 					}
-				}
-				any_country = {
-					is_subject_of = ROOT
-					has_full_control_of_state = 341 #EDIRNE
-					has_full_control_of_state = 797 #ISTANBUL
 				}
 			}
 		}
@@ -1904,6 +1959,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_dominance_in_the_black_sea
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 
 		prerequisite = { focus = BUL_prussia_of_the_balkans }
 		prerequisite = { focus = BUL_supremacy_on_the_bosporus }
@@ -1913,36 +1969,25 @@ focus_tree = {
 		y = 1
 		cost = 10
 
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
-
 		available = {
-			any_state = {
-				BUL_state_is_in_the_black_sea = yes
-				controller = {
-					NOT = {
-						OR = {
-							tag = ROOT
-							is_subject_of = ROOT
-							is_in_faction_with = ROOT
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				any_state_of = {
+					target = constant:state_groups.bul_black_sea_states
+					tooltip = BUL_state_is_in_the_black_sea_tt
+					controller = {
+						NOT = {
+							OR = {
+								tag = ROOT
+								is_subject_of = ROOT
+								is_in_faction_with = ROOT
+							}
 						}
 					}
 				}
+				is_subject = no
 			}
-			is_subject = no
-		}
-
-		bypass = {
-			NOT = {
+			else = {
 				any_state = {
 					BUL_state_is_in_the_black_sea = yes
 					controller = {
@@ -1951,6 +1996,47 @@ focus_tree = {
 								tag = ROOT
 								is_subject_of = ROOT
 								is_in_faction_with = ROOT
+							}
+						}
+					}
+				}
+				is_subject = no
+			}
+		}
+
+		bypass = {
+			OR = {
+				AND = {
+					has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					NOT = {
+						any_state_of = {
+							target = constant:state_groups.bul_black_sea_states
+							tooltip = BUL_state_is_in_the_black_sea_tt
+							controller = {
+								NOT = {
+									OR = {
+										tag = ROOT
+										is_subject_of = ROOT
+										is_in_faction_with = ROOT
+									}
+								}
+							}
+						}
+					}
+				}
+				AND = {
+					NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+					NOT = {
+						any_state = {
+							BUL_state_is_in_the_black_sea = yes
+							controller = {
+								NOT = {
+									OR = {
+										tag = ROOT
+										is_subject_of = ROOT
+										is_in_faction_with = ROOT
+									}
+								}
 							}
 						}
 					}
@@ -2026,23 +2112,23 @@ focus_tree = {
 		cost = 5
 
 		available = {
-			any_state = {
-				BUL_state_is_in_the_aegean_sea = yes
-				controller = {
-					NOT = {
-						OR = {
-							tag = ROOT
-							is_subject_of = ROOT
-							is_in_faction_with = ROOT
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				any_state_of = {
+					target = constant:state_groups.bul_aegean_sea_states
+					controller = {
+						NOT = {
+							OR = {
+								tag = ROOT
+								is_subject_of = ROOT
+								is_in_faction_with = ROOT
+							}
 						}
 					}
 				}
+				is_subject = no
 			}
-			is_subject = no
-		}
-
-		bypass = {
-			NOT = {
+			else = {
 				any_state = {
 					BUL_state_is_in_the_aegean_sea = yes
 					controller = {
@@ -2051,6 +2137,46 @@ focus_tree = {
 								tag = ROOT
 								is_subject_of = ROOT
 								is_in_faction_with = ROOT
+							}
+						}
+					}
+				}
+				is_subject = no
+			}
+		}
+
+		bypass = {
+			OR = {
+				AND = {
+					has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					NOT = {
+						any_state_of = {
+							target = constant:state_groups.bul_aegean_sea_states
+							controller = {
+								NOT = {
+									OR = {
+										tag = ROOT
+										is_subject_of = ROOT
+										is_in_faction_with = ROOT
+									}
+								}
+							}
+						}
+					}
+				}
+				AND = {
+					NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+					NOT = {
+						any_state = {
+							BUL_state_is_in_the_aegean_sea = yes
+							controller = {
+								NOT = {
+									OR = {
+										tag = ROOT
+										is_subject_of = ROOT
+										is_in_faction_with = ROOT
+									}
+								}
 							}
 						}
 					}
@@ -2126,23 +2252,23 @@ focus_tree = {
 		cost = 5
 
 		available = {
-			any_state = {
-				BUL_state_is_in_the_adriatic_sea = yes
-				controller = {
-					NOT = {
-						OR = {
-							tag = ROOT
-							is_subject_of = ROOT
-							is_in_faction_with = ROOT
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				any_state_of = {
+					target = constant:state_groups.bul_adriatic_sea_states
+					controller = {
+						NOT = {
+							OR = {
+								tag = ROOT
+								is_subject_of = ROOT
+								is_in_faction_with = ROOT
+							}
 						}
 					}
 				}
+				is_subject = no
 			}
-			is_subject = no
-		}
-
-		bypass = {
-			NOT = {
+			else = {
 				any_state = {
 					BUL_state_is_in_the_adriatic_sea = yes
 					controller = {
@@ -2151,6 +2277,46 @@ focus_tree = {
 								tag = ROOT
 								is_subject_of = ROOT
 								is_in_faction_with = ROOT
+							}
+						}
+					}
+				}
+				is_subject = no
+			}
+		}
+
+		bypass = {
+			OR = {
+				AND = {
+					has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					NOT = {
+						any_state_of = {
+							target = constant:state_groups.bul_adriatic_sea_states
+							controller = {
+								NOT = {
+									OR = {
+										tag = ROOT
+										is_subject_of = ROOT
+										is_in_faction_with = ROOT
+									}
+								}
+							}
+						}
+					}
+				}
+				AND = {
+					NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+					NOT = {
+						any_state = {
+							BUL_state_is_in_the_adriatic_sea = yes
+							controller = {
+								NOT = {
+									OR = {
+										tag = ROOT
+										is_subject_of = ROOT
+										is_in_faction_with = ROOT
+									}
+								}
 							}
 						}
 					}
@@ -2610,24 +2776,14 @@ focus_tree = {
 
 	focus = {
 		id = BUL_oppose_the_royal_dictatorship
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 
 		icon = GFX_focus_BUL_oppose_the_royal_dictatorship
 		relative_position_id = BUL_acquire_modern_tools
 		x = 21
 		y = 0
 		cost = 10
-
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
+		mutually_exclusive = { focus = BUL_power_to_the_tsar }
 
 		available = {
 
@@ -2699,43 +2855,86 @@ focus_tree = {
 		cost = 5
 
 		available = {
-			has_civil_war = no
 			if = {
-				limit = {
-					has_dlc = "La Resistance"
-				}
-				SPR_scw_in_progress = yes
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				has_civil_war = no
 				if = {
 					limit = {
-						NOT = { has_global_flag = spanish_civil_war }
+						has_dlc = "La Resistance"
 					}
-					custom_trigger_tooltip = {
-					    tooltip = POR_spr_tooltip_country_exist_tt
-					    country_exists = SPR
-				    }
-				    custom_trigger_tooltip = {
-					    tooltip = POR_spr_tooltip_at_peace_tt
-						NOT = { has_war_with = SPR }
-				    }
+					SPR_scw_in_progress = yes
+					if = {
+						limit = {
+							NOT = { has_global_flag = spanish_civil_war }
+						}
+						custom_trigger_tooltip = {
+							tooltip = POR_spr_tooltip_country_exist_tt
+							country_exists = SPR
+						}
+						custom_trigger_tooltip = {
+							tooltip = POR_spr_tooltip_at_peace_tt
+							NOT = { has_war_with = SPR }
+						}
+					}
+					else = {
+						country_exists = SPD
+						NOT = { has_war_with = SPD }
+					}
 				}
 				else = {
-					country_exists = SPD
-					NOT = { has_war_with = SPD }
-				}
-			}
-			else = {
-				any_country = {
-					original_tag = SPR
-					has_civil_war = yes
-					NOT = { has_war_with = ROOT }
-					OR = {
-						has_government = democratic
-						has_government = communism
+					any_country_with_original_tag = {
+						exists = yes
+						original_tag_to_check = SPR
+						has_civil_war = yes
+						NOT = { has_war_with = ROOT }
+						OR = {
+							has_government = democratic
+							has_government = communism
+						}
 					}
 				}
+				has_government = communism
+				is_subject = no
 			}
-			has_government = communism
-			is_subject = no
+			else = {
+				has_civil_war = no
+				if = {
+					limit = {
+						has_dlc = "La Resistance"
+					}
+					SPR_scw_in_progress = yes
+					if = {
+						limit = {
+							NOT = { has_global_flag = spanish_civil_war }
+						}
+						custom_trigger_tooltip = {
+							tooltip = POR_spr_tooltip_country_exist_tt
+							country_exists = SPR
+						}
+						custom_trigger_tooltip = {
+							tooltip = POR_spr_tooltip_at_peace_tt
+							NOT = { has_war_with = SPR }
+						}
+					}
+					else = {
+						country_exists = SPD
+						NOT = { has_war_with = SPD }
+					}
+				}
+				else = {
+					any_country = {
+						original_tag = SPR
+						has_civil_war = yes
+						NOT = { has_war_with = ROOT }
+						OR = {
+							has_government = democratic
+							has_government = communism
+						}
+					}
+				}
+				has_government = communism
+				is_subject = no
+			}
 		}
 		
 		completion_reward = {
@@ -2812,127 +3011,253 @@ focus_tree = {
 		
 		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS}
 		completion_reward = {
-			add_political_power = 70
-			add_popularity = {
-				ideology = communism
-				popularity = 0.05
-			}
-			remove_ideas = BUL_tsar_boris_negative_01
 			if = {
-				limit = {
-					has_idea = BUL_georgi_ivanov_kyoseivanov
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				add_political_power = 70
+				add_popularity = {
+					ideology = communism
+					popularity = 0.05
 				}
 				remove_ideas = BUL_tsar_boris_negative_01
-			}
-
-			if = { #Low Stability triggers a Civil War
-				limit = {
-					has_stability < 0.3
-				}
-				set_temp_variable = { BUL_communist_cw_opposition = party_popularity@democratic }
-				multiply_temp_variable = { BUL_communist_cw_opposition = 0.25 }
-				add_to_temp_variable = { BUL_communist_cw_opposition = party_popularity@neutrality }
-				add_to_temp_variable = { BUL_communist_cw_opposition = party_popularity@fascism }
-
-				set_politics = {
-					ruling_party = communism
-				}
-				hidden_effect = {
-					every_unit_leader = {
-						limit = {
-							OR = {
-								has_id = 1207 #Asen Nikolov
-								has_id = 1208 #Konstantin Lukash
-							}
-							NOT = { has_trait = trait_BUL_zveno_member }
-						}
-						add_unit_leader_trait = trait_BUL_tsar_loyalist
+				if = {
+					limit = {
+						has_idea = BUL_georgi_ivanov_kyoseivanov
 					}
+					remove_ideas = BUL_georgi_ivanov_kyoseivanov
+				}
 
-					start_civil_war = {	
-						ideology = neutrality
-						size = BUL_communist_cw_opposition
-						capital = 48
-						states = { 212 }
-						keep_unit_leaders_trigger = {
-							NOT = {	has_trait = trait_BUL_tsar_loyalist }
-						}
+				if = { #Low Stability triggers a Civil War
+					limit = {
+						has_stability < 0.3
 					}
+					set_temp_variable = { BUL_communist_cw_opposition = party_popularity@democratic }
+					multiply_temp_variable = { BUL_communist_cw_opposition = 0.25 }
+					add_to_temp_variable = { BUL_communist_cw_opposition = party_popularity@neutrality }
+					add_to_temp_variable = { BUL_communist_cw_opposition = party_popularity@fascism }
 
-					every_unit_leader = {
-						limit = {
-							has_trait = trait_BUL_tsar_loyalist
-						}
-						random_other_country = {
+					set_politics = {
+						ruling_party = communism
+					}
+					hidden_effect = {
+						every_unit_leader = {
 							limit = {
-								original_tag = BUL
-								has_government = neutrality
+								OR = {
+									has_id = 1207 #Asen Nikolov
+									has_id = 1208 #Konstantin Lukash
+								}
+								NOT = { has_trait = trait_BUL_zveno_member }
 							}
-							PREV = { set_nationality = PREV }
+							add_unit_leader_trait = trait_BUL_tsar_loyalist
 						}
-					}
 
-					#Operatives
-					if = {
-						limit = {
-							has_dlc = "La Resistance"
+						start_civil_war = {
+							ideology = neutrality
+							size = BUL_communist_cw_opposition
+							capital = 48
+							states = { 212 }
+							keep_unit_leaders_trigger = {
+								NOT = {	has_trait = trait_BUL_tsar_loyalist }
+							}
 						}
-						every_operative = {
+
+						every_unit_leader = {
 							limit = {
 								has_trait = trait_BUL_tsar_loyalist
 							}
-							retire = yes
+							random_other_country = {
+								limit = {
+									original_tag = BUL
+									has_government = neutrality
+								}
+								PREV = { set_nationality = PREV }
+							}
+						}
+
+						#Operatives
+						if = {
+							limit = {
+								has_dlc = "La Resistance"
+							}
+							every_operative = {
+								limit = {
+									has_trait = trait_BUL_tsar_loyalist
+								}
+								retire = yes
+							}
 						}
 					}
-				}
-				custom_effect_tooltip = BUL_depose_the_tsar_cw_tt
+					custom_effect_tooltip = BUL_depose_the_tsar_cw_tt
 
-				clr_country_flag = BUL_factions_unlocked_flag
-				
-				promote_character = { 
-					character = BUL_georgi_ivanov_kyoseivanov
-					ideology = moderatism
-				}	
+					clr_country_flag = BUL_factions_unlocked_flag
+
+					promote_character = {
+						character = BUL_georgi_ivanov_kyoseivanov
+						ideology = moderatism
+					}
+				}
+				else = {
+					add_stability = -0.1
+					if = {
+						limit = {
+							has_country_leader = {
+								character = BUL_boris_iii
+								ruling_only = yes
+							}
+						}
+						retire_country_leader = yes
+					}
+					promote_character = {
+						character = BUL_georgi_ivanov_kyoseivanov
+						ideology = moderatism
+					}
+
+					#Separate scopes for tt reasons
+					every_unit_leader = {
+						limit = {
+							is_field_marshal = yes
+							has_trait = trait_BUL_tsar_loyalist
+						}
+						retire = yes
+					}
+					every_unit_leader = {
+						limit = {
+							is_field_marshal = no
+							has_trait = trait_BUL_tsar_loyalist
+						}
+						retire = yes
+					}
+				}
+
+				BUL_zveno_low_loyalty_increase_effect = yes
+				BUL_bs_low_loyalty_increase_effect = yes
+				BUL_bzns_low_loyalty_increase_effect = yes
+				BUL_nsm_low_loyalty_decrease_effect = yes
+
+				custom_effect_tooltip = BUL_potential_civil_war_low_requirement_tt
 			}
 			else = {
-				add_stability = -0.1
+				add_political_power = 70
+				add_popularity = {
+					ideology = communism
+					popularity = 0.05
+				}
+				remove_ideas = BUL_tsar_boris_negative_01
 				if = {
 					limit = {
-						has_country_leader = {
-							character = BUL_boris_iii
-							ruling_only = yes
+						has_idea = BUL_georgi_ivanov_kyoseivanov
+					}
+					remove_ideas = BUL_tsar_boris_negative_01
+				}
+
+				if = { #Low Stability triggers a Civil War
+					limit = {
+						has_stability < 0.3
+					}
+					set_temp_variable = { BUL_communist_cw_opposition = party_popularity@democratic }
+					multiply_temp_variable = { BUL_communist_cw_opposition = 0.25 }
+					add_to_temp_variable = { BUL_communist_cw_opposition = party_popularity@neutrality }
+					add_to_temp_variable = { BUL_communist_cw_opposition = party_popularity@fascism }
+
+					set_politics = {
+						ruling_party = communism
+					}
+					hidden_effect = {
+						every_unit_leader = {
+							limit = {
+								OR = {
+									has_id = 1207 #Asen Nikolov
+									has_id = 1208 #Konstantin Lukash
+								}
+								NOT = { has_trait = trait_BUL_zveno_member }
+							}
+							add_unit_leader_trait = trait_BUL_tsar_loyalist
+						}
+
+						start_civil_war = {
+							ideology = neutrality
+							size = BUL_communist_cw_opposition
+							capital = 48
+							states = { 212 }
+							keep_unit_leaders_trigger = {
+								NOT = {	has_trait = trait_BUL_tsar_loyalist }
+							}
+						}
+
+						every_unit_leader = {
+							limit = {
+								has_trait = trait_BUL_tsar_loyalist
+							}
+							random_other_country = {
+								limit = {
+									original_tag = BUL
+									has_government = neutrality
+								}
+								PREV = { set_nationality = PREV }
+							}
+						}
+
+						#Operatives
+						if = {
+							limit = {
+								has_dlc = "La Resistance"
+							}
+							every_operative = {
+								limit = {
+									has_trait = trait_BUL_tsar_loyalist
+								}
+								retire = yes
+							}
 						}
 					}
-					retire_country_leader = yes
+					custom_effect_tooltip = BUL_depose_the_tsar_cw_tt
+
+					clr_country_flag = BUL_factions_unlocked_flag
+
+					promote_character = {
+						character = BUL_georgi_ivanov_kyoseivanov
+						ideology = moderatism
+					}
 				}
-				promote_character = { 
-					character = BUL_georgi_ivanov_kyoseivanov
-					ideology = moderatism
+				else = {
+					add_stability = -0.1
+					if = {
+						limit = {
+							has_country_leader = {
+								character = BUL_boris_iii
+								ruling_only = yes
+							}
+						}
+						retire_country_leader = yes
+					}
+					promote_character = {
+						character = BUL_georgi_ivanov_kyoseivanov
+						ideology = moderatism
+					}
+
+					#Separate scopes for tt reasons
+					every_unit_leader = {
+						limit = {
+							is_field_marshal = yes
+							has_trait = trait_BUL_tsar_loyalist
+						}
+						retire = yes
+					}
+					every_unit_leader = {
+						limit = {
+							is_field_marshal = no
+							has_trait = trait_BUL_tsar_loyalist
+						}
+						retire = yes
+					}
 				}
 
-				#Separate scopes for tt reasons
-				every_unit_leader = {
-					limit = {
-						is_field_marshal = yes
-						has_trait = trait_BUL_tsar_loyalist
-					}
-					retire = yes
-				}
-				every_unit_leader = {
-					limit = {
-						is_field_marshal = no
-						has_trait = trait_BUL_tsar_loyalist
-					}
-					retire = yes
-				}
+				BUL_zveno_low_loyalty_increase_effect = yes
+				BUL_bs_low_loyalty_increase_effect = yes
+				BUL_bzns_low_loyalty_increase_effect = yes
+				BUL_nsm_low_loyalty_decrease_effect = yes
+
+				custom_effect_tooltip = BUL_potential_civil_war_low_requirement_tt
 			}
-
-			BUL_zveno_low_loyalty_increase_effect = yes
-			BUL_bs_low_loyalty_increase_effect = yes
-			BUL_bzns_low_loyalty_increase_effect = yes
-			BUL_nsm_low_loyalty_decrease_effect = yes
-
-			custom_effect_tooltip = BUL_potential_civil_war_low_requirement_tt
 		}
 	}
 
@@ -3028,34 +3353,70 @@ focus_tree = {
 		cost = 10
 
 		available = {
-			OR = {
-				has_country_flag = BUL_bs_destroyed_flag
-				has_country_flag = BUL_bs_integrated_flag
-			}
-			OR = {
-				custom_trigger_tooltip = {
-					tooltip = BUL_the_fatherland_front_bzns_support_requirement_tt
-					check_variable = { BUL_bzns_loyalty = 50 compare = greater_than }
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				OR = {
+					has_country_flag = BUL_bs_destroyed_flag
+					has_country_flag = BUL_bs_integrated_flag
 				}
-				has_country_flag = BUL_bzns_destroyed_flag
-				has_country_flag = BUL_bzns_integrated_flag
-			}
-			OR = {
-				custom_trigger_tooltip = {
-					tooltip = BUL_the_fatherland_front_zveno_support_requirement_tt
-					check_variable = { BUL_zveno_loyalty = 50 compare = greater_than }
+				OR = {
+					custom_trigger_tooltip = {
+						tooltip = BUL_the_fatherland_front_bzns_support_requirement_tt
+						check_variable = { BUL_bzns_loyalty = 50 compare = greater_than }
+					}
+					has_country_flag = BUL_bzns_destroyed_flag
+					has_country_flag = BUL_bzns_integrated_flag
 				}
-				has_country_flag = BUL_zveno_destroyed_flag
-				has_country_flag = BUL_zveno_integrated_flag
+				OR = {
+					custom_trigger_tooltip = {
+						tooltip = BUL_the_fatherland_front_zveno_support_requirement_tt
+						check_variable = { BUL_zveno_loyalty = 50 compare = greater_than }
+					}
+					has_country_flag = BUL_zveno_destroyed_flag
+					has_country_flag = BUL_zveno_integrated_flag
+				}
+				OR = {
+					NOT = { has_government = communism }
+					AND = {
+						NOT = { has_war_with = SOV }
+						any_collection_element = {
+							collection = game:all_majors
+							has_war_with = ROOT
+							NOT = { has_government = communism }
+							}
+					}
+				}
 			}
-			OR = {
-				NOT = { has_government = communism }
-				AND = {
-					NOT = { has_war_with = SOV }
-					any_country = {
-						has_war_with = ROOT
-						is_major = yes
-						NOT = { has_government = communism }
+			else = {
+				OR = {
+					has_country_flag = BUL_bs_destroyed_flag
+					has_country_flag = BUL_bs_integrated_flag
+				}
+				OR = {
+					custom_trigger_tooltip = {
+						tooltip = BUL_the_fatherland_front_bzns_support_requirement_tt
+						check_variable = { BUL_bzns_loyalty = 50 compare = greater_than }
+					}
+					has_country_flag = BUL_bzns_destroyed_flag
+					has_country_flag = BUL_bzns_integrated_flag
+				}
+				OR = {
+					custom_trigger_tooltip = {
+						tooltip = BUL_the_fatherland_front_zveno_support_requirement_tt
+						check_variable = { BUL_zveno_loyalty = 50 compare = greater_than }
+					}
+					has_country_flag = BUL_zveno_destroyed_flag
+					has_country_flag = BUL_zveno_integrated_flag
+				}
+				OR = {
+					NOT = { has_government = communism }
+					AND = {
+						NOT = { has_war_with = SOV }
+						any_country = {
+							has_war_with = ROOT
+							is_major = yes
+							NOT = { has_government = communism }
+						}
 					}
 				}
 			}
@@ -3293,33 +3654,44 @@ focus_tree = {
 		
 		search_filters = {FOCUS_FILTER_INDUSTRY}
 		completion_reward = {
-			
 			if = {
-				limit = {
-					has_country_flag = BUL_soviet_influence_flag
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				if = {
+					limit = {
+						has_country_flag = BUL_soviet_influence_flag
+					}
+					modify_country_flag = { flag = BUL_soviet_influence_flag value = 1 }
 				}
-				modify_country_flag = { flag = BUL_soviet_influence_flag value = 1 }
-			}
-			else = {
-				set_country_flag = { flag = BUL_soviet_influence_flag value = 1 }
-			}
-
-			if = {
-				limit = {
-					has_completed_focus = BUL_attract_foreign_capitals
+				else = {
+					set_country_flag = { flag = BUL_soviet_influence_flag value = 1 }
 				}
-				custom_effect_tooltip = BUL_approach_soviet_foreign_industry_tt
-			}
 
-			if = {
-				limit = {
-					OR = {
-						NOT = { country_exists = SOU }
-						has_war_with = SOU
-						SOU = { BUL_is_valid_subject = no }
+				if = {
+					limit = {
+						has_completed_focus = BUL_attract_foreign_capitals
+					}
+					custom_effect_tooltip = BUL_approach_soviet_foreign_industry_tt
+					set_variable = { BUL_soviet_civ_industries_cost = 35 }	#down from 75
+				}
+
+				if = {
+					limit = {
+						OR = {
+							NOT = { country_exists = SOU }
+							has_war_with = SOU
+							SOU = { BUL_is_valid_subject = no }
+						}
+					}
+					hidden_effect = {
+						activate_targeted_decision = { target = SOU decision = BUL_purchase_artillery }
+						activate_targeted_decision = { target = SOU decision = BUL_purchase_military_vehicles }
+						activate_targeted_decision = { target = SOU decision = BUL_purchase_aircraft }
+						activate_targeted_decision = { target = SOU decision = BUL_purchase_infantry_equipment }
+						activate_targeted_decision = { target = SOU decision = BUL_purchase_armor }
+						activate_targeted_decision = { target = SOU decision = BUL_purchase_ships }
 					}
 				}
-				hidden_effect = {
+				else = {
 					activate_targeted_decision = { target = SOU decision = BUL_purchase_artillery }
 					activate_targeted_decision = { target = SOU decision = BUL_purchase_military_vehicles }
 					activate_targeted_decision = { target = SOU decision = BUL_purchase_aircraft }
@@ -3327,64 +3699,150 @@ focus_tree = {
 					activate_targeted_decision = { target = SOU decision = BUL_purchase_armor }
 					activate_targeted_decision = { target = SOU decision = BUL_purchase_ships }
 				}
-			}
-			else = {
-				activate_targeted_decision = { target = SOU decision = BUL_purchase_artillery }
-				activate_targeted_decision = { target = SOU decision = BUL_purchase_military_vehicles }
-				activate_targeted_decision = { target = SOU decision = BUL_purchase_aircraft }
-				activate_targeted_decision = { target = SOU decision = BUL_purchase_infantry_equipment }
-				activate_targeted_decision = { target = SOU decision = BUL_purchase_armor }
-				activate_targeted_decision = { target = SOU decision = BUL_purchase_ships }
-			}
 
-			SOU = {
-				country_event = { id = bftb_bulgaria_soviet_influence.1 hours = 8 random_hours = 8 }
-			}
-			effect_tooltip = {
-				custom_effect_tooltip = BUL_soviet_bulgarian_treaty_of_mutual_assistance_tt
-				add_opinion_modifier = { 
-					target = SOU
-					modifier = BUL_strengthened_relations_with_us
-				}
 				SOU = {
-					add_opinion_modifier = { 
-						target = ROOT
+					country_event = { id = bftb_bulgaria_soviet_influence.1 hours = 8 random_hours = 8 }
+				}
+				effect_tooltip = {
+					custom_effect_tooltip = BUL_soviet_bulgarian_treaty_of_mutual_assistance_tt
+					add_opinion_modifier = {
+						target = SOU
 						modifier = BUL_strengthened_relations_with_us
 					}
-					give_guarantee = ROOT
-					diplomatic_relation = {
-						country = ROOT
-						relation = non_aggression_pact
-						active = yes
-					}
-				}
-				every_country = {
-					limit = {
-						OR = {
-							tag = ENG
-							tag = FRA
-							tag = GER
+					SOU = {
+						add_opinion_modifier = {
+							target = ROOT
+							modifier = BUL_strengthened_relations_with_us
 						}
-						NOT = { is_in_faction_with = SOU }
+						give_guarantee = ROOT
+						diplomatic_relation = {
+							country = ROOT
+							relation = non_aggression_pact
+							active = yes
+						}
 					}
-					add_opinion_modifier = { 
-						target = ROOT
-						modifier = BUL_approached_the_ussr
+					every_country = {
+						limit = {
+							OR = {
+								tag = ENG
+								tag = FRA
+								tag = GER
+							}
+							NOT = { is_in_faction_with = SOU }
+						}
+						add_opinion_modifier = {
+							target = ROOT
+							modifier = BUL_approached_the_ussr
+						}
 					}
 				}
-			}
 
-			SOU = {
+				SOU = {
+					add_ai_strategy = {
+						type = befriend
+						id = ROOT
+						value = 20
+					}
+				}
 				add_ai_strategy = {
 					type = befriend
-					id = ROOT
+					id = SOU
 					value = 20
 				}
 			}
-			add_ai_strategy = {
-				type = befriend
-				id = SOU
-				value = 20
+			else = {
+				if = {
+					limit = {
+						has_country_flag = BUL_soviet_influence_flag
+					}
+					modify_country_flag = { flag = BUL_soviet_influence_flag value = 1 }
+				}
+				else = {
+					set_country_flag = { flag = BUL_soviet_influence_flag value = 1 }
+				}
+
+				if = {
+					limit = {
+						has_completed_focus = BUL_attract_foreign_capitals
+					}
+					custom_effect_tooltip = BUL_approach_soviet_foreign_industry_tt
+				}
+
+				if = {
+					limit = {
+						OR = {
+							NOT = { country_exists = SOU }
+							has_war_with = SOU
+							SOU = { BUL_is_valid_subject = no }
+						}
+					}
+					hidden_effect = {
+						activate_targeted_decision = { target = SOU decision = BUL_purchase_artillery }
+						activate_targeted_decision = { target = SOU decision = BUL_purchase_military_vehicles }
+						activate_targeted_decision = { target = SOU decision = BUL_purchase_aircraft }
+						activate_targeted_decision = { target = SOU decision = BUL_purchase_infantry_equipment }
+						activate_targeted_decision = { target = SOU decision = BUL_purchase_armor }
+						activate_targeted_decision = { target = SOU decision = BUL_purchase_ships }
+					}
+				}
+				else = {
+					activate_targeted_decision = { target = SOU decision = BUL_purchase_artillery }
+					activate_targeted_decision = { target = SOU decision = BUL_purchase_military_vehicles }
+					activate_targeted_decision = { target = SOU decision = BUL_purchase_aircraft }
+					activate_targeted_decision = { target = SOU decision = BUL_purchase_infantry_equipment }
+					activate_targeted_decision = { target = SOU decision = BUL_purchase_armor }
+					activate_targeted_decision = { target = SOU decision = BUL_purchase_ships }
+				}
+
+				SOU = {
+					country_event = { id = bftb_bulgaria_soviet_influence.1 hours = 8 random_hours = 8 }
+				}
+				effect_tooltip = {
+					custom_effect_tooltip = BUL_soviet_bulgarian_treaty_of_mutual_assistance_tt
+					add_opinion_modifier = {
+						target = SOU
+						modifier = BUL_strengthened_relations_with_us
+					}
+					SOU = {
+						add_opinion_modifier = {
+							target = ROOT
+							modifier = BUL_strengthened_relations_with_us
+						}
+						give_guarantee = ROOT
+						diplomatic_relation = {
+							country = ROOT
+							relation = non_aggression_pact
+							active = yes
+						}
+					}
+					every_country = {
+						limit = {
+							OR = {
+								tag = ENG
+								tag = FRA
+								tag = GER
+							}
+							NOT = { is_in_faction_with = SOU }
+						}
+						add_opinion_modifier = {
+							target = ROOT
+							modifier = BUL_approached_the_ussr
+						}
+					}
+				}
+
+				SOU = {
+					add_ai_strategy = {
+						type = befriend
+						id = ROOT
+						value = 20
+					}
+				}
+				add_ai_strategy = {
+					type = befriend
+					id = SOU
+					value = 20
+				}
 			}
 		}
 	}
@@ -4108,42 +4566,84 @@ focus_tree = {
 
 		available = {
 			if = {
-				limit = {
-					has_completed_focus = BUL_democratic_principles
-				}
-				has_government = democratic
-				any_country = {
-					BUL_is_balkan_nation_no_bulgaria = yes
-					is_in_faction_with = ROOT
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				if = {
+					limit = {
+						has_completed_focus = BUL_democratic_principles
+					}
 					has_government = democratic
+					any_allied_country = {
+						BUL_is_balkan_nation_no_bulgaria = yes
+						has_government = democratic
+					}
 				}
-			}
-			else_if = {
-				limit = {
-					has_completed_focus = BUL_appoint_communist_ministers
-				}
-				has_government = communism
-				any_country = {
-					BUL_is_balkan_nation_no_bulgaria = yes
-					is_in_faction_with = ROOT
+				else_if = {
+					limit = {
+						has_completed_focus = BUL_appoint_communist_ministers
+					}
 					has_government = communism
+					any_allied_country = {
+						BUL_is_balkan_nation_no_bulgaria = yes
+						has_government = communism
+					}
 				}
-			}
-			else_if = {
-				limit = {
-					NOT = { has_completed_focus = BUL_democratic_principles }
-					NOT = { has_completed_focus = BUL_appoint_communist_ministers }
-				}
-				OR = {
-					has_government = democratic
-					has_government = communism
-				}
-				any_country = {
-					BUL_is_balkan_nation_no_bulgaria = yes
-					is_in_faction_with = ROOT
+				else_if = {
+					limit = {
+						NOT = { has_completed_focus = BUL_democratic_principles }
+						NOT = { has_completed_focus = BUL_appoint_communist_ministers }
+					}
 					OR = {
 						has_government = democratic
 						has_government = communism
+					}
+					any_allied_country = {
+						BUL_is_balkan_nation_no_bulgaria = yes
+						OR = {
+							has_government = democratic
+							has_government = communism
+						}
+					}
+				}
+			}
+			else = {
+				if = {
+					limit = {
+						has_completed_focus = BUL_democratic_principles
+					}
+					has_government = democratic
+					any_country = {
+						BUL_is_balkan_nation_no_bulgaria = yes
+						is_in_faction_with = ROOT
+						has_government = democratic
+					}
+				}
+				else_if = {
+					limit = {
+						has_completed_focus = BUL_appoint_communist_ministers
+					}
+					has_government = communism
+					any_country = {
+						BUL_is_balkan_nation_no_bulgaria = yes
+						is_in_faction_with = ROOT
+						has_government = communism
+					}
+				}
+				else_if = {
+					limit = {
+						NOT = { has_completed_focus = BUL_democratic_principles }
+						NOT = { has_completed_focus = BUL_appoint_communist_ministers }
+					}
+					OR = {
+						has_government = democratic
+						has_government = communism
+					}
+					any_country = {
+						BUL_is_balkan_nation_no_bulgaria = yes
+						is_in_faction_with = ROOT
+						OR = {
+							has_government = democratic
+							has_government = communism
+						}
 					}
 				}
 			}
@@ -4151,26 +4651,49 @@ focus_tree = {
 		
 		search_filters = {FOCUS_FILTER_WAR_SUPPORT}
 		completion_reward = {
-			add_war_support = 0.15
 			if = {
-				limit = {
-					any_country = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				add_war_support = 0.15
+				if = {
+					limit = {
+						is_in_faction = yes
 						BUL_is_balkan_nation = yes
-						is_in_faction_with = ROOT
-						has_government = ROOT
+					}
+					every_country = {
+						limit = {
+							BUL_is_balkan_nation = yes
+							is_in_faction_with = ROOT
+							has_government = ROOT
+						}
+						add_ideas = BUL_the_balkans_united
 					}
 				}
-				every_country = {
-					limit = {
-						BUL_is_balkan_nation = yes
-						is_in_faction_with = ROOT
-						has_government = ROOT
-					}
-					add_ideas = BUL_the_balkans_united
+				else = {
+					custom_effect_tooltip = BUL_united_we_shall_prevail_tt
 				}
 			}
 			else = {
-				custom_effect_tooltip = BUL_united_we_shall_prevail_tt
+				add_war_support = 0.15
+				if = {
+					limit = {
+						any_country = {
+							BUL_is_balkan_nation = yes
+							is_in_faction_with = ROOT
+							has_government = ROOT
+						}
+					}
+					every_country = {
+						limit = {
+							BUL_is_balkan_nation = yes
+							is_in_faction_with = ROOT
+							has_government = ROOT
+						}
+						add_ideas = BUL_the_balkans_united
+					}
+				}
+				else = {
+					custom_effect_tooltip = BUL_united_we_shall_prevail_tt
+				}
 			}
 		}
 	}
@@ -4193,64 +4716,128 @@ focus_tree = {
 		search_filters = {FOCUS_FILTER_ANNEXATION}
 		completion_reward = {
 			if = {
-				limit = {
-					has_idea = BUL_second_national_catastrophe
-				}
-				effect_tooltip = {
-					remove_ideas = BUL_second_national_catastrophe
-				}
-			}
-			else_if = {
-				limit = {
-					has_idea = BUL_second_national_catastrophe_02
-				}
-				remove_ideas = BUL_second_national_catastrophe_02
-			}
-
-			#Core Balkan States
-			custom_effect_tooltip = BUL_the_unification_of_the_balkans_cores_tt
-			every_state = {
-				limit = {
-					BUL_is_balkan_state = yes
-					NOT = { is_core_of = ROOT }
-				}
-				hidden_effect = {
-					ROOT = { add_state_core = PREV }
-					if = {
-						limit = {
-							is_claimed_by = ROOT
-						}
-						remove_claim_by = ROOT
-					}
-				}
-			}
-
-			#Event for unification
-			if = {
-				limit = {
-					any_other_country = {
-						BUL_is_balkan_nation = yes
-						is_in_faction_with = ROOT
-					}
-				}
-				every_other_country = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				if = {
 					limit = {
-						BUL_is_balkan_nation = yes
-						is_in_faction_with = ROOT
+						has_idea = BUL_second_national_catastrophe
 					}
-					country_event = { id = bftb_bulgaria_balkan_federation.5 hours = 6 random_hours = 6 }
+					effect_tooltip = {
+						remove_ideas = BUL_second_national_catastrophe
+					}
+				}
+				else_if = {
+					limit = {
+						has_idea = BUL_second_national_catastrophe_02
+					}
+					remove_ideas = BUL_second_national_catastrophe_02
+				}
+
+				#Core Balkan States
+				custom_effect_tooltip = BUL_the_unification_of_the_balkans_cores_tt
+				every_state = {
+					limit = {
+						BUL_is_balkan_state = yes
+						NOT = { is_core_of = ROOT }
+					}
+					hidden_effect = {
+						ROOT = { add_state_core = PREV }
+						if = {
+							limit = {
+								is_claimed_by = ROOT
+							}
+							remove_claim_by = ROOT
+						}
+					}
+				}
+
+				#Event for unification
+				if = {
+					limit = {
+						any_allied_country = {
+							BUL_is_balkan_nation = yes
+						}
+					}
+					every_other_country = {
+						limit = {
+							BUL_is_balkan_nation = yes
+							is_in_faction_with = ROOT
+						}
+						country_event = { id = bftb_bulgaria_balkan_federation.5 hours = 6 random_hours = 6 }
+					}
+				}
+				else = {
+					custom_effect_tooltip = BUL_the_unification_of_the_balkans_event_tt
+				}
+
+				#Set ideology cosmetic tag to show the appropriate 3D models
+				set_country_flag = BUL_ubf_flag
+				BUL_set_appropriate_cosmetic_tag = yes
+
+				hidden_effect = {
+					news_event = { id = bftb_news.10 hours = 24 random_hours = 4 }
 				}
 			}
 			else = {
-				custom_effect_tooltip = BUL_the_unification_of_the_balkans_event_tt
-			}
-			
-			#Set ideology cosmetic tag to show the appropriate 3D models
-			set_country_flag = BUL_ubf_flag
-			BUL_set_appropriate_cosmetic_tag = yes
+				if = {
+					limit = {
+						has_idea = BUL_second_national_catastrophe
+					}
+					effect_tooltip = {
+						remove_ideas = BUL_second_national_catastrophe
+					}
+				}
+				else_if = {
+					limit = {
+						has_idea = BUL_second_national_catastrophe_02
+					}
+					remove_ideas = BUL_second_national_catastrophe_02
+				}
 
-			hidden_effect = {
-				news_event = { id = bftb_news.10 hours = 24 random_hours = 4 }
+				#Core Balkan States
+				custom_effect_tooltip = BUL_the_unification_of_the_balkans_cores_tt
+				every_state = {
+					limit = {
+						BUL_is_balkan_state = yes
+						NOT = { is_core_of = ROOT }
+					}
+					hidden_effect = {
+						ROOT = { add_state_core = PREV }
+						if = {
+							limit = {
+								is_claimed_by = ROOT
+							}
+							remove_claim_by = ROOT
+						}
+					}
+				}
+
+				#Event for unification
+				if = {
+					limit = {
+						any_other_country = {
+							BUL_is_balkan_nation = yes
+							is_in_faction_with = ROOT
+						}
+					}
+					every_other_country = {
+						limit = {
+							BUL_is_balkan_nation = yes
+							is_in_faction_with = ROOT
+						}
+						country_event = { id = bftb_bulgaria_balkan_federation.5 hours = 6 random_hours = 6 }
+					}
+				}
+				else = {
+					custom_effect_tooltip = BUL_the_unification_of_the_balkans_event_tt
+				}
+
+				#Set ideology cosmetic tag to show the appropriate 3D models
+				set_country_flag = BUL_ubf_flag
+				BUL_set_appropriate_cosmetic_tag = yes
+
+				hidden_effect = {
+					news_event = { id = bftb_news.10 hours = 24 random_hours = 4 }
+				}
 			}
 		}
 	}
@@ -5434,6 +6021,7 @@ focus_tree = {
 		x = 0
 		y = 4
 		cost = 5
+		mutually_exclusive = { focus = BUL_join_the_allies focus = BUL_the_fate_of_the_balkans }
 
 		available = {
 			has_government = democratic
@@ -5442,28 +6030,67 @@ focus_tree = {
 		
 		search_filters = {FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL}
 		completion_reward = {
-			add_stability = 0.05
-			add_political_power = 50
-			create_faction = BUL_balkan_federation_democratic
-			GRE = {
-				hidden_effect = {
-					country_event = { id = generic.5 hours = 4 random_hours = 4 }
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				add_stability = 0.05
+				add_political_power = 50
+				IF = {
+					limit = {
+						has_dlc = "No Compromise, No Surrender"
+					}
+					set_rule = { can_create_factions = yes }
+					create_faction_from_template = faction_template_BUL_balkan_federation_democratic
+					add_faction_initiative = 1
 				}
-				custom_effect_tooltip = BUL_a_balkan_confederation_faction_tt
-			}
-			unlock_decision_category_tooltip = BUL_balkan_confederation
+				ELSE = {
+					set_rule = { can_create_factions = yes }
+					create_faction_from_template = faction_template_BUL_balkan_federation_democratic
+				}
+				GRE = {
+					hidden_effect = {
+						country_event = { id = generic.5 hours = 4 random_hours = 4 }
+					}
+					custom_effect_tooltip = BUL_a_balkan_confederation_faction_tt
+				}
+				unlock_decision_category_tooltip = BUL_balkan_confederation
 
-			GRE = {
+				GRE = {
+					add_ai_strategy = {
+						type = befriend
+						id = ROOT
+						value = 100
+					}
+				}
 				add_ai_strategy = {
 					type = befriend
-					id = ROOT
+					id = GRE
 					value = 100
 				}
 			}
-			add_ai_strategy = {
-				type = befriend
-				id = GRE
-				value = 100
+			else = {
+				add_stability = 0.05
+				add_political_power = 50
+				create_faction = BUL_balkan_federation_democratic
+				GRE = {
+					hidden_effect = {
+						country_event = { id = generic.5 hours = 4 random_hours = 4 }
+					}
+					custom_effect_tooltip = BUL_a_balkan_confederation_faction_tt
+				}
+				unlock_decision_category_tooltip = BUL_balkan_confederation
+
+				GRE = {
+					add_ai_strategy = {
+						type = befriend
+						id = ROOT
+						value = 100
+					}
+				}
+				add_ai_strategy = {
+					type = befriend
+					id = GRE
+					value = 100
+				}
 			}
 		}
 	}
@@ -5512,60 +6139,72 @@ focus_tree = {
 		
 		search_filters = {FOCUS_FILTER_INDUSTRY}
 		completion_reward = {
-			ENG = {
-				country_event = { id = bftb_bulgaria_british_influence.1 hours = 4 random_hours = 4 }
-			}
-			add_opinion_modifier = { 
-				target = ENG
-				modifier = BUL_strengthened_relations_with_us
-			}
-			ENG = {
-				add_opinion_modifier = { 
-					target = BUL
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				ENG = {
+					country_event = { id = bftb_bulgaria_british_influence.1 hours = 4 random_hours = 4 }
+				}
+				add_opinion_modifier = {
+					target = ENG
 					modifier = BUL_strengthened_relations_with_us
 				}
-			}
-			every_country = {
-				limit = {
-					OR = {
-						tag = GER
-						tag = ITA
-						tag = SOV
-					}
-					NOT = { is_in_faction_with = ENG }
-				}
-				add_opinion_modifier = { 
-					target = BUL
-					modifier = BUL_approached_the_uk
-				}
-			}
-
-			if = {
-				limit = {
-					has_country_flag = BUL_british_influence_flag
-				}
-				modify_country_flag = { flag = BUL_british_influence_flag value = 1 }
-			}
-			else = {
-				set_country_flag = { flag = BUL_british_influence_flag value = 1 }
-			}
-
-			if = {
-				limit = {
-					has_completed_focus = BUL_attract_foreign_capitals
-				}
-				custom_effect_tooltip = BUL_approach_british_foreign_industry_tt
-			}
-			
-			if = {
-				limit = {
-					OR = {
-						NOT = { country_exists = ENG }
-						has_war_with = ENG
-						ENG = { BUL_is_valid_subject = no }
+				ENG = {
+					add_opinion_modifier = {
+						target = BUL
+						modifier = BUL_strengthened_relations_with_us
 					}
 				}
-				hidden_effect = {
+				every_country = {
+					limit = {
+						OR = {
+							tag = GER
+							tag = ITA
+							tag = SOV
+						}
+						NOT = { is_in_faction_with = ENG }
+					}
+					add_opinion_modifier = {
+						target = BUL
+						modifier = BUL_approached_the_uk
+					}
+				}
+
+				if = {
+					limit = {
+						has_country_flag = BUL_british_influence_flag
+					}
+					modify_country_flag = { flag = BUL_british_influence_flag value = 1 }
+				}
+				else = {
+					set_country_flag = { flag = BUL_british_influence_flag value = 1 }
+				}
+
+				if = {
+					limit = {
+						has_completed_focus = BUL_attract_foreign_capitals
+					}
+					custom_effect_tooltip = BUL_approach_british_foreign_industry_tt
+					set_variable = { BUL_british_civ_industries_cost = 35 }	#down from 75
+				}
+
+				if = {
+					limit = {
+						OR = {
+							NOT = { country_exists = ENG }
+							has_war_with = ENG
+							ENG = { BUL_is_valid_subject = no }
+						}
+					}
+					hidden_effect = {
+						activate_targeted_decision = { target = ENG decision = BUL_purchase_artillery }
+						activate_targeted_decision = { target = ENG decision = BUL_purchase_military_vehicles }
+						activate_targeted_decision = { target = ENG decision = BUL_purchase_aircraft }
+						activate_targeted_decision = { target = ENG decision = BUL_purchase_infantry_equipment }
+						activate_targeted_decision = { target = ENG decision = BUL_purchase_armor }
+						activate_targeted_decision = { target = ENG decision = BUL_purchase_ships }
+					}
+				}
+				else = {
 					activate_targeted_decision = { target = ENG decision = BUL_purchase_artillery }
 					activate_targeted_decision = { target = ENG decision = BUL_purchase_military_vehicles }
 					activate_targeted_decision = { target = ENG decision = BUL_purchase_aircraft }
@@ -5573,27 +6212,104 @@ focus_tree = {
 					activate_targeted_decision = { target = ENG decision = BUL_purchase_armor }
 					activate_targeted_decision = { target = ENG decision = BUL_purchase_ships }
 				}
-			}
-			else = {
-				activate_targeted_decision = { target = ENG decision = BUL_purchase_artillery }
-				activate_targeted_decision = { target = ENG decision = BUL_purchase_military_vehicles }
-				activate_targeted_decision = { target = ENG decision = BUL_purchase_aircraft }
-				activate_targeted_decision = { target = ENG decision = BUL_purchase_infantry_equipment }
-				activate_targeted_decision = { target = ENG decision = BUL_purchase_armor }
-				activate_targeted_decision = { target = ENG decision = BUL_purchase_ships }
-			}
 
-			ENG = {
+				ENG = {
+					add_ai_strategy = {
+						type = befriend
+						id = ROOT
+						value = 20
+					}
+				}
 				add_ai_strategy = {
 					type = befriend
-					id = ROOT
+					id = ENG
 					value = 20
 				}
 			}
-			add_ai_strategy = {
-				type = befriend
-				id = ENG
-				value = 20
+			else = {
+				ENG = {
+					country_event = { id = bftb_bulgaria_british_influence.1 hours = 4 random_hours = 4 }
+				}
+				add_opinion_modifier = {
+					target = ENG
+					modifier = BUL_strengthened_relations_with_us
+				}
+				ENG = {
+					add_opinion_modifier = {
+						target = BUL
+						modifier = BUL_strengthened_relations_with_us
+					}
+				}
+				every_country = {
+					limit = {
+						OR = {
+							tag = GER
+							tag = ITA
+							tag = SOV
+						}
+						NOT = { is_in_faction_with = ENG }
+					}
+					add_opinion_modifier = {
+						target = BUL
+						modifier = BUL_approached_the_uk
+					}
+				}
+
+				if = {
+					limit = {
+						has_country_flag = BUL_british_influence_flag
+					}
+					modify_country_flag = { flag = BUL_british_influence_flag value = 1 }
+				}
+				else = {
+					set_country_flag = { flag = BUL_british_influence_flag value = 1 }
+				}
+
+				if = {
+					limit = {
+						has_completed_focus = BUL_attract_foreign_capitals
+					}
+					custom_effect_tooltip = BUL_approach_british_foreign_industry_tt
+				}
+
+				if = {
+					limit = {
+						OR = {
+							NOT = { country_exists = ENG }
+							has_war_with = ENG
+							ENG = { BUL_is_valid_subject = no }
+						}
+					}
+					hidden_effect = {
+						activate_targeted_decision = { target = ENG decision = BUL_purchase_artillery }
+						activate_targeted_decision = { target = ENG decision = BUL_purchase_military_vehicles }
+						activate_targeted_decision = { target = ENG decision = BUL_purchase_aircraft }
+						activate_targeted_decision = { target = ENG decision = BUL_purchase_infantry_equipment }
+						activate_targeted_decision = { target = ENG decision = BUL_purchase_armor }
+						activate_targeted_decision = { target = ENG decision = BUL_purchase_ships }
+					}
+				}
+				else = {
+					activate_targeted_decision = { target = ENG decision = BUL_purchase_artillery }
+					activate_targeted_decision = { target = ENG decision = BUL_purchase_military_vehicles }
+					activate_targeted_decision = { target = ENG decision = BUL_purchase_aircraft }
+					activate_targeted_decision = { target = ENG decision = BUL_purchase_infantry_equipment }
+					activate_targeted_decision = { target = ENG decision = BUL_purchase_armor }
+					activate_targeted_decision = { target = ENG decision = BUL_purchase_ships }
+				}
+
+				ENG = {
+					add_ai_strategy = {
+						type = befriend
+						id = ROOT
+						value = 20
+					}
+				}
+				add_ai_strategy = {
+					type = befriend
+					id = ENG
+					value = 20
+				}
 			}
 		}
 	}
@@ -5607,6 +6323,7 @@ focus_tree = {
 		x = 0
 		y = 4
 		cost = 5
+		mutually_exclusive = { focus = BUL_a_balkan_confederation focus = BUL_the_fate_of_the_balkans focus = BUL_join_the_tripartite_pact }
 
 		bypass = {
 			is_in_faction_with = ENG
@@ -5877,58 +6594,118 @@ focus_tree = {
 		
 		search_filters = {FOCUS_FILTER_WAR_SUPPORT}
 		completion_reward = {
-			add_war_support = 0.1
-			add_ideas = BUL_the_fight_against_tyranny
-			hidden_effect = {
-				every_country = {
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				add_war_support = 0.1
+				add_ideas = BUL_the_fight_against_tyranny
+				hidden_effect = {
+					every_country = {
+						limit = {
+							is_major = yes
+							has_government = fascism
+							capital_scope = { is_on_continent = europe }
+							NOT = { is_in_faction_with = ROOT }
+						}
+						ROOT = {
+							create_wargoal = {
+								type = topple_government
+								target = PREV
+							}
+						}
+					}
+				}
+				custom_effect_tooltip = BUL_fight_tyranny_wargoals_tt
+				if = {
+					limit = {
+						any_collection_element = {
+							collection = game:all_majors
+							has_government = fascism
+							capital_scope = { is_on_continent = europe }
+							NOT = { is_in_faction_with = ROOT }
+							}
+					}
+					custom_effect_tooltip = BUL_fight_tyranny_wargoals_current_tt
+					every_country = {
+						limit = {
+							is_major = yes
+							has_government = fascism
+							capital_scope = { is_on_continent = europe }
+							NOT = { is_in_faction_with = ROOT }
+						}
+					}
+				}
+
+				random_country = {
 					limit = {
 						is_major = yes
 						has_government = fascism
 						capital_scope = { is_on_continent = europe }
 						NOT = { is_in_faction_with = ROOT }
+						is_neighbor_of = ROOT
 					}
 					ROOT = {
-						create_wargoal = {
-							type = topple_government
-							target = PREV
+						add_ai_strategy = {
+							type = declare_war
+							id = PREV
+							value = 100
 						}
 					}
 				}
 			}
-			custom_effect_tooltip = BUL_fight_tyranny_wargoals_tt
-			if = {
-				limit = {
-					any_country = {
-						is_major = yes
-						has_government = fascism
-						capital_scope = { is_on_continent = europe }
-						NOT = { is_in_faction_with = ROOT }
+			else = {
+				add_war_support = 0.1
+				add_ideas = BUL_the_fight_against_tyranny
+				hidden_effect = {
+					every_country = {
+						limit = {
+							is_major = yes
+							has_government = fascism
+							capital_scope = { is_on_continent = europe }
+							NOT = { is_in_faction_with = ROOT }
+						}
+						ROOT = {
+							create_wargoal = {
+								type = topple_government
+								target = PREV
+							}
+						}
 					}
 				}
-				custom_effect_tooltip = BUL_fight_tyranny_wargoals_current_tt
-				every_country = {
+				custom_effect_tooltip = BUL_fight_tyranny_wargoals_tt
+				if = {
+					limit = {
+						any_country = {
+							is_major = yes
+							has_government = fascism
+							capital_scope = { is_on_continent = europe }
+							NOT = { is_in_faction_with = ROOT }
+						}
+					}
+					custom_effect_tooltip = BUL_fight_tyranny_wargoals_current_tt
+					every_country = {
+						limit = {
+							is_major = yes
+							has_government = fascism
+							capital_scope = { is_on_continent = europe }
+							NOT = { is_in_faction_with = ROOT }
+						}
+					}
+				}
+
+				random_country = {
 					limit = {
 						is_major = yes
 						has_government = fascism
 						capital_scope = { is_on_continent = europe }
 						NOT = { is_in_faction_with = ROOT }
+						is_neighbor_of = ROOT
 					}
-				}
-			}
-
-			random_country = {
-				limit = {
-					is_major = yes
-					has_government = fascism
-					capital_scope = { is_on_continent = europe }
-					NOT = { is_in_faction_with = ROOT }
-					is_neighbor_of = ROOT
-				}
-				ROOT = {
-					add_ai_strategy = {
-						type = declare_war
-						id = PREV
-						value = 100
+					ROOT = {
+						add_ai_strategy = {
+							type = declare_war
+							id = PREV
+							value = 100
+						}
 					}
 				}
 			}
@@ -5956,48 +6733,41 @@ focus_tree = {
 		
 		search_filters = {FOCUS_FILTER_ANNEXATION}
 		completion_reward = {
-			custom_effect_tooltip = BUL_assert_our_claims_historical_claims_tt
-			if = { #Controlled historical territorial claims are instantly cored
-				limit = {
-					any_controlled_state = {
-						has_state_flag = BUL_historical_bulgarian_claim_flag
-						is_fully_controlled_by = ROOT
-					}
-				}
-				custom_effect_tooltip = BUL_assert_our_claims_historical_claims_current_tt
-				every_controlled_state = {
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				custom_effect_tooltip = BUL_assert_our_claims_historical_claims_tt
+				if = { #Controlled historical territorial claims are instantly cored
 					limit = {
-						has_state_flag = BUL_historical_bulgarian_claim_flag
-						is_fully_controlled_by = ROOT
-					}
-					hidden_effect = {
-						add_core_of = ROOT
-					}
-				}
-			}
-			custom_effect_tooltip = BUL_assert_our_claims_enemy_claims_tt
-			if = { #Get claims on Balkan states controlled by an enemy and not cored by an ally. Get wargoal against controllers
-				limit = {
-					any_neighbor_country = {
 						any_controlled_state = {
-							BUL_is_balkan_state = yes
-							NOT = {
-								any_country = {
-									is_in_faction_with = ROOT
-									PREV = { is_core_of = PREV }
-								}
-							}
+							has_state_flag = BUL_historical_bulgarian_claim_flag
+							is_fully_controlled_by = ROOT
 						}
-						OR = {			
-							ROOT = {
-								OR = {
-									has_war_with = PREV
-									any_allied_country = {
-										has_war_with = PREV.PREV
+					}
+					custom_effect_tooltip = BUL_assert_our_claims_historical_claims_current_tt
+					every_controlled_state = {
+						limit = {
+							has_state_flag = BUL_historical_bulgarian_claim_flag
+							is_fully_controlled_by = ROOT
+						}
+						hidden_effect = {
+							add_core_of = ROOT
+						}
+					}
+				}
+				custom_effect_tooltip = BUL_assert_our_claims_enemy_claims_tt
+				if = { #Get claims on Balkan states controlled by an enemy and not cored by an ally. Get wargoal against controllers
+					limit = {
+						any_neighbor_country = {
+							any_controlled_state = {
+								BUL_is_balkan_state = yes
+								NOT = {
+									any_country = {
+										is_in_faction_with = ROOT
+										PREV = { is_core_of = PREV }
 									}
 								}
 							}
-							any_allied_country = {
+							OR = {
 								ROOT = {
 									OR = {
 										has_war_with = PREV
@@ -6005,100 +6775,262 @@ focus_tree = {
 											has_war_with = PREV.PREV
 										}
 									}
+								}
+								any_allied_country = {
+									ROOT = {
+										OR = {
+											has_war_with = PREV
+											any_allied_country = {
+												has_war_with = PREV.PREV
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+					every_neighbor_country = {
+						limit = {
+						 	any_controlled_state = {
+								BUL_is_balkan_state = yes
+								NOT = {
+									any_country = {
+										is_in_faction_with = ROOT
+										PREV = { is_core_of = PREV }
+									}
+								}
+							}
+							OR = {
+								ROOT = {
+									OR = {
+										has_war_with = PREV
+										any_allied_country = {
+											has_war_with = PREV.PREV
+										}
+									}
+								}
+								any_allied_country = {
+									ROOT = {
+										OR = {
+											has_war_with = PREV
+											any_allied_country = {
+												has_war_with = PREV.PREV
+											}
+										}
+									}
+								}
+							}
+						}
+						every_controlled_state = { #CLAIMS
+							limit = {
+								BUL_is_balkan_state = yes
+								NOT = {
+									AND = {
+										ROOT = { is_in_faction = yes }
+										is_core_of = ROOT
+									}
+									ROOT = {
+										any_allied_country = {
+											PREV.PREV = { is_core_of = PREV }
+										}
+									}
+								}
+							}
+							add_claim_by = ROOT
+						}
+						if = {
+							limit = {
+								ROOT = {
+									NOT = {
+										has_wargoal_against = {
+											target = PREV
+											type = annex_everything
+										}
+									}
+								}
+							}
+							ROOT = { #WARGOAL
+								create_wargoal = {
+									type = annex_everything
+									target = PREV
 								}
 							}
 						}
 					}
 				}
-				every_neighbor_country = {
+				if = { #Allied-controlled Bulgarian states are transferred back to Bulgaria
 					limit = {
-					 	any_controlled_state = {
-							BUL_is_balkan_state = yes
-							NOT = {
-								any_country = {
-									is_in_faction_with = ROOT
-									PREV = { is_core_of = PREV }
-								}
-							}
-						}
-						OR = {			
+						any_state = {
+							has_state_flag = BUL_initial_bulgarian_state_flag
 							ROOT = {
-								OR = {
-									has_war_with = PREV
-									any_allied_country = {
-										has_war_with = PREV.PREV
-									}
-								}
-							}
-							any_allied_country = {
-								ROOT = {
-									OR = {
-										has_war_with = PREV
-										any_allied_country = {
-											has_war_with = PREV.PREV
-										}
-									}
+								any_allied_country = {
+									NOT = { original_tag = ROOT }
+									PREV.PREV = { is_fully_controlled_by = PREV }
 								}
 							}
 						}
 					}
-					every_controlled_state = { #CLAIMS
-						limit = {
-							BUL_is_balkan_state = yes
-							NOT = {
-								any_country = {
+					ENG = { country_event = { id = bftb_bulgaria_democratic_international_policies.4 hours = 4 random_hours = 2 } }
+					custom_effect_tooltip = BUL_assert_our_claims_initial_states_tt
+					effect_tooltip = {
+						every_state = {
+							limit = {
+								has_state_flag = BUL_initial_bulgarian_state_flag
+								NOT = { is_controlled_by = ROOT }
+								controller = {
 									is_in_faction_with = ROOT
-									PREV = { is_core_of = PREV }
+									has_full_control_of_state = PREV
 								}
-							}
-						}
-						add_claim_by = ROOT
-					}
-					if = {
-						limit = {
-							ROOT = {
-								NOT = {
-									has_wargoal_against = {
-										target = PREV
-										type = annex_everything
-									}
-								}
-							}
-						}
-						ROOT = { #WARGOAL
-							create_wargoal = {
-								type = annex_everything
-								target = PREV
 							}
 						}
 					}
 				}
 			}
-			if = { #Allied-controlled Bulgarian states are transferred back to Bulgaria
-				limit = {
-					any_state = {
-						has_state_flag = BUL_initial_bulgarian_state_flag
-						any_country = {
-							is_in_faction_with = ROOT
-							NOT = { original_tag = ROOT }
-							PREV = { is_fully_controlled_by = PREV }
+			else = {
+				custom_effect_tooltip = BUL_assert_our_claims_historical_claims_tt
+				if = { #Controlled historical territorial claims are instantly cored
+					limit = {
+						any_controlled_state = {
+							has_state_flag = BUL_historical_bulgarian_claim_flag
+							is_fully_controlled_by = ROOT
+						}
+					}
+					custom_effect_tooltip = BUL_assert_our_claims_historical_claims_current_tt
+					every_controlled_state = {
+						limit = {
+							has_state_flag = BUL_historical_bulgarian_claim_flag
+							is_fully_controlled_by = ROOT
+						}
+						hidden_effect = {
+							add_core_of = ROOT
 						}
 					}
 				}
-				ENG = { country_event = { id = bftb_bulgaria_democratic_international_policies.4 hours = 4 random_hours = 2 } }
-				custom_effect_tooltip = BUL_assert_our_claims_initial_states_tt
-				effect_tooltip = {
-					every_state = {
-						limit = {
-							has_state_flag = BUL_initial_bulgarian_state_flag
-							NOT = { is_controlled_by = ROOT }
-							controller = {
-								is_in_faction_with = ROOT
-								has_full_control_of_state = PREV
+				custom_effect_tooltip = BUL_assert_our_claims_enemy_claims_tt
+				if = { #Get claims on Balkan states controlled by an enemy and not cored by an ally. Get wargoal against controllers
+					limit = {
+						any_neighbor_country = {
+							any_controlled_state = {
+								BUL_is_balkan_state = yes
+								NOT = {
+									any_country = {
+										is_in_faction_with = ROOT
+										PREV = { is_core_of = PREV }
+									}
+								}
+							}
+							OR = {
+								ROOT = {
+									OR = {
+										has_war_with = PREV
+										any_allied_country = {
+											has_war_with = PREV.PREV
+										}
+									}
+								}
+								any_allied_country = {
+									ROOT = {
+										OR = {
+											has_war_with = PREV
+											any_allied_country = {
+												has_war_with = PREV.PREV
+											}
+										}
+									}
+								}
 							}
 						}
 					}
-				}			
+					every_neighbor_country = {
+						limit = {
+						 	any_controlled_state = {
+								BUL_is_balkan_state = yes
+								NOT = {
+									any_country = {
+										is_in_faction_with = ROOT
+										PREV = { is_core_of = PREV }
+									}
+								}
+							}
+							OR = {
+								ROOT = {
+									OR = {
+										has_war_with = PREV
+										any_allied_country = {
+											has_war_with = PREV.PREV
+										}
+									}
+								}
+								any_allied_country = {
+									ROOT = {
+										OR = {
+											has_war_with = PREV
+											any_allied_country = {
+												has_war_with = PREV.PREV
+											}
+										}
+									}
+								}
+							}
+						}
+						every_controlled_state = { #CLAIMS
+							limit = {
+								BUL_is_balkan_state = yes
+								NOT = {
+									any_country = {
+										is_in_faction_with = ROOT
+										PREV = { is_core_of = PREV }
+									}
+								}
+							}
+							add_claim_by = ROOT
+						}
+						if = {
+							limit = {
+								ROOT = {
+									NOT = {
+										has_wargoal_against = {
+											target = PREV
+											type = annex_everything
+										}
+									}
+								}
+							}
+							ROOT = { #WARGOAL
+								create_wargoal = {
+									type = annex_everything
+									target = PREV
+								}
+							}
+						}
+					}
+				}
+				if = { #Allied-controlled Bulgarian states are transferred back to Bulgaria
+					limit = {
+						any_state = {
+							has_state_flag = BUL_initial_bulgarian_state_flag
+							any_country = {
+								is_in_faction_with = ROOT
+								NOT = { original_tag = ROOT }
+								PREV = { is_fully_controlled_by = PREV }
+							}
+						}
+					}
+					ENG = { country_event = { id = bftb_bulgaria_democratic_international_policies.4 hours = 4 random_hours = 2 } }
+					custom_effect_tooltip = BUL_assert_our_claims_initial_states_tt
+					effect_tooltip = {
+						every_state = {
+							limit = {
+								has_state_flag = BUL_initial_bulgarian_state_flag
+								NOT = { is_controlled_by = ROOT }
+								controller = {
+									is_in_faction_with = ROOT
+									has_full_control_of_state = PREV
+								}
+							}
+						}
+					}
+				}
 			}
 		}
 	}
@@ -6305,34 +7237,66 @@ focus_tree = {
 		
 		search_filters = {FOCUS_FILTER_RESEARCH}
 		completion_reward = {
-			add_to_tech_sharing_group = BUL_technological_cooperation_program
-			if  = {
-				limit = {
-					any_other_country = {
-						is_in_faction_with = ROOT
-						is_faction_leader = yes
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				add_to_tech_sharing_group = BUL_technological_cooperation_program
+				if  = {
+					limit = {
+						any_allied_country = {
+							is_faction_leader = yes
+						}
+					}
+					random_other_country = {
+						limit = {
+							is_in_faction_with = ROOT
+							is_faction_leader = yes
+						}
+						add_to_tech_sharing_group = BUL_technological_cooperation_program
 					}
 				}
-				random_other_country = {
+				else_if = {
 					limit = {
-						is_in_faction_with = ROOT
 						is_faction_leader = yes
+						num_faction_members > 1
 					}
-					add_to_tech_sharing_group = BUL_technological_cooperation_program
+					random_other_country = {
+						limit = {
+							is_in_faction_with = ROOT
+						}
+						add_to_tech_sharing_group = BUL_technological_cooperation_program
+					}
 				}
 			}
-			else_if = {
-				limit = {
-					is_faction_leader = yes
-					any_other_country = {
-						is_in_faction_with = ROOT
+			else = {
+				add_to_tech_sharing_group = BUL_technological_cooperation_program
+				if  = {
+					limit = {
+						any_other_country = {
+							is_in_faction_with = ROOT
+							is_faction_leader = yes
+						}
+					}
+					random_other_country = {
+						limit = {
+							is_in_faction_with = ROOT
+							is_faction_leader = yes
+						}
+						add_to_tech_sharing_group = BUL_technological_cooperation_program
 					}
 				}
-				random_other_country = {
+				else_if = {
 					limit = {
-						is_in_faction_with = ROOT
+						is_faction_leader = yes
+						any_other_country = {
+							is_in_faction_with = ROOT
+						}
 					}
-					add_to_tech_sharing_group = BUL_technological_cooperation_program
+					random_other_country = {
+						limit = {
+							is_in_faction_with = ROOT
+						}
+						add_to_tech_sharing_group = BUL_technological_cooperation_program
+					}
 				}
 			}
 		}
@@ -6351,11 +7315,14 @@ focus_tree = {
 
 	focus = {
 		id = BUL_power_to_the_tsar
+		offset = { x = -15 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 
 		icon = GFX_focus_BUL_power_to_the_tsar
-		x = 34
+		relative_position_id = BUL_oppose_the_royal_dictatorship
+		x = 16
 		y = 0
 		cost = 10
+		mutually_exclusive = { focus = BUL_oppose_the_royal_dictatorship }
 
 		available = {
 
@@ -6383,11 +7350,12 @@ focus_tree = {
 
 	focus = {
 		id = BUL_condemn_macedonian_organizations
+		offset = { x = 7 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 
 		prerequisite = { focus = BUL_power_to_the_tsar focus = BUL_oppose_the_royal_dictatorship }
 		icon = GFX_focus_BUL_condemn_macedonian_organizations
 		relative_position_id = BUL_power_to_the_tsar
-		x = -4
+		x = -11
 		y = 1
 		cost = 5
 		mutually_exclusive = { focus = BUL_support_macedonian_organizations }
@@ -6517,12 +7485,13 @@ focus_tree = {
 
 	focus = {
 		id = BUL_dissolve_the_military_union
+		offset = { x = 2 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 
 		prerequisite = { focus = BUL_power_to_the_tsar focus = BUL_oppose_the_royal_dictatorship }
 		icon = GFX_focus_BUL_destroy_the_zveno
-		relative_position_id = BUL_power_to_the_tsar
-		x = 2
-		y = 1
+		relative_position_id = BUL_condemn_macedonian_organizations
+		x = 4
+		y = 0
 		cost = 5
 
 		mutually_exclusive = { focus = BUL_cooperate_with_the_zveno }
@@ -6548,12 +7517,13 @@ focus_tree = {
 
 	focus = {
 		id = BUL_cooperate_with_the_zveno
+		offset = { x = 2 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 
 		prerequisite = { focus = BUL_power_to_the_tsar focus = BUL_oppose_the_royal_dictatorship }
 		icon = GFX_focus_BUL_cooperate_with_the_zveno
-		relative_position_id = BUL_power_to_the_tsar
-		x = 4
-		y = 1
+		relative_position_id = BUL_condemn_macedonian_organizations
+		x = 6
+		y = 0
 		cost = 5
 
 		mutually_exclusive = { focus = BUL_dissolve_the_military_union }
@@ -6581,6 +7551,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_the_tsars_regime
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 
 		prerequisite = { focus = BUL_power_to_the_tsar }
 		icon = GFX_focus_generic_monarchy_1
@@ -6589,17 +7560,7 @@ focus_tree = {
 		y = 2
 		cost = 10
 
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
+		mutually_exclusive = { focus = BUL_appoint_right_wing_ministers }
 
 		available = {
 
@@ -6755,12 +7716,13 @@ focus_tree = {
 
 	focus = {
 		id = BUL_promote_bulgarian_nationalism
+		offset = { x = -4 y = -1 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 
-		prerequisite = { focus = BUL_appoint_right_wing_ministers }
+		prerequisite = { focus = BUL_the_tsars_regime focus = BUL_appoint_right_wing_ministers }
 		icon = GFX_focus_BUL_promote_bulgarian_nationalism
-		relative_position_id = BUL_power_to_the_tsar
-		x = -4
-		y = 3
+		relative_position_id = BUL_the_tsars_regime
+		x = 3
+		y = 2
 		cost = 10
 
 		available = {
@@ -6777,12 +7739,13 @@ focus_tree = {
 
 	focus = {
 		id = BUL_crush_the_communists
+		offset = { x = -4 y = -1 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 
 		prerequisite = { focus = BUL_the_tsars_regime focus = BUL_appoint_right_wing_ministers }
 		icon = GFX_focus_spr_crush_the_revolution
-		relative_position_id = BUL_power_to_the_tsar
-		x = -3
-		y = 2
+		relative_position_id = BUL_the_tsars_regime
+		x = 4
+		y = 1
 		cost = 5
 
 		available = {
@@ -6856,13 +7819,14 @@ focus_tree = {
 
 	focus = {
 		id = BUL_limited_womens_suffrage
+		offset = { x = -4 y = -1 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 
 		prerequisite = { focus = BUL_promote_bulgarian_nationalism }
 
 		icon = GFX_focus_generic_concessions
-		relative_position_id = BUL_promote_bulgarian_nationalism
-		x = -1
-		y = 1
+		relative_position_id = BUL_illusions_of_a_non_partisan_system
+		x = 2
+		y = 0
 		cost = 10
 
 		available = {
@@ -7124,19 +8088,39 @@ focus_tree = {
 		mutually_exclusive = { focus = BUL_form_a_regency_council }
 
 		available = {
-			has_country_flag = BUL_tsar_boris_is_dead_flag
-			BUL_has_abolished_monarchy = no
-			NOT = { is_in_faction_with = ENG }
-			NOT = { is_in_faction_with = FRA }
-			OR = {
-				is_faction_leader = yes
-				is_in_faction = no
-				AND = {
-					any_country = {
-						is_in_faction_with = ROOT
-						is_faction_leader = yes
-						NOT = { has_government = communism }
-						NOT = { has_government = democratic }
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				has_country_flag = BUL_tsar_boris_is_dead_flag
+				BUL_has_abolished_monarchy = no
+				NOT = { is_in_faction_with = ENG }
+				NOT = { is_in_faction_with = FRA }
+				OR = {
+					is_faction_leader = yes
+					is_in_faction = no
+					AND = {
+						any_allied_country = {
+							is_faction_leader = yes
+							NOT = { has_government = communism }
+							NOT = { has_government = democratic }
+						}
+					}
+				}
+			}
+			else = {
+				has_country_flag = BUL_tsar_boris_is_dead_flag
+				BUL_has_abolished_monarchy = no
+				NOT = { is_in_faction_with = ENG }
+				NOT = { is_in_faction_with = FRA }
+				OR = {
+					is_faction_leader = yes
+					is_in_faction = no
+					AND = {
+						any_country = {
+							is_in_faction_with = ROOT
+							is_faction_leader = yes
+							NOT = { has_government = communism }
+							NOT = { has_government = democratic }
+						}
 					}
 				}
 			}
@@ -7372,6 +8356,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_the_fate_of_the_balkans
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 
 		prerequisite = { focus = BUL_form_a_regency_council focus = BUL_the_return_of_ferdinand_i focus = BUL_military_dictatorship }
 
@@ -7380,18 +8365,7 @@ focus_tree = {
 		x = 0
 		y = 2
 		cost = 5
-
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
+		mutually_exclusive = { focus = BUL_join_the_tripartite_pact focus = BUL_join_the_allies focus = BUL_a_balkan_confederation }
 
 		available = {
 			OR = {
@@ -7537,99 +8511,201 @@ focus_tree = {
 		cost = 10
 
 		available = {
-			any_country = {
-				is_major = yes
-				is_neighbor_of = ROOT
-				NOT = { is_in_faction_with = ROOT }
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				is_subject = no
+				any_collection_element = {
+					collection = game:all_majors
+					is_neighbor_of = ROOT
+					NOT = { is_in_faction_with = ROOT}
+				  	}
 			}
-			is_subject = no
+			else = {
+				any_country = {
+					is_major = yes
+					is_neighbor_of = ROOT
+					NOT = { is_in_faction_with = ROOT }
+				}
+				is_subject = no
+			}
 		}
 		
 		search_filters = {FOCUS_FILTER_WAR_SUPPORT}
 		completion_reward = {
-			add_war_support = 0.1
 			if = {
-				limit = {
-					any_country = {
-						is_major = yes
-						is_neighbor_of = ROOT
-						NOT = { is_in_faction_with = ROOT }
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				add_war_support = 0.1
+				if = {
+					limit = {
+						any_collection_element = {
+							collection = game:all_majors
+							is_neighbor_of = ROOT
+							NOT = { is_in_faction_with = ROOT}
+				  			}
 					}
-				}
-				hidden_effect = {
+					hidden_effect = {
+						every_other_country = {
+							limit = {
+								is_major = yes
+								is_neighbor_of = ROOT
+								NOT = { is_in_faction_with = ROOT }
+							}
+							ROOT = {
+								create_wargoal = {
+									type = puppet_wargoal_focus
+									target = PREV
+								}
+							}
+						}
+					}
+					custom_effect_tooltip = BUL_toppling_giants_wargoal_1_tt
 					every_other_country = {
 						limit = {
 							is_major = yes
 							is_neighbor_of = ROOT
 							NOT = { is_in_faction_with = ROOT }
 						}
-						ROOT = {
-							create_wargoal = {
-								type = puppet_wargoal_focus
-								target = PREV
-							}
+					}
+				}
+				else = {
+					custom_effect_tooltip = BUL_toppling_giants_wargoal_2_tt
+				}
+
+				hidden_effect = {
+					every_other_country = {
+						limit = {
+							is_major = yes
+							NOT = { is_in_faction_with = ROOT }
+							is_neighbor_of = ROOT
+							capital_scope = { is_on_continent = europe }
+						}
+						BUL_add_hidden_targeted_ns = yes
+					}
+				}
+				add_timed_idea = {
+					idea = BUL_toppling_giants
+					days = 730
+				}
+				if = {
+					limit = {
+						any_collection_element = {
+							collection = game:all_majors
+							is_neighbor_of = ROOT
+							NOT = { is_in_faction_with = ROOT}
+							capital_scope = { is_on_continent = europe }
+				  			}
+					}
+					custom_effect_tooltip = BUL_toppling_giants_ns_targets_tt
+					every_other_country = {
+						limit = {
+							is_major = yes
+							NOT = { is_in_faction_with = ROOT }
+							is_neighbor_of = ROOT
+							capital_scope = { is_on_continent = europe }
 						}
 					}
 				}
-				custom_effect_tooltip = BUL_toppling_giants_wargoal_1_tt
-				every_other_country = {
+
+				random_country = {
 					limit = {
 						is_major = yes
 						is_neighbor_of = ROOT
 						NOT = { is_in_faction_with = ROOT }
+					}
+					ROOT = {
+						add_ai_strategy = {
+							type = declare_war
+							id = PREV
+							value = 100
+						}
 					}
 				}
 			}
 			else = {
-				custom_effect_tooltip = BUL_toppling_giants_wargoal_2_tt
-			}
+				add_war_support = 0.1
+				if = {
+					limit = {
+						any_country = {
+							is_major = yes
+							is_neighbor_of = ROOT
+							NOT = { is_in_faction_with = ROOT }
+						}
+					}
+					hidden_effect = {
+						every_other_country = {
+							limit = {
+								is_major = yes
+								is_neighbor_of = ROOT
+								NOT = { is_in_faction_with = ROOT }
+							}
+							ROOT = {
+								create_wargoal = {
+									type = puppet_wargoal_focus
+									target = PREV
+								}
+							}
+						}
+					}
+					custom_effect_tooltip = BUL_toppling_giants_wargoal_1_tt
+					every_other_country = {
+						limit = {
+							is_major = yes
+							is_neighbor_of = ROOT
+							NOT = { is_in_faction_with = ROOT }
+						}
+					}
+				}
+				else = {
+					custom_effect_tooltip = BUL_toppling_giants_wargoal_2_tt
+				}
 
-			hidden_effect = {
-				every_other_country = {
+				hidden_effect = {
+					every_other_country = {
+						limit = {
+							is_major = yes
+							NOT = { is_in_faction_with = ROOT }
+							is_neighbor_of = ROOT
+							capital_scope = { is_on_continent = europe }
+						}
+						BUL_add_hidden_targeted_ns = yes
+					}
+				}
+				add_timed_idea = {
+					idea = BUL_toppling_giants
+					days = 730
+				}
+				if = {
+					limit = {
+						any_other_country = {
+							is_major = yes
+							NOT = { is_in_faction_with = ROOT }
+							is_neighbor_of = ROOT
+							capital_scope = { is_on_continent = europe }
+						}
+					}
+					custom_effect_tooltip = BUL_toppling_giants_ns_targets_tt
+					every_other_country = {
+						limit = {
+							is_major = yes
+							NOT = { is_in_faction_with = ROOT }
+							is_neighbor_of = ROOT
+							capital_scope = { is_on_continent = europe }
+						}
+					}
+				}
+
+				random_country = {
 					limit = {
 						is_major = yes
-						NOT = { is_in_faction_with = ROOT }
 						is_neighbor_of = ROOT
-						capital_scope = { is_on_continent = europe }
-					}
-					BUL_add_hidden_targeted_ns = yes
-				}
-			}
-			add_timed_idea = {
-				idea = BUL_toppling_giants
-				days = 730
-			}
-			if = {
-				limit = {
-					any_other_country = {
-						is_major = yes
 						NOT = { is_in_faction_with = ROOT }
-						is_neighbor_of = ROOT
-						capital_scope = { is_on_continent = europe }
 					}
-				}
-				custom_effect_tooltip = BUL_toppling_giants_ns_targets_tt
-				every_other_country = {
-					limit = {
-						is_major = yes
-						NOT = { is_in_faction_with = ROOT }
-						is_neighbor_of = ROOT
-						capital_scope = { is_on_continent = europe }
-					}
-				}
-			}
-
-			random_country = {
-				limit = {
-					is_major = yes
-					is_neighbor_of = ROOT
-					NOT = { is_in_faction_with = ROOT }
-				}
-				ROOT = {
-					add_ai_strategy = {
-						type = declare_war
-						id = PREV
-						value = 100
+					ROOT = {
+						add_ai_strategy = {
+							type = declare_war
+							id = PREV
+							value = 100
+						}
 					}
 				}
 			}
@@ -7679,7 +8755,27 @@ focus_tree = {
 		}
 		
 		completion_reward = {
-			hidden_effect = {
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				hidden_effect = {
+					every_other_country = {
+						limit = {
+							any_controlled_state = {
+								BUL_is_balkan_state = yes
+							}
+							NOT = { is_in_faction_with = ROOT }
+							NOT = { is_guaranteed_by = ROOT }
+							NOT = { has_non_aggression_pact_with = ROOT }
+						}
+						ROOT = {
+							create_wargoal = {
+								type = puppet_wargoal_focus
+								target = PREV
+							}
+						}
+					}
+				}
+				custom_effect_tooltip = BUL_guardians_of_the_balkans_wargoal_tt
 				every_other_country = {
 					limit = {
 						any_controlled_state = {
@@ -7689,55 +8785,100 @@ focus_tree = {
 						NOT = { is_guaranteed_by = ROOT }
 						NOT = { has_non_aggression_pact_with = ROOT }
 					}
-					ROOT = {
-						create_wargoal = {
-							type = puppet_wargoal_focus
-							target = PREV
+				}
+				if = {
+					limit = {
+						has_idea = BUL_the_fate_of_the_balkans
+					}
+					remove_ideas = BUL_the_fate_of_the_balkans
+				}
+				else = {
+					custom_effect_tooltip = BUL_guardians_of_the_balkans_remove_ns_tt
+				}
+				add_ideas = BUL_guardians_of_the_balkans
+				if = {
+					limit = {
+						num_subjects > 0
+						any_subject_country = {
+							BUL_is_balkan_nation = yes
+						}
+					}
+					every_other_country = {
+						limit = {
+							is_subject_of = ROOT
+							BUL_is_balkan_nation = yes
+						}
+						add_ideas = BUL_defender_of_the_balkans
+					}
+				}
+				else = {
+					custom_effect_tooltip = BUL_guardians_of_the_balkans_subject_ns_tt
+					effect_tooltip = {
+						add_ideas = BUL_defender_of_the_balkans
+					}
+				}
+			}
+			else = {
+				hidden_effect = {
+					every_other_country = {
+						limit = {
+							any_controlled_state = {
+								BUL_is_balkan_state = yes
+							}
+							NOT = { is_in_faction_with = ROOT }
+							NOT = { is_guaranteed_by = ROOT }
+							NOT = { has_non_aggression_pact_with = ROOT }
+						}
+						ROOT = {
+							create_wargoal = {
+								type = puppet_wargoal_focus
+								target = PREV
+							}
 						}
 					}
 				}
-			}
-			custom_effect_tooltip = BUL_guardians_of_the_balkans_wargoal_tt
-			every_other_country = {
-				limit = {
-					any_controlled_state = {
-						BUL_is_balkan_state = yes
-					}
-					NOT = { is_in_faction_with = ROOT }
-					NOT = { is_guaranteed_by = ROOT }
-					NOT = { has_non_aggression_pact_with = ROOT }
-				}
-			}
-			if = {
-				limit = {
-					has_idea = BUL_the_fate_of_the_balkans
-				}
-				remove_ideas = BUL_the_fate_of_the_balkans
-			}
-			else = {
-				custom_effect_tooltip = BUL_guardians_of_the_balkans_remove_ns_tt
-			}
-			add_ideas = BUL_guardians_of_the_balkans
-			if = {
-				limit = {
-					num_subjects > 0
-					any_country = {
-						is_subject_of = ROOT
-						BUL_is_balkan_nation = yes
-					}
-				}
+				custom_effect_tooltip = BUL_guardians_of_the_balkans_wargoal_tt
 				every_other_country = {
 					limit = {
-						is_subject_of = ROOT
-						BUL_is_balkan_nation = yes
+						any_controlled_state = {
+							BUL_is_balkan_state = yes
+						}
+						NOT = { is_in_faction_with = ROOT }
+						NOT = { is_guaranteed_by = ROOT }
+						NOT = { has_non_aggression_pact_with = ROOT }
 					}
-					add_ideas = BUL_defender_of_the_balkans
 				}
-			}
-			else = {
-				custom_effect_tooltip = BUL_guardians_of_the_balkans_subject_ns_tt
-				effect_tooltip = {
-					add_ideas = BUL_defender_of_the_balkans
+				if = {
+					limit = {
+						has_idea = BUL_the_fate_of_the_balkans
+					}
+					remove_ideas = BUL_the_fate_of_the_balkans
+				}
+				else = {
+					custom_effect_tooltip = BUL_guardians_of_the_balkans_remove_ns_tt
+				}
+				add_ideas = BUL_guardians_of_the_balkans
+				if = {
+					limit = {
+						num_subjects > 0
+						any_country = {
+							is_subject_of = ROOT
+							BUL_is_balkan_nation = yes
+						}
+					}
+					every_other_country = {
+						limit = {
+							is_subject_of = ROOT
+							BUL_is_balkan_nation = yes
+						}
+						add_ideas = BUL_defender_of_the_balkans
+					}
+				}
+				else = {
+					custom_effect_tooltip = BUL_guardians_of_the_balkans_subject_ns_tt
+					effect_tooltip = {
+						add_ideas = BUL_defender_of_the_balkans
+					}
 				}
 			}
 		}
@@ -7822,13 +8963,16 @@ focus_tree = {
 
 	focus = {
 		id = BUL_appoint_right_wing_ministers
+		offset = { x = -4 y = -1 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 
 		prerequisite = { focus = BUL_power_to_the_tsar }
 		icon = GFX_focus_generic_diplomatic_treaty
 		relative_position_id = BUL_power_to_the_tsar
-		x = 0
-		y = 1
+		x = 4
+		y = 2
 		cost = 10
+
+		mutually_exclusive = { focus = BUL_the_tsars_regime }
 
 		available = {
 
@@ -8052,12 +9196,13 @@ focus_tree = {
 
 	focus = {
 		id = BUL_military_dictatorship
+		offset = { x = 0 y = -1 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 
 		prerequisite = { focus = BUL_depose_the_tsar }
 		icon = GFX_goal_generic_political_pressure
 		relative_position_id = BUL_depose_the_tsar
 		x = 0
-		y = 2
+		y = 3
 		cost = 10
 
 		available = {
@@ -8095,31 +9240,62 @@ focus_tree = {
 		cost = 5
 
 		available = {
-			has_civil_war = no
 			if = {
-				limit = {
-					has_dlc = "La Resistance"
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				has_civil_war = no
+				if = {
+					limit = {
+						has_dlc = "La Resistance"
+					}
+					SPR_scw_in_progress = yes
+					country_exists = SPA
+					NOT = { has_war_with = SPA }
 				}
-				SPR_scw_in_progress = yes
-				country_exists = SPA
-				NOT = { has_war_with = SPA }
-			}
-			else = {
-				any_country = {
-					original_tag = SPR
-					has_civil_war = yes
-					NOT = { has_war_with = ROOT }
-					OR = {
-						has_government = fascism
-						has_government = neutrality
+				else = {
+					any_country_with_original_tag = {
+						exists = yes
+						original_tag_to_check = SPR
+						has_civil_war = yes
+						NOT = { has_war_with = ROOT }
+						OR = {
+							has_government = fascism
+							has_government = neutrality
+						}
 					}
 				}
+				OR = {
+					has_government = fascism
+					has_government = neutrality
+				}
+				is_subject = no
 			}
-			OR = {
-				has_government = fascism
-				has_government = neutrality
+			else = {
+				has_civil_war = no
+				if = {
+					limit = {
+						has_dlc = "La Resistance"
+					}
+					SPR_scw_in_progress = yes
+					country_exists = SPA
+					NOT = { has_war_with = SPA }
+				}
+				else = {
+					any_country = {
+						original_tag = SPR
+						has_civil_war = yes
+						NOT = { has_war_with = ROOT }
+						OR = {
+							has_government = fascism
+							has_government = neutrality
+						}
+					}
+				}
+				OR = {
+					has_government = fascism
+					has_government = neutrality
+				}
+				is_subject = no
 			}
-			is_subject = no
 		}
 		
 		completion_reward = {
@@ -8400,121 +9576,243 @@ focus_tree = {
 		
 		search_filters = {FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ANNEXATION}
 		completion_reward = {
-			add_opinion_modifier = { 
-				target = GER
-				modifier = BUL_strengthened_relations_with_us
-			}
-			GER = {
-				add_opinion_modifier = { 
-					target = BUL
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				add_opinion_modifier = {
+					target = GER
 					modifier = BUL_strengthened_relations_with_us
 				}
-			}
-			every_country = {
-				limit = {
-					OR = {
-						tag = ENG
-						tag = FRA
-						tag = SOV
-					}
-					NOT = { is_in_faction_with = GER }
-				}
-				add_opinion_modifier = { 
-					target = BUL
-					modifier = BUL_approached_germany
-				}
-			}
-
-			custom_effect_tooltip = available_political_advisor
-			if = {
-				limit = {
-					has_government = fascism
-				}
-				show_ideas_tooltip = BUL_bogdan_filov_fascism
-			}
-			else = {
-				show_ideas_tooltip = BUL_bogdan_filov
-			}
-			
-			if = {
-				limit = {
-					has_country_flag = BUL_german_influence_flag
-				}
-				modify_country_flag = { flag = BUL_german_influence_flag value = 1 }
-			}
-			else = {
-				set_country_flag = { flag = BUL_german_influence_flag value = 1 }
-			}
-
-			if = {
-				limit = {
-					has_completed_focus = BUL_attract_foreign_capitals
-				}
-				custom_effect_tooltip = BUL_approach_germany_foreign_industry_tt
-			}
-			
-			if = {
-				limit = {
-					OR = {
-						NOT = { country_exists = GER }
-						has_war_with = GER
-						GER = { BUL_is_valid_subject = no }
+				GER = {
+					add_opinion_modifier = {
+						target = BUL
+						modifier = BUL_strengthened_relations_with_us
 					}
 				}
-				hidden_effect = {
+				every_country = {
+					limit = {
+						OR = {
+							tag = ENG
+							tag = FRA
+							tag = SOV
+						}
+						NOT = { is_in_faction_with = GER }
+					}
+					add_opinion_modifier = {
+						target = BUL
+						modifier = BUL_approached_germany
+					}
+				}
+
+				custom_effect_tooltip = available_political_advisor
+				if = {
+					limit = {
+						has_government = fascism
+					}
+					show_ideas_tooltip = BUL_bogdan_filov_fascism
+				}
+				else = {
+					show_ideas_tooltip = BUL_bogdan_filov
+				}
+
+				if = {
+					limit = {
+						has_country_flag = BUL_german_influence_flag
+					}
+					modify_country_flag = { flag = BUL_german_influence_flag value = 1 }
+				}
+				else = {
+					set_country_flag = { flag = BUL_german_influence_flag value = 1 }
+				}
+
+				if = {
+					limit = {
+						has_completed_focus = BUL_attract_foreign_capitals
+					}
+					custom_effect_tooltip = BUL_approach_germany_foreign_industry_tt
+					set_variable = { BUL_german_civ_industries_cost = 35 }	#down from 75
+				}
+
+				if = {
+					limit = {
+						OR = {
+							NOT = { country_exists = GER }
+							has_war_with = GER
+							GER = { BUL_is_valid_subject = no }
+						}
+					}
+					hidden_effect = {
+						activate_targeted_decision = { target = GER decision = BUL_purchase_artillery }
+						activate_targeted_decision = { target = GER decision = BUL_purchase_military_vehicles }
+						activate_targeted_decision = { target = GER decision = BUL_purchase_aircraft }
+						activate_targeted_decision = { target = GER decision = BUL_purchase_infantry_equipment }
+						activate_targeted_decision = { target = GER decision = BUL_purchase_armor }
+					}
+				}
+				else = {
 					activate_targeted_decision = { target = GER decision = BUL_purchase_artillery }
 					activate_targeted_decision = { target = GER decision = BUL_purchase_military_vehicles }
 					activate_targeted_decision = { target = GER decision = BUL_purchase_aircraft }
 					activate_targeted_decision = { target = GER decision = BUL_purchase_infantry_equipment }
 					activate_targeted_decision = { target = GER decision = BUL_purchase_armor }
 				}
-			}
-			else = {
-				activate_targeted_decision = { target = GER decision = BUL_purchase_artillery }
-				activate_targeted_decision = { target = GER decision = BUL_purchase_military_vehicles }
-				activate_targeted_decision = { target = GER decision = BUL_purchase_aircraft }
-				activate_targeted_decision = { target = GER decision = BUL_purchase_infantry_equipment }
-				activate_targeted_decision = { target = GER decision = BUL_purchase_armor }
-			}
 
-			if = {
-				limit = {
-					any_state = {
-						controller = {
-							OR = {
-								tag = GER
-								AND = {
-									NOT = { is_in_faction_with = GER }
-									NOT = { tag = BUL }
+				if = {
+					limit = {
+						any_state = {
+							controller = {
+								OR = {
+									tag = GER
+									AND = {
+										NOT = { is_in_faction_with = GER }
+										NOT = { tag = BUL }
+									}
 								}
 							}
+							has_state_flag = BUL_historical_bulgarian_claim_flag
 						}
-						has_state_flag = BUL_historical_bulgarian_claim_flag
+					}
+					unlock_decision_tooltip = BUL_demand_our_historical_claims
+				}
+
+				hidden_effect = {
+					news_event = { id = bftb_news.11 hours = 8 random_hours = 4 }
+				}
+
+				GER = {
+					add_ai_strategy = {
+						type = befriend
+						id = ROOT
+						value = 20
 					}
 				}
-				unlock_decision_tooltip = BUL_demand_our_historical_claims
-			}
-
-			hidden_effect = {
-				news_event = { id = bftb_news.11 hours = 8 random_hours = 4 }
-			}
-
-			GER = {
 				add_ai_strategy = {
 					type = befriend
-					id = ROOT
+					id = GER
+					value = 20
+				}
+				add_ai_strategy = {
+					type = befriend
+					id = ITA
 					value = 20
 				}
 			}
-			add_ai_strategy = {
-				type = befriend
-				id = GER
-				value = 20
-			}
-			add_ai_strategy = {
-				type = befriend
-				id = ITA
-				value = 20
+			else = {
+				add_opinion_modifier = {
+					target = GER
+					modifier = BUL_strengthened_relations_with_us
+				}
+				GER = {
+					add_opinion_modifier = {
+						target = BUL
+						modifier = BUL_strengthened_relations_with_us
+					}
+				}
+				every_country = {
+					limit = {
+						OR = {
+							tag = ENG
+							tag = FRA
+							tag = SOV
+						}
+						NOT = { is_in_faction_with = GER }
+					}
+					add_opinion_modifier = {
+						target = BUL
+						modifier = BUL_approached_germany
+					}
+				}
+
+				custom_effect_tooltip = available_political_advisor
+				if = {
+					limit = {
+						has_government = fascism
+					}
+					show_ideas_tooltip = BUL_bogdan_filov_fascism
+				}
+				else = {
+					show_ideas_tooltip = BUL_bogdan_filov
+				}
+
+				if = {
+					limit = {
+						has_country_flag = BUL_german_influence_flag
+					}
+					modify_country_flag = { flag = BUL_german_influence_flag value = 1 }
+				}
+				else = {
+					set_country_flag = { flag = BUL_german_influence_flag value = 1 }
+				}
+
+				if = {
+					limit = {
+						has_completed_focus = BUL_attract_foreign_capitals
+					}
+					custom_effect_tooltip = BUL_approach_germany_foreign_industry_tt
+				}
+
+				if = {
+					limit = {
+						OR = {
+							NOT = { country_exists = GER }
+							has_war_with = GER
+							GER = { BUL_is_valid_subject = no }
+						}
+					}
+					hidden_effect = {
+						activate_targeted_decision = { target = GER decision = BUL_purchase_artillery }
+						activate_targeted_decision = { target = GER decision = BUL_purchase_military_vehicles }
+						activate_targeted_decision = { target = GER decision = BUL_purchase_aircraft }
+						activate_targeted_decision = { target = GER decision = BUL_purchase_infantry_equipment }
+						activate_targeted_decision = { target = GER decision = BUL_purchase_armor }
+					}
+				}
+				else = {
+					activate_targeted_decision = { target = GER decision = BUL_purchase_artillery }
+					activate_targeted_decision = { target = GER decision = BUL_purchase_military_vehicles }
+					activate_targeted_decision = { target = GER decision = BUL_purchase_aircraft }
+					activate_targeted_decision = { target = GER decision = BUL_purchase_infantry_equipment }
+					activate_targeted_decision = { target = GER decision = BUL_purchase_armor }
+				}
+
+				if = {
+					limit = {
+						any_state = {
+							controller = {
+								OR = {
+									tag = GER
+									AND = {
+										NOT = { is_in_faction_with = GER }
+										NOT = { tag = BUL }
+									}
+								}
+							}
+							has_state_flag = BUL_historical_bulgarian_claim_flag
+						}
+					}
+					unlock_decision_tooltip = BUL_demand_our_historical_claims
+				}
+
+				hidden_effect = {
+					news_event = { id = bftb_news.11 hours = 8 random_hours = 4 }
+				}
+
+				GER = {
+					add_ai_strategy = {
+						type = befriend
+						id = ROOT
+						value = 20
+					}
+				}
+				add_ai_strategy = {
+					type = befriend
+					id = GER
+					value = 20
+				}
+				add_ai_strategy = {
+					type = befriend
+					id = ITA
+					value = 20
+				}
 			}
 		}
 	}
@@ -8624,6 +9922,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_join_the_tripartite_pact
+		offset = { x = 0 y = -2 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 
 		prerequisite = { focus = BUL_approach_germany }
 
@@ -8632,8 +9931,9 @@ focus_tree = {
 		icon = GFX_goal_support_fascism
 		relative_position_id = BUL_approach_germany
 		x = 0
-		y = 2
+		y = 4
 		cost = 5
+		mutually_exclusive = { focus = BUL_the_fate_of_the_balkans focus = BUL_join_the_allies }
 
 		bypass = {
 			OR = {
@@ -8763,16 +10063,38 @@ focus_tree = {
 		x = 0
 		y = 1
 		cost = 10
+		mutually_exclusive = { focus = BUL_total_war }
 
 		bypass = {
-			NOT = {
-				country_exists = GRE
+			OR = {
+				AND = {
+					has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_war = yes
+				}
+				AND = {
+					NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+					NOT = {
+						country_exists = GRE
+					}
+				}
 			}
 		}
 
 		available = {
-			NOT = {
-				country_exists = GRE
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				if = {
+					limit = {
+						has_war = yes
+					}
+					#This is intended so that the focus does not look unavailable when it can actually be bypassed
+				}
+				has_war = no
+			}
+			else = {
+				NOT = {
+					country_exists = GRE
+				}
 			}
 		}
 		
@@ -8834,14 +10156,16 @@ focus_tree = {
 
 	focus = {
 		id = BUL_bulgarian_administration_of_the_balkans
+		cost = 10
+		offset = { x = 4 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 
-		prerequisite = { focus = BUL_peaceful_development }
+		prerequisite = { focus = BUL_peaceful_development focus = BUL_nationalist_propaganda }
 
 		icon = GFX_focus_BUL_bulgarian_administration_of_the_balkans
-		relative_position_id = BUL_peaceful_development
-		x = 0
-		y = 1
-		cost = 10
+		relative_position_id = BUL_join_the_tripartite_pact
+		x = -4
+		y = 2
+		
 
 		available = {
 			any_controlled_state = {
@@ -8901,12 +10225,13 @@ focus_tree = {
 
 	focus = {
 		id = BUL_restore_the_bulgarian_patriarchate
+		offset = { x = -1 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 
 		prerequisite = { focus = BUL_bulgarian_administration_of_the_balkans }
 
 		icon = GFX_focus_BUL_restore_the_bulgarian_patriarchate
 		relative_position_id = BUL_bulgarian_administration_of_the_balkans
-		x = -1
+		x = 0
 		y = 1
 		cost = 10
 
@@ -8926,6 +10251,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_total_war
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 
 		select_effect = {
 			if = {
@@ -8949,18 +10275,7 @@ focus_tree = {
 		x = 2
 		y = 1
 		cost = 10
-
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
+		mutually_exclusive = { focus = BUL_peaceful_development }
 
 		available = {
 			has_government = fascism
@@ -9167,12 +10482,12 @@ focus_tree = {
 			}
 		}
 
-		prerequisite = { focus = BUL_bulgarian_administration_of_the_balkans }
+		prerequisite = { focus = BUL_total_war focus = BUL_bulgarian_administration_of_the_balkans }
 
 		icon = GFX_focus_BUL_the_third_bulgarian_empire
-		relative_position_id = BUL_bulgarian_administration_of_the_balkans
-		x = 1
-		y = 1
+		relative_position_id = BUL_total_war
+		x = -1
+		y = 2
 		cost = 10
 
 		available = {

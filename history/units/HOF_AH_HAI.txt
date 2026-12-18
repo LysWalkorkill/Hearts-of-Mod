@@ -1,0 +1,13 @@
+# Divisions de depart du jeu de base, chargees uniquement en mode non historique (zzz_HOF_on_actions.txt)
+units = {
+	##### Garde d'Haiti #####
+	division= {	
+		name = "Garde d'Haiti"
+		location = 4641 # Port au Prince
+		division_template = "Brigade de Infanterie"
+		start_equipment_factor = 0.3
+
+	}
+
+	##### No Notable Naval Forces #####
+}

@@ -17,6 +17,78 @@ country_event = {
 	}
 
 	immediate = {
+		if = {
+			limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+		hidden_effect = {
+			set_country_flag = SPR_spanish_elections_flag
+			if = {
+				limit = {
+					focus_progress = {
+						focus = SPR_the_popular_front
+						progress > 0
+					}
+					NOT = { has_completed_focus = SPR_the_popular_front }
+				}
+				complete_national_focus = SPR_the_popular_front
+				add_political_power = -35
+			}
+			if = {
+				limit = {
+					focus_progress = {
+						focus = SPA_a_great_spain
+						progress > 0
+					}
+					NOT = { has_completed_focus = SPA_a_great_spain }
+				}
+				complete_national_focus = SPA_a_great_spain
+				add_political_power = -35
+			}
+			if = {
+				limit = {
+					has_completed_focus = SPR_the_popular_front
+				}
+				activate_mission = SPA_hand_over_the_ceda_campaign_chest_mission
+				activate_mission = SPR_military_plot_republicans
+				hidden_effect = {
+					country_event = { id = lar_spain.4 } # Nationalists working against the government
+					country_event = { id = lar_spain.5 }
+					activate_mission = SPR_military_plot_republicans
+					add_ideas = SPR_government_power_struggle
+				}
+			}
+			if = {
+				limit = {
+					has_completed_focus = SPA_a_great_spain
+				}
+				random_list = {
+					10 = {
+						activate_mission = SPR_secure_the_guardia_de_asalto_mission
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							is_historical_focus_on = yes
+						}
+						activate_mission = SPR_secure_the_guardia_civil_mission
+					}
+				}
+				activate_mission = SPA_military_plot_nationalists
+				hidden_effect = {
+					country_event = { id = lar_spain.3 } # Government working against the nationalists
+					country_event = { id = lar_spain.5 days = 20 random_days = 10 }
+					activate_mission = SPA_military_plot_nationalists
+				}
+			}
+			every_state = {
+				limit = {
+					is_core_of = SPR
+				}
+				add_core_of = SPA
+			}
+		}
+	
+		}
+		else = {
 		hidden_effect = {
 			every_state = {
 				limit = {
@@ -129,10 +201,13 @@ country_event = {
 				}
 			}
 		}
+	
+		}
 	}
 
 	option = {
 		name = lar_spain.1.a
+		trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } }
 
 		set_politics = {
 			ruling_party = fascism
@@ -145,6 +220,95 @@ country_event = {
 		hidden_effect = {
 			set_country_flag = SPR_nationalist_spain_flag
 		}
+	}
+
+	# Mode non historique
+	option = {
+		name = lar_spain.1.a
+		trigger = {
+			has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+			NOT = {
+				has_completed_focus = SPA_a_great_spain
+			}
+		}
+		add_popularity = {
+			ideology = communism
+			popularity = 0.1
+		}
+		add_political_power = 5
+		if = {
+			limit = {
+				NOT = {
+					has_completed_focus = SPR_the_popular_front
+				}
+			}
+			complete_national_focus = SPR_the_popular_front
+			add_political_power = -35
+			activate_mission = SPR_military_plot_republicans
+			hidden_effect = {
+				country_event = { id = lar_spain.4 days = 4 } # Nationalists working against the government
+				country_event = { id = lar_spain.5 }
+				activate_mission = SPR_military_plot_republicans
+				if = {
+					limit = {
+						NOT = { has_active_mission = SPA_hand_over_the_ceda_campaign_chest_mission }
+					}
+					activate_mission = SPA_hand_over_the_ceda_campaign_chest_mission
+				}
+			}
+		}
+		effect_tooltip = { add_ideas = SPR_government_power_struggle }
+		custom_effect_tooltip = SPR_republican_garrison_control_decisions_tt
+	}
+
+	option = {
+		name = lar_spain.1.b
+		trigger = {
+			has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+			NOT = {
+				has_completed_focus = SPR_the_popular_front
+			}
+		}
+		add_popularity = {
+			ideology = fascism
+			popularity = 0.1
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_completed_focus = SPA_a_great_spain
+				}
+			}
+			complete_national_focus = SPA_a_great_spain
+			add_political_power = -35
+			activate_mission = SPA_military_plot_nationalists
+			hidden_effect = {
+				country_event = { id = lar_spain.3 } # Government working against the nationalists
+				country_event = { id = lar_spain.5 days = 20 random_days = 10 }
+				activate_mission = SPA_military_plot_nationalists
+				if = {
+					limit = {
+						NOT = {
+							has_active_mission = SPR_secure_the_guardia_de_asalto_mission
+							has_active_mission = SPR_secure_the_guardia_civil_mission
+						}
+					}
+					random_list = {
+						10 = {
+							activate_mission = SPR_secure_the_guardia_de_asalto_mission
+						}
+						10 = {
+							modifier = {
+								factor = 0
+								is_historical_focus_on = yes
+							}
+							activate_mission = SPR_secure_the_guardia_civil_mission
+						}
+					}
+				}
+			}
+		}
+		custom_effect_tooltip = SPA_nationalist_garrison_control_decisions_tt
 	}
 }
 
@@ -6801,6 +6965,15 @@ country_event = {
 		hidden_effect = {
 			set_global_flag = SPR_anarchist_uprising_flag
 			set_global_flag = { flag = SPR_civil_war_startup value = 1 days = 3 } # Make AI avoid attacking for a few days
+			if = { # The Anarchist Commune always follows the anarchists out of the republic
+				limit = {
+					has_character = SPR_anarchist_commune
+				}
+				set_nationality = {
+					character = SPR_anarchist_commune
+					target_country = SPC
+				}
+			}
 			if = { #POUM UPRISING (SUPPORTED BY SOVIET RIGHT OPPOSITION)
 				limit = {
 					has_global_flag = SOV_covert_support_for_poum_flag
@@ -6920,15 +7093,9 @@ country_event = {
 						democratic = 2
 						neutrality = 58
 					}
-					create_country_leader = {
-						name = "Anarchist Commune"
-						desc = "POLITICS_ANARCHIST_COMMUNE_DESC"
-						picture = "GFX_portrait_SPR_anarchist_commune"
-						expire = "1965.1.1"
+					promote_character = {
+						character = SPR_anarchist_commune
 						ideology = anarchism
-						traits = {
-							our_right_to_survive
-						}
 					}
 				}
 			}
@@ -7311,15 +7478,9 @@ country_event = {
 				}
 				set_party_name = { ideology = neutrality long_name = SPR_neutrality_anarchism_party_long name = SPR_neutrality_anarchism_party }
 				set_party_name = { ideology = communism long_name = SPR_communism_independent_party_long name = SPR_communism_independent_party }
-				create_country_leader = {
-					name = "Anarchist Commune"
-					desc = "POLITICS_ANARCHIST_COMMUNE_DESC"
-					picture = "GFX_portrait_SPR_anarchist_commune"
-					expire = "1965.1.1"
+				promote_character = {
+					character = SPR_anarchist_commune
 					ideology = anarchism
-					traits = {
-						our_right_to_survive
-					}
 				}
 				unlock_national_focus = SPR_the_popular_front
 				if = {
@@ -7588,15 +7749,9 @@ country_event = {
 						militant_socialist
 					}
 				}
-				create_country_leader = {
-					name = "Anarchist Commune"
-					desc = "POLITICS_ANARCHIST_COMMUNE_DESC"
-					picture = "GFX_portrait_SPR_anarchist_commune"
-					expire = "1965.1.1"
+				promote_character = {
+					character = SPR_anarchist_commune
 					ideology = anarchism
-					traits = {
-						our_right_to_survive
-					}
 				}
 				add_popularity = {
 				    ideology = fascism
@@ -8446,15 +8601,9 @@ country_event = {
 				set_politics = {
 					ruling_party = neutrality
 				}
-				create_country_leader = {
-					name = "Anarchist Commune"
-					desc = "POLITICS_ANARCHIST_COMMUNE_DESC"
-					picture = "GFX_portrait_SPR_anarchist_commune"
-					expire = "1965.1.1"
+				promote_character = {
+					character = SPR_anarchist_commune
 					ideology = anarchism
-					traits = {
-						our_right_to_survive
-					}
 				}
 				add_popularity = {
 				    ideology = fascism
@@ -10000,7 +10149,18 @@ country_event = {
 	
 	option = { # Ok
 		name = lar_spain.46.a
-		set_cosmetic_tag = ESU_POR_unified
+		# Modification Carliste : pas de nom/drapeau "Iberie" pour la France et l'Espagne carliste
+		if = {
+			limit = {
+				NOT = {
+					OR = {
+						original_tag = FRA
+						has_completed_focus = SPA_restore_the_iberian_union
+					}
+				}
+			}
+			set_cosmetic_tag = ESU_POR_unified
+		}
 		every_state = {
 			limit = {
 				is_core_of = POR
@@ -10321,8 +10481,9 @@ country_event = {
 	fire_only_once = yes
 
 	trigger = {
-		any_country = {
-			original_tag = SPR
+		any_country_with_original_tag = {
+			exists = yes
+			original_tag_to_check = SPR
 			OR = {
 				has_government = democratic
 				has_government = communism
@@ -10591,7 +10752,18 @@ country_event = {
 	
 	option = { # Ok
 		name = lar_spain.60.a
-		set_cosmetic_tag = ESU_POR_unified
+		# Modification Carliste : pas de nom/drapeau "Iberie" pour la France et l'Espagne carliste
+		if = {
+			limit = {
+				NOT = {
+					OR = {
+						original_tag = FRA
+						has_completed_focus = SPA_restore_the_iberian_union
+					}
+				}
+			}
+			set_cosmetic_tag = ESU_POR_unified
+		}
 		every_state = {
 			limit = {
 				is_core_of = POR
@@ -10690,12 +10862,12 @@ country_event = {
 				NOT = { tag = FROM }
 			}
 			SPR = {
-				puppet = PREV
 				add_to_war = { 
 				    targeted_alliance = PREV
 				    enemy = FRA
 				    hostility_reason = asked_to_join
 				}
+				puppet = PREV
 			}
 		}
 	}
@@ -10813,8 +10985,8 @@ country_event = {
 			base = 100
 			modifier = {
 				factor = 0.33
-				any_country = {
-					is_major = yes
+				any_collection_element = {
+					collection = game:all_majors
 					has_war_with = ROOT
 				}
 			}
@@ -10842,8 +11014,8 @@ country_event = {
 			base = 0
 			modifier = {
 				add = 100
-				any_country = {
-					is_major = yes
+				any_collection_element = {
+					collection = game:all_majors
 					has_war_with = ROOT
 				}
 			}
@@ -11391,8 +11563,9 @@ country_event = {
 
 	trigger = {
 		tag = SOV
-		any_country = {
-			original_tag = SPR
+		any_country_with_original_tag = {
+			exists = yes
+			original_tag_to_check = SPR
 			focus_progress = {
 			    focus = SPR_subvert_soviet_control
 			    progress > 0.1
@@ -11412,8 +11585,8 @@ country_event = {
 			base = 100
 			modifier = {
 				factor = 0.33
-				any_country = {
-					is_major = yes
+				any_collection_element = {
+					collection = game:all_majors
 					has_war_with = ROOT
 				}
 			}
@@ -11522,8 +11695,8 @@ country_event = {
 			base = 0
 			modifier = {
 				add = 100
-				any_country = {
-					is_major = yes
+				any_collection_element = {
+					collection = game:all_majors
 					has_war_with = ROOT
 				}
 			}
@@ -11713,6 +11886,7 @@ country_event = {
 		tag = SPR
 		date > 1936.4.20
 		NOT = { has_global_flag = spanish_civil_war }
+		NOT = { has_country_flag = SPR_communist_civil_war }	#non-LaR: elected Franco
 	}
 
 	mean_time_to_happen = {

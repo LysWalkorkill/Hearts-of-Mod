@@ -1,0 +1,46 @@
+leader_traits = {
+	UAE_dirigeant_consommation_trait = {
+		random = no
+		consumer_goods_factor = -0.1
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	UAE_dirigeant_reticent_trait = {
+		random = no
+		democratic_drift = -0.02
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	UAE_hamdan_trait = {
+		random = no
+		political_power_gain = 0.25
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	UAE_guardiola_trait = {
+		random = no
+		production_speed_buildings_factor = 0.1
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	UAE_khalifa_trait = {
+		random = no
+		research_speed_factor = 0.1
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+}

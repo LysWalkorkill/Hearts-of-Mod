@@ -283,3 +283,639 @@ economy_decisions = {
 		}
 	}
 }
+
+
+MCYUG_cat_eco = {
+	MCYUG_eco_1 = {
+		icon = GFX_decision_generic_factory
+
+		allowed = {
+			original_tag = YUG
+		}
+
+		visible = {
+			original_tag = YUG
+		}
+
+		available = {
+			always = yes
+		}
+
+		cost = 50
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCYUG_eco.1 }
+		}
+	}
+
+	MCYUG_eco_2 = {
+		icon = GFX_decision_generic_factory
+
+		allowed = {
+			original_tag = YUG
+		}
+
+		visible = {
+			original_tag = YUG
+			has_country_flag = MCYUG_eco_1_fait
+		}
+
+		available = {
+			has_country_flag = MCYUG_eco_1_fait
+		}
+
+		cost = 75
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCYUG_eco.2 }
+		}
+	}
+
+	MCYUG_eco_3 = {
+		icon = GFX_decision_generic_factory
+
+		allowed = {
+			original_tag = YUG
+		}
+
+		visible = {
+			original_tag = YUG
+			has_country_flag = MCYUG_eco_2_fait
+		}
+
+		available = {
+			has_country_flag = MCYUG_eco_2_fait
+		}
+
+		cost = 100
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCYUG_eco.3 }
+		}
+	}
+
+	MCYUG_eco_4 = {
+		icon = GFX_decision_generic_factory
+
+		allowed = {
+			original_tag = YUG
+		}
+
+		visible = {
+			original_tag = YUG
+			has_country_flag = MCYUG_eco_3_fait
+		}
+
+		available = {
+			has_country_flag = MCYUG_eco_3_fait
+		}
+
+		cost = 125
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCYUG_eco.4 }
+		}
+	}
+
+	MCYUG_eco_5 = {
+		icon = GFX_decision_generic_factory
+
+		allowed = {
+			original_tag = YUG
+		}
+
+		visible = {
+			original_tag = YUG
+			has_country_flag = MCYUG_eco_4_fait
+		}
+
+		available = {
+			has_country_flag = MCYUG_eco_4_fait
+		}
+
+		cost = 150
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCYUG_eco.5 }
+		}
+	}
+
+}
+
+MCYUG_cat_pol = {
+	MCYUG_pol_1 = {
+		icon = GFX_decision_generic_political_address
+
+		allowed = {
+			original_tag = YUG
+		}
+
+		visible = {
+			original_tag = YUG
+		}
+
+		available = {
+			always = yes
+		}
+
+		cost = 100
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCYUG_pol.1 }
+		}
+	}
+
+	MCYUG_pol_2 = {
+		icon = GFX_decision_generic_political_address
+
+		allowed = {
+			original_tag = YUG
+		}
+
+		visible = {
+			original_tag = YUG
+			has_country_flag = MCYUG_pol_1_fait
+		}
+
+		available = {
+			has_country_flag = MCYUG_pol_1_fait
+		}
+
+		cost = 150
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCYUG_pol.2 }
+		}
+	}
+
+	MCYUG_pol_3 = {
+		icon = GFX_decision_generic_political_address
+
+		allowed = {
+			original_tag = YUG
+		}
+
+		visible = {
+			original_tag = YUG
+			has_country_flag = MCYUG_pol_2_fait
+		}
+
+		available = {
+			has_country_flag = MCYUG_pol_2_fait
+		}
+
+		cost = 150
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCYUG_pol.3 }
+		}
+	}
+
+	MCYUG_pol_4 = {
+		icon = GFX_decision_generic_political_address
+
+		allowed = {
+			original_tag = YUG
+		}
+
+		visible = {
+			original_tag = YUG
+			has_country_flag = MCYUG_pol_3_fait
+		}
+
+		available = {
+			has_army_experience > 199
+			has_country_flag = MCYUG_pol_3_fait
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+		complete_effect = {
+			army_experience = -200
+		}
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCYUG_pol.4 }
+		}
+	}
+
+	MCYUG_pol_5 = {
+		icon = GFX_decision_generic_political_address
+
+		allowed = {
+			original_tag = YUG
+		}
+
+		visible = {
+			original_tag = YUG
+			has_country_flag = MCYUG_pol_4_fait
+		}
+
+		available = {
+			has_country_flag = MCYUG_pol_4_fait
+		}
+
+		cost = 150
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCYUG_pol.5 }
+		}
+	}
+
+	MCYUG_pol_6 = {
+		icon = GFX_decision_generic_political_address
+
+		allowed = {
+			original_tag = YUG
+		}
+
+		visible = {
+			original_tag = YUG
+			has_country_flag = MCYUG_pol_5_fait
+		}
+
+		available = {
+			has_army_experience > 149
+			has_country_flag = MCYUG_pol_5_fait
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+		complete_effect = {
+			army_experience = -150
+		}
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCYUG_pol.6 }
+		}
+	}
+
+}
+
+MCYUG_cat_mesures = {
+	MCYUG_unite_1 = {
+		icon = GFX_decision_generic_political_address
+
+		allowed = {
+			original_tag = YUG
+		}
+
+		visible = {
+			original_tag = YUG
+		}
+
+		available = {
+			has_army_experience > 24
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+		complete_effect = {
+			army_experience = -25
+		}
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCYUG_unite.1 }
+		}
+	}
+
+	MCYUG_unite_2 = {
+		icon = GFX_decision_generic_political_address
+
+		allowed = {
+			original_tag = YUG
+		}
+
+		visible = {
+			original_tag = YUG
+			has_country_flag = MCYUG_unite_1_fait
+		}
+
+		available = {
+			has_army_experience > 49
+			has_country_flag = MCYUG_unite_1_fait
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+		complete_effect = {
+			army_experience = -50
+		}
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCYUG_unite.2 }
+		}
+	}
+
+	MCYUG_unite_3 = {
+		icon = GFX_decision_generic_political_address
+
+		allowed = {
+			original_tag = YUG
+		}
+
+		visible = {
+			original_tag = YUG
+			has_country_flag = MCYUG_unite_2_fait
+		}
+
+		available = {
+			has_army_experience > 74
+			has_country_flag = MCYUG_unite_2_fait
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+		complete_effect = {
+			army_experience = -75
+		}
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCYUG_unite.3 }
+		}
+	}
+
+	MCYUG_unite_4 = {
+		icon = GFX_decision_generic_political_address
+
+		allowed = {
+			original_tag = YUG
+		}
+
+		visible = {
+			original_tag = YUG
+			has_country_flag = MCYUG_unite_3_fait
+		}
+
+		available = {
+			has_army_experience > 99
+			has_country_flag = MCYUG_unite_3_fait
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+		complete_effect = {
+			army_experience = -100
+		}
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCYUG_unite.4 }
+		}
+	}
+
+	MCYUG_unite_5 = {
+		icon = GFX_decision_generic_political_address
+
+		allowed = {
+			original_tag = YUG
+		}
+
+		visible = {
+			original_tag = YUG
+			has_country_flag = MCYUG_unite_4_fait
+		}
+
+		available = {
+			has_army_experience > 149
+			has_country_flag = MCYUG_unite_4_fait
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+		complete_effect = {
+			army_experience = -150
+		}
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCYUG_unite.5 }
+		}
+	}
+
+}
+
+MCYUG_cat_guerre = {
+	MCYUG_off_1 = {
+		icon = GFX_decision_generic_construction
+
+		allowed = {
+			original_tag = YUG
+		}
+
+		visible = {
+			original_tag = YUG
+		}
+
+		available = {
+			has_army_experience > 199
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+		complete_effect = {
+			army_experience = -200
+		}
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCYUG_off.1 }
+		}
+	}
+
+	MCYUG_off_2 = {
+		icon = GFX_decision_generic_construction
+
+		allowed = {
+			original_tag = YUG
+		}
+
+		visible = {
+			original_tag = YUG
+			has_country_flag = MCYUG_off_1_fait
+		}
+
+		available = {
+			has_army_experience > 299
+			has_country_flag = MCYUG_off_1_fait
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+		complete_effect = {
+			army_experience = -300
+		}
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCYUG_off.2 }
+		}
+	}
+
+	MCYUG_off_3 = {
+		icon = GFX_decision_generic_construction
+
+		allowed = {
+			original_tag = YUG
+		}
+
+		visible = {
+			original_tag = YUG
+			has_country_flag = MCYUG_off_2_fait
+		}
+
+		available = {
+			has_army_experience > 499
+			has_country_flag = MCYUG_off_2_fait
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+		complete_effect = {
+			army_experience = -500
+		}
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCYUG_off.3 }
+		}
+	}
+
+}
+

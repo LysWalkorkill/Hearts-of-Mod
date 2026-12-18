@@ -573,3 +573,457 @@ political_actions = {
 		}
 	}
 }
+
+
+MCROM_cat_developpement_eco = {
+	MCROM_eco_1 = {
+		icon = GFX_decision_generic_factory
+
+		allowed = {
+			original_tag = ROM
+		}
+
+		visible = {
+			original_tag = ROM
+		}
+
+		available = {
+			command_power > 49
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+		complete_effect = {
+			add_command_power = -50
+		}
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCROM_eco.1 }
+		}
+	}
+
+	MCROM_eco_2 = {
+		icon = GFX_decision_generic_factory
+
+		allowed = {
+			original_tag = ROM
+		}
+
+		visible = {
+			original_tag = ROM
+			has_country_flag = MCROM_eco_1_fait
+		}
+
+		available = {
+			command_power > 69
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+		complete_effect = {
+			add_command_power = -70
+		}
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCROM_eco.2 }
+		}
+	}
+
+	MCROM_eco_3 = {
+		icon = GFX_decision_generic_factory
+
+		allowed = {
+			original_tag = ROM
+		}
+
+		visible = {
+			original_tag = ROM
+			has_country_flag = MCROM_eco_2_fait
+		}
+
+		available = {
+			command_power > 89
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+		complete_effect = {
+			add_command_power = -90
+		}
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCROM_eco.3 }
+		}
+	}
+
+	MCROM_eco_4 = {
+		icon = GFX_decision_generic_factory
+
+		allowed = {
+			original_tag = ROM
+		}
+
+		visible = {
+			original_tag = ROM
+			has_country_flag = MCROM_eco_3_fait
+		}
+
+		available = {
+			command_power > 119
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+		complete_effect = {
+			add_command_power = -120
+		}
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCROM_eco.4 }
+		}
+	}
+
+	MCROM_eco_5 = {
+		icon = GFX_decision_generic_factory
+
+		allowed = {
+			original_tag = ROM
+		}
+
+		visible = {
+			original_tag = ROM
+			has_country_flag = MCROM_eco_4_fait
+		}
+
+		available = {
+			command_power > 149
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+		complete_effect = {
+			add_command_power = -150
+		}
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCROM_eco.5 }
+		}
+	}
+
+	MCROM_eco_6 = {
+		icon = GFX_decision_generic_industry
+
+		allowed = {
+			original_tag = ROM
+		}
+
+		visible = {
+			original_tag = ROM
+			has_country_flag = MCROM_eco_5_fait
+		}
+
+		available = {
+			command_power > 199
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+		complete_effect = {
+			add_command_power = -200
+		}
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCROM_eco.6 }
+		}
+	}
+
+}
+
+MCROM_cat_action_politique = {
+	MCROM_dracula_1 = {
+		icon = GFX_decision_generic_police_action
+
+		allowed = {
+			original_tag = ROM
+		}
+
+		visible = {
+			original_tag = ROM
+		}
+
+		available = {
+			always = yes
+		}
+
+		cost = 50
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+		complete_effect = {
+
+		}
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCROM_dracula.1 }
+		}
+	}
+
+	MCROM_dracula_2 = {
+		icon = GFX_decision_generic_police_action
+
+		allowed = {
+			original_tag = ROM
+		}
+
+		visible = {
+			original_tag = ROM
+			has_country_flag = MCROM_dracula_1_fait
+NOT = { has_country_flag = MCROM_dracula_resolu }
+		}
+
+		available = {
+			NOT = { has_country_flag = MCROM_dracula_en_cours }
+		}
+
+		cost = 30
+
+		fire_only_once = no
+
+		ai_will_do = {
+			base = 1
+		}
+
+		complete_effect = {
+
+			set_country_flag = MCROM_dracula_en_cours
+		}
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCROM_dracula.2 }
+		}
+	}
+
+}
+
+MCROM_cat_decision_politique = {
+	MCROM_bucarest_1 = {
+		icon = GFX_decision_generic_political_address
+
+		allowed = {
+			original_tag = ROM
+		}
+
+		visible = {
+			original_tag = ROM
+		}
+
+		available = {
+			has_army_experience > 199
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+			modifier = {
+				factor = 0
+				has_army_experience < 300
+			}
+		}
+
+		complete_effect = {
+			army_experience = -200
+		}
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCROM_bucarest.1 }
+		}
+	}
+
+}
+
+MCROM_cat_ressources = {
+	MCROM_res_1 = {
+		icon = GFX_decision_generic_electricity
+
+		allowed = {
+			original_tag = ROM
+		}
+
+		visible = {
+			original_tag = ROM
+		}
+
+		available = {
+			always = yes
+		}
+
+		cost = 100
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+		complete_effect = {
+
+		}
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCROM_science.1 }
+		}
+	}
+
+	MCROM_res_2 = {
+		icon = GFX_decision_generic_research
+
+		allowed = {
+			original_tag = ROM
+		}
+
+		visible = {
+			original_tag = ROM
+			has_country_flag = MCROM_res_1_fait
+		}
+
+		available = {
+			has_navy_experience > 199
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+		complete_effect = {
+			navy_experience = -200
+		}
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCROM_science.2 }
+		}
+	}
+
+	MCROM_res_3 = {
+		icon = GFX_decision_generic_research
+
+		allowed = {
+			original_tag = ROM
+		}
+
+		visible = {
+			original_tag = ROM
+			has_country_flag = MCROM_res_2_fait
+		}
+
+		available = {
+			always = yes
+		}
+
+		cost = 200
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+		complete_effect = {
+
+		}
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCROM_science.3 }
+		}
+	}
+
+	MCROM_res_4 = {
+		icon = GFX_decision_generic_research
+
+		allowed = {
+			original_tag = ROM
+		}
+
+		visible = {
+			original_tag = ROM
+			has_country_flag = MCROM_res_3_fait
+		}
+
+		available = {
+			always = yes
+		}
+
+		cost = 300
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 1
+		}
+
+		complete_effect = {
+
+		}
+
+		days_remove = 15
+
+		remove_effect = {
+			country_event = { id = MCROM_science.4 }
+		}
+	}
+
+}

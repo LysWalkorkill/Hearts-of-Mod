@@ -1,0 +1,16 @@
+characters = {
+	VIC_ville_de_vichy = {
+		name = VIC_ville_de_vichy
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/VIC/VIC_ville_de_vichy.dds"
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			traits = { VIC_impot_foncier VIC_ville_thermale }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+}

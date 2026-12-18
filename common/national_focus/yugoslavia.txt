@@ -13,7 +13,7 @@ focus_tree = {
 	
 	default = no
 
-	continuous_focus_position = { x = 50 y = 1400 }
+	continuous_focus_position = { x = 50 y = 1650 }
 
 #	focus = {
 #		id = YUG_
@@ -24,7 +24,7 @@ focus_tree = {
 #		y = 0
 #		relative_position_id = 
 #
-#		cost = 5
+#		cost = 10
 #
 #		ai_will_do = {
 #			factor = 1
@@ -57,11 +57,14 @@ focus_tree = {
 
 	focus = {
 		id = YUG_western_focus
+		cost = 5
+		offset = { x = -2 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_goal_generic_position_armies
-		x = 0
+		mutually_exclusive = { focus = YUG_recognize_the_soviet_union }
+		x = 2
 		y = 0
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 200
@@ -89,9 +92,11 @@ focus_tree = {
 
 	focus = {
 		id = YUG_friendship_treaty_with_italy
+		offset = { x = 2 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_goal_generic_improve_relations
 		prerequisite = { focus = YUG_western_focus }
-		x = 0
+		mutually_exclusive = { focus = YUG_reinforce_old_alliances }
+		x = -2
 		y = 1
 		relative_position_id = YUG_western_focus
 
@@ -144,25 +149,16 @@ focus_tree = {
 
 	focus = {
 		id = YUG_reinforce_old_alliances
+		cost = 5
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_goal_generic_major_alliance
 		prerequisite = { focus = YUG_western_focus }
+		mutually_exclusive = { focus = YUG_friendship_treaty_with_italy }
 		x = 2
 		y = 1
 		relative_position_id = YUG_western_focus
 
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
-
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 40
@@ -228,13 +224,15 @@ focus_tree = {
 
 	focus = {
 		id = YUG_attract_allied_capital
-		icon = GFX_goal_generic_intelligence_exchange
-		prerequisite = { focus = YUG_friendship_treaty_with_italy }
-		x = 2
-		y = 1
-		relative_position_id = YUG_friendship_treaty_with_italy
-
 		cost = 5
+		offset = { x = -1 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
+		icon = GFX_goal_generic_intelligence_exchange
+		prerequisite = { focus = YUG_friendship_treaty_with_italy focus = YUG_reinforce_old_alliances }
+		x = 1
+		y = 1
+		relative_position_id = YUG_reinforce_old_alliances
+
+		
 
 		ai_will_do = {
 			factor = 80
@@ -261,13 +259,15 @@ focus_tree = {
 
 	focus = {
 		id = YUG_attract_axis_capital
+		cost = 5
+		offset = { x = 1 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_goal_generic_intelligence_exchange
-		prerequisite = { focus = YUG_friendship_treaty_with_italy }
-		x = 0
+		prerequisite = { focus = YUG_friendship_treaty_with_italy focus = YUG_reinforce_old_alliances }
+		x = -1
 		y = 1
 		relative_position_id = YUG_friendship_treaty_with_italy
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 80
@@ -301,25 +301,16 @@ focus_tree = {
 	
 	focus = {
 		id = YUG_brigadistas
+		cost = 5
+		offset = { x = -4 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_goal_generic_military_sphere
-		prerequisite = { focus = YUG_friendship_treaty_with_italy }
-		x = -2
+		prerequisite = { focus = YUG_friendship_treaty_with_italy focus = YUG_reinforce_old_alliances }
+		x = 2
 		y = 1
 		relative_position_id = YUG_friendship_treaty_with_italy
 
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
-
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 0
@@ -349,13 +340,15 @@ focus_tree = {
 	
 	focus = {
 		id = YUG_local_militias
+		cost = 5
+		offset = { x = -2 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_goal_generic_allies_build_infantry
-		prerequisite = { focus = YUG_friendship_treaty_with_italy  }
+		prerequisite = { focus = YUG_reinforce_old_alliances focus = YUG_friendship_treaty_with_italy focus = YUG_form_peasant_councils }
 		x = 4
 		y = 1
-		relative_position_id = YUG_friendship_treaty_with_italy
+		relative_position_id = YUG_reinforce_old_alliances
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 80
@@ -385,21 +378,10 @@ focus_tree = {
 
 	focus = {
 		id = YUG_limited_self_government
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_goal_anschluss
 		prerequisite = { focus = YUG_attract_allied_capital focus = YUG_attract_axis_capital }
-
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
-
+		mutually_exclusive = { focus = YUG_evolution }
 		x = 0
 		y = 1
 		relative_position_id = YUG_attract_allied_capital
@@ -560,6 +542,7 @@ focus_tree = {
 	
 	focus = {
 		id = YUG_united_autonomous_croatia
+		cost = 5
 		icon = GFX_focus_YUG_banovina_of_croatia
 		prerequisite = { focus = YUG_limited_self_government }
 		mutually_exclusive = { focus = YUG_devolved_croatia }
@@ -567,7 +550,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = YUG_limited_self_government
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 40
@@ -743,6 +726,7 @@ focus_tree = {
 	
 	focus = {
 		id = YUG_devolved_croatia
+		cost = 5
 		icon = GFX_focus_YUG_devolved_croatia
 		prerequisite = { focus = YUG_limited_self_government }
 		mutually_exclusive = { focus = YUG_united_autonomous_croatia }
@@ -751,7 +735,7 @@ focus_tree = {
 		relative_position_id = YUG_limited_self_government
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MANPOWER }
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 40
@@ -948,6 +932,7 @@ focus_tree = {
 	
 	focus = {
 		id = YUG_safeguard_bosnia
+		cost = 5
 		icon = GFX_focus_YUG_safeguard_bosnia
 		prerequisite = { focus = YUG_united_autonomous_croatia focus = YUG_devolved_croatia }
 		mutually_exclusive = { focus = YUG_divide_bosnia }
@@ -955,7 +940,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = YUG_devolved_croatia
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 40
@@ -1058,6 +1043,7 @@ focus_tree = {
 	
 	focus = {
 		id = YUG_divide_bosnia
+		cost = 5
 		icon = GFX_focus_YUG_divide_bosnia
 		prerequisite = { focus = YUG_united_autonomous_croatia focus = YUG_devolved_croatia }
 		mutually_exclusive = { focus = YUG_safeguard_bosnia }
@@ -1065,7 +1051,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = YUG_united_autonomous_croatia
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 40
@@ -1188,13 +1174,14 @@ focus_tree = {
 	
 	focus = {
 		id = YUG_dissolve_serbia
+		cost = 5
 		icon = GFX_focus_YUG_dissolve_serbia
 		prerequisite = { focus = YUG_limited_self_government }
 		x = 2
 		y = 2
 		relative_position_id = YUG_limited_self_government
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 40
@@ -1767,20 +1754,25 @@ focus_tree = {
 	
 	focus = {
 		id = YUG_evolution
+		cost = 5
 		icon = GFX_goal_anschluss
-		prerequisite = { focus = YUG_attract_axis_capital }
+		prerequisite = { focus = YUG_attract_allied_capital focus = YUG_attract_axis_capital }
+		mutually_exclusive = { focus = YUG_limited_self_government }
 		x = 0
 		y = 1
 		relative_position_id = YUG_attract_axis_capital
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 40
 		}
 
 		available = {
-
+			if = {
+				limit = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } }
+				has_completed_focus = YUG_attract_axis_capital
+			}
 		}
 
 		bypass = {
@@ -1805,23 +1797,13 @@ focus_tree = {
 
 	focus = {
 		id = YUG_crush_the_ustasa
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_goal_generic_political_pressure
 		prerequisite = { focus = YUG_evolution }
+		mutually_exclusive = { focus = YUG_establish_the_banovina_of_croatia }
 		x = -1
 		y = 1
 		relative_position_id = YUG_evolution
-
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
 
 		cost = 5
 
@@ -1858,13 +1840,16 @@ focus_tree = {
 
 	focus = {
 		id = YUG_establish_the_banovina_of_croatia
+		cost = 5
+		offset = { x = -1 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_focus_YUG_banovina_of_croatia
 		prerequisite = { focus = YUG_evolution }
-		x = 0
+		mutually_exclusive = { focus = YUG_crush_the_ustasa }
+		x = 1
 		y = 1
 		relative_position_id = YUG_evolution
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 40
@@ -1895,13 +1880,15 @@ focus_tree = {
 
 	focus = {
 		id = YUG_ban_slovene_nationalist_parties
+		cost = 5
 		icon = GFX_focus_generic_support_the_left_right
-		prerequisite = { focus = YUG_establish_the_banovina_of_croatia }
+		prerequisite = { focus = YUG_crush_the_ustasa focus = YUG_establish_the_banovina_of_croatia }
+		mutually_exclusive = { focus = YUG_slovenia_for_support }
 		x = 0
 		y = 1
 		relative_position_id = YUG_establish_the_banovina_of_croatia
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 40
@@ -1941,24 +1928,16 @@ focus_tree = {
 
 	focus = {
 		id = YUG_slovenia_for_support
+		cost = 5
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_focus_chi_mission_to_germany
 		prerequisite = { focus = YUG_crush_the_ustasa focus = YUG_establish_the_banovina_of_croatia }
+		mutually_exclusive = { focus = YUG_ban_slovene_nationalist_parties }
 		x = -2
 		y = 1
 		relative_position_id = YUG_establish_the_banovina_of_croatia
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 40
@@ -2055,13 +2034,15 @@ focus_tree = {
 	
 	focus = {
 		id = YUG_concessions_for_macedonians
+		cost = 5
 		icon = GFX_focus_generic_concessions
-		prerequisite = { focus = YUG_ban_slovene_nationalist_parties }
+		prerequisite = { focus = YUG_slovenia_for_support focus = YUG_ban_slovene_nationalist_parties }
+		mutually_exclusive = { focus = YUG_surrender_macedonia }
 		x = 0
 		y = 1
 		relative_position_id = YUG_ban_slovene_nationalist_parties
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 40
@@ -2095,25 +2076,16 @@ focus_tree = {
 	
 	focus = {
 		id = YUG_surrender_macedonia
+		cost = 5
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_focus_CZE_german_puppet
 		prerequisite = { focus = YUG_slovenia_for_support focus = YUG_ban_slovene_nationalist_parties }
+		mutually_exclusive = { focus = YUG_concessions_for_macedonians }
 		x = -2
 		y = 1
 		relative_position_id = YUG_ban_slovene_nationalist_parties
 
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
-
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 40
@@ -2163,9 +2135,10 @@ focus_tree = {
 
 	focus = {
 		id = YUG_invite_german_military_mission
+		offset = { x = 4 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_focus_generic_military_mission
-		prerequisite = { focus = YUG_concessions_for_macedonians}
-		x = 4
+		prerequisite = { focus = YUG_concessions_for_macedonians focus = YUG_surrender_macedonia focus = YUG_banat_for_support focus = YUG_autonomous_transylvania focus = YUG_fortify_banat }
+		x = 0
 		y = 1
 		relative_position_id = YUG_surrender_macedonia
 
@@ -2218,13 +2191,15 @@ focus_tree = {
 
 	focus = {
 		id = YUG_join_axis
+		cost = 5
 		icon = GFX_goal_support_fascism
-		prerequisite = { focus = YUG_concessions_for_macedonians }
+		prerequisite = { focus = YUG_concessions_for_macedonians focus = YUG_surrender_macedonia focus = YUG_banat_for_support focus = YUG_autonomous_transylvania focus = YUG_fortify_banat }
+		mutually_exclusive = { focus = YUG_end_the_regency }
 		x = 0
 		y = 1
 		relative_position_id = YUG_concessions_for_macedonians
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 100
@@ -2254,8 +2229,21 @@ focus_tree = {
 
 		bypass = {
 			OR = {
-				is_in_faction_with = GER
-				is_in_faction_with = ITA
+				AND = {
+					has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					OR = {
+						is_subject = yes
+						is_in_faction_with = GER
+						is_in_faction_with = ITA
+					}
+				}
+				AND = {
+					NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+					OR = {
+						is_in_faction_with = GER
+						is_in_faction_with = ITA
+					}
+				}
 			}
 		}
 
@@ -2341,25 +2329,16 @@ focus_tree = {
 
 	focus = {
 		id = YUG_zara_for_axis
+		cost = 5
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_goal_generic_attack_allies
 		prerequisite = { focus = YUG_join_axis }
+		mutually_exclusive = { focus = YUG_surrender_italian_claims }
 		x = 0
 		y = 1
 		relative_position_id = YUG_join_axis
 
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
-
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 100
@@ -2404,39 +2383,68 @@ focus_tree = {
 
 	focus = {
 		id = YUG_surrender_italian_claims
+		cost = 5
+		offset = { x = 1 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_goal_support_fascism
 		prerequisite = { focus = YUG_join_axis }
-		x = -1
+		mutually_exclusive = { focus = YUG_zara_for_axis }
+		x = -2
 		y = 1
 		relative_position_id = YUG_join_axis
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 100
 		}
 
 		available = {
-			OR = {
-				GER = {
-					NOT = { has_war_with = ROOT }
-					has_government = fascism
-					has_capitulated = no
-					is_faction_leader = yes
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				is_subject = no
+				OR = {
+					GER = {
+						NOT = { has_war_with = ROOT }
+						has_government = fascism
+						has_capitulated = no
+						is_faction_leader = yes
+					}
+					any_other_country = {
+						is_major = yes
+						has_government = fascism
+						is_faction_leader = yes
+					}
 				}
-				any_other_country = {
-					is_major = yes
-					has_government = fascism
-					is_faction_leader = yes
+				NOT = {
+					any_other_country = {
+						is_in_faction_with = GER
+						has_war_with = YUG
+					}
 				}
+				NOT = { has_completed_focus = YUG_end_the_regency }
 			}
-			NOT = {
-				any_other_country = {
-					is_in_faction_with = GER
-					has_war_with = YUG
+			else = {
+				OR = {
+					GER = {
+						NOT = { has_war_with = ROOT }
+						has_government = fascism
+						has_capitulated = no
+						is_faction_leader = yes
+					}
+					any_other_country = {
+						is_major = yes
+						has_government = fascism
+						is_faction_leader = yes
+					}
 				}
+				NOT = {
+					any_other_country = {
+						is_in_faction_with = GER
+						has_war_with = YUG
+					}
+				}
+				NOT = { has_completed_focus = YUG_end_the_regency }
 			}
-			NOT = { has_completed_focus = YUG_end_the_regency }
 		}
 
 		bypass = {
@@ -2474,53 +2482,83 @@ focus_tree = {
 
 	focus = {
 		id = YUG_claim_macedonia
+		cost = 5
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_goal_generic_territory_or_war
 		prerequisite = { focus = YUG_zara_for_axis focus = YUG_surrender_italian_claims }
 		x = -2
 		y = 1
 		relative_position_id = YUG_zara_for_axis
 
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
-
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 50
 		}
 
 		available = {
-			OR = {
-				owns_state = 106
-				any_country = {
-					is_subject_of = ROOT
-					owns_state = 106
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				OR = {
+					106 = {
+						owner = {
+							OR = {
+								tag = ROOT
+								is_subject_of = ROOT
+							}
+						}
+					}
+					MAC = {
+						is_in_faction_with = ROOT
+					}
 				}
-				MAC = {
-					is_in_faction_with = ROOT
-				}
+				NOT = { has_completed_focus = YUG_end_the_regency }
 			}
-			NOT = { has_completed_focus = YUG_end_the_regency }
+			else = {
+				OR = {
+					owns_state = 106
+					any_country = {
+						is_subject_of = ROOT
+						owns_state = 106
+					}
+					MAC = {
+						is_in_faction_with = ROOT
+					}
+				}
+				NOT = { has_completed_focus = YUG_end_the_regency }
+			}
 		}
 
 		bypass = {
-			NOT = {
-				owns_state = 106
-				any_country = {
-					is_subject_of = ROOT
-					owns_state = 106
+			OR = {
+				AND = {
+					has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					NOT = {
+						106 = {
+							owner = {
+								OR = {
+									tag = ROOT
+									is_subject_of = ROOT
+								}
+							}
+						}
+						MAC = {
+							is_in_faction_with = ROOT
+						}
+					}
 				}
-				MAC = {
-					is_in_faction_with = ROOT
+				AND = {
+					NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+					NOT = {
+						owns_state = 106
+						any_country = {
+							is_subject_of = ROOT
+							owns_state = 106
+						}
+						MAC = {
+							is_in_faction_with = ROOT
+						}
+					}
 				}
 			}
 		}
@@ -2532,45 +2570,77 @@ focus_tree = {
 
 		completion_reward = {
 			if = {
-				limit = {
-					owns_state = 106
-				}
-				add_state_core = 731
-			}
-			else_if = {
-				limit = {
-					any_country = {
-						is_subject_of = ROOT
-						owns_state = 106
-					}
-				}
-				random_country = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				if = {
 					limit = {
-						is_subject_of = ROOT
 						owns_state = 106
 					}
 					add_state_core = 731
 				}
+				else_if = {
+					limit = {
+						any_subject_country = {
+							owns_state = 106
+						}
+					}
+					random_country = {
+						limit = {
+							is_subject_of = ROOT
+							owns_state = 106
+						}
+						add_state_core = 731
+					}
+				}
+				else = {
+					MAC = {
+						add_state_core = 731
+					}
+				}
+				news_event = { id = news.327 }
 			}
 			else = {
-				MAC = {
+				if = {
+					limit = {
+						owns_state = 106
+					}
 					add_state_core = 731
 				}
+				else_if = {
+					limit = {
+						any_country = {
+							is_subject_of = ROOT
+							owns_state = 106
+						}
+					}
+					random_country = {
+						limit = {
+							is_subject_of = ROOT
+							owns_state = 106
+						}
+						add_state_core = 731
+					}
+				}
+				else = {
+					MAC = {
+						add_state_core = 731
+					}
+				}
+				news_event = { id = news.327 }
 			}
-			news_event = { id = news.327 }
 		}
 	}
 
 	
 	focus = {
 		id = YUG_greater_yugoslavia
+		cost = 5
 		icon = GFX_goal_generic_occupy_states_ongoing_war
 		prerequisite = { focus = YUG_claim_macedonia }
 		x = 0
 		y = 1
 		relative_position_id = YUG_claim_macedonia
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 60
@@ -2606,36 +2676,37 @@ focus_tree = {
 
 	focus = {
 		id = YUG_invite_italian_naval_experts
-		icon = GFX_goal_generic_occupy_states_coastal
-		prerequisite = { focus = YUG_surrender_italian_claims }
-		x = 1
-		y = 1
-		relative_position_id = YUG_surrender_italian_claims
-
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
-
 		cost = 5
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
+		icon = GFX_goal_generic_occupy_states_coastal
+		prerequisite = { focus = YUG_zara_for_axis focus = YUG_surrender_italian_claims }
+		x = 0
+		y = 1
+		relative_position_id = YUG_zara_for_axis
+
+		
 
 		ai_will_do = {
 			factor = 100
 		}
 
 		available = {
-			ITA = {
-				is_in_faction_with = ROOT
-				NOT = { has_war_with = ROOT }
-				exists = yes
-				has_capitulated = no
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				ITA = {
+					is_ally_with = ROOT
+					NOT = { has_war_with = ROOT }
+					exists = yes
+					has_capitulated = no
+				}
+			}
+			else = {
+				ITA = {
+					is_in_faction_with = ROOT
+					NOT = { has_war_with = ROOT }
+					exists = yes
+					has_capitulated = no
+				}
 			}
 		}
 
@@ -2658,20 +2729,26 @@ focus_tree = {
 
 	focus = {
 		id = YUG_all_yugoslavian_regiments
+		prerequisite = { focus = YUG_greater_yugoslavia focus = YUG_surrender_italian_claims }
+		cost = 5
+		offset = { x = 1 y = -2 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_goal_rhineland
-		prerequisite = { focus = YUG_surrender_italian_claims }
+		
 		x = 0
 		y = 1
-		relative_position_id = YUG_surrender_italian_claims
+		relative_position_id = YUG_greater_yugoslavia
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 80
 		}
 
 		available = {
-		
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				has_completed_focus = YUG_greater_yugoslavia
+			}
 		}
 
 		bypass = {
@@ -2718,32 +2795,33 @@ focus_tree = {
 	
 	focus = {
 		id = YUG_end_the_regency
+		cost = 5
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_focus_rom_royal_dictatorship
 		prerequisite = { focus = YUG_concessions_for_macedonians focus = YUG_surrender_macedonia focus = YUG_banat_for_support focus = YUG_autonomous_transylvania focus = YUG_fortify_banat }
+		mutually_exclusive = { focus = YUG_join_axis }
 		x = 0
 		y = 1
 		relative_position_id = YUG_banat_for_support
 
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
-
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 40
 		}
 
 		available = {
-			date > 1938.09.06
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				date > 1938.09.06
+				OR = {	#if fascist, dont remove the regent, because Peter wont replace him
+					has_government = democratic
+					has_government = neutrality
+				}
+			}
+			else = {
+				date > 1938.09.06
+			}
 		}
 
 		bypass = {
@@ -2777,13 +2855,15 @@ focus_tree = {
 	
 	focus = {
 		id = YUG_coronation
-		icon = GFX_goal_support_democracy
-		prerequisite = { focus = YUG_join_axis }
-		x = 1
-		y = 1
-		relative_position_id = YUG_join_axis
-
 		cost = 5
+		offset = { x = 1 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
+		icon = GFX_goal_support_democracy
+		prerequisite = { focus = YUG_end_the_regency focus = YUG_join_axis }
+		x = -2
+		y = 1
+		relative_position_id = YUG_end_the_regency
+
+		
 
 		ai_will_do = {
 			factor = 40
@@ -2882,13 +2962,14 @@ focus_tree = {
 	
 	focus = {
 		id = YUG_royal_wedding
+		cost = 5
 		icon = GFX_goal_tfv_strengthen_commonwealth_ties
 		prerequisite = { focus = YUG_end_the_regency }
 		x = 0
 		y = 1
 		relative_position_id = YUG_end_the_regency
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 40
@@ -2916,6 +2997,7 @@ focus_tree = {
 
 	focus = { #Yugoslavia joining the faction of the country they married
 		id = YUG_join_allies
+		cost = 5
 		icon = GFX_goal_generic_major_alliance
 		prerequisite = { focus = YUG_royal_wedding }
 		prerequisite = { focus = YUG_coronation }
@@ -2924,7 +3006,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = YUG_royal_wedding
 
-		cost = 5 
+		 
 
 		ai_will_do = {
 			factor = 50
@@ -3025,13 +3107,14 @@ focus_tree = {
 
 	focus = {
 		id = YUG_allied_air_combat_school
+		cost = 5
 		icon = GFX_goal_generic_air_doctrine
 		prerequisite = { focus = YUG_join_allies }
 		x = 0
 		y = 1
 		relative_position_id = YUG_join_allies
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 100
@@ -3059,6 +3142,7 @@ focus_tree = {
 	
 	focus = {
 		id = YUG_enforced_neutrality
+		cost = 5
 		icon = GFX_goal_generic_defence
 		prerequisite = { focus = YUG_royal_wedding }
 		prerequisite = { focus = YUG_coronation }
@@ -3067,7 +3151,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = YUG_coronation
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 40
@@ -3091,13 +3175,14 @@ focus_tree = {
 	
 	focus = {
 		id = YUG_fortress_yugoslavia
+		cost = 5
 		icon = GFX_goal_generic_fortify_city
 		prerequisite = { focus = YUG_enforced_neutrality }
 		x = 0
 		y = 1
 		relative_position_id = YUG_enforced_neutrality
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 40
@@ -3189,6 +3274,7 @@ focus_tree = {
 	
 	focus = {
 		id = YUG_towards_independence
+		cost = 5
 		icon = GFX_goal_tfv_sever_ties_with_uk
 		prerequisite = { focus = YUG_banat_for_support focus = YUG_autonomous_transylvania focus = YUG_fortify_banat }
 		mutually_exclusive = { focus = YUG_united_kingdom }
@@ -3196,7 +3282,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = YUG_autonomous_transylvania
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 40
@@ -3235,13 +3321,14 @@ focus_tree = {
 	
 	focus = {
 		id = YUG_defence_army_of_yugoslavia
+		cost = 5
 		icon = GFX_goal_generic_national_unity
 		prerequisite = { focus = YUG_towards_independence }
 		x = 0
 		y = 1
 		relative_position_id = YUG_towards_independence
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 40
@@ -3334,13 +3421,14 @@ focus_tree = {
 	
 	focus = {
 		id = YUG_defence_league
+		cost = 5
 		icon = GFX_goal_generic_alliance
 		prerequisite = { focus = YUG_defence_army_of_yugoslavia }
 		x = 0
 		y = 1
 		relative_position_id = YUG_defence_army_of_yugoslavia
 		
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 40
@@ -3438,6 +3526,7 @@ focus_tree = {
 	
 	focus = {
 		id = YUG_united_kingdom
+		cost = 5
 		icon = GFX_goal_tfv_strengthen_commonwealth_ties
 		prerequisite = { focus = YUG_banat_for_support focus = YUG_autonomous_transylvania focus = YUG_fortify_banat }
 		mutually_exclusive = { focus = YUG_towards_independence }
@@ -3445,7 +3534,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = YUG_autonomous_transylvania
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 40
@@ -3484,6 +3573,7 @@ focus_tree = {
 	
 	focus = {
 		id = YUG_guarantee_religious_liberties
+		cost = 5
 		icon = GFX_goal_generic_neutrality_focus
 		prerequisite = { focus = YUG_united_kingdom }
 		mutually_exclusive = {  }
@@ -3491,7 +3581,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = YUG_united_kingdom
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 40
@@ -3517,6 +3607,7 @@ focus_tree = {
 	
 	focus = {
 		id = YUG_reunite_the_kingdom
+		cost = 5
 		icon = GFX_focus_generic_home_defense
 		prerequisite = { focus = YUG_guarantee_religious_liberties }
 		mutually_exclusive = {  }
@@ -3524,7 +3615,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = YUG_guarantee_religious_liberties
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 40
@@ -3585,23 +3676,14 @@ focus_tree = {
 
 	focus = {
 		id = YUG_recognize_the_soviet_union
+		cost = 5
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_focus_generic_soviet_politics
+		mutually_exclusive = { focus = YUG_western_focus }
 		x = 11
 		y = 0
 
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
-
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 50
@@ -3662,13 +3744,14 @@ focus_tree = {
 
 	focus = {
 		id = YUG_form_peasant_councils
+		cost = 5
 		icon = GFX_goal_generic_demand_territory
 		prerequisite = { focus = YUG_recognize_the_soviet_union }
 		x = -1
 		y = 1
 		relative_position_id = YUG_recognize_the_soviet_union
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 200
@@ -3694,13 +3777,14 @@ focus_tree = {
 
 	focus = {
 		id = YUG_mutual_economic_aid
+		cost = 5
 		icon = GFX_goal_generic_soviet_construction
 		prerequisite = { focus = YUG_recognize_the_soviet_union }
 		x = 1
 		y = 1
 		relative_position_id = YUG_recognize_the_soviet_union
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 200
@@ -3743,6 +3827,7 @@ focus_tree = {
 
 	focus = {
 		id = YUG_abolish_the_monarchy
+		cost = 5
 		icon = GFX_goal_tfv_burn_the_royal_portraits
 		prerequisite = { focus = YUG_form_peasant_councils }
 		prerequisite = { focus = YUG_mutual_economic_aid }
@@ -3750,7 +3835,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = YUG_recognize_the_soviet_union
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 150
@@ -3791,6 +3876,7 @@ focus_tree = {
 
 	focus = {
 		id = YUG_join_comintern
+		cost = 5
 		icon = GFX_focus_generic_join_comintern
 		prerequisite = { focus = YUG_abolish_the_monarchy }
 		mutually_exclusive = { focus = YUG_yugoslavian_path_to_communism }
@@ -3798,7 +3884,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = YUG_abolish_the_monarchy
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 40
@@ -3854,6 +3940,7 @@ focus_tree = {
 
 	focus = {
 		id = YUG_yugoslavian_path_to_communism
+		cost = 5
 		icon = GFX_goal_generic_war_with_comintern
 		prerequisite = { focus = YUG_abolish_the_monarchy }
 		mutually_exclusive = { focus = YUG_join_comintern }
@@ -3861,7 +3948,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = YUG_abolish_the_monarchy
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 60
@@ -3887,13 +3974,14 @@ focus_tree = {
 
 	focus = {
 		id = YUG_form_the_federal_republic
+		cost = 5
 		icon = GFX_goal_generic_forceful_treaty
 		prerequisite = { focus = YUG_yugoslavian_path_to_communism focus = YUG_join_comintern }
 		x = 0
 		y = 1
 		relative_position_id = YUG_yugoslavian_path_to_communism
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 100
@@ -3921,13 +4009,14 @@ focus_tree = {
 
 	focus = {
 		id = YUG_pan_slavic_workers_congress
+		cost = 5
 		icon = GFX_focus_YUG_pan_slavic_congress
 		prerequisite = { focus = YUG_yugoslavian_path_to_communism }
 		x = 3
 		y = 1
 		relative_position_id = YUG_yugoslavian_path_to_communism
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 50
@@ -3958,13 +4047,14 @@ focus_tree = {
 
 	focus = {
 		id = YUG_research_collaboration
+		cost = 5
 		icon = GFX_focus_generic_socialist_science
 		prerequisite = { focus = YUG_join_comintern }
 		x = 0
 		y = 1
 		relative_position_id = YUG_join_comintern
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 100
@@ -3995,13 +4085,14 @@ focus_tree = {
 
 	focus = {
 		id = YUG_federal_defense_council
+		cost = 5
 		icon = GFX_goal_demand_sudetenland
 		prerequisite = { focus = YUG_form_the_federal_republic }
 		x = 0
 		y = 2
 		relative_position_id = YUG_yugoslavian_path_to_communism
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 50
@@ -4156,6 +4247,7 @@ focus_tree = {
 
 	focus = {
 		id = YUG_pan_balkan_workers_congress
+		cost = 5
 		icon = GFX_focus_YUG_pan_slavic_congress
 		prerequisite = { focus = YUG_invite_bulgaria }
 		prerequisite = { focus = YUG_invite_albania }
@@ -4164,7 +4256,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = YUG_invite_bulgaria
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 50
@@ -4462,11 +4554,13 @@ focus_tree = {
 
 	focus = {
 		id = YUG_industrialization_program
+		cost = 5
+		offset = { x = -11 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_goal_generic_construction
-		x = 9
+		x = 20
 		y = 0
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 80
@@ -4498,13 +4592,14 @@ focus_tree = {
 
 	focus = {
 		id = YUG_expand_the_mining_industry
+		cost = 5
 		icon = GFX_goal_generic_construct_civilian
 		prerequisite = { focus = YUG_industrialization_program }
 		x = 0
 		y = 1
 		relative_position_id = YUG_industrialization_program
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 70
@@ -4538,13 +4633,14 @@ focus_tree = {
 
 	focus = {
 		id = YUG_rare_minerals_exploitation
+		cost = 5
 		icon = GFX_goal_generic_construction2
 		prerequisite = { focus = YUG_expand_the_mining_industry }
 		x = -3
 		y = 1
 		relative_position_id = YUG_expand_the_mining_industry
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 60
@@ -4646,13 +4742,14 @@ focus_tree = {
 
 	focus = {
 		id = YUG_exploit_the_pannonian_deposits
+		cost = 5
 		icon = GFX_goal_generic_oil_refinery
 		prerequisite = { focus = YUG_rare_minerals_exploitation }
 		x = 0
 		y = 1
 		relative_position_id = YUG_rare_minerals_exploitation
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 60
@@ -4712,6 +4809,7 @@ focus_tree = {
 
 	focus = {
 		id = YUG_develop_civilian_industry
+		cost = 5
 		icon = GFX_goal_generic_construct_civ_factory
 		prerequisite = { focus = YUG_expand_the_mining_industry }
 		mutually_exclusive = { focus = YUG_develop_military_industry }
@@ -4719,7 +4817,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = YUG_expand_the_mining_industry
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 60
@@ -4793,19 +4891,26 @@ focus_tree = {
 
 	focus = {
 		id = YUG_expand_the_university_of_zagreb
+		cost = 5
 		icon = GFX_focus_research
 		prerequisite = { focus = YUG_develop_civilian_industry focus = YUG_develop_military_industry }
 		x = 0
 		y = 3
 		relative_position_id = YUG_industrialization_program
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 100
 		}
 
 		available = {
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				NOT = {
+					has_idea = YUG_idea_croatian_opposition
+				}
+			}
 		}
 
 		bypass = {
@@ -4825,6 +4930,7 @@ focus_tree = {
 
 	focus = {
 		id = YUG_integrated_rail_network
+		cost = 5
 		icon = GFX_goal_generic_construct_infrastructure
 		prerequisite = { focus = YUG_expand_the_university_of_zagreb }
 		mutually_exclusive = { focus = YUG_improve_serbian_rail_network }
@@ -4832,7 +4938,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = YUG_develop_civilian_industry
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 60
@@ -4908,13 +5014,14 @@ focus_tree = {
 
 	focus = {
 		id = YUG_improve_light_industry
+		cost = 5
 		icon = GFX_goal_generic_construct_civ_factory
 		prerequisite = { focus = YUG_integrated_rail_network focus = YUG_improve_serbian_rail_network }
 		x = 1
 		y = 3
 		relative_position_id = YUG_develop_civilian_industry
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 80
@@ -4975,13 +5082,14 @@ focus_tree = {
 
 	focus = {
 		id = YUG_develop_slovenian_industry
+		cost = 5
 		icon = GFX_goal_generic_construct_mil_factory
 		prerequisite = { focus = YUG_integrated_rail_network }
 		x = 0
 		y = 4
 		relative_position_id = YUG_develop_civilian_industry
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 60
@@ -5101,13 +5209,14 @@ focus_tree = {
 
 	focus = {
 		id = YUG_local_self_management
+		cost = 5
 		icon = GFX_focus_generic_self_management
 		prerequisite = { focus = YUG_develop_slovenian_industry }
 		x = 0
 		y = 1
 		relative_position_id = YUG_develop_slovenian_industry
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 60
@@ -5141,20 +5250,26 @@ focus_tree = {
 
 	focus = {
 		id = YUG_expand_the_university_of_ljubljana
+		cost = 5
 		icon = GFX_focus_research
 		prerequisite = { focus = YUG_develop_slovenian_industry }
 		x = -2
 		y = 1
 		relative_position_id = YUG_develop_slovenian_industry
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 100
 		}
 
 		available = {
-			
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				NOT = {
+					has_idea = YUG_idea_slovene_nationalism
+				}
+			}
 		}
 
 		bypass = {
@@ -5174,6 +5289,7 @@ focus_tree = {
 
 	focus = {
 		id = YUG_develop_military_industry
+		cost = 5
 		icon = GFX_goal_generic_construct_mil_factory
 		prerequisite = { focus = YUG_expand_the_mining_industry }
 		mutually_exclusive = { focus = YUG_develop_civilian_industry }
@@ -5181,7 +5297,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = YUG_expand_the_mining_industry
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 40
@@ -5226,6 +5342,7 @@ focus_tree = {
 
 	focus = {
 		id = YUG_improve_serbian_rail_network
+		cost = 5
 		icon = GFX_goal_generic_construct_infrastructure
 		prerequisite = { focus = YUG_expand_the_university_of_zagreb }
 		mutually_exclusive = { focus = YUG_integrated_rail_network }
@@ -5233,7 +5350,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = YUG_develop_military_industry
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 40
@@ -5400,13 +5517,14 @@ focus_tree = {
 
 	focus = {
 		id = YUG_serbian_steel
+		cost = 5
 		icon = GFX_goal_generic_construct_civilian
 		prerequisite = { focus = YUG_improve_serbian_rail_network }
 		x = 1
 		y = 3
 		relative_position_id = YUG_develop_military_industry
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 60
@@ -5438,13 +5556,14 @@ focus_tree = {
 
 	focus = {
 		id = YUG_expand_the_university_of_belgrad
+		cost = 5
 		icon = GFX_focus_research
 		prerequisite = { focus = YUG_improve_serbian_rail_network }
 		x = 0
 		y = 4
 		relative_position_id = YUG_develop_military_industry
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 100
@@ -5471,13 +5590,14 @@ focus_tree = {
 
 	focus = {
 		id = YUG_central_management
+		cost = 5
 		icon = GFX_goal_generic_demand_territory
 		prerequisite = { focus = YUG_expand_the_university_of_belgrad }
 		x = 0
 		y = 5
 		relative_position_id = YUG_develop_military_industry
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 50
@@ -5504,13 +5624,14 @@ focus_tree = {
 
 	focus = {
 		id = YUG_expand_the_sarajevo_arsenals
+		cost = 5
 		icon = GFX_goal_generic_build_tank
 		prerequisite = { focus = YUG_local_self_management focus = YUG_central_management }
 		x = 1
 		y = 1
 		relative_position_id = YUG_local_self_management
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 100
@@ -5585,11 +5706,13 @@ focus_tree = {
 
 	focus = {
 		id = YUG_modernize_the_air_force
+		cost = 5
+		offset = { x = -11 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_goal_generic_air_doctrine
-		x = 16
+		x = 27
 		y = 0
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 60
@@ -5625,6 +5748,7 @@ focus_tree = {
 
 	focus = {
 		id = YUG_local_developers
+		cost = 5
 		icon = GFX_goal_generic_air_production
 		prerequisite = { focus = YUG_modernize_the_air_force }
 		mutually_exclusive = { focus = YUG_purchase_foreign }
@@ -5632,7 +5756,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = YUG_modernize_the_air_force
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 60
@@ -5659,13 +5783,14 @@ focus_tree = {
 
 	focus = {
 		id = YUG_ikarus
+		cost = 5
 		icon = GFX_focus_YUG_ikarus
 		prerequisite = { focus = YUG_local_developers }
 		x = -2
 		y = 1
 		relative_position_id = YUG_local_developers
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 50
@@ -5720,13 +5845,14 @@ focus_tree = {
 
 	focus = {
 		id = YUG_rogozarski
+		cost = 5
 		icon = GFX_focus_YUG_rogozarski
 		prerequisite = { focus = YUG_local_developers }
 		x = 0
 		y = 1
 		relative_position_id = YUG_local_developers
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 50
@@ -5781,13 +5907,14 @@ focus_tree = {
 
 	focus = {
 		id = YUG_zmaj
+		cost = 5
 		icon = GFX_focus_YUG_zmaj
 		prerequisite = { focus = YUG_local_developers }
 		x = 2
 		y = 1
 		relative_position_id = YUG_local_developers
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 50
@@ -5842,13 +5969,14 @@ focus_tree = {
 
 	focus = {
 		id = YUG_the_ik_3
+		cost = 5
 		icon = GFX_goal_generic_air_fighter2
 		prerequisite = { focus = YUG_ikarus focus = YUG_rogozarski focus = YUG_zmaj }
 		x = 0
 		y = 2
 		relative_position_id = YUG_local_developers
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 50
@@ -5900,13 +6028,14 @@ focus_tree = {
 
 	focus = {
 		id = YUG_heavy_fighter_project
+		cost = 5
 		icon = GFX_focus_usa_escort_fighters
 		prerequisite = { focus = YUG_the_ik_3 }
 		x = -1
 		y = 3
 		relative_position_id = YUG_local_developers
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 40
@@ -5938,13 +6067,14 @@ focus_tree = {
 
 	focus = {
 		id = YUG_bomber_project
+		cost = 5
 		icon = GFX_focus_SWE_marauder_bombers
 		prerequisite = { focus = YUG_the_ik_3 }
 		x = 1
 		y = 3
 		relative_position_id = YUG_local_developers
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 20
@@ -5976,6 +6106,7 @@ focus_tree = {
 
 	focus = {
 		id = YUG_purchase_foreign
+		cost = 5
 		icon = GFX_goal_generic_intelligence_exchange
 		prerequisite = { focus = YUG_modernize_the_air_force }
 		mutually_exclusive = { focus = YUG_local_developers }
@@ -5983,7 +6114,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = YUG_modernize_the_air_force
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 60
@@ -6041,13 +6172,14 @@ focus_tree = {
 
 	focus = {
 		id = YUG_license_production
+		cost = 5
 		icon = GFX_focus_generic_license_production
 		prerequisite = { focus = YUG_purchase_foreign }
 		x = 0
 		y = 1
 		relative_position_id = YUG_purchase_foreign
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 50
@@ -6074,6 +6206,7 @@ focus_tree = {
 
 	focus = {
 		id = YUG_fighter_license
+		cost = 5
 		icon = GFX_goal_generic_air_fighter
 		prerequisite = { focus = YUG_license_production }
 		mutually_exclusive = { focus = YUG_bomber_license }
@@ -6081,7 +6214,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = YUG_purchase_foreign
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 50
@@ -6158,6 +6291,7 @@ focus_tree = {
 
 	focus = {
 		id = YUG_bomber_license
+		cost = 5
 		icon = GFX_goal_generic_air_bomber
 		prerequisite = { focus = YUG_license_production }
 		mutually_exclusive = { focus = YUG_fighter_license }
@@ -6165,7 +6299,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = YUG_purchase_foreign
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -6248,11 +6382,13 @@ focus_tree = {
 
 	focus = {
 		id = YUG_army_modernization
+		cost = 5
+		offset = { x = -11 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_goal_generic_army_doctrines
-		x = 26
+		x = 37
 		y = 0
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 70
@@ -6283,13 +6419,14 @@ focus_tree = {
 
 	focus = {
 		id = YUG_motorize_the_cavalry
+		cost = 5
 		icon = GFX_goal_generic_cavalry
 		prerequisite = { focus = YUG_army_modernization }
 		x = -3
 		y = 1
 		relative_position_id =  YUG_army_modernization
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 50
@@ -6314,24 +6451,35 @@ focus_tree = {
 
 
 		completion_reward = {
-			add_tech_bonus = {
-				name = YUG_armored_cavalry
-				bonus = 3
-				uses = 1
-				category = cat_mechanized_equipment
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				add_tech_bonus = {
+					name = YUG_motorize_the_cavalry
+					bonus = 3.0
+					technology = motorised_infantry
+				}
+			}
+			else = {
+				add_tech_bonus = {
+					name = YUG_armored_cavalry
+					bonus = 3
+					uses = 1
+					category = cat_mechanized_equipment
+				}
 			}
 		}
 	}
 
 	focus = {
 		id = YUG_motorized_logistics
+		cost = 5
 		icon = GFX_goal_generic_army_motorized
 		prerequisite = { focus = YUG_motorize_the_cavalry }
 		x = -2
 		y = 1
 		relative_position_id = YUG_motorize_the_cavalry
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 40
@@ -6368,13 +6516,14 @@ focus_tree = {
 
 	focus = {
 		id = YUG_armored_cavalry
+		cost = 5
 		icon = GFX_goal_generic_build_tank
 		prerequisite = { focus = YUG_motorize_the_cavalry }
 		x = 0
 		y = 1
 		relative_position_id = YUG_motorize_the_cavalry
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 40
@@ -6447,6 +6596,7 @@ focus_tree = {
 
 	focus = {
 		id = YUG_modern_tanks
+		cost = 5
 		icon = GFX_goal_generic_army_tanks
 		prerequisite = { focus = YUG_armored_cavalry }
 		mutually_exclusive = { focus = YUG_tank_conversions }
@@ -6454,7 +6604,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = YUG_motorize_the_cavalry
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -6526,13 +6676,14 @@ focus_tree = {
 
 	focus = {
 		id = YUG_small_arms
+		cost = 5
 		icon = GFX_goal_generic_small_arms
 		prerequisite = { focus = YUG_army_modernization }
 		x = -1
 		y = 1
 		relative_position_id = YUG_army_modernization
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 70
@@ -6564,13 +6715,14 @@ focus_tree = {
 
 	focus = {
 		id = YUG_domestic_artillery_production
+		cost = 5
 		icon = GFX_goal_generic_army_artillery
 		prerequisite = { focus = YUG_small_arms }
 		x = 0
 		y = 1
 		relative_position_id = YUG_small_arms
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 70
@@ -6602,13 +6754,14 @@ focus_tree = {
 
 	focus = {
 		id = YUG_anti_tank_defenses
+		cost = 5
 		icon = GFX_goal_generic_army_artillery2
 		prerequisite = { focus = YUG_domestic_artillery_production }
 		x = 0
 		y = 2
 		relative_position_id = YUG_small_arms
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 60
@@ -6640,13 +6793,14 @@ focus_tree = {
 
 	focus = {
 		id = YUG_mountain_brigades
+		cost = 5
 		icon = GFX_goal_generic_special_forces
 		prerequisite = { focus = YUG_army_modernization }
 		x = 1
 		y = 1
 		relative_position_id = YUG_army_modernization
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 70
@@ -6678,13 +6832,14 @@ focus_tree = {
 
 	focus = {
 		id = YUG_independent_engineer_regiments
+		cost = 5
 		icon = GFX_goal_generic_production
 		prerequisite = { focus = YUG_mountain_brigades }
 		x = 0
 		y = 1
 		relative_position_id = YUG_mountain_brigades
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 50
@@ -6716,13 +6871,14 @@ focus_tree = {
 
 	focus = {
 		id = YUG_motorized_recon_companies
+		cost = 5
 		icon = GFX_goal_generic_military_sphere
 		prerequisite = { focus = YUG_independent_engineer_regiments }
 		x = 0
 		y = 2
 		relative_position_id = YUG_mountain_brigades
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 40
@@ -6754,13 +6910,14 @@ focus_tree = {
 
 	focus = {
 		id = YUG_form_parachute_battalions
+		cost = 5
 		icon = GFX_focus_generic_paratrooper
 		prerequisite = { focus = YUG_motorized_recon_companies }
 		x = 0
 		y = 3
 		relative_position_id = YUG_mountain_brigades
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 10
@@ -6792,13 +6949,14 @@ focus_tree = {
 
 	focus = {
 		id = YUG_army_maneuvers
+		cost = 5
 		icon = GFX_goal_generic_army_doctrines
 		prerequisite = { focus = YUG_army_modernization }
 		x = 4
 		y = 1
 		relative_position_id = YUG_army_modernization
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 70
@@ -6830,6 +6988,7 @@ focus_tree = {
 
 	focus = {
 		id = YUG_supremacy_of_offense
+		cost = 5
 		icon = GFX_goal_generic_major_war
 		prerequisite = { focus = YUG_army_maneuvers }
 		mutually_exclusive = { focus = YUG_supremacy_of_defense }
@@ -6837,7 +6996,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = YUG_army_maneuvers
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 30
@@ -6882,6 +7041,7 @@ focus_tree = {
 
 	focus = {
 		id = YUG_supremacy_of_defense
+		cost = 5
 		icon = GFX_goal_generic_position_armies
 		prerequisite = { focus = YUG_army_maneuvers }
 		mutually_exclusive = { focus = YUG_supremacy_of_offense }
@@ -6889,7 +7049,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = YUG_army_maneuvers
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 60
@@ -6934,13 +7094,14 @@ focus_tree = {
 
 	focus = {
 		id = YUG_artillery_regiments
+		cost = 5
 		icon = GFX_focus_SWE_let_fly_all_guns
 		prerequisite = { focus = YUG_supremacy_of_offense focus = YUG_supremacy_of_defense }
 		x = 0
 		y = 2
 		relative_position_id = YUG_army_maneuvers
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 70
@@ -6967,13 +7128,14 @@ focus_tree = {
 	
 	focus = {
 		id = YUG_medal_for_extreme_bravery
+		cost = 5
 		icon = GFX_goal_generic_build_tank
 		prerequisite = { focus = YUG_artillery_regiments }
 		x = 0
 		y = 3
 		relative_position_id = YUG_army_maneuvers
 
-		cost = 5
+		
 		
 		allow_branch = {
 			has_dlc = "By Blood Alone"
@@ -7010,12 +7172,14 @@ focus_tree = {
 
 	focus = {
 		id = YUG_expand_the_split_shipyards
+		cost = 5
+		offset = { x = -12 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_goal_generic_construct_naval_dockyard
 		mutually_exclusive = { focus = YUG_expand_the_serbian_shipyards }
-		x = 33
+		x = 45
 		y = 0
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 40
@@ -7058,13 +7222,14 @@ focus_tree = {
 
 	focus = {
 		id = YUG_contest_the_adriatic
+		cost = 5
 		icon = GFX_goal_generic_navy_doctrines_tactics
 		prerequisite = { focus = YUG_expand_the_split_shipyards }
 		x = 0
 		y = 1
 		relative_position_id = YUG_expand_the_split_shipyards
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 20
@@ -7098,13 +7263,14 @@ focus_tree = {
 
 	focus = {
 		id = YUG_replace_the_dalmacija
+		cost = 5
 		icon = GFX_goal_generic_navy_cruiser
 		prerequisite = { focus = YUG_contest_the_adriatic }
 		x = 0
 		y = 2
 		relative_position_id = YUG_expand_the_split_shipyards
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 20
@@ -7138,13 +7304,14 @@ focus_tree = {
 
 	focus = {
 		id = YUG_naval_bombers
+		cost = 5
 		icon = GFX_goal_generic_air_naval_bomber
 		prerequisite = { focus = YUG_contest_the_adriatic focus = YUG_coastal_defense }
 		x = 2
 		y = 2
 		relative_position_id = YUG_expand_the_split_shipyards
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 30
@@ -7178,13 +7345,14 @@ focus_tree = {
 
 	focus = {
 		id = YUG_heavy_cruiser_project
+		cost = 5
 		icon = GFX_goal_generic_navy_battleship
 		prerequisite = { focus = YUG_replace_the_dalmacija }
 		x = 0
 		y = 3
 		relative_position_id = YUG_expand_the_split_shipyards
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 20
@@ -7218,13 +7386,14 @@ focus_tree = {
 
 	focus = {
 		id = YUG_modern_destroyers
+		cost = 5
 		icon = GFX_goal_generic_navy_anti_submarine
 		prerequisite = { focus = YUG_naval_bombers }
 		x = 2
 		y = 3
 		relative_position_id = YUG_expand_the_split_shipyards
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 20
@@ -7258,13 +7427,14 @@ focus_tree = {
 
 	focus = {
 		id = YUG_expand_the_serbian_shipyards
+		cost = 5
 		icon = GFX_focus_POL_develop_polish_shipbuilding
 		mutually_exclusive = { focus = YUG_expand_the_split_shipyards }
 		x = 4
 		y = 0
 		relative_position_id = YUG_expand_the_split_shipyards
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 40
@@ -7307,13 +7477,14 @@ focus_tree = {
 
 	focus = {
 		id = YUG_coastal_defense
+		cost = 5
 		icon = GFX_focus_generic_coastal_fort
 		prerequisite = { focus = YUG_expand_the_serbian_shipyards }
 		x = 0
 		y = 1
 		relative_position_id = YUG_expand_the_serbian_shipyards
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 30
@@ -7434,13 +7605,14 @@ focus_tree = {
 
 	focus = {
 		id = YUG_expand_the_submarine_fleet
+		cost = 5
 		icon = GFX_goal_generic_navy_submarine
 		prerequisite = { focus = YUG_coastal_defense }
 		x = 0
 		y = 2
 		relative_position_id = YUG_expand_the_serbian_shipyards
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 20

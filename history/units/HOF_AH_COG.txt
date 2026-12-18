@@ -1,0 +1,22 @@
+# Divisions de depart du jeu de base, chargees uniquement en mode non historique (zzz_HOF_on_actions.txt)
+units = {
+
+	##### Force Publique #####
+	
+	division = { 
+		name =  "1. Groupes de Force Publique"
+		location = 1950  # Stanleyville
+		division_template = "Force Publique"
+		start_experience_factor = 0.1
+		start_equipment_factor = 0.4
+	}
+	
+	division = { 
+		name =  "1. Troupes du Katanga"
+		location = 191  # Elizabethville
+		division_template = "Troupes du Katanga"
+		start_experience_factor = 0.1
+		start_equipment_factor = 0.6
+	}
+
+}

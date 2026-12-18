@@ -1279,7 +1279,7 @@ FFL = {
 	color = rgb { 31 42 223 } 
 	color_ui = rgb { 31 42 223 }
 }
-VIC = {
-	color = rgb { 2  108  147 }
-	color_ui = rgb { 2  108  147 }
+VIC = { # couleur de la France (couleur de Vichy -> tag cosmetique VIC_HOF)
+	color = rgb { 31 42 223 }
+	color_ui = rgb { 31 42 223 }
 }

@@ -1582,60 +1582,127 @@
 		available_if_capitulated = no
 
 		completion_reward = {
-			add_command_power = 30
-			custom_effect_tooltip = generic_skip_one_line_tt
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				add_command_power = 30
+				custom_effect_tooltip = generic_skip_one_line_tt
 
-			IF = {
-				limit = {
-					any_character = {
-						is_country_leader = yes
-						is_field_marshal = yes 
+				IF = {
+					limit = {
+						any_character = {
+							is_country_leader = yes
+							is_field_marshal = yes
+						}
+					}
+					random_character = {
+						limit = {
+							is_country_leader = yes
+							is_field_marshal = yes
+						}
+						add_attack = 1
+						add_defense = 1
+						custom_effect_tooltip = generic_skip_one_line_tt
+						custom_effect_tooltip = CHI_personal_leadership_custom_tt
+						hidden_effect = {
+							add_random_trait = { old_guard brilliant_strategist cavalry_officer politically_connected career_officer infantry_officer war_hero }
+						}
 					}
 				}
-				random_character = {
+				ELSE_IF = {
 					limit = {
-						is_country_leader = yes
-						is_field_marshal = yes 
+									any_character = {
+										is_country_leader = yes
+										is_corps_commander = yes
+									}
+								}
+					random_character = {
+						limit = {
+							is_country_leader = yes
+							is_corps_commander = yes
+						}
+						promote_leader = yes
+						custom_effect_tooltip = CHI_personal_leadership_custom_tt
+						hidden_effect = {
+							add_random_trait = { old_guard brilliant_strategist cavalry_officer politically_connected career_officer infantry_officer war_hero }
+						}
 					}
-					add_attack = 1
-					add_defense = 1
-					custom_effect_tooltip = generic_skip_one_line_tt
-					custom_effect_tooltip = CHI_personal_leadership_custom_tt
-					hidden_effect = {
-						add_random_trait = { old_guard brilliant_strategist cavalry_officer politically_connected career_officer infantry_officer war_hero }
-					}	
+				}
+				ELSE = {
+					random_character = {
+						limit = {
+							is_country_leader = yes
+						}
+						add_field_marshal_role = {
+							traits = {  }
+							skill = 2
+							attack_skill = 2
+							defense_skill = 2
+							planning_skill = 2
+							logistics_skill = 1
+						}
+						custom_effect_tooltip = CHI_personal_leadership_custom_tt
+						hidden_effect = {
+							add_random_trait = { old_guard brilliant_strategist cavalry_officer politically_connected career_officer infantry_officer war_hero }
+						}
+					}
 				}
 			}
-			ELSE_IF = {
-				random_character = {
+			else = {
+				add_command_power = 30
+				custom_effect_tooltip = generic_skip_one_line_tt
+
+				IF = {
 					limit = {
-						is_country_leader = yes
-						is_corps_commander = yes 
+						any_character = {
+							is_country_leader = yes
+							is_field_marshal = yes
+						}
 					}
-					promote_leader = yes
-					custom_effect_tooltip = CHI_personal_leadership_custom_tt
-					hidden_effect = {
-						add_random_trait = { old_guard brilliant_strategist cavalry_officer politically_connected career_officer infantry_officer war_hero }
-					}	
+					random_character = {
+						limit = {
+							is_country_leader = yes
+							is_field_marshal = yes
+						}
+						add_attack = 1
+						add_defense = 1
+						custom_effect_tooltip = generic_skip_one_line_tt
+						custom_effect_tooltip = CHI_personal_leadership_custom_tt
+						hidden_effect = {
+							add_random_trait = { old_guard brilliant_strategist cavalry_officer politically_connected career_officer infantry_officer war_hero }
+						}
+					}
 				}
-			}
-			ELSE = {
-				random_character = {
-					limit = {
-						is_country_leader = yes
+				ELSE_IF = {
+					random_character = {
+						limit = {
+							is_country_leader = yes
+							is_corps_commander = yes
+						}
+						promote_leader = yes
+						custom_effect_tooltip = CHI_personal_leadership_custom_tt
+						hidden_effect = {
+							add_random_trait = { old_guard brilliant_strategist cavalry_officer politically_connected career_officer infantry_officer war_hero }
+						}
 					}
-					add_field_marshal_role = {
-						traits = {  }
-						skill = 2
-						attack_skill = 2
-						defense_skill = 2
-						planning_skill = 2
-						logistics_skill = 1
+				}
+				ELSE = {
+					random_character = {
+						limit = {
+							is_country_leader = yes
+						}
+						add_field_marshal_role = {
+							traits = {  }
+							skill = 2
+							attack_skill = 2
+							defense_skill = 2
+							planning_skill = 2
+							logistics_skill = 1
+						}
+						custom_effect_tooltip = CHI_personal_leadership_custom_tt
+						hidden_effect = {
+							add_random_trait = { old_guard brilliant_strategist cavalry_officer politically_connected career_officer infantry_officer war_hero }
+						}
 					}
-					custom_effect_tooltip = CHI_personal_leadership_custom_tt
-					hidden_effect = {
-						add_random_trait = { old_guard brilliant_strategist cavalry_officer politically_connected career_officer infantry_officer war_hero }
-					}	
 				}
 			}
 		}
@@ -5704,16 +5771,31 @@
 		search_filters = {  }
 
 		completion_reward = {
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				add_war_support = 0.05
 
-			add_war_support = 0.05
-			
-			custom_effect_tooltip = generic_skip_one_line_tt
+				custom_effect_tooltip = generic_skip_one_line_tt
 
-			custom_effect_tooltip = available_political_advisor
-			show_ideas_tooltip = KHM_khoya_niyaz
-			custom_effect_tooltip = available_political_advisor
-			show_ideas_tooltip = KHM_muhammad_amin_bughra
+				custom_effect_tooltip = available_political_advisor
+				show_ideas_tooltip = KHM_khoya_niyaz
+				custom_effect_tooltip = available_political_advisor
+				show_ideas_tooltip = KHM_muhammad_amin_bughra
 
+				hidden_effect = {
+					set_country_flag = KHM_established_the_kashgar_clique_flag
+				}
+			}
+			else = {
+				add_war_support = 0.05
+
+				custom_effect_tooltip = generic_skip_one_line_tt
+
+				custom_effect_tooltip = available_political_advisor
+				show_ideas_tooltip = KHM_khoya_niyaz
+				custom_effect_tooltip = available_political_advisor
+				show_ideas_tooltip = KHM_muhammad_amin_bughra
+			}
 		}
 
 	}
@@ -7148,27 +7230,51 @@
 		search_filters = {  }
 
 		completion_reward = {
-
-			unlock_decision_tooltip = {
-				decision = SIC_push_into_xikang
-			}
-
-			custom_effect_tooltip = generic_skip_one_line_tt
-
-			add_timed_idea = {
-				idea = SIC_push_into_xikang_idea
-				days = 365
-			}
-
-			IF = {
-				limit = {
-					has_character = SIC_liu_wenhui
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				unlock_decision_tooltip = {
+					decision = SIC_push_into_xikang
 				}
+
 				custom_effect_tooltip = generic_skip_one_line_tt
-				SIC_liu_wenhui = {
-					clr_character_flag = yes
-					remove_trait = {
-						trait = SIC_dubious_loyalty
+
+				add_timed_idea = {
+					idea = SIC_push_into_xikang_idea
+					days = 365
+				}
+
+				IF = {
+					limit = {
+						has_character = SIC_liu_wenhui
+					}
+					custom_effect_tooltip = generic_skip_one_line_tt
+					SIC_liu_wenhui = {
+						CHI_clear_dubious_loyalty_effect = yes
+					}
+				}
+			}
+			else = {
+				unlock_decision_tooltip = {
+					decision = SIC_push_into_xikang
+				}
+
+				custom_effect_tooltip = generic_skip_one_line_tt
+
+				add_timed_idea = {
+					idea = SIC_push_into_xikang_idea
+					days = 365
+				}
+
+				IF = {
+					limit = {
+						has_character = SIC_liu_wenhui
+					}
+					custom_effect_tooltip = generic_skip_one_line_tt
+					SIC_liu_wenhui = {
+						clr_character_flag = yes
+						remove_trait = {
+							trait = SIC_dubious_loyalty
+						}
 					}
 				}
 			}

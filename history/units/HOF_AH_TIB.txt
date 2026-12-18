@@ -1,0 +1,26 @@
+# Divisions de depart du jeu de base, chargees uniquement en mode non historique (zzz_HOF_on_actions.txt)
+units = {
+	##### Xi'zang Zuigao Tongshuai Bu #####
+	division = {
+		#name = "Xi'zang Juntuan 1"
+		division_name = {    # New syntax for compatibility with name lists
+			is_name_ordered = yes
+			name_order = 1
+		}
+		location = 5033
+		division_template = "Juntuan"		
+		start_equipment_factor = 0.3
+
+	}
+	division = {
+		#name = "Xi'zang Juntuan 2"
+		division_name = {    # New syntax for compatibility with name lists
+			is_name_ordered = yes
+			name_order = 2
+		}
+		location = 8068
+		division_template = "Juntuan"
+		start_equipment_factor = 0.3
+
+	}
+}

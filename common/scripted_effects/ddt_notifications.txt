@@ -1,0 +1,23 @@
+# Pop-up "un pays a rejoint une equipe" chez chaque joueur. Scope = pays qui rejoint
+ddt_notifier = {
+	if = {
+		limit = { NOT = { has_global_flag = ddt_notif_groupe } }
+		clear_array = global.ddt_notif_pays
+		set_global_flag = { flag = ddt_notif_groupe value = 1 days = 1 }
+		every_country = {
+			limit = {
+				is_ai = no
+				has_country_flag = ddt_joueur
+			}
+			scoped_sound_effect = diplomatic_notification
+		}
+	}
+	add_to_array = { array = global.ddt_notif_pays }
+	every_country = {
+		limit = {
+			is_ai = no
+			has_country_flag = ddt_joueur
+		}
+		set_country_flag = { flag = ddt_notif_visible value = 1 days = 12 }
+	}
+}

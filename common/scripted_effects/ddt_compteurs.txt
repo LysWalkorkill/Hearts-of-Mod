@@ -1,0 +1,66 @@
+# Compteurs affiches dans les decisions (le tirage lui-meme est lance par l'event ddt.40)
+ddt_compteur_joueur_40 = {
+	if = {
+		limit = { has_active_mission = ddt_mission_roue_joueur }
+		remove_mission = ddt_mission_roue_joueur
+	}
+	set_variable = { ddt_delai_joueur = 40 }
+	activate_mission = ddt_mission_roue_joueur
+}
+
+ddt_compteur_joueur_80 = {
+	if = {
+		limit = { has_active_mission = ddt_mission_roue_joueur }
+		remove_mission = ddt_mission_roue_joueur
+	}
+	set_variable = { ddt_delai_joueur = 80 }
+	activate_mission = ddt_mission_roue_joueur
+}
+
+ddt_compteur_adversaire_40 = {
+	if = {
+		limit = { ddt_humain_en_face = no }
+		if = {
+			limit = { has_active_mission = ddt_mission_roue_adversaire }
+			remove_mission = ddt_mission_roue_adversaire
+		}
+		set_variable = { ddt_delai_adversaire = 40 }
+		activate_mission = ddt_mission_roue_adversaire
+	}
+}
+
+ddt_compteur_adversaire_80 = {
+	if = {
+		limit = { ddt_humain_en_face = no }
+		if = {
+			limit = { has_active_mission = ddt_mission_roue_adversaire }
+			remove_mission = ddt_mission_roue_adversaire
+		}
+		set_variable = { ddt_delai_adversaire = 80 }
+		activate_mission = ddt_mission_roue_adversaire
+	}
+}
+
+# Le joueur a l'avantage : sa roue dans 40 jours, celle de l'adversaire dans 80
+ddt_demarrer_joueur = {
+	set_country_flag = ddt_tour_joueur
+	country_event = { id = ddt.40 days = 40 }
+	ddt_compteur_joueur_40 = yes
+	ddt_compteur_adversaire_80 = yes
+	if = {
+		limit = { ddt_humain_en_face = no }
+		country_event = { id = ddt.47 days = 78 }
+	}
+}
+
+# L'adversaire a l'avantage : l'inverse
+ddt_demarrer_adversaire = {
+	clr_country_flag = ddt_tour_joueur
+	country_event = { id = ddt.40 days = 40 }
+	ddt_compteur_adversaire_40 = yes
+	ddt_compteur_joueur_80 = yes
+	if = {
+		limit = { ddt_humain_en_face = no }
+		country_event = { id = ddt.47 days = 38 }
+	}
+}

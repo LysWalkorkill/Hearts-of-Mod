@@ -1,0 +1,39 @@
+on_actions = {
+	# HoF : mode historique - quand l'Italie (IA) entre en guerre contre la France ou le Royaume-Uni,
+	# elle annexe l'Albanie (si l'Albanie est aussi une IA) et declare la guerre a la Grece. Invisible pour le joueur.
+	on_weekly_ITA = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_ITA_grece_albanie_faits }
+					NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+					is_ai = yes
+					OR = {
+						has_war_with = FRA
+						has_war_with = ENG
+					}
+				}
+				set_global_flag = HOF_ITA_grece_albanie_faits
+				if = {
+					limit = {
+						country_exists = ALB
+						ALB = {
+							is_ai = yes
+							NOT = { has_war_with = ITA }
+						}
+					}
+					annex_country = { target = ALB transfer_troops = yes }
+				}
+				if = {
+					limit = {
+						country_exists = GRE
+						NOT = { has_war_with = GRE }
+						NOT = { is_in_faction_with = GRE }
+						GRE = { is_subject = no }
+					}
+					declare_war_on = { target = GRE type = annex_everything }
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,128 @@
+# Mode de jeu "Tirage" (defi du tirage) : rien ne se passe si la regle de jeu est desactivee
+# Ce fichier doit rester charge en dernier (apres zzz_HOF et zzz_Hearts-of-Mod)
+on_actions = {
+	# Lancement de la partie : bienvenue pour chaque joueur humain
+	on_startup = {
+		effect = {
+			if = {
+				limit = {
+					has_game_rule = { rule = hearts_of_mod_game_mode_draw option = ENABLED }
+					NOT = { has_global_flag = ddt_bienvenue_faite }
+				}
+				set_global_flag = ddt_bienvenue_faite
+
+				# 1) Tous les sujets deviennent independants (dominions, colonies, marionnettes...)
+				every_country = {
+					limit = { is_subject = yes }
+					# Une nation desactivee garde sa couleur grise tant qu'elle n'est pas tiree au sort
+					if = {
+						limit = { NOT = { has_idea = MIN_AI_disabled } }
+						drop_cosmetic_tag = yes
+					}
+					save_event_target_as = ddt_sujet
+					OVERLORD = {
+						set_autonomy = {
+							target = event_target:ddt_sujet
+							autonomous_state = autonomy_free
+						}
+					}
+				}
+				# 2) Toutes les factions sont dissoutes
+				every_country = {
+					limit = { is_faction_leader = yes }
+					dismantle_faction = yes
+				}
+				every_country = {
+					limit = { is_in_faction = yes }
+					leave_faction = yes
+				}
+				# 3) Plus aucune faction possible, a part les deux equipes
+				every_country = {
+					set_rule = {
+						can_create_factions = no
+						can_join_factions = no
+					}
+				}
+				# 4) Bienvenue
+				every_country = {
+					limit = { is_ai = no }
+					country_event = { id = ddt.1 }
+				}
+			}
+		}
+	}
+	# Un membre sorti de son equipe malgre le blocage y est remis
+	on_leave_faction = {
+		effect = {
+			if = {
+				limit = {
+					has_game_rule = { rule = hearts_of_mod_game_mode_draw option = ENABLED }
+					has_country_flag = ddt_membre
+				}
+				country_event = { id = ddt.30 hours = 1 }
+			}
+		}
+	}
+	# Faction creee ou rejointe malgre l'interdiction (focus, evenement...) : controle 1 heure apres
+	on_create_faction = {
+		effect = {
+			if = {
+				limit = { has_game_rule = { rule = hearts_of_mod_game_mode_draw option = ENABLED } }
+				country_event = { id = ddt.30 hours = 1 }
+				FROM = { country_event = { id = ddt.30 hours = 1 } }
+			}
+		}
+	}
+	on_offer_join_faction = {
+		effect = {
+			if = {
+				limit = { has_game_rule = { rule = hearts_of_mod_game_mode_draw option = ENABLED } }
+				country_event = { id = ddt.30 hours = 1 }
+				FROM = { country_event = { id = ddt.30 hours = 1 } }
+			}
+		}
+	}
+	on_join_faction = {
+		effect = {
+			if = {
+				limit = { has_game_rule = { rule = hearts_of_mod_game_mode_draw option = ENABLED } }
+				country_event = { id = ddt.30 hours = 1 }
+				FROM = { country_event = { id = ddt.30 hours = 1 } }
+			}
+		}
+	}
+	# Toute guerre d'un membre entraine ses coequipiers (ROOT = attaquant, FROM = defenseur)
+	on_war_relation_added = {
+		effect = {
+			if = {
+				limit = { has_game_rule = { rule = hearts_of_mod_game_mode_draw option = ENABLED } }
+				if = {
+					limit = { ddt_dans_une_equipe = yes }
+					country_event = { id = ddt.50 hours = 1 }
+				}
+				FROM = {
+					if = {
+						limit = { ddt_dans_une_equipe = yes }
+						country_event = { id = ddt.50 hours = 1 }
+					}
+				}
+			}
+		}
+	}
+	# Filet de securite chaque semaine, pour chaque pays (y compris ceux apparus en cours de partie)
+	on_weekly = {
+		effect = {
+			if = {
+				limit = { has_game_rule = { rule = hearts_of_mod_game_mode_draw option = ENABLED } }
+				ddt_controle_factions = yes
+				if = {
+					limit = {
+						ddt_dans_une_equipe = yes
+						has_war = yes
+					}
+					country_event = { id = ddt.50 hours = 1 }
+				}
+			}
+		}
+	}
+}

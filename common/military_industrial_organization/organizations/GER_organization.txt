@@ -2159,9 +2159,9 @@ GER_focke_wulf_organization = {
 	include = generic_range_focused_aircraft_organization
 	icon = GFX_idea_focke_wulf
 	
-	#allowed = {	
-	#	original_tag = GER 
-	#}
+	allowed = {	
+		original_tag = GER 
+	}
 
 	override_trait = {
 		token = generic_mio_trait_extra_cargo_doors

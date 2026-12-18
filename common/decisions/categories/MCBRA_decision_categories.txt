@@ -1,0 +1,36 @@
+MCBRA_cat_mil = {
+	icon = GFX_decision_category_generic_political_actions
+	priority = 100
+	visible_when_empty = no
+	allowed = {
+		original_tag = BRA
+	}
+}
+
+MCBRA_cat_nat = {
+	icon = GFX_decision_category_generic_prospect_for_resources
+	priority = 99
+	visible_when_empty = no
+	allowed = {
+		original_tag = BRA
+	}
+}
+
+MCBRA_cat_amaz = {
+	icon = GFX_decision_category_generic_industry
+	priority = 98
+	visible_when_empty = no
+	allowed = {
+		original_tag = BRA
+	}
+}
+
+MCBRA_cat_orange = {
+	icon = GFX_decision_category_generic_economy
+	priority = 97
+	visible_when_empty = no
+	allowed = {
+		original_tag = BRA
+	}
+}
+

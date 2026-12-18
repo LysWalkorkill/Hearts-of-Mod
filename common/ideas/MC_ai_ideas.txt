@@ -1,0 +1,19 @@
+ideas = {
+	hidden_ideas = {
+
+		MC_ai_guerrier_idee = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				ai_focus_aggressive_factor = 1.0
+				ai_desired_divisions_factor = 0.5
+				ai_badass_factor = 1.0
+			}
+		}
+	}
+}

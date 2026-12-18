@@ -10,10 +10,10 @@
 			has_dlc = "Together for Victory"
 		}
 	}
+
+	continuous_focus_position = { x = 25 y = 1250 }
 	
 	default = no
-
-	continuous_focus_position = { x = 25 y = 825 }
 
 
 
@@ -26,7 +26,7 @@
 #		y = 0
 #		relative_position_id = 
 #
-#		cost = 5
+#		cost = 10
 #
 #		ai_will_do = {
 #			factor = 1
@@ -61,11 +61,12 @@
 
 	focus = {
 		id = SAF_war_measures_act
+		cost = 5
 		icon = GFX_goal_generic_demand_territory
 		x = 1
 		y = 0
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -94,13 +95,14 @@
 
 	focus = {
 		id = SAF_emergency_workers
+		cost = 5
 		icon = GFX_goal_generic_production
 		prerequisite = { focus = SAF_war_measures_act }
 		x = -1
 		y = 1
 		relative_position_id = SAF_war_measures_act
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -125,13 +127,14 @@
 
 	focus = {
 		id = SAF_cape_garrison_artillery
+		cost = 5
 		icon = GFX_goal_generic_fortify_city
 		prerequisite = { focus = SAF_emergency_workers }
 		x = -1
 		y = 2
 		relative_position_id = SAF_war_measures_act
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -179,13 +182,14 @@
 	
 	focus = {
 		id = SAF_reconstitute_the_cape_corps
+		cost = 5
 		icon = GFX_goal_generic_allies_build_infantry
 		prerequisite = { focus = SAF_cape_garrison_artillery}
 		x = -1
 		y = 4
 		relative_position_id = SAF_war_measures_act
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -213,6 +217,7 @@
 
 	focus = {
 		id = SAF_expand_the_cape_corps
+		cost = 5
 		icon = GFX_goal_generic_demand_territory
 		prerequisite = { focus = SAF_reconstitute_the_cape_corps }
 		mutually_exclusive = { focus = SAF_outlaw_strikes }
@@ -220,7 +225,7 @@
 		y = 5
 		relative_position_id = SAF_war_measures_act
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -245,6 +250,7 @@
 
 	focus = {
 		id = SAF_outlaw_strikes
+		cost = 5
 		icon = GFX_goal_generic_consumer_goods
 		prerequisite = { focus = SAF_work_for_all_poor }
 		mutually_exclusive = { focus = SAF_expand_the_cape_corps }
@@ -252,7 +258,7 @@
 		y = 5
 		relative_position_id = SAF_war_measures_act
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -286,11 +292,13 @@
 
 	focus = {
 		id = SAF_support_the_policy_of_appeasement
+		cost = 5
 		icon = GFX_goal_tfv_strengthen_commonwealth_ties
+		mutually_exclusive = { focus = SAF_abandon_westminster }
 		x = 5
 		y = 0
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -322,6 +330,7 @@
 
 	focus = {
 		id = SAF_csir
+		cost = 5
 		icon = GFX_goal_tfv_generic_tech_sharing
 		prerequisite = { focus = SAF_war_measures_act }
 		prerequisite = { focus = SAF_support_the_policy_of_appeasement }
@@ -329,7 +338,7 @@
 		y = 1
 		relative_position_id = SAF_support_the_policy_of_appeasement
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -360,13 +369,14 @@
 
 	focus = {
 		id = SAF_police_windhoek
+		cost = 5
 		icon = GFX_goal_generic_political_pressure
 		prerequisite = { focus = SAF_support_the_policy_of_appeasement }
 		x = -1
 		y = 1
 		relative_position_id = SAF_support_the_policy_of_appeasement
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 2
@@ -396,13 +406,14 @@
 
 	focus = {
 		id = SAF_joint_air_training_scheme
+		cost = 5
 		icon = GFX_goal_generic_air_fighter2
 		prerequisite = { focus = SAF_csir }
 		x = -3
 		y = 2
 		relative_position_id = SAF_support_the_policy_of_appeasement
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -427,13 +438,14 @@
 
 	focus = {
 		id = SAF_desert_equipment
+		cost = 5
 		icon = GFX_goal_generic_allies_build_infantry
 		prerequisite = { focus = SAF_joint_air_training_scheme }
 		x = -4
 		y = 3
 		relative_position_id = SAF_support_the_policy_of_appeasement
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -458,6 +470,7 @@
 
 	focus = {
 		id = SAF_suppress_the_stormjaers
+		cost = 5
 		icon = GFX_goal_generic_military_sphere
 		prerequisite = { focus = SAF_joint_air_training_scheme }
 		prerequisite = { focus = SAF_police_windhoek }
@@ -465,7 +478,7 @@
 		y = 3
 		relative_position_id = SAF_support_the_policy_of_appeasement
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 2
@@ -491,6 +504,7 @@
 
 	focus = {
 		id = SAF_secure_interests_in_africa
+		cost = 5
 		icon = GFX_goal_tfv_saf_secure_interests_in_africa
 		prerequisite = { focus = SAF_suppress_the_stormjaers }
 		prerequisite = { focus = SAF_desert_equipment }
@@ -498,7 +512,7 @@
 		y = 4
 		relative_position_id = SAF_support_the_policy_of_appeasement
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 0
@@ -532,13 +546,14 @@
 
 	focus = {
 		id = SAF_native_laws_amendment_act
+		cost = 5
 		icon = GFX_goal_generic_forceful_treaty
-		prerequisite = { focus = SAF_police_windhoek }
+		prerequisite = { focus = SAF_police_windhoek focus = SAF_support_the_afrikaner_broederbond }
 		x = 0
 		y = 2
 		relative_position_id = SAF_support_the_policy_of_appeasement
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -564,13 +579,14 @@
 
 	focus = {
 		id = SAF_work_for_all_poor
+		cost = 5
 		icon = GFX_goal_generic_construction2
 		prerequisite = { focus = SAF_native_laws_amendment_act }
 		x = 0
 		y = 4
 		relative_position_id = SAF_support_the_policy_of_appeasement
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -603,23 +619,14 @@
 
 	focus = {
 		id = SAF_abandon_westminster
+		cost = 5
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_goal_tfv_sever_ties_with_uk
+		mutually_exclusive = { focus = SAF_support_the_policy_of_appeasement }
 		x = 7
 		y = 0
 
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
-
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 0.5
@@ -657,6 +664,7 @@
 
 	focus = {
 		id = SAF_support_the_afrikaner_broederbond
+		cost = 5
 		icon = GFX_goal_support_fascism
 		prerequisite = { focus = SAF_abandon_westminster }
 		mutually_exclusive = { focus = SAF_empower_the_workers }
@@ -664,7 +672,7 @@
 		y = 1
 		relative_position_id = SAF_abandon_westminster
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 0.5
@@ -701,13 +709,14 @@
 
 	focus = {
 		id = SAF_support_ossewabrandwag
+		cost = 5
 		icon = GFX_goal_tfv_saf_support_ossebrandwag
 		prerequisite = { focus = SAF_support_the_afrikaner_broederbond }
 		x = 0
 		y = 1
 		relative_position_id = SAF_support_the_afrikaner_broederbond
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -754,13 +763,14 @@
 
 	focus = {
 		id = SAF_celebrate_the_great_trek
+		cost = 5
 		icon = GFX_goal_generic_demand_territory
 		prerequisite = { focus = SAF_support_the_afrikaner_broederbond }
 		x = 1
 		y = 2
 		relative_position_id = SAF_support_the_afrikaner_broederbond
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -786,13 +796,14 @@
 
 	focus = {
 		id = SAF_voortrekker_monument
+		cost = 5
 		icon = GFX_goal_generic_national_unity
-		prerequisite = { focus = SAF_native_laws_amendment_act }
+		prerequisite = { focus = SAF_native_laws_amendment_act focus = SAF_support_ossewabrandwag }
 		x = -1
 		y = 2
 		relative_position_id = SAF_support_the_afrikaner_broederbond
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -817,6 +828,7 @@
 
 	focus = {
 		id = SAF_support_nazification_of_south_west_africa
+		cost = 5
 		icon = GFX_goal_generic_attack_allies
 		prerequisite = { focus = SAF_support_ossewabrandwag }
 		mutually_exclusive = { focus = SAF_south_africa_first }
@@ -824,7 +836,7 @@
 		y = 3
 		relative_position_id = SAF_support_the_afrikaner_broederbond
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 0.45
@@ -925,6 +937,7 @@
 
 	focus = {
 		id = SAF_south_africa_first
+		cost = 5
 		icon = GFX_goal_generic_political_pressure
 		prerequisite = { focus = SAF_celebrate_the_great_trek }
 		mutually_exclusive = { focus = SAF_support_nazification_of_south_west_africa }
@@ -932,7 +945,7 @@
 		y = 3
 		relative_position_id = SAF_support_the_afrikaner_broederbond
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 0.75
@@ -994,13 +1007,14 @@
 
 	focus = {
 		id = SAF_support_the_german_coup
+		cost = 5
 		icon = GFX_goal_tfv_saf_support_german_coup
 		prerequisite = { focus = SAF_support_nazification_of_south_west_africa }
 		x = 1
 		y = 4
 		relative_position_id = SAF_support_the_afrikaner_broederbond
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -1095,13 +1109,14 @@
 
 	focus = {
 		id = SAF_reclaim_boer_colonies
+		cost = 5
 		icon = GFX_goal_generic_major_war
 		prerequisite = { focus = SAF_south_africa_first }
 		x = 3
 		y = 4
 		relative_position_id = SAF_support_the_afrikaner_broederbond
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -1131,6 +1146,7 @@
 
 	focus = {
 		id = SAF_commemorate_the_battle_of_blood_river
+		cost = 5
 		icon = GFX_goal_generic_secret_weapon
 		prerequisite = { focus = SAF_support_nazification_of_south_west_africa }
 		prerequisite = { focus = SAF_voortrekker_monument }
@@ -1138,7 +1154,7 @@
 		y = 4
 		relative_position_id = SAF_support_the_afrikaner_broederbond
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -1168,6 +1184,7 @@
 
 	focus = {
 		id = SAF_german_scientists
+		cost = 5
 		icon = GFX_goal_tfv_generic_tech_sharing
 		prerequisite = { focus = SAF_support_the_german_coup }
 		x = -2
@@ -1177,7 +1194,7 @@
 			GER = { has_government = fascism }
 		}
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 4
@@ -1206,13 +1223,14 @@
 
 	focus = {
 		id = SAF_a_king_for_our_people
+		cost = 5
 		icon = GFX_goal_generic_propaganda
 		prerequisite = { focus = SAF_support_the_german_coup focus = SAF_south_africa_first }
 		x = 2
 		y = 5
 		relative_position_id = SAF_support_the_afrikaner_broederbond
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -1246,13 +1264,14 @@
 
 	focus = {
 		id = SAF_support_axis_interests
+		cost = 5
 		icon = GFX_goal_generic_construct_infrastructure
 		prerequisite = { focus = SAF_support_the_german_coup }
 		x = 0
 		y = 5
 		relative_position_id = SAF_support_the_afrikaner_broederbond
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -1308,6 +1327,7 @@
 
 	focus = {
 		id = SAF_empower_the_workers
+		cost = 5
 		icon = GFX_goal_support_communism
 		prerequisite = { focus = SAF_abandon_westminster }
 		mutually_exclusive = { focus = SAF_support_the_afrikaner_broederbond }
@@ -1315,7 +1335,7 @@
 		y = 1
 		relative_position_id = SAF_abandon_westminster
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 0.5
@@ -1343,9 +1363,22 @@
         search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_TFV_AUTONOMY }
 
 		completion_reward = {
-			swap_ideas = {
-				remove_idea = SAF_abandon_westminster
-				add_idea = SAF_abandon_westminster_communism
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				add_popularity = {
+					ideology = communism
+					popularity = 0.10
+				}
+				swap_ideas = {
+					remove_idea = SAF_abandon_westminster
+					add_idea = SAF_abandon_westminster_communism
+				}
+			}
+			else = {
+				swap_ideas = {
+					remove_idea = SAF_abandon_westminster
+					add_idea = SAF_abandon_westminster_communism
+				}
 			}
 		}
 	}
@@ -1412,13 +1445,14 @@
 
 	focus = {
 		id = SAF_repeal_the_native_representation_act
+		cost = 5
 		icon = GFX_goal_generic_national_unity
 		prerequisite = { focus = SAF_empower_the_workers }
 		x = 1
 		y = 1
 		relative_position_id = SAF_empower_the_workers
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -1449,13 +1483,14 @@
 	}
 	focus = {
 		id = SAF_equal_opportunity_employment
+		cost = 5
 		icon = GFX_goal_generic_production
 		prerequisite = { focus = SAF_repeal_the_native_representation_act }
 		x = 2
 		y = 2
 		relative_position_id = SAF_empower_the_workers
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -1482,13 +1517,14 @@
 
 	focus = {
 		id = SAF_burn_the_kings_portraits
+		cost = 5
 		icon = GFX_goal_tfv_burn_the_royal_portraits
 		prerequisite = { focus = SAF_support_spain focus = SAF_repeal_the_native_representation_act }
 		x = 0
 		y = 2
 		relative_position_id = SAF_empower_the_workers
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -1525,6 +1561,7 @@
 	}
 	focus = {
 		id = SAF_anti_colonialist_crusade
+		cost = 5
 		icon = GFX_goal_tfv_saf_anti_colonialist_crusade
 		prerequisite = { focus = SAF_burn_the_kings_portraits }
 		mutually_exclusive = { focus = SAF_join_comintern }
@@ -1532,7 +1569,7 @@
 		y = 3
 		relative_position_id = SAF_empower_the_workers
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 34
@@ -1584,13 +1621,14 @@
 
 	focus = {
 		id = SAF_Union_of_the_African_People
+		cost = 5
 		icon = GFX_goal_anschluss
 		prerequisite = { focus = SAF_anti_colonialist_crusade}
 		x = 4
 		y = 4
 		relative_position_id = SAF_empower_the_workers
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -1629,13 +1667,14 @@
 	}
 	focus = {
 		id = SAF_liberate_portugese
+		cost = 5
 		icon = GFX_goal_generic_military_sphere
 		prerequisite = { focus = SAF_Union_of_the_African_People}
 		x = 4
 		y = 5
 		relative_position_id = SAF_empower_the_workers
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -1673,13 +1712,14 @@
 	}
 	focus = {
 		id = SAF_liberate_belgian
+		cost = 5
 		icon = GFX_goal_generic_more_territorial_claims
 		prerequisite = { focus = SAF_liberate_portugese}
 		x = 4
 		y = 6
 		relative_position_id = SAF_empower_the_workers
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -1714,13 +1754,14 @@
 	}
 	focus = {
 		id = SAF_liberate_british
+		cost = 5
 		icon = GFX_goal_generic_occupy_states_ongoing_war
 		prerequisite = { focus = SAF_Union_of_the_African_People}
 		x = 6
 		y = 5
 		relative_position_id = SAF_empower_the_workers
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -1761,6 +1802,7 @@
 
 	focus = {
 		id = SAF_join_comintern
+		cost = 5
 		icon = GFX_goal_support_communism
 		prerequisite = { focus = SAF_burn_the_kings_portraits }
 		mutually_exclusive = { focus = SAF_anti_colonialist_crusade }
@@ -1768,7 +1810,7 @@
 		y = 3
 		relative_position_id = SAF_empower_the_workers
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 50
@@ -1808,13 +1850,14 @@
 	
 	focus = {
 		id = SAF_support_the_world_revolution
+		cost = 5
 		icon = GFX_goal_generic_intelligence_exchange
 		prerequisite = { focus = SAF_join_comintern }
 		x = 0
 		y = 4
 		relative_position_id = SAF_empower_the_workers
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -1839,13 +1882,14 @@
 	}
 	focus = {
 		id = SAF_invite_soviet_advisers
+		cost = 5
 		icon = GFX_goal_generic_military_deal
 		prerequisite = { focus = SAF_support_the_world_revolution }
 		x = 0
 		y = 5
 		relative_position_id = SAF_empower_the_workers
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -1903,13 +1947,14 @@
 	}
 	focus = {
 		id = SAF_south_african_soviet_research_treaty
+		cost = 5
 		icon = GFX_goal_tfv_generic_tech_sharing
 		prerequisite = { focus = SAF_invite_soviet_advisers }
 		x = 0
 		y = 6
 		relative_position_id = SAF_empower_the_workers
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 2
@@ -1946,13 +1991,14 @@
 	}
 	focus = {
 		id = SAF_demand_madagascar
+		cost = 5
 		icon = GFX_goal_generic_demand_territory
 		prerequisite = { focus = SAF_anti_colonialist_crusade focus = SAF_join_comintern}
 		x = 2
 		y = 4
 		relative_position_id = SAF_empower_the_workers
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -2013,8 +2059,9 @@
 
 	focus = {
 		id = SAF_south_african_railways
+		offset = { x = -11 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_goal_generic_construct_infrastructure
-		x = 9
+		x = 20
 		y = 0
 
 		cost = 5
@@ -2063,13 +2110,14 @@
 
 	focus = {
 		id = SAF_expand_the_mining_industry
+		cost = 5
 		icon = GFX_goal_generic_construction
 		prerequisite = { focus = SAF_south_african_railways }
 		x = -1
 		y = 1
 		relative_position_id = SAF_south_african_railways
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 20
@@ -2134,13 +2182,14 @@
 
 	focus = {
 		id = SAF_heavy_engineering
+		cost = 5
 		icon = GFX_goal_generic_production
 		prerequisite = { focus = SAF_south_african_railways }
 		x = 1
 		y = 1
 		relative_position_id = SAF_south_african_railways
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 20
@@ -2171,13 +2220,14 @@
 
 	focus = {
 		id = SAF_infrastructure_effort
+		cost = 5
 		icon = GFX_goal_generic_construct_infrastructure
 		prerequisite = { focus = SAF_heavy_engineering focus = SAF_expand_the_mining_industry }
 		x = 0
 		y = 2
 		relative_position_id = SAF_south_african_railways
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 20
@@ -2304,13 +2354,14 @@
 
 	focus = {
 		id = SAF_armament_effort
+		cost = 5
 		icon = GFX_goal_generic_construct_mil_factory
 		prerequisite = { focus = SAF_infrastructure_effort }
 		x = -1
 		y = 3
 		relative_position_id = SAF_south_african_railways
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 20
@@ -2365,13 +2416,14 @@
 
 	focus = {
 		id = SAF_south_african_steel
+		cost = 5
 		icon = GFX_goal_generic_construction2
 		prerequisite = { focus = SAF_infrastructure_effort }
 		x = 1
 		y = 3
 		relative_position_id = SAF_south_african_railways
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 15
@@ -2391,10 +2443,21 @@
         search_filters = { FOCUS_FILTER_INDUSTRY }
 
 		completion_reward = {
-			275 = {
-				add_resource = {
-					type = steel
-					amount = 26
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				275 = {
+					add_resource = {
+						type = steel
+						amount = 16
+					}
+				}
+			}
+			else = {
+				275 = {
+					add_resource = {
+						type = steel
+						amount = 26
+					}
 				}
 			}
 		}
@@ -2402,6 +2465,7 @@
 
 	focus = {
 		id = SAF_pretoria_arms
+		cost = 5
 		icon = GFX_goal_generic_production2
 		prerequisite = { focus = SAF_armament_effort }
 		prerequisite = { focus = SAF_south_african_steel }
@@ -2409,7 +2473,7 @@
 		y = 4
 		relative_position_id = SAF_south_african_railways
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 10
@@ -2464,13 +2528,14 @@
 
 	focus = {
 		id = SAF_expand_the_rand_mines
+		cost = 5
 		icon = GFX_goal_generic_consumer_goods
 		prerequisite = { focus = SAF_south_african_steel }
 		x = 1
 		y = 4
 		relative_position_id = SAF_south_african_railways
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 15
@@ -2496,13 +2561,14 @@
 
 	focus = {
 		id = SAF_fund_the_university_of_south_africa
+		cost = 5
 		icon = GFX_focus_research
 		prerequisite = { focus = SAF_pretoria_arms focus = SAF_expand_the_rand_mines }
 		x = 0
 		y = 5
 		relative_position_id = SAF_south_african_railways
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 45
@@ -2528,13 +2594,14 @@
 
 	focus = {
 		id = SAF_establish_the_atomics_energy_board
+		cost = 5
 		icon = GFX_focus_wonderweapons
 		prerequisite = { focus = SAF_fund_the_university_of_south_africa }
 		x = 0
 		y = 6
 		relative_position_id = SAF_south_african_railways
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 5
@@ -2578,13 +2645,14 @@
 
 	focus = {
 		id = SAF_the_cape_defense_institute
+		cost = 5
 		icon = GFX_focus_research
 		prerequisite = { focus = SAF_establish_the_atomics_energy_board }
 		x = -1
 		y = 7
 		relative_position_id = SAF_south_african_railways
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 100
@@ -2610,13 +2678,14 @@
 
 	focus = {
 		id = SAF_defense_collaboration_initiative
+		cost = 5
 		icon = GFX_goal_generic_scientific_exchange
 		prerequisite = { focus = SAF_establish_the_atomics_energy_board }
 		x = 1
 		y = 7
 		relative_position_id = SAF_south_african_railways
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 25
@@ -2656,11 +2725,13 @@
 
 	focus = {
 		id = SAF_special_service_battalion
+		cost = 5
+		offset = { x = -11 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_goal_generic_army_doctrines
-		x = 13
+		x = 24
 		y = 0
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -2692,13 +2763,14 @@
 
 	focus = {
 		id = SAF_improve_the_three_oh_three
+		cost = 5
 		icon = GFX_goal_generic_small_arms
 		prerequisite = { focus = SAF_special_service_battalion }
 		x = -1
 		y = 1
 		relative_position_id = SAF_special_service_battalion
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -2729,13 +2801,14 @@
 
 	focus = {
 		id = SAF_q_services_corps
+		cost = 5
 		icon = GFX_goal_generic_army_motorized
 		prerequisite = { focus = SAF_special_service_battalion }
 		x = 1
 		y = 1
 		relative_position_id = SAF_special_service_battalion
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -2770,13 +2843,14 @@
 
 	focus = {
 		id = SAF__south_african_military_college
+		cost = 5
 		icon = GFX_goal_generic_military_sphere
 		prerequisite = { focus = SAF_improve_the_three_oh_three focus = SAF_q_services_corps }
 		x = 0
 		y = 2
 		relative_position_id = SAF_special_service_battalion
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -2808,13 +2882,14 @@
 
 	focus = {
 		id = SAF_expand_the_south_african_artillery
+		cost = 5
 		icon = GFX_goal_generic_army_artillery2
 		prerequisite = { focus = SAF_improve_the_three_oh_three focus = SAF__south_african_military_college }
 		x = -1
 		y = 3
 		relative_position_id = SAF_special_service_battalion
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -2834,24 +2909,36 @@
         search_filters = { FOCUS_FILTER_RESEARCH }
 
 		completion_reward = {
-			add_tech_bonus = {
-				name = SAF_expand_the_south_african_artillery
-				bonus = 1.0
-				uses = 2
-				category = artillery
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				add_tech_bonus = {
+					name = SAF_expand_the_south_african_artillery
+					bonus = 1.0
+					uses = 1
+					category = artillery
+				}
+			}
+			else = {
+				add_tech_bonus = {
+					name = SAF_expand_the_south_african_artillery
+					bonus = 1.0
+					uses = 2
+					category = artillery
+				}
 			}
 		}
 	}
 
 	focus = {
 		id = SAF_sa_engineer_corps
+		cost = 5
 		icon = GFX_goal_generic_allies_build_infantry
 		prerequisite = { focus = SAF_q_services_corps focus = SAF__south_african_military_college }
 		x = 1
 		y = 3
 		relative_position_id = SAF_special_service_battalion
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -2882,13 +2969,14 @@
 
 	focus = {
 		id = SAF_equipment_effort
+		cost = 5
 		icon = GFX_goal_generic_army_artillery
 		prerequisite = { focus = SAF_expand_the_south_african_artillery focus = SAF_sa_engineer_corps }
 		x = 0
 		y = 4
 		relative_position_id = SAF_special_service_battalion
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -2920,13 +3008,14 @@
 
 	focus = {
 		id = SAF_mechanization_effort
+		cost = 5
 		icon = GFX_goal_generic_build_tank
 		prerequisite = { focus = SAF_equipment_effort }
 		x = -1
 		y = 5
 		relative_position_id = SAF_special_service_battalion
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -2957,13 +3046,14 @@
 
 	focus = {
 		id = SAF_south_african_special_forces
+		cost = 5
 		icon = GFX_goal_generic_special_forces
 		prerequisite = { focus = SAF_equipment_effort focus = SAF_sa_engineer_corps }
 		x = 1
 		y = 5
 		relative_position_id = SAF_special_service_battalion
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -3004,13 +3094,14 @@
 
 	focus = {
 		id = SAF_armor_effort
+		cost = 5
 		icon = GFX_goal_generic_army_tanks
 		prerequisite = { focus = SAF_south_african_special_forces focus = SAF_mechanization_effort }
 		x = 0
 		y = 6
 		relative_position_id = SAF_special_service_battalion
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -3030,11 +3121,22 @@
         search_filters = { FOCUS_FILTER_RESEARCH }
 
 		completion_reward = {
-			add_tech_bonus = {
-				name = SAF_armor_effort
-				bonus = 1.0
-				uses = 2
-				category = armor
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				add_tech_bonus = {
+					name = SAF_armor_effort
+					bonus = 1.0
+					uses = 1
+					category = armor
+				}
+			}
+			else = {
+				add_tech_bonus = {
+					name = SAF_armor_effort
+					bonus = 1.0
+					uses = 2
+					category = armor
+				}
 			}
 		}
 	}
@@ -3046,11 +3148,13 @@
 
 	focus = {
 		id = SAF_commit_to_the_five_year_plan
+		cost = 5
+		offset = { x = -11 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_goal_generic_build_airforce
-		x = 17
+		x = 28
 		y = 0	
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -3116,6 +3220,7 @@
 
 	focus = {
 		id = SAF_improve_the_hawker_hartbees
+		cost = 5
 		icon = GFX_goal_generic_air_fighter
 		prerequisite = { focus = SAF_commit_to_the_five_year_plan }
 		mutually_exclusive = { focus = SAF_replace_the_blenheim  }
@@ -3123,7 +3228,7 @@
 		y = 1
 		relative_position_id = SAF_commit_to_the_five_year_plan
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 0.4
@@ -3154,6 +3259,7 @@
 
 	focus = {
 		id = SAF_replace_the_blenheim
+		cost = 5
 		icon = GFX_goal_generic_occupy_start_war
 		prerequisite = { focus = SAF_commit_to_the_five_year_plan }
 		mutually_exclusive = { focus = SAF_improve_the_hawker_hartbees  }
@@ -3161,7 +3267,7 @@
 		y = 1
 		relative_position_id = SAF_commit_to_the_five_year_plan
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 0.6
@@ -3194,13 +3300,14 @@
 
 	focus = {
 		id = SAF_perfect_the_cab_rank_technique
+		cost = 5
 		icon = GFX_goal_generic_air_doctrine
 		prerequisite = { focus = SAF_improve_the_hawker_hartbees focus = SAF_replace_the_blenheim }
 		x = 0
 		y = 2
 		relative_position_id = SAF_commit_to_the_five_year_plan
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -3233,13 +3340,14 @@
 
 	focus = {
 		id = SAF_desert_air_force
+		cost = 5
 		icon = GFX_goal_generic_CAS
 		prerequisite = { focus = SAF_perfect_the_cab_rank_technique }
 		x = -1
 		y = 3
 		relative_position_id = SAF_commit_to_the_five_year_plan
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -3270,13 +3378,14 @@
 
 	focus = {
 		id = SAF_secure_the_cape_sea_route
+		cost = 5
 		icon = GFX_goal_generic_air_bomber 
 		prerequisite = { focus = SAF_perfect_the_cab_rank_technique focus = SAF_replace_the_blenheim }
 		x = 1
 		y = 3
 		relative_position_id = SAF_commit_to_the_five_year_plan
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -3307,13 +3416,14 @@
 
 	focus = {
 		id = SAF_retain_experienced_pilots
+		cost = 5
 		icon = GFX_goal_generic_air_doctrine
 		prerequisite = { focus = SAF_desert_air_force focus = SAF_secure_the_cape_sea_route }
 		x = 0
 		y = 4
 		relative_position_id = SAF_commit_to_the_five_year_plan
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -3350,11 +3460,13 @@
 
 	focus = {
 		id = SAF_seaward_defence_force
+		cost = 5
+		offset = { x = -11 y = 0 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_goal_generic_navy_doctrines_tactics
-		x = 21
+		x = 32
 		y = 0		
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -3419,6 +3531,7 @@
 
 	focus = {
 		id = SAF_protect_the_trade
+		cost = 5
 		icon = GFX_goal_generic_navy_cruiser
 		prerequisite = { focus = SAF_seaward_defence_force }
 		mutually_exclusive = { focus = SAF_disrupt_the_trade }
@@ -3426,7 +3539,7 @@
 		y = 1
 		relative_position_id = SAF_seaward_defence_force
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 0.8
@@ -3459,6 +3572,7 @@
 
 	focus = {
 		id = SAF_disrupt_the_trade
+		cost = 5
 		icon = GFX_goal_generic_occupy_states_coastal
 		prerequisite = { focus = SAF_seaward_defence_force }
 		mutually_exclusive = { focus = SAF_protect_the_trade }
@@ -3466,7 +3580,7 @@
 		y = 1
 		relative_position_id = SAF_seaward_defence_force
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 0.2
@@ -3502,13 +3616,14 @@
 
 	focus = {
 		id = SAF_expand_the_simons_town_base
+		cost = 5
 		icon = GFX_goal_generic_construct_naval_dockyard
 		prerequisite = { focus = SAF_protect_the_trade focus = SAF_disrupt_the_trade }
 		x = 0
 		y = 2
 		relative_position_id = SAF_seaward_defence_force
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -3588,13 +3703,14 @@
 
 	focus = {
 		id = SAF_anti_submarine_tactics
+		cost = 5
 		icon = GFX_goal_generic_navy_anti_submarine
 		prerequisite = { focus = SAF_expand_the_simons_town_base }
 		x = -1
 		y = 3
 		relative_position_id = SAF_seaward_defence_force
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -3626,13 +3742,14 @@
 
 	focus = {
 		id = SAF_submarine_warfare
+		cost = 5
 		icon = GFX_goal_generic_navy_submarine
 		prerequisite = { focus = SAF_expand_the_simons_town_base }
 		x = 1
 		y = 3
 		relative_position_id = SAF_seaward_defence_force
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -3668,6 +3785,7 @@
 
 	focus = {
 		id = SAF_prepare_overseas_offensive
+		cost = 5
 		icon = GFX_goal_generic_navy_doctrines_tactics
 		prerequisite = { focus = SAF_anti_submarine_tactics }
 		mutually_exclusive = { focus = SAF_strengthen_the_cape_garrison_artillery }
@@ -3675,7 +3793,7 @@
 		y = 4
 		relative_position_id = SAF_seaward_defence_force
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1
@@ -3713,6 +3831,7 @@
 
 	focus = {
 		id = SAF_strengthen_the_cape_garrison_artillery
+		cost = 5
 		icon = GFX_goal_generic_construct_military
 		prerequisite = { focus = SAF_submarine_warfare }
 		mutually_exclusive = { focus = SAF_prepare_overseas_offensive }
@@ -3720,7 +3839,7 @@
 		y = 4
 		relative_position_id = SAF_seaward_defence_force
 
-		cost = 5
+		
 
 		ai_will_do = {
 			factor = 1

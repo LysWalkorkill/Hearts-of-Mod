@@ -1831,11 +1831,22 @@ focus_tree = {
 		y = 0
 
 		available = {
-			any_other_country = {
-				is_subject_of = ROOT
-				OR = {
-					has_autonomy_state = autonomy_dominion
-					has_autonomy_state = autonomy_puppet
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				any_subject_country = {
+					OR = {
+						has_autonomy_state = autonomy_dominion
+						has_autonomy_state = autonomy_puppet
+					}
+				}
+			}
+			else = {
+				any_other_country = {
+					is_subject_of = ROOT
+					OR = {
+						has_autonomy_state = autonomy_dominion
+						has_autonomy_state = autonomy_puppet
+					}
 				}
 			}
 		}
@@ -4616,13 +4627,28 @@ focus_tree = {
 		y = 1
 
 		available = {
-			is_subject_of = GER
-			any_other_country = {
-				is_major = yes
-				has_war_with = GER
-				has_government = democratic
-				NOT = {
-					has_country_flag = CZE_refused_exile
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				is_subject_of = GER
+				any_collection_element = {
+					collection = game:all_majors
+					NOT = { tag = ROOT }
+					has_war_with = GER
+					has_government = democratic
+					NOT = {
+						has_country_flag = CZE_refused_exile
+					}
+				}
+			}
+			else = {
+				is_subject_of = GER
+				any_other_country = {
+					is_major = yes
+					has_war_with = GER
+					has_government = democratic
+					NOT = {
+						has_country_flag = CZE_refused_exile
+					}
 				}
 			}
 		}
@@ -9888,39 +9914,78 @@ focus_tree = {
 		y = 1
 
 		completion_reward = {
-			custom_effect_tooltip = CZE_ceskoslovenska_armada_ns_intro_tt
-			add_to_variable = {
-				CZE_ceskoslovenska_armada_dynamic_modifier_party_popularity_stability_factor = 0.05
-				tooltip = party_popularity_stability_factor_tt
-			}
-
-			custom_effect_tooltip = generic_skip_one_line_tt
-			custom_effect_tooltip = CZE_recruit_communist_generic_general_tt
-			custom_effect_tooltip = generic_skip_one_line_tt
-			show_unit_leaders_tooltip = CZE_richard_tesarzhik
-			
-			hidden_effect = {
-				create_corps_commander = {
-					traits = { JAP_communist_sympathizer politically_connected }
-					attack_skill = 2
-					defense_skill = 2
-					planning_skill = 2
-					logistics_skill = 1
-					skill = 2
-				}
-			}
-			
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_ideas = CZE_communist_officers_training
-
 			if = {
-				limit = {
-					has_power_balance = {
-    					id = CZE_bop_army_readiness
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				custom_effect_tooltip = CZE_ceskoslovenska_armada_ns_intro_tt
+				add_to_variable = {
+					CZE_ceskoslovenska_armada_dynamic_modifier_party_popularity_stability_factor = 0.05
+					tooltip = party_popularity_stability_factor_tt
+				}
+
+				custom_effect_tooltip = generic_skip_one_line_tt
+				custom_effect_tooltip = CZE_recruit_communist_generic_general_tt
+				custom_effect_tooltip = generic_skip_one_line_tt
+				show_unit_leaders_tooltip = CZE_richard_tesarzhik
+
+				hidden_effect = {
+					create_corps_commander = {
+						traits = { communist_sympathizer politically_connected }
+						attack_skill = 2
+						defense_skill = 2
+						planning_skill = 2
+						logistics_skill = 1
+						skill = 2
 					}
 				}
+
 				custom_effect_tooltip = generic_skip_one_line_tt
-				CZE_bop_low_increase_effect = yes
+				add_ideas = CZE_communist_officers_training
+
+				if = {
+					limit = {
+						has_power_balance = {
+										id = CZE_bop_army_readiness
+						}
+					}
+					custom_effect_tooltip = generic_skip_one_line_tt
+					CZE_bop_low_increase_effect = yes
+				}
+			}
+			else = {
+				custom_effect_tooltip = CZE_ceskoslovenska_armada_ns_intro_tt
+				add_to_variable = {
+					CZE_ceskoslovenska_armada_dynamic_modifier_party_popularity_stability_factor = 0.05
+					tooltip = party_popularity_stability_factor_tt
+				}
+
+				custom_effect_tooltip = generic_skip_one_line_tt
+				custom_effect_tooltip = CZE_recruit_communist_generic_general_tt
+				custom_effect_tooltip = generic_skip_one_line_tt
+				show_unit_leaders_tooltip = CZE_richard_tesarzhik
+
+				hidden_effect = {
+					create_corps_commander = {
+						traits = { JAP_communist_sympathizer politically_connected }
+						attack_skill = 2
+						defense_skill = 2
+						planning_skill = 2
+						logistics_skill = 1
+						skill = 2
+					}
+				}
+
+				custom_effect_tooltip = generic_skip_one_line_tt
+				add_ideas = CZE_communist_officers_training
+
+				if = {
+					limit = {
+						has_power_balance = {
+										id = CZE_bop_army_readiness
+						}
+					}
+					custom_effect_tooltip = generic_skip_one_line_tt
+					CZE_bop_low_increase_effect = yes
+				}
 			}
 		}
 		search_filters = { FOCUS_FILTER_MILITARY_CHARACTER FOCUS_FILTER_BALANCE_OF_POWER }
@@ -9996,13 +10061,30 @@ focus_tree = {
 		y = 1
 
 		available = {
-			any_other_country = {
-				capital_scope = {
-					is_on_continent = europe
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				any_other_country = {
+					capital_scope = {
+						is_on_continent = europe
+					}
+					custom_trigger_tooltip = {
+						tooltip = {
+							localization_key = country_leader_has_ideology_tt
+							IDEOLOGY = "stalinism"
+						}
+						has_country_leader_ideology = stalinism
+					}
 				}
-				custom_trigger_tooltip = {
-					tooltip = CZE_country_leader_has_ideology_stalinism_tt
-					has_country_leader_ideology = stalinism
+			}
+			else = {
+				any_other_country = {
+					capital_scope = {
+						is_on_continent = europe
+					}
+					custom_trigger_tooltip = {
+						tooltip = CZE_country_leader_has_ideology_stalinism_tt
+						has_country_leader_ideology = stalinism
+					}
 				}
 			}
 		}
@@ -11004,21 +11086,49 @@ focus_tree = {
 		}
 			
 		available = {
-			is_subject = no
-			any_country = {
-				original_tag = SOV
-				has_civil_war = yes
-				NOT = {
-					has_war_with = ROOT
-					has_government = communism
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				is_subject = no
+				any_country_with_original_tag = {
+					exists = yes
+					original_tag_to_check = SOV
+					has_civil_war = yes
+					NOT = {
+						has_war_with = ROOT
+						has_government = communism
+					}
+				}
+			}
+			else = {
+				is_subject = no
+				any_country = {
+					original_tag = SOV
+					has_civil_war = yes
+					NOT = {
+						has_war_with = ROOT
+						has_government = communism
+					}
 				}
 			}
 		}
 
 		bypass = {
-			any_country = {
-				original_tag = SOV
-				has_war_with = ROOT
+			OR = {
+				AND = {
+					has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					any_country_with_original_tag = {
+						exists = yes
+						original_tag_to_check = SOV
+						has_war_with = ROOT
+					}
+				}
+				AND = {
+					NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+					any_country = {
+						original_tag = SOV
+						has_war_with = ROOT
+					}
+				}
 			}
 		}
 
@@ -11400,7 +11510,7 @@ focus_tree = {
 
 	focus = {
 		id = CZE_strengthen_the_little_entente
-		icon = GFX_focus_AUS_invite_the_entente
+		icon = GFX_focus_ROM_reaffirm_the_little_entente
 
 		prerequisite = {
 			focus = CZE_forgive_trading_debts
@@ -12678,13 +12788,32 @@ focus_tree = {
 		cost = 10
 
 		available = {
-			91 = {
-				is_controlled_by = ROOT
-				compliance > 30
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				91 = {
+					is_controlled_by = ROOT
+					OR = {
+						compliance > 30
+						is_core_of = ROOT
+					}
+				}
+				89 = {
+					is_controlled_by = ROOT
+					OR = {
+						compliance > 30
+						is_core_of = ROOT
+					}
+				}
 			}
-			89 = {
-				is_controlled_by = ROOT
-				compliance > 30
+			else = {
+				91 = {
+					is_controlled_by = ROOT
+					compliance > 30
+				}
+				89 = {
+					is_controlled_by = ROOT
+					compliance > 30
+				}
 			}
 		}
 
@@ -18101,6 +18230,7 @@ focus_tree = {
 
 	focus = {
 		id = CZE_redirect_the_fortification_councils_funds
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_focus_RAJ_institutional_money_laundering
 		prerequisite = { focus = CZE_raise_more_industrial_funds }
 		relative_position_id = CZE_raise_more_industrial_funds
@@ -18108,21 +18238,9 @@ focus_tree = {
 		y = 1
 		cost = 5
 
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
-
-		#mutually_exclusive = {
-		#	focus = CZE_the_second_fortification_program
-		#}
+		mutually_exclusive = {
+			focus = CZE_the_second_fortification_program
+		}
 
 		available = {
 			#CZE_has_a_skoda_no_focus = yes
@@ -18320,6 +18438,7 @@ focus_tree = {
 	#Forts 
 	focus = { 
 		id = CZE_the_second_fortification_program
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_focus_CZE_second_fortification_program
 		relative_position_id = CZE_redirect_the_fortification_councils_funds
 		prerequisite = { focus = CZE_raise_more_industrial_funds }
@@ -18327,21 +18446,9 @@ focus_tree = {
 		y = 0
 		cost = 5
 
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
-
-		#mutually_exclusive = {
-		#	focus = CZE_redirect_the_fortification_councils_funds
-		#}
+		mutually_exclusive = {
+			focus = CZE_redirect_the_fortification_councils_funds
+		}
 
 		available = {
 			any_core_state = {
@@ -20525,25 +20632,14 @@ focus_tree = {
 	}
 
 	focus = {
-		id = CZE_integrate_fortification_engineers 
+		id = CZE_integrate_fortification_engineers
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique 
 		icon = GFX_goal_generic_construction2
 		prerequisite = { focus = CZE_merge_the_financial_and_state_guard }
 
 		x = 2
 		y = 1
 		relative_position_id = CZE_merge_the_financial_and_state_guard
-
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
 	
 		cost = 10
 	
@@ -21373,6 +21469,7 @@ focus_tree = {
 
 	focus = {
 		id = CZE_establish_the_fall_backlines
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
 		icon = GFX_goal_generic_position_armies
 		prerequisite = { focus = CZE_rapid_response_divisions }
 		prerequisite = { focus = CZE_anti_tank_development }
@@ -21386,18 +21483,6 @@ focus_tree = {
 		ai_will_do = {
 			factor = 1
 		}
-
-		allow_branch = {
-            if = {
-                limit = {
-                    has_game_rule = {
-                        rule = obsolete_focus_branches_visibility
-                        option = HIDE
-                    }
-                }
-                has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
-            }
-        }
 	
 		available = {
 			any_core_state = {
@@ -22923,10 +23008,19 @@ focus_tree = {
 		}
 	
 		available = {
-			#CZE_has_a_skoda_naval_focus_focus = yes
-			any_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				#CZE_has_a_skoda_naval_focus_focus = yes
+				any_controlled_state = {
+					is_coastal = yes
+				}
+			}
+			else = {
+				#CZE_has_a_skoda_naval_focus_focus = yes
+				any_state = {
+					is_coastal = yes
+					is_controlled_by = ROOT
+				}
 			}
 		}
 	
@@ -22994,10 +23088,19 @@ focus_tree = {
 		}
 	
 		available = {
-			CZE_has_a_skoda_naval_focus_focus = yes
-			any_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				CZE_has_a_skoda_naval_focus_focus = yes
+				any_controlled_state = {
+					is_coastal = yes
+				}
+			}
+			else = {
+				CZE_has_a_skoda_naval_focus_focus = yes
+				any_state = {
+					is_coastal = yes
+					is_controlled_by = ROOT
+				}
 			}
 		}
 	
@@ -23043,10 +23146,19 @@ focus_tree = {
 		}
 	
 		available = {
-			CZE_has_a_skoda_naval_focus_focus = yes
-			any_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				CZE_has_a_skoda_naval_focus_focus = yes
+				any_controlled_state = {
+					is_coastal = yes
+				}
+			}
+			else = {
+				CZE_has_a_skoda_naval_focus_focus = yes
+				any_state = {
+					is_coastal = yes
+					is_controlled_by = ROOT
+				}
 			}
 		}
 	
@@ -23095,9 +23207,17 @@ focus_tree = {
 		}
 	
 		available = {
-			any_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				any_controlled_state = {
+					is_coastal = yes
+				}
+			}
+			else = {
+				any_state = {
+					is_coastal = yes
+					is_controlled_by = ROOT
+				}
 			}
 		}
 			
@@ -23167,10 +23287,19 @@ focus_tree = {
 		}
 	
 		available = {
-			CZE_has_a_skoda_naval_focus_focus = yes
-			any_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				CZE_has_a_skoda_naval_focus_focus = yes
+				any_controlled_state = {
+					is_coastal = yes
+				}
+			}
+			else = {
+				CZE_has_a_skoda_naval_focus_focus = yes
+				any_state = {
+					is_coastal = yes
+					is_controlled_by = ROOT
+				}
 			}
 		}
 	
@@ -23288,10 +23417,19 @@ focus_tree = {
 		}
 	
 		available = {
-			CZE_has_a_skoda_naval_focus_focus = yes
-			any_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				CZE_has_a_skoda_naval_focus_focus = yes
+				any_controlled_state = {
+					is_coastal = yes
+				}
+			}
+			else = {
+				CZE_has_a_skoda_naval_focus_focus = yes
+				any_state = {
+					is_coastal = yes
+					is_controlled_by = ROOT
+				}
 			}
 		}
 	
@@ -23438,10 +23576,19 @@ focus_tree = {
 		}
 	
 		available = {
-			CZE_has_a_skoda_naval_focus_focus = yes
-			any_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				CZE_has_a_skoda_naval_focus_focus = yes
+				any_controlled_state = {
+					is_coastal = yes
+				}
+			}
+			else = {
+				CZE_has_a_skoda_naval_focus_focus = yes
+				any_state = {
+					is_coastal = yes
+					is_controlled_by = ROOT
+				}
 			}
 		}
 	
@@ -23492,10 +23639,19 @@ focus_tree = {
 		}
 	
 		available = {
-			CZE_has_a_skoda_naval_focus_focus = yes
-			any_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				CZE_has_a_skoda_naval_focus_focus = yes
+				any_controlled_state = {
+					is_coastal = yes
+				}
+			}
+			else = {
+				CZE_has_a_skoda_naval_focus_focus = yes
+				any_state = {
+					is_coastal = yes
+					is_controlled_by = ROOT
+				}
 			}
 		}
 	

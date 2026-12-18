@@ -9,8 +9,6 @@ country_event = {
 	timeout_days = 10
 	option = {
 		name = useful-events-quarior-anschluss.1.a
-		trigger = {
-		}
 		ai_chance = {
 			base = 30
 			modifier = {
@@ -103,8 +101,6 @@ country_event = {
 	}
 	option = {
 		name = useful-events-quarior-anschluss.1.b
-		trigger = {
-		}
 		ai_chance = {
 			base = 10
 			modifier = {
@@ -249,8 +245,6 @@ news_event = {
 			target = FROM
 			transfer_troops = yes
 		}
-		hidden_effect = {
-		}
 	}
 	option = {
 		name = useful-events-quarior-anschluss.2.b
@@ -265,8 +259,6 @@ news_event = {
 		ai_chance = {
 			base = 100
 		}
-		hidden_effect = {
-		}
 	}
 	option = {
 		name = useful-events-quarior-anschluss.2.c
@@ -275,8 +267,6 @@ news_event = {
 		}
 		ai_chance = {
 			base = 100
-		}
-		hidden_effect = {
 		}
 	}
 }
@@ -315,8 +305,6 @@ news_event = {
 				add_claim_by = var:from_v
 			}
 		}
-		hidden_effect = {
-		}
 	}
 	option = {
 		name = useful-events-quarior-anschluss.3.b
@@ -331,8 +319,6 @@ news_event = {
 		ai_chance = {
 			base = 100
 		}
-		hidden_effect = {
-		}
 	}
 	option = {
 		name = useful-events-quarior-anschluss.3.c
@@ -341,8 +327,6 @@ news_event = {
 		}
 		ai_chance = {
 			base = 100
-		}
-		hidden_effect = {
 		}
 	}
 }

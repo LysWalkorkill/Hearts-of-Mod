@@ -25,7 +25,6 @@ every_possible_country = {
 				tag = LBA
 				tag = POR
 				tag = TUR
-				tag = SWI
 				tag = SAU
 				tag = YEM
 				tag = AFG
@@ -62,7 +61,6 @@ every_possible_country = {
 				tag = ETH
 				tag = AFA
 				tag = NZL
-				tag = SWE
 				tag = COG
 			}
 		}

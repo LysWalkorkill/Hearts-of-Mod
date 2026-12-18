@@ -1,0 +1,66 @@
+# Reprend le declencheur du jeu (1.20) et interdit aux joueurs du defi de quitter leur equipe.
+# ROOT = pays qui veut quitter sa faction
+DIPLOMACY_LEAVE_FACTION_ENABLE_TRIGGER = {
+	if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_leave_faction
+				option = BLOCKED
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_LEAVE_FACTION_BLOCKED_TOOLTIP
+			always = no
+		}
+	}
+	if = {
+		limit = {
+			tag = ROM
+			has_idea = ROM_treaty_of_moscow
+		}
+		custom_trigger_tooltip = {
+			tooltip = ROM_treaty_of_moscow_tt
+			always = no
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				has_country_flag = ddt_membre
+				has_faction_template = ddt_faction_bleue
+				has_faction_template = ddt_faction_rouge
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = ddt_quitter_interdit_tt
+			always = no
+		}
+	}
+}
+# Meme chose pour l'exclusion d'un membre
+DIPLOMACY_KICK_FROM_FACTION_ENABLE_TRIGGER = {
+	if = {
+		limit = {
+			has_game_rule = {
+				rule = allow_kick_faction
+				option = BLOCKED
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_KICK_FROM_FACTION_BLOCKED_TOOLTIP
+			always = no
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				has_faction_template = ddt_faction_bleue
+				has_faction_template = ddt_faction_rouge
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = ddt_exclure_interdit_tt
+			always = no
+		}
+	}
+}

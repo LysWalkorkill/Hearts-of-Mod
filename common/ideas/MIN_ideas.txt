@@ -7,6 +7,8 @@ ideas = {
 			cancel = {
 				OR = {
 					has_war = yes
+					# Fin pour tous le 1er juillet 1939
+					date > 1939.7.1
 					AND = {
 						tag = SPR
 						any_country = {

@@ -1,0 +1,20 @@
+# Modification Carliste - categories de decisions
+FRA_holy_alliance_category = {
+	allowed = {
+		original_tag = FRA
+	}
+	visible = {
+		has_completed_focus = FRA_two_countries_two_crowns
+	}
+}
+
+FRA_carlist_cause_category = {
+	icon = generic_monarchism
+	allowed = {
+		original_tag = FRA
+	}
+	visible = {
+		has_completed_focus = FRA_secure_the_crown_of_spain
+		NOT = { has_completed_focus = FRA_unite_the_crowns }
+	}
+}

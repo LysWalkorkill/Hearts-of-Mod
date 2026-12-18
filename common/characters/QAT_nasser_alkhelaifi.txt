@@ -1,0 +1,16 @@
+characters = {
+	QAT_nasser_alkhelaifi = {
+		name = "Nasser al-Khelaïfi"
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/QAT/QAT_nasser_alkhelaifi.dds"
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			traits = { QAT_fondateur_trait QAT_mecene_trait }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+}
