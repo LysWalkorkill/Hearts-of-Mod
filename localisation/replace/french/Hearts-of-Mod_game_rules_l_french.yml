@@ -106,7 +106,7 @@
     RULE_OPTION_HEARTS_OF_MOD_ANNEX_IRAQ_ENABLED_DESC:0 "Le Royaume-Uni annexe l'Irak."
     RULE_OPTION_HEARTS_OF_MOD_ANNEX_IRAQ_DISABLED_DESC:0 "Le Royaume-Uni n'annexe pas automatiquement l'Irak."
 
-    RULE_HEARTS_OF_MOD_ANNEX_PANAMA:0 "@USA États-Unis - Annexion du Panama"
+    RULE_HEARTS_OF_MOD_ANNEX_PANAMA:0 "@USA Annexion du Panama"
     RULE_OPTION_HEARTS_OF_MOD_ANNEX_PANAMA_ENABLED_DESC:0 "Les États-Unis annexent le Panama."
     RULE_OPTION_HEARTS_OF_MOD_ANNEX_PANAMA_DISABLED_DESC:0 "Les États-Unis n'annexent pas automatiquement le Panama."
 
