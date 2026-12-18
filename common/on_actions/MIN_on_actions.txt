@@ -1056,6 +1056,16 @@ on_actions = {
                 }
             }
         }
+        # Remove temp demilitarized zone
+        effect = {
+            every_state = {
+                limit = {
+                    has_state_flag = startup_temp_demilitarized_zone
+                    is_demilitarized_zone = yes
+                }
+                set_demilitarized_zone = no
+            }
+        }
     }
     on_monthly = {
         effect = {
