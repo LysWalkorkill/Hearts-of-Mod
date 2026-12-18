@@ -82,7 +82,6 @@
 
     
     # Modes de jeu
-    # Modes de jeu
     RULE_HEARTS_OF_MOD_GAME_MODE_FUHRER_CONQUEST:0 "@GER Conquête du Führer"
     RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_FUHRER_CONQUEST_ENABLED_DESC:0 "Les États contrôlés par l'Allemagne deviennent automatiquement des cœurs nationaux."
     RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_FUHRER_CONQUEST_DISABLED_DESC:0 "Les États contrôlés par l'Allemagne ne deviennent pas automatiquement des cœurs nationaux."
@@ -93,7 +92,7 @@
     RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_DRAW_ENABLED_DESC:0 "À intervalles réguliers, deux pays appartenant à des factions ennemies peuvent accéder à des décisions de tirage pour obtenir des récompenses."
     RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_DRAW_DISABLED_DESC:0 "Désactive le système de tirages et ses décisions de récompense."
 
-# Nouveaux arbres de priorités nationales
+    # Nouveaux arbres de priorités nationales
     RULE_HEARTS_OF_MOD_NEW_FOCUS_CUB:0 "@CUB Cuba - Nouvel arbre de priorité"
     RULE_OPTION_HEARTS_OF_MOD_NEW_FOCUS_ENABLED_DESC:0 "Permet d'utiliser un nouvel arbre de priorités nationales pour le pays concerné."
     RULE_OPTION_HEARTS_OF_MOD_NEW_FOCUS_DISABLED_DESC:0 "Le pays concerné conserve son arbre de priorités nationales habituel."
@@ -101,7 +100,7 @@
     RULE_HEARTS_OF_MOD_NEW_FOCUS_TAH:0 "@TAH Tahiti - Nouvel arbre de priorité"
     RULE_HEARTS_OF_MOD_NEW_FOCUS_JOR:0 "@JOR Jordanie - Nouvel arbre de priorité"
 
-    # Annexion de l'Irak
+    # Annexion
     RULE_HEARTS_OF_MOD_ANNEX_ETHIOPIA:0 "@ITA - Annexion de l'Éthiopie"
     RULE_OPTION_RULE_HEARTS_OF_MOD_ANNEX_ETHIOPIA_ENABLED_DESC:0 "L'Italie annexe l'Éthiopie."
     RULE_OPTION_RULE_HEARTS_OF_MOD_ANNEX_ETHIOPIA_DISABLED_DESC:0 "L'Italie n'annexe pas automatiquement l'Éthiopie."
