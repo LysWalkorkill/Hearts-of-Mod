@@ -39,7 +39,7 @@
 
 	NDefines.NCountry.BASE_MAX_COMMAND_POWER = 120.0
 
-	-- 72 divisions par général
+	-- 35 divisions par général
 	NDefines.NMilitary.CORPS_COMMANDER_DIVISIONS_CAP = 35
 	NDefines.NMilitary.FIELD_MARSHAL_DIVISIONS_CAP = 35
 
