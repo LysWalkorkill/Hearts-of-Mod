@@ -102,6 +102,9 @@
     RULE_HEARTS_OF_MOD_NEW_FOCUS_JOR:0 "@JOR Jordan - New Focus Tree"
 
     # Annexation of Iraq
+    RULE_HEARTS_OF_MOD_ANNEX_ETHIOPIA:0 "@ITA Italy - Annexation of Ethiopia"
+    RULE_OPTION_RULE_HEARTS_OF_MOD_ANNEX_ETHIOPIA_ENABLED_DESC:0 "Italy annexes Ethiopia."
+    RULE_OPTION_RULE_HEARTS_OF_MOD_ANNEX_ETHIOPIA_DISABLED_DESC:0 "Italy does not automatically annex Ethiopia."
     RULE_HEARTS_OF_MOD_ANNEX_IRAQ:0 "@ENG United Kingdom - Annexation of Iraq"
     RULE_OPTION_HEARTS_OF_MOD_ANNEX_IRAQ_ENABLED_DESC:0 "The United Kingdom annexes Iraq."
     RULE_OPTION_HEARTS_OF_MOD_ANNEX_IRAQ_DISABLED_DESC:0 "The United Kingdom does not automatically annex Iraq."
