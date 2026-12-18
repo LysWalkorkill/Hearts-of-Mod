@@ -69,6 +69,9 @@
     RULE_HOM_RAJ_BONUS_AI:0 "@RAJ 英属印度 - 奖励与AI"
 
     
+    # 显示非历史国家焦点
+    RULE_ALLOW_AHISTORICAL:0 "启用非历史国策"
+
     # 游戏模式
     # 游戏模式
     RULE_HEARTS_OF_MOD_GAME_MODE_FUHRER_CONQUEST:0 "@GER 元首征服"
