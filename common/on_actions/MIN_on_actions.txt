@@ -414,27 +414,35 @@ on_actions = {
             }
             ## Italia
             ITA = {
-                annex_country = { target = ETH transfer_troops = no }
-                842 = { add_compliance = 20 }
-                841 = { add_compliance = 20 }
-                843 = { add_compliance = 20 }
-                840 = { add_compliance = 20 }
-                839 = { add_compliance = 20 }
-                271 = { add_compliance = 20 }
-                835 = { add_compliance = 20 }
-                838 = { add_compliance = 20 }
-                839 = { add_compliance = 20 }
-                837 = { add_compliance = 20 }
-                836 = { add_compliance = 20 }
-                annex_country = { target = AFA transfer_troops = no }
-                908 = { add_compliance = 20 }
-                add_named_threat = { 
-                    threat = 1.5
-                    name = "Capitulation de l'Éthiopie"
+                if = {
+                    limit = {
+                        has_game_rule = {
+                            rule = hearts_of_mod_annex_ethiopia
+                            option = ENABLED
+                        }
+                    }
+                    annex_country = { target = ETH transfer_troops = no }
+                    842 = { add_compliance = 20 }
+                    841 = { add_compliance = 20 }
+                    843 = { add_compliance = 20 }
+                    840 = { add_compliance = 20 }
+                    839 = { add_compliance = 20 }
+                    271 = { add_compliance = 20 }
+                    835 = { add_compliance = 20 }
+                    838 = { add_compliance = 20 }
+                    839 = { add_compliance = 20 }
+                    837 = { add_compliance = 20 }
+                    836 = { add_compliance = 20 }
+                    annex_country = { target = AFA transfer_troops = no }
+                    908 = { add_compliance = 20 }
+                    add_named_threat = { 
+                        threat = 1.5
+                        name = "Capitulation de l'Éthiopie"
+                    }
+                    # Focus
+                    unlock_national_focus = ITA_solid_progress
+                    unlock_national_focus = ITA_ethiopian_war_logistics_bba
                 }
-                # Focus
-                unlock_national_focus = ITA_solid_progress
-                unlock_national_focus = ITA_ethiopian_war_logistics_bba
                 # Ideas
                 add_ideas = MIN_peacetime_training
                 add_offsite_building = {
