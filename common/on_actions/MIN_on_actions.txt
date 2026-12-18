@@ -1073,10 +1073,10 @@ on_actions = {
                     NOT = {
                         tag = ZZZ
                     }
-                    OR = { has_game_rule = {
+                    has_game_rule = {
                         rule = hearts_of_mod_disabled_nations
                         option = DISABLED
-                    } has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+                    }
                 }
                 every_possible_country = {
                     limit = {
@@ -1122,7 +1122,18 @@ on_actions = {
                     has_game_rule = {
                         rule = hearts_of_mod_auto_decisions_bonus
                         option = ENABLED
-                    } NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+                    }
+                    OR = {
+                        has_completed_focus = GER_reorganize_the_wehrmacht
+                        has_completed_focus = GER_heed_von_neuraths_concerns
+                    }
+                    NOT = {
+                        has_completed_focus = GER_anschluss
+                        focus_progress = {
+                            focus = GER_anschluss
+                            progress > 0
+                        }
+                    }
                 }
                 country_event = {
                     id = germany.129
@@ -1137,7 +1148,22 @@ on_actions = {
                     has_game_rule = {
                         rule = hearts_of_mod_auto_decisions_bonus
                         option = ENABLED
-                    } NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+                    }
+                    has_completed_focus = GER_anschluss
+                    NOT = {
+                        has_completed_focus = GER_befriend_czechoslovakia
+                        focus_progress = {
+                            focus = GER_befriend_czechoslovakia
+                            progress > 0
+                        }
+                    }
+                    NOT = {
+                        has_completed_focus = GER_demand_sudetenland
+                        focus_progress = {
+                            focus = GER_demand_sudetenland
+                            progress > 0
+                        }
+                    }
                 }
                 country_event = {
                     id = germany.130
@@ -1152,7 +1178,15 @@ on_actions = {
                     has_game_rule = {
                         rule = hearts_of_mod_auto_decisions_bonus
                         option = ENABLED
-                    } NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+                    }
+                    has_completed_focus = GER_demand_sudetenland
+                    NOT = {
+                        has_completed_focus = GER_first_vienna_award
+                        focus_progress = {
+                            focus = GER_first_vienna_award
+                            progress > 0
+                        }
+                    }
                 }
                 country_event = {
                     id = germany.131
@@ -1167,7 +1201,15 @@ on_actions = {
                     has_game_rule = {
                         rule = hearts_of_mod_auto_decisions_bonus
                         option = ENABLED
-                    } NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+                    }
+                    has_completed_focus = GER_first_vienna_award
+                    NOT = {
+                        has_completed_focus = GER_fate_of_czechoslovakia
+                        focus_progress = {
+                            focus = GER_fate_of_czechoslovakia
+                            progress > 0
+                        }
+                    }
                 }
                 country_event = {
                     id = germany.132
@@ -1182,7 +1224,15 @@ on_actions = {
                     has_game_rule = {
                         rule = hearts_of_mod_auto_decisions_bonus
                         option = ENABLED
-                    } NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+                    }
+                    has_completed_focus = GER_anschluss
+                    NOT = {
+                        has_completed_focus = GER_reassert_eastern_claims
+                        focus_progress = {
+                            focus = GER_reassert_eastern_claims
+                            progress > 0
+                        }
+                    }
                 }
                 country_event = {
                     id = germany.133
