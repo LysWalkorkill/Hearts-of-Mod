@@ -3,6 +3,11 @@
     RULE_OPTION_ENABLED:0 "Activé"
 
     RULE_GROUP_HEARTS_OF_MOD:0 "Heart of Mod Francophone"
+    RULE_GROUP_HOF_CONFIGURATION:0 "HoF - Configuration"
+    RULE_GROUP_HOF_NEW_FOCUS:0 "HoF - Nouvel arbre de priorité"
+    RULE_GROUP_HOF_BETTER_AI:0 "HoF - IA améliorés"
+    RULE_GROUP_HOF_BONUS_AI:0 "HoF - Bonus & IA"
+    RULE_GROUP_HOF_GAME_MODES:0 "HoF - Modes de jeu"
 
     RULE_HEARTS_OF_MOD_FALL_OF_MOSCOW:0 "Chute de Moscou"
 
