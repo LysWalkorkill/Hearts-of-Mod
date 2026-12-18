@@ -1283,3 +1283,161 @@ VIC = { # couleur de la France (couleur de Vichy -> tag cosmetique VIC_HOF)
 	color = rgb { 31 42 223 }
 	color_ui = rgb { 31 42 223 }
 }
+
+# ===== Battle Royale (gamerule) : couleurs des 39 pays =====
+SKI = {
+	color = rgb { 255 255 255 }
+	color_ui = rgb { 255 255 255 }
+}
+AGE = {
+	color = rgb { 232 232 0 }
+	color_ui = rgb { 255 255 10 }
+}
+MBL = {
+	color = rgb { 150 230 240 }
+	color_ui = rgb { 197 255 255 }
+}
+PIR = {
+	color = rgb { 40 40 40 }
+	color_ui = rgb { 60 60 60 }
+}
+DIS = {
+	color = rgb { 25 35 140 }
+	color_ui = rgb { 41 53 185 }
+}
+VLT = {
+	color = rgb { 0 120 220 }
+	color_ui = rgb { 10 160 255 }
+}
+SRG = {
+	color = rgb { 70 0 0 }
+	color_ui = rgb { 97 10 10 }
+}
+CLR = {
+	color = rgb { 30 80 230 }
+	color_ui = rgb { 47 110 255 }
+}
+SIM = {
+	color = rgb { 130 225 40 }
+	color_ui = rgb { 172 255 60 }
+}
+MGM = {
+	color = rgb { 100 100 100 }
+	color_ui = rgb { 135 135 135 }
+}
+EMP = {
+	color = rgb { 205 0 0 }
+	color_ui = rgb { 255 10 10 }
+}
+EDN = {
+	color = rgb { 160 70 100 }
+	color_ui = rgb { 210 97 135 }
+}
+VCE = {
+	color = rgb { 245 100 200 }
+	color_ui = rgb { 255 135 255 }
+}
+REV = {
+	color = rgb { 200 0 90 }
+	color_ui = rgb { 255 10 122 }
+}
+ENC = {
+	color = rgb { 150 150 160 }
+	color_ui = rgb { 197 197 210 }
+}
+CDA = {
+	color = rgb { 255 175 0 }
+	color_ui = rgb { 255 228 10 }
+}
+UNC = {
+	color = rgb { 70 110 40 }
+	color_ui = rgb { 97 147 60 }
+}
+HLD = {
+	color = rgb { 130 200 255 }
+	color_ui = rgb { 172 255 255 }
+}
+MAR = {
+	color = rgb { 230 25 25 }
+	color_ui = rgb { 255 41 41 }
+}
+MXK = {
+	color = rgb { 110 60 60 }
+	color_ui = rgb { 147 85 85 }
+}
+CIA = {
+	color = rgb { 0 30 80 }
+	color_ui = rgb { 10 47 110 }
+}
+FBI = {
+	color = rgb { 60 130 190 }
+	color_ui = rgb { 85 172 247 }
+}
+ESC = {
+	color = rgb { 240 215 40 }
+	color_ui = rgb { 255 255 60 }
+}
+CRT = {
+	color = rgb { 0 140 90 }
+	color_ui = rgb { 10 185 122 }
+}
+HUR = {
+	color = rgb { 190 150 90 }
+	color_ui = rgb { 247 197 122 }
+}
+IRO = {
+	color = rgb { 60 60 110 }
+	color_ui = rgb { 85 85 147 }
+}
+AZT = {
+	color = rgb { 190 60 30 }
+	color_ui = rgb { 247 85 47 }
+}
+BTS = {
+	color = rgb { 130 160 60 }
+	color_ui = rgb { 172 210 85 }
+}
+STK = {
+	color = rgb { 200 195 160 }
+	color_ui = rgb { 255 253 210 }
+}
+LAN = {
+	color = rgb { 150 10 20 }
+	color_ui = rgb { 197 22 35 }
+}
+MTM = {
+	color = rgb { 50 90 255 }
+	color_ui = rgb { 72 122 255 }
+}
+FTN = {
+	color = rgb { 0 60 180 }
+	color_ui = rgb { 10 85 235 }
+}
+MCR = {
+	color = rgb { 60 170 50 }
+	color_ui = rgb { 85 222 72 }
+}
+SWF = {
+	color = rgb { 150 50 210 }
+	color_ui = rgb { 197 72 255 }
+}
+DRG = {
+	color = rgb { 245 245 245 }
+	color_ui = rgb { 255 255 255 }
+}
+MUL = {
+	color = rgb { 255 190 110 }
+	color_ui = rgb { 255 247 147 }
+}
+JRS = {
+	color = rgb { 10 85 35 }
+	color_ui = rgb { 22 116 53 }
+}
+JAF = {
+	color = rgb { 130 20 120 }
+	color_ui = rgb { 172 35 160 }
+}
+TNY = {
+	color = rgb { 255 120 0 }
+	color_ui = rgb { 255 160 10 }
+}

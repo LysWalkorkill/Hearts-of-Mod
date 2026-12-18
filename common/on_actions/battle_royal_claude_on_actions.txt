@@ -3,6 +3,204 @@
 # le relancer au chargement d'une sauvegarde).
 
 on_actions = {
+	# ===== HoF : mise en place du Battle Royale (remplace les fichiers history/states et les oob du mod autonome) =====
+	# Doit rester le PREMIER on_startup de ce fichier : etats -> capitales -> armees, avant les autres blocs Battle Royale.
+	on_startup = {
+		effect = {
+			if = {
+				limit = {
+					brc_mode_battle_royale = yes
+					NOT = { has_global_flag = brc_hof_mise_en_place }
+				}
+				set_global_flag = brc_hof_mise_en_place
+
+				# --- 1) Etats des 39 pays (49 etats) ---
+				MTM = { transfer_state = 30 }
+				30 = { add_core_of = MTM add_core_of = FRA }
+				TNY = { transfer_state = 36 }
+				36 = { add_core_of = TNY add_core_of = HOL }
+				FTN = { transfer_state = 65 }
+				65 = { add_core_of = FTN add_core_of = GER add_core_of = SAX }
+				AGE = { transfer_state = 119 }
+				119 = { add_core_of = AGE add_core_of = ENG add_core_of = IRE add_core_of = NIR }
+				MGM = { transfer_state = 125 }
+				125 = { add_core_of = MGM add_core_of = ENG }
+				MBL = { transfer_state = 144 }
+				144 = { add_core_of = MBL add_core_of = NOR add_core_of = SMI }
+				LAN = { transfer_state = 185 }
+				185 = { add_core_of = LAN add_core_of = GRE }
+				MCR = { transfer_state = 190 }
+				190 = { add_core_of = MCR add_core_of = LAT }
+				HLD = { transfer_state = 290 }
+				290 = { add_core_of = HLD add_core_of = MOR add_core_of = RIF }
+				JAF = { transfer_state = 293 }
+				293 = { add_core_of = JAF add_core_of = YEM }
+				SKI = { transfer_state = 341 }
+				341 = { add_core_of = SKI add_core_of = TUR }
+				SKI = { transfer_state = 347 }
+				347 = { add_core_of = SKI add_core_of = TUR }
+				CDA = { transfer_state = 357 }
+				357 = { add_core_of = CDA add_core_of = USA }
+				FBI = { transfer_state = 361 }
+				361 = { add_core_of = FBI add_core_of = USA }
+				CIA = { transfer_state = 362 }
+				362 = { add_core_of = CIA add_core_of = USA }
+				VCE = { transfer_state = 366 }
+				366 = { add_core_of = VCE add_core_of = USA }
+				SWF = { transfer_state = 368 }
+				368 = { add_core_of = SWF add_core_of = USA }
+				MXK = { transfer_state = 371 }
+				371 = { add_core_of = MXK add_core_of = USA }
+				REV = { transfer_state = 376 }
+				376 = { add_core_of = REV add_core_of = USA }
+				ENC = { transfer_state = 377 }
+				377 = { add_core_of = ENC add_core_of = USA }
+				DIS = { transfer_state = 378 }
+				378 = { add_core_of = DIS add_core_of = USA }
+				VLT = { transfer_state = 379 }
+				379 = { add_core_of = VLT add_core_of = USA }
+				SIM = { transfer_state = 385 }
+				385 = { add_core_of = SIM add_core_of = USA }
+				EDN = { transfer_state = 388 }
+				388 = { add_core_of = EDN add_core_of = USA }
+				IRO = { transfer_state = 393 }
+				393 = { add_core_of = IRO add_core_of = USA }
+				JRS = { transfer_state = 443 }
+				443 = { add_core_of = JRS add_core_of = RAJ add_core_of = SIN add_core_of = PAK }
+				CRT = { transfer_state = 478 }
+				478 = { add_core_of = CRT add_core_of = MEX }
+				AZT = { transfer_state = 488 }
+				488 = { add_core_of = AZT add_core_of = VEN }
+				EMP = { transfer_state = 492 }
+				492 = { add_core_of = EMP add_core_of = PRU }
+				ESC = { transfer_state = 493 }
+				493 = { add_core_of = ESC add_core_of = COL }
+				MAR = { transfer_state = 529 }
+				529 = { add_core_of = MAR add_core_of = JAP }
+				UNC = { transfer_state = 547 }
+				547 = { add_core_of = UNC add_core_of = KEN }
+				DRG = { transfer_state = 595 }
+				595 = { add_core_of = DRG add_core_of = CHI add_core_of = PRC }
+				MUL = { transfer_state = 616 }
+				616 = { add_core_of = MUL add_core_of = XSM add_core_of = CHI add_core_of = PRC }
+				HUR = { transfer_state = 682 }
+				682 = { add_core_of = HUR add_core_of = CAN }
+				PIR = { transfer_state = 692 }
+				692 = { add_core_of = BAS add_core_of = PIR }
+				PIR = { transfer_state = 694 }
+				694 = { add_core_of = GDL add_core_of = PIR }
+				SRG = { transfer_state = 735 }
+				735 = { add_core_of = SRG add_core_of = OCC add_core_of = FRA add_claim_by = SPM}
+				SKI = { transfer_state = 797 }
+				797 = { add_core_of = SKI add_core_of = TUR }
+				BTS = { transfer_state = 891 }
+				891 = { add_core_of = BTS add_core_of = ANG }
+				BTS = { transfer_state = 892 }
+				892 = { add_core_of = BTS add_core_of = ANG }
+				UNC = { transfer_state = 905 }
+				905 = { add_core_of = UNC add_core_of = KEN }
+				STK = { transfer_state = 919 }
+				919 = { add_core_of = STK add_core_of = SWE }
+				MBL = { transfer_state = 924 }
+				924 = { add_core_of = MBL add_core_of = NOR add_core_of = SMI }
+				MBL = { transfer_state = 925 }
+				925 = { add_core_of = MBL add_core_of = NOR add_core_of = SMI }
+				EMP = { transfer_state = 947 }
+				947 = { add_core_of = EMP add_core_of = PRU }
+				BTS = { transfer_state = 981 }
+				981 = { add_core_of = BTS add_core_of = ZAM add_core_of = BAR }
+				CLR = { transfer_state = 1030 }
+				1030 = { add_core_of = CLR add_core_of = KOR }
+				CLR = { transfer_state = 1031 }
+				1031 = { add_core_of = CLR add_core_of = KOR }
+
+				# --- 2) Capitales ---
+				AGE = { set_capital = { state = 119 } }
+				AZT = { set_capital = { state = 488 } }
+				BTS = { set_capital = { state = 981 } }
+				CDA = { set_capital = { state = 357 } }
+				CIA = { set_capital = { state = 362 } }
+				CLR = { set_capital = { state = 1030 } }
+				CRT = { set_capital = { state = 478 } }
+				DIS = { set_capital = { state = 378 } }
+				DRG = { set_capital = { state = 595 } }
+				EDN = { set_capital = { state = 388 } }
+				EMP = { set_capital = { state = 492 } }
+				ENC = { set_capital = { state = 377 } }
+				ESC = { set_capital = { state = 493 } }
+				FBI = { set_capital = { state = 361 } }
+				FTN = { set_capital = { state = 65 } }
+				HLD = { set_capital = { state = 290 } }
+				HUR = { set_capital = { state = 682 } }
+				IRO = { set_capital = { state = 393 } }
+				JAF = { set_capital = { state = 293 } }
+				JRS = { set_capital = { state = 443 } }
+				LAN = { set_capital = { state = 185 } }
+				MAR = { set_capital = { state = 529 } }
+				MBL = { set_capital = { state = 144 } }
+				MCR = { set_capital = { state = 190 } }
+				MGM = { set_capital = { state = 125 } }
+				MTM = { set_capital = { state = 30 } }
+				MUL = { set_capital = { state = 616 } }
+				MXK = { set_capital = { state = 371 } }
+				PIR = { set_capital = { state = 694 } }
+				REV = { set_capital = { state = 376 } }
+				SIM = { set_capital = { state = 385 } }
+				SKI = { set_capital = { state = 797 } }
+				SRG = { set_capital = { state = 735 } }
+				STK = { set_capital = { state = 919 } }
+				SWF = { set_capital = { state = 368 } }
+				TNY = { set_capital = { state = 36 } }
+				UNC = { set_capital = { state = 547 } }
+				VCE = { set_capital = { state = 366 } }
+				VLT = { set_capital = { state = 379 } }
+				# Washington appartient au FBI : capitale des USA a New York
+				USA = { set_capital = { state = 358 } }
+
+				# --- 3) Armees terrestres (les flottes sont chargees plus bas, dans le bloc suivant) ---
+				AGE = { load_oob = "AGE_1936" }
+				AZT = { load_oob = "AZT_1936" }
+				BTS = { load_oob = "BTS_1936" }
+				CDA = { load_oob = "CDA_1936" }
+				CIA = { load_oob = "CIA_1936" }
+				CLR = { load_oob = "CLR_1936" }
+				CRT = { load_oob = "CRT_1936" }
+				DIS = { load_oob = "DIS_1936" }
+				DRG = { load_oob = "DRG_1936" }
+				EDN = { load_oob = "EDN_1936" }
+				EMP = { load_oob = "EMP_1936" }
+				ENC = { load_oob = "ENC_1936" }
+				ESC = { load_oob = "ESC_1936" }
+				FBI = { load_oob = "FBI_1936" }
+				FTN = { load_oob = "FTN_1936" }
+				HLD = { load_oob = "HLD_1936" }
+				HUR = { load_oob = "HUR_1936" }
+				IRO = { load_oob = "IRO_1936" }
+				JAF = { load_oob = "JAF_1936" }
+				JRS = { load_oob = "JRS_1936" }
+				LAN = { load_oob = "LAN_1936" }
+				MAR = { load_oob = "MAR_1936" }
+				MBL = { load_oob = "MBL_1936" }
+				MCR = { load_oob = "MCR_1936" }
+				MGM = { load_oob = "MGM_1936" }
+				MTM = { load_oob = "MTM_1936" }
+				MUL = { load_oob = "MUL_1936" }
+				MXK = { load_oob = "MXK_1936" }
+				PIR = { load_oob = "PIR_1936" }
+				REV = { load_oob = "REV_1936" }
+				SIM = { load_oob = "SIM_1936" }
+				SKI = { load_oob = "SKI_1936" }
+				SRG = { load_oob = "SRG_1936" }
+				STK = { load_oob = "STK_1936" }
+				SWF = { load_oob = "SWF_1936" }
+				TNY = { load_oob = "TNY_1936" }
+				UNC = { load_oob = "UNC_1936" }
+				VCE = { load_oob = "VCE_1936" }
+				VLT = { load_oob = "VLT_1936" }
+			}
+		}
+	}
+
 	on_startup = {
 		effect = {
 			if = {
