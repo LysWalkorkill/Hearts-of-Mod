@@ -1,6 +1,6 @@
 hearts_of_mod_fall_of_moscow = {
 	name = "RULE_HEARTS_OF_MOD_FALL_OF_MOSCOW"
-	group = "RULE_GROUP_HEARTS_OF_MOD"
+	group = "RULE_GROUP_HOF_CONFIGURATION"
 	option = {
 		name = ENABLED
 		text = "RULE_OPTION_ENABLED"
@@ -17,7 +17,7 @@ hearts_of_mod_fall_of_moscow = {
 
 hearts_of_mod_enable_true_conditionnal_surrender = {
 	name = "RULE_HEARTS_OF_MOD_ENABLE_TRUE_CONDITIONNAL_SURRENDER"
-	group = "RULE_GROUP_HEARTS_OF_MOD"
+	group = "RULE_GROUP_HOF_CONFIGURATION"
 	default = {
 		name = ENABLED
 		text = "RULE_OPTION_ENABLED"
@@ -34,7 +34,7 @@ hearts_of_mod_enable_true_conditionnal_surrender = {
 
 hearts_of_mod_auto_decisions_bonus = {
 	name = "RULE_HEARTS_OF_MOD_AUTO_DECISIONS_BONUS"
-	group = "RULE_GROUP_HEARTS_OF_MOD"
+	group = "RULE_GROUP_HOF_CONFIGURATION"
 	option = {
 		name = ENABLED
 		text = "RULE_OPTION_ENABLED"
@@ -51,7 +51,7 @@ hearts_of_mod_auto_decisions_bonus = {
 
 hearts_of_mod_no_grind = {
 	name = "RULE_HEARTS_OF_MOD_NO_GRIND"
-	group = "RULE_GROUP_HEARTS_OF_MOD"
+	group = "RULE_GROUP_HOF_CONFIGURATION"
 	option = {
 		name = ENABLED
 		text = "RULE_OPTION_ENABLED"
@@ -68,7 +68,7 @@ hearts_of_mod_no_grind = {
 
 hearts_of_mod_vichy_france_ai = {
 	name = "RULE_HEARTS_OF_MOD_VICHY_FRANCE_AI"
-	group = "RULE_GROUP_HEARTS_OF_MOD"
+	group = "RULE_GROUP_HOF_CONFIGURATION"
 	default = {
 		name = ENABLED
 		text = "RULE_OPTION_ENABLED"
@@ -85,7 +85,7 @@ hearts_of_mod_vichy_france_ai = {
 
 hearts_of_mod_annex_iraq = {
 	name = "RULE_HEARTS_OF_MOD_ANNEX_IRAQ"
-	group = "RULE_GROUP_HEARTS_OF_MOD"
+	group = "RULE_GROUP_HOF_CONFIGURATION"
 	default = {
 		name = ENABLED
 		text = "RULE_OPTION_ENABLED"
@@ -102,7 +102,7 @@ hearts_of_mod_annex_iraq = {
 
 hearts_of_mod_disabled_nations = {
 	name = "RULE_HEARTS_OF_MOD_DISABLED_NATIONS"
-	group = "RULE_GROUP_HEARTS_OF_MOD"
+	group = "RULE_GROUP_HOF_CONFIGURATION"
 	default = {
 		name = ENABLED
 		text = "RULE_OPTION_ENABLED"
@@ -119,7 +119,7 @@ hearts_of_mod_disabled_nations = {
 
 hearts_of_mod_better_ai = {
 	name = "RULE_HEARTS_OF_MOD_BETTER_AI"
-	group = "RULE_GROUP_HEARTS_OF_MOD"
+	group = "RULE_GROUP_HOF_BETTER_AI"
 	option = {
 		name = ENABLED
 		text = "RULE_OPTION_ENABLED"
@@ -137,7 +137,7 @@ hearts_of_mod_better_ai = {
 # COUNTRY-SPECIFIC BETTER AI
 hom_ger_better_ai = {
 	name = "RULE_HOM_GER_BETTER_AI"
-	group = "RULE_GROUP_HEARTS_OF_MOD"
+	group = "RULE_GROUP_HOF_BETTER_AI"
 	option = {
 		name = ENABLED
 		text = "RULE_OPTION_ENABLED"
@@ -154,7 +154,7 @@ hom_ger_better_ai = {
 
 hom_sov_better_ai = {
 	name = "RULE_HOM_SOV_BETTER_AI"
-	group = "RULE_GROUP_HEARTS_OF_MOD"
+	group = "RULE_GROUP_HOF_BETTER_AI"
 	option = {
 		name = ENABLED
 		text = "RULE_OPTION_ENABLED"
@@ -171,7 +171,7 @@ hom_sov_better_ai = {
 
 hom_eng_better_ai = {
 	name = "RULE_HOM_ENG_BETTER_AI"
-	group = "RULE_GROUP_HEARTS_OF_MOD"
+	group = "RULE_GROUP_HOF_BETTER_AI"
 	option = {
 		name = ENABLED
 		text = "RULE_OPTION_ENABLED"
@@ -188,7 +188,7 @@ hom_eng_better_ai = {
 
 hom_fra_better_ai = {
 	name = "RULE_HOM_FRA_BETTER_AI"
-	group = "RULE_GROUP_HEARTS_OF_MOD"
+	group = "RULE_GROUP_HOF_BETTER_AI"
 	option = {
 		name = ENABLED
 		text = "RULE_OPTION_ENABLED"
@@ -205,7 +205,7 @@ hom_fra_better_ai = {
 
 hom_ita_better_ai = {
 	name = "RULE_HOM_ITA_BETTER_AI"
-	group = "RULE_GROUP_HEARTS_OF_MOD"
+	group = "RULE_GROUP_HOF_BETTER_AI"
 	option = {
 		name = ENABLED
 		text = "RULE_OPTION_ENABLED"
@@ -222,7 +222,7 @@ hom_ita_better_ai = {
 
 hom_jap_better_ai = {
 	name = "RULE_HOM_JAP_BETTER_AI"
-	group = "RULE_GROUP_HEARTS_OF_MOD"
+	group = "RULE_GROUP_HOF_BETTER_AI"
 	option = {
 		name = ENABLED
 		text = "RULE_OPTION_ENABLED"
@@ -239,7 +239,7 @@ hom_jap_better_ai = {
 
 hom_usa_better_ai = {
 	name = "RULE_HOM_USA_BETTER_AI"
-	group = "RULE_GROUP_HEARTS_OF_MOD"
+	group = "RULE_GROUP_HOF_BETTER_AI"
 	option = {
 		name = ENABLED
 		text = "RULE_OPTION_ENABLED"
@@ -256,7 +256,7 @@ hom_usa_better_ai = {
 
 hom_can_better_ai = {
 	name = "RULE_HOM_CAN_BETTER_AI"
-	group = "RULE_GROUP_HEARTS_OF_MOD"
+	group = "RULE_GROUP_HOF_BETTER_AI"
 	option = {
 		name = ENABLED
 		text = "RULE_OPTION_ENABLED"
@@ -273,7 +273,7 @@ hom_can_better_ai = {
 
 hom_ast_better_ai = {
 	name = "RULE_HOM_AST_BETTER_AI"
-	group = "RULE_GROUP_HEARTS_OF_MOD"
+	group = "RULE_GROUP_HOF_BETTER_AI"
 	option = {
 		name = ENABLED
 		text = "RULE_OPTION_ENABLED"
@@ -290,7 +290,7 @@ hom_ast_better_ai = {
 
 hom_rom_better_ai = {
 	name = "RULE_HOM_ROM_BETTER_AI"
-	group = "RULE_GROUP_HEARTS_OF_MOD"
+	group = "RULE_GROUP_HOF_BETTER_AI"
 	option = {
 		name = ENABLED
 		text = "RULE_OPTION_ENABLED"
@@ -307,7 +307,7 @@ hom_rom_better_ai = {
 
 hom_bul_better_ai = {
 	name = "RULE_HOM_BUL_BETTER_AI"
-	group = "RULE_GROUP_HEARTS_OF_MOD"
+	group = "RULE_GROUP_HOF_BETTER_AI"
 	option = {
 		name = ENABLED
 		text = "RULE_OPTION_ENABLED"
@@ -324,7 +324,7 @@ hom_bul_better_ai = {
 
 hom_raj_better_ai = {
 	name = "RULE_HOM_RAJ_BETTER_AI"
-	group = "RULE_GROUP_HEARTS_OF_MOD"
+	group = "RULE_GROUP_HOF_BETTER_AI"
 	option = {
 		name = ENABLED
 		text = "RULE_OPTION_ENABLED"
@@ -341,7 +341,7 @@ hom_raj_better_ai = {
 
 RULE_ALLOW_AHISTORICAL = {
 	name = "RULE_ALLOW_AHISTORICAL"
-	group = "RULE_GROUP_HEARTS_OF_MOD"
+	group = "RULE_GROUP_HOF_CONFIGURATION"
 	icon = "GFX_take_over_faction_leadership"
 	default = {
 		name = "HISTORICAL_ONLY"
@@ -360,7 +360,7 @@ RULE_ALLOW_AHISTORICAL = {
 # NEW FOCUS
 hearts_of_mod_new_focus_cub = {
 	name = "RULE_HEARTS_OF_MOD_NEW_FOCUS_CUB"
-	group = "RULE_GROUP_HEARTS_OF_MOD"
+	group = "RULE_GROUP_HOF_NEW_FOCUS"
 	option = {
 		name = ENABLED
 		text = "RULE_OPTION_ENABLED"
@@ -377,7 +377,7 @@ hearts_of_mod_new_focus_cub = {
 
 hearts_of_mod_new_focus_uae = {
 	name = "RULE_HEARTS_OF_MOD_NEW_FOCUS_UAE"
-	group = "RULE_GROUP_HEARTS_OF_MOD"
+	group = "RULE_GROUP_HOF_NEW_FOCUS"
 	option = {
 		name = ENABLED
 		text = "RULE_OPTION_ENABLED"
@@ -394,7 +394,7 @@ hearts_of_mod_new_focus_uae = {
 
 hearts_of_mod_new_focus_tah = {
 	name = "RULE_HEARTS_OF_MOD_NEW_FOCUS_TAH"
-	group = "RULE_GROUP_HEARTS_OF_MOD"
+	group = "RULE_GROUP_HOF_NEW_FOCUS"
 	option = {
 		name = ENABLED
 		text = "RULE_OPTION_ENABLED"
@@ -411,7 +411,7 @@ hearts_of_mod_new_focus_tah = {
 
 hearts_of_mod_new_focus_jor = {
 	name = "RULE_HEARTS_OF_MOD_NEW_FOCUS_JOR"
-	group = "RULE_GROUP_HEARTS_OF_MOD"
+	group = "RULE_GROUP_HOF_NEW_FOCUS"
 	option = {
 		name = ENABLED
 		text = "RULE_OPTION_ENABLED"
@@ -429,7 +429,7 @@ hearts_of_mod_new_focus_jor = {
 # GAME MODES
 hearts_of_mod_game_mode_fuhrer_conquest = {
 	name = "RULE_HEARTS_OF_MOD_GAME_MODE_FUHRER_CONQUEST"
-	group = "RULE_GROUP_HEARTS_OF_MOD"
+	group = "RULE_GROUP_HOF_GAME_MODES"
 	option = {
 		name = ENABLED
 		text = "RULE_OPTION_ENABLED"
@@ -446,7 +446,7 @@ hearts_of_mod_game_mode_fuhrer_conquest = {
 
 hearts_of_mod_game_mode_battle_royale = {
 	name = "RULE_HEARTS_OF_MOD_GAME_MODE_BATTLE_ROYALE"
-	group = "RULE_GROUP_HEARTS_OF_MOD"
+	group = "RULE_GROUP_HOF_GAME_MODES"
 	option = {
 		name = ENABLED
 		text = "RULE_OPTION_ENABLED"
@@ -463,7 +463,7 @@ hearts_of_mod_game_mode_battle_royale = {
 
 hearts_of_mod_game_mode_draw = {
 	name = "RULE_HEARTS_OF_MOD_GAME_MODE_DRAW"
-	group = "RULE_GROUP_HEARTS_OF_MOD"
+	group = "RULE_GROUP_HOF_GAME_MODES"
 	option = {
 		name = ENABLED
 		text = "RULE_OPTION_ENABLED"
@@ -483,7 +483,7 @@ hearts_of_mod_game_mode_draw = {
 # --- GERMANY ---
 hom_ger_bonus_ai = {
 	name = "RULE_HOM_GER_BONUS_AI"
-	group = "RULE_GROUP_HEARTS_OF_MOD"
+	group = "RULE_GROUP_HOF_BONUS_AI"
 	option = { name = RANDOM_ENABLED text = "RULE_OPTION_HOM_RANDOM_ENABLED" desc = "RULE_OPTION_HOM_BONUS_AI_RANDOM_ENABLED_DESC" allow_achievements = no }
 	option = { name = ARMORED text = "RULE_OPTION_HOM_ARMORED" desc = "RULE_OPTION_HOM_BONUS_AI_ARMORED_DESC" allow_achievements = no }
 	option = { name = ECONOMIC text = "RULE_OPTION_HOM_ECONOMIC" desc = "RULE_OPTION_HOM_BONUS_AI_ECONOMIC_DESC" allow_achievements = no }
@@ -497,7 +497,7 @@ hom_ger_bonus_ai = {
 # --- SOVIET UNION ---
 hom_sov_bonus_ai = {
 	name = "RULE_HOM_SOV_BONUS_AI"
-	group = "RULE_GROUP_HEARTS_OF_MOD"
+	group = "RULE_GROUP_HOF_BONUS_AI"
 	option = { name = RANDOM_ENABLED text = "RULE_OPTION_HOM_RANDOM_ENABLED" desc = "RULE_OPTION_HOM_BONUS_AI_RANDOM_ENABLED_DESC" allow_achievements = no }
 	option = { name = ARMORED text = "RULE_OPTION_HOM_ARMORED" desc = "RULE_OPTION_HOM_BONUS_AI_ARMORED_DESC" allow_achievements = no }
 	option = { name = ECONOMIC text = "RULE_OPTION_HOM_ECONOMIC" desc = "RULE_OPTION_HOM_BONUS_AI_ECONOMIC_DESC" allow_achievements = no }
@@ -511,7 +511,7 @@ hom_sov_bonus_ai = {
 # --- UNITED KINGDOM ---
 hom_eng_bonus_ai = {
 	name = "RULE_HOM_ENG_BONUS_AI"
-	group = "RULE_GROUP_HEARTS_OF_MOD"
+	group = "RULE_GROUP_HOF_BONUS_AI"
 	option = { name = RANDOM_ENABLED text = "RULE_OPTION_HOM_RANDOM_ENABLED" desc = "RULE_OPTION_HOM_BONUS_AI_RANDOM_ENABLED_DESC" allow_achievements = no }
 	option = { name = ARMORED text = "RULE_OPTION_HOM_ARMORED" desc = "RULE_OPTION_HOM_BONUS_AI_ARMORED_DESC" allow_achievements = no }
 	option = { name = ECONOMIC text = "RULE_OPTION_HOM_ECONOMIC" desc = "RULE_OPTION_HOM_BONUS_AI_ECONOMIC_DESC" allow_achievements = no }
@@ -525,7 +525,7 @@ hom_eng_bonus_ai = {
 # --- FRANCE ---
 hom_fra_bonus_ai = {
 	name = "RULE_HOM_FRA_BONUS_AI"
-	group = "RULE_GROUP_HEARTS_OF_MOD"
+	group = "RULE_GROUP_HOF_BONUS_AI"
 	option = { name = RANDOM_ENABLED text = "RULE_OPTION_HOM_RANDOM_ENABLED" desc = "RULE_OPTION_HOM_BONUS_AI_RANDOM_ENABLED_DESC" allow_achievements = no }
 	option = { name = ARMORED text = "RULE_OPTION_HOM_ARMORED" desc = "RULE_OPTION_HOM_BONUS_AI_ARMORED_DESC" allow_achievements = no }
 	option = { name = ECONOMIC text = "RULE_OPTION_HOM_ECONOMIC" desc = "RULE_OPTION_HOM_BONUS_AI_ECONOMIC_DESC" allow_achievements = no }
@@ -539,7 +539,7 @@ hom_fra_bonus_ai = {
 # --- ITALY ---
 hom_ita_bonus_ai = {
 	name = "RULE_HOM_ITA_BONUS_AI"
-	group = "RULE_GROUP_HEARTS_OF_MOD"
+	group = "RULE_GROUP_HOF_BONUS_AI"
 	option = { name = RANDOM_ENABLED text = "RULE_OPTION_HOM_RANDOM_ENABLED" desc = "RULE_OPTION_HOM_BONUS_AI_RANDOM_ENABLED_DESC" allow_achievements = no }
 	option = { name = ARMORED text = "RULE_OPTION_HOM_ARMORED" desc = "RULE_OPTION_HOM_BONUS_AI_ARMORED_DESC" allow_achievements = no }
 	option = { name = ECONOMIC text = "RULE_OPTION_HOM_ECONOMIC" desc = "RULE_OPTION_HOM_BONUS_AI_ECONOMIC_DESC" allow_achievements = no }
@@ -553,7 +553,7 @@ hom_ita_bonus_ai = {
 # --- JAPAN ---
 hom_jap_bonus_ai = {
 	name = "RULE_HOM_JAP_BONUS_AI"
-	group = "RULE_GROUP_HEARTS_OF_MOD"
+	group = "RULE_GROUP_HOF_BONUS_AI"
 	option = { name = RANDOM_ENABLED text = "RULE_OPTION_HOM_RANDOM_ENABLED" desc = "RULE_OPTION_HOM_BONUS_AI_RANDOM_ENABLED_DESC" allow_achievements = no }
 	option = { name = ARMORED text = "RULE_OPTION_HOM_ARMORED" desc = "RULE_OPTION_HOM_BONUS_AI_ARMORED_DESC" allow_achievements = no }
 	option = { name = ECONOMIC text = "RULE_OPTION_HOM_ECONOMIC" desc = "RULE_OPTION_HOM_BONUS_AI_ECONOMIC_DESC" allow_achievements = no }
@@ -567,7 +567,7 @@ hom_jap_bonus_ai = {
 # --- USA ---
 hom_usa_bonus_ai = {
 	name = "RULE_HOM_USA_BONUS_AI"
-	group = "RULE_GROUP_HEARTS_OF_MOD"
+	group = "RULE_GROUP_HOF_BONUS_AI"
 	option = { name = RANDOM_ENABLED text = "RULE_OPTION_HOM_RANDOM_ENABLED" desc = "RULE_OPTION_HOM_BONUS_AI_RANDOM_ENABLED_DESC" allow_achievements = no }
 	option = { name = ARMORED text = "RULE_OPTION_HOM_ARMORED" desc = "RULE_OPTION_HOM_BONUS_AI_ARMORED_DESC" allow_achievements = no }
 	option = { name = ECONOMIC text = "RULE_OPTION_HOM_ECONOMIC" desc = "RULE_OPTION_HOM_BONUS_AI_ECONOMIC_DESC" allow_achievements = no }
@@ -581,7 +581,7 @@ hom_usa_bonus_ai = {
 # --- CANADA ---
 hom_can_bonus_ai = {
 	name = "RULE_HOM_CAN_BONUS_AI"
-	group = "RULE_GROUP_HEARTS_OF_MOD"
+	group = "RULE_GROUP_HOF_BONUS_AI"
 	option = { name = RANDOM_ENABLED text = "RULE_OPTION_HOM_RANDOM_ENABLED" desc = "RULE_OPTION_HOM_BONUS_AI_RANDOM_ENABLED_DESC" allow_achievements = no }
 	option = { name = ARMORED text = "RULE_OPTION_HOM_ARMORED" desc = "RULE_OPTION_HOM_BONUS_AI_ARMORED_DESC" allow_achievements = no }
 	option = { name = ECONOMIC text = "RULE_OPTION_HOM_ECONOMIC" desc = "RULE_OPTION_HOM_BONUS_AI_ECONOMIC_DESC" allow_achievements = no }
@@ -595,7 +595,7 @@ hom_can_bonus_ai = {
 # --- AUSTRALIA ---
 hom_ast_bonus_ai = {
 	name = "RULE_HOM_AST_BONUS_AI"
-	group = "RULE_GROUP_HEARTS_OF_MOD"
+	group = "RULE_GROUP_HOF_BONUS_AI"
 	option = { name = RANDOM_ENABLED text = "RULE_OPTION_HOM_RANDOM_ENABLED" desc = "RULE_OPTION_HOM_BONUS_AI_RANDOM_ENABLED_DESC" allow_achievements = no }
 	option = { name = ARMORED text = "RULE_OPTION_HOM_ARMORED" desc = "RULE_OPTION_HOM_BONUS_AI_ARMORED_DESC" allow_achievements = no }
 	option = { name = ECONOMIC text = "RULE_OPTION_HOM_ECONOMIC" desc = "RULE_OPTION_HOM_BONUS_AI_ECONOMIC_DESC" allow_achievements = no }
@@ -609,7 +609,7 @@ hom_ast_bonus_ai = {
 # --- ROMANIA ---
 hom_rom_bonus_ai = {
 	name = "RULE_HOM_ROM_BONUS_AI"
-	group = "RULE_GROUP_HEARTS_OF_MOD"
+	group = "RULE_GROUP_HOF_BONUS_AI"
 	option = { name = RANDOM_ENABLED text = "RULE_OPTION_HOM_RANDOM_ENABLED" desc = "RULE_OPTION_HOM_BONUS_AI_RANDOM_ENABLED_DESC" allow_achievements = no }
 	option = { name = ARMORED text = "RULE_OPTION_HOM_ARMORED" desc = "RULE_OPTION_HOM_BONUS_AI_ARMORED_DESC" allow_achievements = no }
 	option = { name = ECONOMIC text = "RULE_OPTION_HOM_ECONOMIC" desc = "RULE_OPTION_HOM_BONUS_AI_ECONOMIC_DESC" allow_achievements = no }
@@ -623,7 +623,7 @@ hom_rom_bonus_ai = {
 # --- BULGARIA ---
 hom_bul_bonus_ai = {
 	name = "RULE_HOM_BUL_BONUS_AI"
-	group = "RULE_GROUP_HEARTS_OF_MOD"
+	group = "RULE_GROUP_HOF_BONUS_AI"
 	option = { name = RANDOM_ENABLED text = "RULE_OPTION_HOM_RANDOM_ENABLED" desc = "RULE_OPTION_HOM_BONUS_AI_RANDOM_ENABLED_DESC" allow_achievements = no }
 	option = { name = ARMORED text = "RULE_OPTION_HOM_ARMORED" desc = "RULE_OPTION_HOM_BONUS_AI_ARMORED_DESC" allow_achievements = no }
 	option = { name = ECONOMIC text = "RULE_OPTION_HOM_ECONOMIC" desc = "RULE_OPTION_HOM_BONUS_AI_ECONOMIC_DESC" allow_achievements = no }
@@ -637,7 +637,7 @@ hom_bul_bonus_ai = {
 # --- BRITISH RAJ / INDIA ---
 hom_raj_bonus_ai = {
 	name = "RULE_HOM_RAJ_BONUS_AI"
-	group = "RULE_GROUP_HEARTS_OF_MOD"
+	group = "RULE_GROUP_HOF_BONUS_AI"
 	option = { name = RANDOM_ENABLED text = "RULE_OPTION_HOM_RANDOM_ENABLED" desc = "RULE_OPTION_HOM_BONUS_AI_RANDOM_ENABLED_DESC" allow_achievements = no }
 	option = { name = ARMORED text = "RULE_OPTION_HOM_ARMORED" desc = "RULE_OPTION_HOM_BONUS_AI_ARMORED_DESC" allow_achievements = no }
 	option = { name = ECONOMIC text = "RULE_OPTION_HOM_ECONOMIC" desc = "RULE_OPTION_HOM_BONUS_AI_ECONOMIC_DESC" allow_achievements = no }
