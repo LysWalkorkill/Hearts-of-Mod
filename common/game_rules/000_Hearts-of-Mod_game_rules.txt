@@ -100,6 +100,125 @@ hearts_of_mod_annex_iraq = {
 	}
 }
 
+hearts_of_mod_annex_middle_east = {
+	name = "RULE_HEARTS_OF_MOD_ANNEX_MIDDLE_EAST"
+	group = "RULE_GROUP_HOF_CONFIGURATION"
+	default = {
+		name = ENABLED
+		text = "RULE_OPTION_ENABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_MIDDLE_EAST_ENABLED_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = DISABLED
+		text = "RULE_OPTION_DISABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_MIDDLE_EAST_DISABLED_DESC"
+		allow_achievements = yes
+	}
+}
+
+hearts_of_mod_annex_congo = {
+	name = "RULE_HEARTS_OF_MOD_ANNEX_CONGO"
+	group = "RULE_GROUP_HOF_CONFIGURATION"
+	default = {
+		name = ENABLED
+		text = "RULE_OPTION_ENABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_CONGO_ENABLED_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = DISABLED
+		text = "RULE_OPTION_DISABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_CONGO_DISABLED_DESC"
+		allow_achievements = yes
+	}
+}
+
+hearts_of_mod_annex_spanish_morocco = {
+	name = "RULE_HEARTS_OF_MOD_ANNEX_SPANISH_MOROCCO"
+	group = "RULE_GROUP_HOF_CONFIGURATION"
+	default = {
+		name = ENABLED
+		text = "RULE_OPTION_ENABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_SPANISH_MOROCCO_ENABLED_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = DISABLED
+		text = "RULE_OPTION_DISABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_SPANISH_MOROCCO_DISABLED_DESC"
+		allow_achievements = yes
+	}
+}
+
+hearts_of_mod_annex_china = {
+	name = "RULE_HEARTS_OF_MOD_ANNEX_CHINA"
+	group = "RULE_GROUP_HOF_CONFIGURATION"
+	default = {
+		name = ENABLED
+		text = "RULE_OPTION_ENABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_CHINA_ENABLED_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = DISABLED
+		text = "RULE_OPTION_DISABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_CHINA_DISABLED_DESC"
+		allow_achievements = yes
+	}
+}
+
+hearts_of_mod_annex_burma = {
+	name = "RULE_HEARTS_OF_MOD_ANNEX_BURMA"
+	group = "RULE_GROUP_HOF_CONFIGURATION"
+	default = {
+		name = ENABLED
+		text = "RULE_OPTION_ENABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_BURMA_ENABLED_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = DISABLED
+		text = "RULE_OPTION_DISABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_BURMA_DISABLED_DESC"
+		allow_achievements = yes
+	}
+}
+
+hearts_of_mod_annex_malaysia = {
+	name = "RULE_HEARTS_OF_MOD_ANNEX_MALAYSIA"
+	group = "RULE_GROUP_HOF_CONFIGURATION"
+	default = {
+		name = ENABLED
+		text = "RULE_OPTION_ENABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_MALAYSIA_ENABLED_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = DISABLED
+		text = "RULE_OPTION_DISABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_MALAYSIA_DISABLED_DESC"
+		allow_achievements = yes
+	}
+}
+
+hearts_of_mod_annex_new_zealand = {
+	name = "RULE_HEARTS_OF_MOD_ANNEX_NEW_ZEALAND"
+	group = "RULE_GROUP_HOF_CONFIGURATION"
+	default = {
+		name = ENABLED
+		text = "RULE_OPTION_ENABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_NEW_ZEALAND_ENABLED_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = DISABLED
+		text = "RULE_OPTION_DISABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_NEW_ZEALAND_DISABLED_DESC"
+		allow_achievements = yes
+	}
+}
+
 hearts_of_mod_disabled_nations = {
 	name = "RULE_HEARTS_OF_MOD_DISABLED_NATIONS"
 	group = "RULE_GROUP_HOF_CONFIGURATION"
