@@ -273,8 +273,16 @@ on_actions = {
             }
             ## USA 
             USA = {
-                annex_country = { target = PAN transfer_troops = no }
-                304 = { add_compliance = 70 }
+                if = {
+                    limit = {
+                        has_game_rule = {
+                            rule = hearts_of_mod_annex_panama
+                            option = ENABLED
+                        }
+                    }
+                    annex_country = { target = PAN transfer_troops = no }
+                    304 = { add_compliance = 70 }
+                }
                 # Ideas
                 add_ideas = MIN_peacetime_training
             }
