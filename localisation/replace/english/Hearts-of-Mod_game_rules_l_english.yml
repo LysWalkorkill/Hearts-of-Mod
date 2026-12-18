@@ -102,10 +102,10 @@
     RULE_HEARTS_OF_MOD_NEW_FOCUS_JOR:0 "@JOR Jordan - New Focus Tree"
 
     # Annexation of Iraq
-    RULE_HEARTS_OF_MOD_ANNEX_ETHIOPIA:0 "@ITA Italy - Annexation of Ethiopia"
+    RULE_HEARTS_OF_MOD_ANNEX_ETHIOPIA:0 "@ITA - Annexation of Ethiopia"
     RULE_OPTION_RULE_HEARTS_OF_MOD_ANNEX_ETHIOPIA_ENABLED_DESC:0 "Italy annexes Ethiopia."
     RULE_OPTION_RULE_HEARTS_OF_MOD_ANNEX_ETHIOPIA_DISABLED_DESC:0 "Italy does not automatically annex Ethiopia."
-    RULE_HEARTS_OF_MOD_ANNEX_IRAQ:0 "@ENG United Kingdom - Annexation of Iraq"
+    RULE_HEARTS_OF_MOD_ANNEX_IRAQ:0 "@ENG - Annexation of Iraq"
     RULE_OPTION_HEARTS_OF_MOD_ANNEX_IRAQ_ENABLED_DESC:0 "The United Kingdom annexes Iraq."
     RULE_OPTION_HEARTS_OF_MOD_ANNEX_IRAQ_DISABLED_DESC:0 "The United Kingdom does not automatically annex Iraq."
 
@@ -113,35 +113,35 @@
     RULE_OPTION_HEARTS_OF_MOD_ANNEX_PANAMA_ENABLED_DESC:0 "The United States annexes Panama."
     RULE_OPTION_HEARTS_OF_MOD_ANNEX_PANAMA_DISABLED_DESC:0 "The United States does not automatically annex Panama."
 
-    RULE_HEARTS_OF_MOD_ANNEX_MIDDLE_EAST:0 "@FRA France & @ENG United Kingdom - Annexation of the Middle East"
+    RULE_HEARTS_OF_MOD_ANNEX_MIDDLE_EAST:0 "@FRA @ENG - Annexation of the Middle East"
     RULE_OPTION_HEARTS_OF_MOD_ANNEX_MIDDLE_EAST_ENABLED_DESC:0 "France and the United Kingdom divide the Middle East between them."
     RULE_OPTION_HEARTS_OF_MOD_ANNEX_MIDDLE_EAST_DISABLED_DESC:0 "The Middle East is not automatically divided between France and the United Kingdom."
 
-    RULE_HEARTS_OF_MOD_ANNEX_CONGO:0 "@BEL Belgium - Annexation of the Congo"
+    RULE_HEARTS_OF_MOD_ANNEX_CONGO:0 "@BEL - Annexation of the Congo"
     RULE_OPTION_HEARTS_OF_MOD_ANNEX_CONGO_ENABLED_DESC:0 "Belgium annexes the Congo."
     RULE_OPTION_HEARTS_OF_MOD_ANNEX_CONGO_DISABLED_DESC:0 "Belgium does not automatically annex the Congo."
 
-    RULE_HEARTS_OF_MOD_ANNEX_AZORES:0 "@ENG United Kingdom - Annexation of the Azores"
+    RULE_HEARTS_OF_MOD_ANNEX_AZORES:0 "@ENG - Annexation of the Azores"
     RULE_OPTION_HEARTS_OF_MOD_ANNEX_AZORES_ENABLED_DESC:0 "The United Kingdom annexes the Azores."
     RULE_OPTION_HEARTS_OF_MOD_ANNEX_AZORES_DISABLED_DESC:0 "The United Kingdom does not automatically annex the Azores."
 
-    RULE_HEARTS_OF_MOD_ANNEX_SPANISH_MOROCCO:0 "@RIF Rif - Annexation of Spanish Morocco"
+    RULE_HEARTS_OF_MOD_ANNEX_SPANISH_MOROCCO:0 "@RIF - Annexation of Spanish Morocco"
     RULE_OPTION_HEARTS_OF_MOD_ANNEX_SPANISH_MOROCCO_ENABLED_DESC:0 "Rif annexes Spanish Morocco."
     RULE_OPTION_HEARTS_OF_MOD_ANNEX_SPANISH_MOROCCO_DISABLED_DESC:0 "Rif does not automatically annex Spanish Morocco."
 
-    RULE_HEARTS_OF_MOD_ANNEX_CHINA:0 "@PRC Communist China & @CHI Nationalist China - Partition of China"
+    RULE_HEARTS_OF_MOD_ANNEX_CHINA:0 "@PRC @CHI - Annexation of China"
     RULE_OPTION_HEARTS_OF_MOD_ANNEX_CHINA_ENABLED_DESC:0 "China is divided between the People's Republic of China (@PRC) and Nationalist China (@CHI)."
     RULE_OPTION_HEARTS_OF_MOD_ANNEX_CHINA_DISABLED_DESC:0 "China is not automatically divided between the People's Republic of China and Nationalist China."
 
-    RULE_HEARTS_OF_MOD_ANNEX_BURMA:0 "@RAJ British Raj - Annexation of Burma"
+    RULE_HEARTS_OF_MOD_ANNEX_BURMA:0 "@RAJ - Annexation of Burma"
     RULE_OPTION_HEARTS_OF_MOD_ANNEX_BURMA_ENABLED_DESC:0 "The British Raj annexes Burma."
     RULE_OPTION_HEARTS_OF_MOD_ANNEX_BURMA_DISABLED_DESC:0 "The British Raj does not automatically annex Burma."
 
-    RULE_HEARTS_OF_MOD_ANNEX_MALAYSIA:0 "@ENG United Kingdom - Annexation of Malaysia"
+    RULE_HEARTS_OF_MOD_ANNEX_MALAYSIA:0 "@ENG - Annexation of Malaysia"
     RULE_OPTION_HEARTS_OF_MOD_ANNEX_MALAYSIA_ENABLED_DESC:0 "The United Kingdom annexes Malaysia."
     RULE_OPTION_HEARTS_OF_MOD_ANNEX_MALAYSIA_DISABLED_DESC:0 "The United Kingdom does not automatically annex Malaysia."
 
-    RULE_HEARTS_OF_MOD_ANNEX_NEW_ZEALAND:0 "@AST Australia - Annexation of New Zealand"
+    RULE_HEARTS_OF_MOD_ANNEX_NEW_ZEALAND:0 "@AST - Annexation of New Zealand"
     RULE_OPTION_HEARTS_OF_MOD_ANNEX_NEW_ZEALAND_ENABLED_DESC:0 "Australia annexes New Zealand."
     RULE_OPTION_HEARTS_OF_MOD_ANNEX_NEW_ZEALAND_DISABLED_DESC:0 "Australia does not automatically annex New Zealand."
 
