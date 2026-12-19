@@ -1,0 +1,18 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_portrait_COV_patient_zero"
+		texturefile = "gfx/leaders/BRC_COV_leader.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_ZMB_dr_zomboss"
+		texturefile = "gfx/leaders/BRC_ZMB_leader.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_THN_thanos"
+		texturefile = "gfx/leaders/BRC_THN_leader.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_IST_pere"
+		texturefile = "gfx/leaders/BRC_IST_leader.dds"
+	}
+}

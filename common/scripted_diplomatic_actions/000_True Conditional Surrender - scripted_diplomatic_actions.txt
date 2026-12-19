@@ -122,6 +122,8 @@ scripted_diplomatic_actions = {
 				rule = hearts_of_mod_enable_true_conditionnal_surrender
 				option = ENABLED
 			}
+			# Battle Royal : pas de propositions de paix (evite les paix blanches a repetition)
+			NOT = { has_game_rule = { rule = hearts_of_mod_game_mode_battle_royale option = ENABLED } }
 		}
 		#	Conditions to make this diplomatic action appear in the diplomacy screen.
 		visible = {

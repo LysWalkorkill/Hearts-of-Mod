@@ -1,7 +1,7 @@
 # Options du Battle Royale pour les joueurs (genere par scripts/villes_gen.py)
 brc_categorie_options = {
 	icon = generic_operation
-	priority = 100
+	priority = 102
 	allowed = { always = yes }
 	visible = {
 		is_ai = no

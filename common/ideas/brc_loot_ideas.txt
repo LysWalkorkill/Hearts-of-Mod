@@ -1,0 +1,64 @@
+# Colis Loot du Battle Royale : esprits nationaux (donnes par script uniquement)
+ideas = {
+	country = {
+		brc_loot_leger = {
+			picture = brc_loot_commun
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.10
+				army_defence_factor = 0.10
+			}
+		}
+		brc_loot_epique = {
+			picture = brc_loot_epique
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.15
+				army_defence_factor = 0.15
+			}
+		}
+		brc_loot_epique_rapide = {
+			picture = brc_loot_epique
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_speed_factor = 0.35
+			}
+		}
+		brc_loot_scar = {
+			picture = brc_loot_scar
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.10
+			}
+		}
+		brc_loot_gourde = {
+			picture = brc_loot_gourde
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_strength_factor = 0.20
+			}
+		}
+		brc_loot_sniper = {
+			picture = brc_loot_sniper
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				attrition = -0.30
+			}
+		}
+		brc_loot_minigun = {
+			picture = brc_loot_minigun
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_defence_factor = 0.25
+				max_dig_in_factor = 0.15
+			}
+		}
+	}
+}

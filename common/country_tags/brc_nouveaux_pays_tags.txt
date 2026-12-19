@@ -1,0 +1,5 @@
+# Battle Royal Claude - 4 pays supplementaires (apparition en cours de partie)
+COV = "countries/BRC_COV.txt"
+ZMB = "countries/BRC_ZMB.txt"
+THN = "countries/BRC_THN.txt"
+IST = "countries/BRC_IST.txt"

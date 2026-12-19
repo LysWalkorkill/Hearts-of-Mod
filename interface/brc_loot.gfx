@@ -1,0 +1,54 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_idea_brc_loot_commun"
+		texturefile = "gfx/interface/ideas/brc_loot_commun.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_loot_epique"
+		texturefile = "gfx/interface/ideas/brc_loot_epique.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_loot_legendaire"
+		texturefile = "gfx/interface/ideas/brc_loot_legendaire.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_loot_gourde"
+		texturefile = "gfx/interface/ideas/brc_loot_gourde.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_loot_minigun"
+		texturefile = "gfx/interface/ideas/brc_loot_minigun.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_loot_sniper"
+		texturefile = "gfx/interface/ideas/brc_loot_sniper.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_loot_scar"
+		texturefile = "gfx/interface/ideas/brc_loot_scar.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_loot_news_commun"
+		texturefile = "gfx/event_pictures/brc_loot_news_commun.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_loot_news_epique"
+		texturefile = "gfx/event_pictures/brc_loot_news_epique.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_loot_news_legendaire"
+		texturefile = "gfx/event_pictures/brc_loot_news_legendaire.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_loot_gain_commun"
+		texturefile = "gfx/event_pictures/brc_loot_gain_commun.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_loot_gain_epique"
+		texturefile = "gfx/event_pictures/brc_loot_gain_epique.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_loot_gain_legendaire"
+		texturefile = "gfx/event_pictures/brc_loot_gain_legendaire.dds"
+	}
+}

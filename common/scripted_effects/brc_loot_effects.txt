@@ -1,0 +1,708 @@
+# ===== Colis Loot du Battle Royale =====
+# Minuteurs lances a l'ouverture du Battle Royale (palier A), de facon cachee.
+# Commun : 130/170/220 j -> annonce, arrivee 70 j plus tard (3 villes sur 3 continents differents)
+# Epique : 400/500 j -> annonce, arrivee 100 j plus tard (2 villes des 15 pays avec le moins d'etats)
+# Legendaire : 600/750 j -> annonce, arrivee 150 j plus tard (1 ville des 5 pays avec le moins d'etats)
+# Le pays qui controle la ville a l'arrivee recoit le contenu du colis.
+
+# Verification quotidienne (appelee une fois par jour pour toute la carte)
+brc_loot_verif = {
+	if = {
+		limit = {
+			has_global_flag = brc_palier_A
+			NOT = { has_global_flag = brc_loot_minuteur }
+		}
+		set_global_flag = brc_loot_minuteur
+		brc_loot_minuteur_commun = yes
+		brc_loot_minuteur_epique = yes
+		brc_loot_minuteur_legendaire = yes
+	}
+	# --- commun : annonce
+	if = {
+		limit = {
+			has_global_flag = brc_loot_minuteur
+			NOT = { has_global_flag = brc_loot_attente_commun }
+			NOT = { has_global_flag = brc_loot_annonce_commun }
+			date < 1946.1.1
+		}
+		set_global_flag = brc_loot_annonce_commun
+		set_global_flag = { flag = brc_loot_arrivee_commun value = 1 days = 70 }
+		brc_loot_tirer_commun = yes
+		random_country = {
+			limit = { exists = yes }
+			news_event = { id = brc_loot.1 }
+		}
+		log = "BRC : colis commun annonce (arrivee dans 70 jours)"
+	}
+	# --- commun : arrivee
+	if = {
+		limit = {
+			has_global_flag = brc_loot_annonce_commun
+			NOT = { has_global_flag = brc_loot_arrivee_commun }
+			NOT = { has_global_flag = brc_loot_livre_commun }
+		}
+		set_global_flag = brc_loot_livre_commun
+		brc_loot_livrer_commun = yes
+		log = "BRC : colis commun livre"
+		# Boucle : le minuteur repart (jusqu'au 1er janvier 1946)
+		clr_global_flag = brc_loot_annonce_commun
+		clr_global_flag = brc_loot_livre_commun
+		brc_loot_minuteur_commun = yes
+	}
+	# --- epique : annonce
+	if = {
+		limit = {
+			has_global_flag = brc_loot_minuteur
+			NOT = { has_global_flag = brc_loot_attente_epique }
+			NOT = { has_global_flag = brc_loot_annonce_epique }
+			date < 1946.1.1
+		}
+		set_global_flag = brc_loot_annonce_epique
+		set_global_flag = { flag = brc_loot_arrivee_epique value = 1 days = 100 }
+		brc_loot_tirer_epique = yes
+		random_country = {
+			limit = { exists = yes }
+			news_event = { id = brc_loot.2 }
+		}
+		log = "BRC : colis epique annonce (arrivee dans 100 jours)"
+	}
+	# --- epique : arrivee
+	if = {
+		limit = {
+			has_global_flag = brc_loot_annonce_epique
+			NOT = { has_global_flag = brc_loot_arrivee_epique }
+			NOT = { has_global_flag = brc_loot_livre_epique }
+		}
+		set_global_flag = brc_loot_livre_epique
+		brc_loot_livrer_epique = yes
+		log = "BRC : colis epique livre"
+		# Boucle : le minuteur repart (jusqu'au 1er janvier 1946)
+		clr_global_flag = brc_loot_annonce_epique
+		clr_global_flag = brc_loot_livre_epique
+		brc_loot_minuteur_epique = yes
+	}
+	# --- legendaire : annonce
+	if = {
+		limit = {
+			has_global_flag = brc_loot_minuteur
+			NOT = { has_global_flag = brc_loot_attente_legendaire }
+			NOT = { has_global_flag = brc_loot_annonce_legendaire }
+			date < 1946.1.1
+		}
+		set_global_flag = brc_loot_annonce_legendaire
+		set_global_flag = { flag = brc_loot_arrivee_legendaire value = 1 days = 150 }
+		brc_loot_tirer_legendaire = yes
+		random_country = {
+			limit = { exists = yes }
+			news_event = { id = brc_loot.3 }
+		}
+		log = "BRC : colis legendaire annonce (arrivee dans 150 jours)"
+	}
+	# --- legendaire : arrivee
+	if = {
+		limit = {
+			has_global_flag = brc_loot_annonce_legendaire
+			NOT = { has_global_flag = brc_loot_arrivee_legendaire }
+			NOT = { has_global_flag = brc_loot_livre_legendaire }
+		}
+		set_global_flag = brc_loot_livre_legendaire
+		brc_loot_livrer_legendaire = yes
+		log = "BRC : colis legendaire livre"
+		# Boucle : le minuteur repart (jusqu'au 1er janvier 1946)
+		clr_global_flag = brc_loot_annonce_legendaire
+		clr_global_flag = brc_loot_livre_legendaire
+		brc_loot_minuteur_legendaire = yes
+	}
+}
+
+# Minuteurs (relances apres chaque atterrissage)
+brc_loot_minuteur_commun = {
+	random_list = {
+		1 = { set_global_flag = { flag = brc_loot_attente_commun value = 1 days = 130 } log = "BRC : prochain colis commun annonce dans 130 jours" }
+		1 = { set_global_flag = { flag = brc_loot_attente_commun value = 1 days = 170 } log = "BRC : prochain colis commun annonce dans 170 jours" }
+		1 = { set_global_flag = { flag = brc_loot_attente_commun value = 1 days = 220 } log = "BRC : prochain colis commun annonce dans 220 jours" }
+	}
+}
+brc_loot_minuteur_epique = {
+	random_list = {
+		1 = { set_global_flag = { flag = brc_loot_attente_epique value = 1 days = 400 } log = "BRC : prochain colis epique annonce dans 400 jours" }
+		1 = { set_global_flag = { flag = brc_loot_attente_epique value = 1 days = 500 } log = "BRC : prochain colis epique annonce dans 500 jours" }
+	}
+}
+brc_loot_minuteur_legendaire = {
+	random_list = {
+		1 = { set_global_flag = { flag = brc_loot_attente_legendaire value = 1 days = 600 } log = "BRC : prochain colis legendaire annonce dans 600 jours" }
+		1 = { set_global_flag = { flag = brc_loot_attente_legendaire value = 1 days = 750 } log = "BRC : prochain colis legendaire annonce dans 750 jours" }
+	}
+}
+
+# Commun : 3 continents differents tires au sort, une ville sur chacun
+brc_loot_tirer_commun = {
+	clr_global_flag = brc_loot_cont_c1
+	clr_global_flag = brc_loot_cont_c2
+	clr_global_flag = brc_loot_cont_c3
+	clr_global_flag = brc_loot_cont_c4
+	clr_global_flag = brc_loot_cont_c5
+	clr_global_flag = brc_loot_cont_c6
+	clr_global_flag = brc_loot_cont_c7
+	random_list = {
+		10 = { modifier = { factor = 0 OR = { has_global_flag = brc_loot_cont_c1 NOT = { any_state = { is_on_continent = europe brc_loot_etat_valide = yes } } } } set_global_flag = brc_loot_cont_c1 }
+		10 = { modifier = { factor = 0 OR = { has_global_flag = brc_loot_cont_c2 NOT = { any_state = { is_on_continent = north_america brc_loot_etat_valide = yes } } } } set_global_flag = brc_loot_cont_c2 }
+		10 = { modifier = { factor = 0 OR = { has_global_flag = brc_loot_cont_c3 NOT = { any_state = { is_on_continent = south_america brc_loot_etat_valide = yes } } } } set_global_flag = brc_loot_cont_c3 }
+		10 = { modifier = { factor = 0 OR = { has_global_flag = brc_loot_cont_c4 NOT = { any_state = { is_on_continent = africa brc_loot_etat_valide = yes } } } } set_global_flag = brc_loot_cont_c4 }
+		10 = { modifier = { factor = 0 OR = { has_global_flag = brc_loot_cont_c5 NOT = { any_state = { is_on_continent = asia brc_loot_etat_valide = yes } } } } set_global_flag = brc_loot_cont_c5 }
+		10 = { modifier = { factor = 0 OR = { has_global_flag = brc_loot_cont_c6 NOT = { any_state = { is_on_continent = middle_east brc_loot_etat_valide = yes } } } } set_global_flag = brc_loot_cont_c6 }
+		10 = { modifier = { factor = 0 OR = { has_global_flag = brc_loot_cont_c7 NOT = { any_state = { is_on_continent = australia brc_loot_etat_valide = yes } } } } set_global_flag = brc_loot_cont_c7 }
+	}
+	random_list = {
+		10 = { modifier = { factor = 0 OR = { has_global_flag = brc_loot_cont_c1 NOT = { any_state = { is_on_continent = europe brc_loot_etat_valide = yes } } } } set_global_flag = brc_loot_cont_c1 }
+		10 = { modifier = { factor = 0 OR = { has_global_flag = brc_loot_cont_c2 NOT = { any_state = { is_on_continent = north_america brc_loot_etat_valide = yes } } } } set_global_flag = brc_loot_cont_c2 }
+		10 = { modifier = { factor = 0 OR = { has_global_flag = brc_loot_cont_c3 NOT = { any_state = { is_on_continent = south_america brc_loot_etat_valide = yes } } } } set_global_flag = brc_loot_cont_c3 }
+		10 = { modifier = { factor = 0 OR = { has_global_flag = brc_loot_cont_c4 NOT = { any_state = { is_on_continent = africa brc_loot_etat_valide = yes } } } } set_global_flag = brc_loot_cont_c4 }
+		10 = { modifier = { factor = 0 OR = { has_global_flag = brc_loot_cont_c5 NOT = { any_state = { is_on_continent = asia brc_loot_etat_valide = yes } } } } set_global_flag = brc_loot_cont_c5 }
+		10 = { modifier = { factor = 0 OR = { has_global_flag = brc_loot_cont_c6 NOT = { any_state = { is_on_continent = middle_east brc_loot_etat_valide = yes } } } } set_global_flag = brc_loot_cont_c6 }
+		10 = { modifier = { factor = 0 OR = { has_global_flag = brc_loot_cont_c7 NOT = { any_state = { is_on_continent = australia brc_loot_etat_valide = yes } } } } set_global_flag = brc_loot_cont_c7 }
+	}
+	random_list = {
+		10 = { modifier = { factor = 0 OR = { has_global_flag = brc_loot_cont_c1 NOT = { any_state = { is_on_continent = europe brc_loot_etat_valide = yes } } } } set_global_flag = brc_loot_cont_c1 }
+		10 = { modifier = { factor = 0 OR = { has_global_flag = brc_loot_cont_c2 NOT = { any_state = { is_on_continent = north_america brc_loot_etat_valide = yes } } } } set_global_flag = brc_loot_cont_c2 }
+		10 = { modifier = { factor = 0 OR = { has_global_flag = brc_loot_cont_c3 NOT = { any_state = { is_on_continent = south_america brc_loot_etat_valide = yes } } } } set_global_flag = brc_loot_cont_c3 }
+		10 = { modifier = { factor = 0 OR = { has_global_flag = brc_loot_cont_c4 NOT = { any_state = { is_on_continent = africa brc_loot_etat_valide = yes } } } } set_global_flag = brc_loot_cont_c4 }
+		10 = { modifier = { factor = 0 OR = { has_global_flag = brc_loot_cont_c5 NOT = { any_state = { is_on_continent = asia brc_loot_etat_valide = yes } } } } set_global_flag = brc_loot_cont_c5 }
+		10 = { modifier = { factor = 0 OR = { has_global_flag = brc_loot_cont_c6 NOT = { any_state = { is_on_continent = middle_east brc_loot_etat_valide = yes } } } } set_global_flag = brc_loot_cont_c6 }
+		10 = { modifier = { factor = 0 OR = { has_global_flag = brc_loot_cont_c7 NOT = { any_state = { is_on_continent = australia brc_loot_etat_valide = yes } } } } set_global_flag = brc_loot_cont_c7 }
+	}
+	if = {
+		limit = { has_global_flag = brc_loot_cont_c1 }
+		random_state = {
+			limit = { is_on_continent = europe brc_loot_etat_valide = yes }
+			set_state_flag = brc_loot_cible
+			brc_loot_choisir_ville = yes
+			save_global_event_target_as = brc_loot_c1
+			set_global_flag = brc_loot_ok_c1
+		}
+	}
+	if = {
+		limit = { has_global_flag = brc_loot_cont_c2 }
+		random_state = {
+			limit = { is_on_continent = north_america brc_loot_etat_valide = yes }
+			set_state_flag = brc_loot_cible
+			brc_loot_choisir_ville = yes
+			save_global_event_target_as = brc_loot_c2
+			set_global_flag = brc_loot_ok_c2
+		}
+	}
+	if = {
+		limit = { has_global_flag = brc_loot_cont_c3 }
+		random_state = {
+			limit = { is_on_continent = south_america brc_loot_etat_valide = yes }
+			set_state_flag = brc_loot_cible
+			brc_loot_choisir_ville = yes
+			save_global_event_target_as = brc_loot_c3
+			set_global_flag = brc_loot_ok_c3
+		}
+	}
+	if = {
+		limit = { has_global_flag = brc_loot_cont_c4 }
+		random_state = {
+			limit = { is_on_continent = africa brc_loot_etat_valide = yes }
+			set_state_flag = brc_loot_cible
+			brc_loot_choisir_ville = yes
+			save_global_event_target_as = brc_loot_c4
+			set_global_flag = brc_loot_ok_c4
+		}
+	}
+	if = {
+		limit = { has_global_flag = brc_loot_cont_c5 }
+		random_state = {
+			limit = { is_on_continent = asia brc_loot_etat_valide = yes }
+			set_state_flag = brc_loot_cible
+			brc_loot_choisir_ville = yes
+			save_global_event_target_as = brc_loot_c5
+			set_global_flag = brc_loot_ok_c5
+		}
+	}
+	if = {
+		limit = { has_global_flag = brc_loot_cont_c6 }
+		random_state = {
+			limit = { is_on_continent = middle_east brc_loot_etat_valide = yes }
+			set_state_flag = brc_loot_cible
+			brc_loot_choisir_ville = yes
+			save_global_event_target_as = brc_loot_c6
+			set_global_flag = brc_loot_ok_c6
+		}
+	}
+	if = {
+		limit = { has_global_flag = brc_loot_cont_c7 }
+		random_state = {
+			limit = { is_on_continent = australia brc_loot_etat_valide = yes }
+			set_state_flag = brc_loot_cible
+			brc_loot_choisir_ville = yes
+			save_global_event_target_as = brc_loot_c7
+			set_global_flag = brc_loot_ok_c7
+		}
+	}
+}
+
+# Epique : 2 villes controlees par les 15 pays avec le moins d'etats
+brc_loot_tirer_epique = {
+	# Les 15 pays qui controlent le moins d'etats (au moins un)
+	every_country = {
+		clr_country_flag = brc_loot_faible
+		set_variable = { brc_loot_nb = 0 }
+		every_controlled_state = { PREV = { add_to_variable = { brc_loot_nb = 1 } } }
+	}
+	set_variable = { global.brc_loot_min = 100000 }
+	every_country = {
+		limit = { exists = yes NOT = { tag = ZZZ } NOT = { has_country_flag = brc_loot_faible } check_variable = { brc_loot_nb > 0 } }
+		if = { limit = { check_variable = { brc_loot_nb < global.brc_loot_min } } set_variable = { global.brc_loot_min = brc_loot_nb } }
+	}
+	random_country = {
+		limit = { exists = yes NOT = { tag = ZZZ } NOT = { has_country_flag = brc_loot_faible } check_variable = { brc_loot_nb = global.brc_loot_min } }
+		set_country_flag = brc_loot_faible
+	}
+	set_variable = { global.brc_loot_min = 100000 }
+	every_country = {
+		limit = { exists = yes NOT = { tag = ZZZ } NOT = { has_country_flag = brc_loot_faible } check_variable = { brc_loot_nb > 0 } }
+		if = { limit = { check_variable = { brc_loot_nb < global.brc_loot_min } } set_variable = { global.brc_loot_min = brc_loot_nb } }
+	}
+	random_country = {
+		limit = { exists = yes NOT = { tag = ZZZ } NOT = { has_country_flag = brc_loot_faible } check_variable = { brc_loot_nb = global.brc_loot_min } }
+		set_country_flag = brc_loot_faible
+	}
+	set_variable = { global.brc_loot_min = 100000 }
+	every_country = {
+		limit = { exists = yes NOT = { tag = ZZZ } NOT = { has_country_flag = brc_loot_faible } check_variable = { brc_loot_nb > 0 } }
+		if = { limit = { check_variable = { brc_loot_nb < global.brc_loot_min } } set_variable = { global.brc_loot_min = brc_loot_nb } }
+	}
+	random_country = {
+		limit = { exists = yes NOT = { tag = ZZZ } NOT = { has_country_flag = brc_loot_faible } check_variable = { brc_loot_nb = global.brc_loot_min } }
+		set_country_flag = brc_loot_faible
+	}
+	set_variable = { global.brc_loot_min = 100000 }
+	every_country = {
+		limit = { exists = yes NOT = { tag = ZZZ } NOT = { has_country_flag = brc_loot_faible } check_variable = { brc_loot_nb > 0 } }
+		if = { limit = { check_variable = { brc_loot_nb < global.brc_loot_min } } set_variable = { global.brc_loot_min = brc_loot_nb } }
+	}
+	random_country = {
+		limit = { exists = yes NOT = { tag = ZZZ } NOT = { has_country_flag = brc_loot_faible } check_variable = { brc_loot_nb = global.brc_loot_min } }
+		set_country_flag = brc_loot_faible
+	}
+	set_variable = { global.brc_loot_min = 100000 }
+	every_country = {
+		limit = { exists = yes NOT = { tag = ZZZ } NOT = { has_country_flag = brc_loot_faible } check_variable = { brc_loot_nb > 0 } }
+		if = { limit = { check_variable = { brc_loot_nb < global.brc_loot_min } } set_variable = { global.brc_loot_min = brc_loot_nb } }
+	}
+	random_country = {
+		limit = { exists = yes NOT = { tag = ZZZ } NOT = { has_country_flag = brc_loot_faible } check_variable = { brc_loot_nb = global.brc_loot_min } }
+		set_country_flag = brc_loot_faible
+	}
+	set_variable = { global.brc_loot_min = 100000 }
+	every_country = {
+		limit = { exists = yes NOT = { tag = ZZZ } NOT = { has_country_flag = brc_loot_faible } check_variable = { brc_loot_nb > 0 } }
+		if = { limit = { check_variable = { brc_loot_nb < global.brc_loot_min } } set_variable = { global.brc_loot_min = brc_loot_nb } }
+	}
+	random_country = {
+		limit = { exists = yes NOT = { tag = ZZZ } NOT = { has_country_flag = brc_loot_faible } check_variable = { brc_loot_nb = global.brc_loot_min } }
+		set_country_flag = brc_loot_faible
+	}
+	set_variable = { global.brc_loot_min = 100000 }
+	every_country = {
+		limit = { exists = yes NOT = { tag = ZZZ } NOT = { has_country_flag = brc_loot_faible } check_variable = { brc_loot_nb > 0 } }
+		if = { limit = { check_variable = { brc_loot_nb < global.brc_loot_min } } set_variable = { global.brc_loot_min = brc_loot_nb } }
+	}
+	random_country = {
+		limit = { exists = yes NOT = { tag = ZZZ } NOT = { has_country_flag = brc_loot_faible } check_variable = { brc_loot_nb = global.brc_loot_min } }
+		set_country_flag = brc_loot_faible
+	}
+	set_variable = { global.brc_loot_min = 100000 }
+	every_country = {
+		limit = { exists = yes NOT = { tag = ZZZ } NOT = { has_country_flag = brc_loot_faible } check_variable = { brc_loot_nb > 0 } }
+		if = { limit = { check_variable = { brc_loot_nb < global.brc_loot_min } } set_variable = { global.brc_loot_min = brc_loot_nb } }
+	}
+	random_country = {
+		limit = { exists = yes NOT = { tag = ZZZ } NOT = { has_country_flag = brc_loot_faible } check_variable = { brc_loot_nb = global.brc_loot_min } }
+		set_country_flag = brc_loot_faible
+	}
+	set_variable = { global.brc_loot_min = 100000 }
+	every_country = {
+		limit = { exists = yes NOT = { tag = ZZZ } NOT = { has_country_flag = brc_loot_faible } check_variable = { brc_loot_nb > 0 } }
+		if = { limit = { check_variable = { brc_loot_nb < global.brc_loot_min } } set_variable = { global.brc_loot_min = brc_loot_nb } }
+	}
+	random_country = {
+		limit = { exists = yes NOT = { tag = ZZZ } NOT = { has_country_flag = brc_loot_faible } check_variable = { brc_loot_nb = global.brc_loot_min } }
+		set_country_flag = brc_loot_faible
+	}
+	set_variable = { global.brc_loot_min = 100000 }
+	every_country = {
+		limit = { exists = yes NOT = { tag = ZZZ } NOT = { has_country_flag = brc_loot_faible } check_variable = { brc_loot_nb > 0 } }
+		if = { limit = { check_variable = { brc_loot_nb < global.brc_loot_min } } set_variable = { global.brc_loot_min = brc_loot_nb } }
+	}
+	random_country = {
+		limit = { exists = yes NOT = { tag = ZZZ } NOT = { has_country_flag = brc_loot_faible } check_variable = { brc_loot_nb = global.brc_loot_min } }
+		set_country_flag = brc_loot_faible
+	}
+	set_variable = { global.brc_loot_min = 100000 }
+	every_country = {
+		limit = { exists = yes NOT = { tag = ZZZ } NOT = { has_country_flag = brc_loot_faible } check_variable = { brc_loot_nb > 0 } }
+		if = { limit = { check_variable = { brc_loot_nb < global.brc_loot_min } } set_variable = { global.brc_loot_min = brc_loot_nb } }
+	}
+	random_country = {
+		limit = { exists = yes NOT = { tag = ZZZ } NOT = { has_country_flag = brc_loot_faible } check_variable = { brc_loot_nb = global.brc_loot_min } }
+		set_country_flag = brc_loot_faible
+	}
+	set_variable = { global.brc_loot_min = 100000 }
+	every_country = {
+		limit = { exists = yes NOT = { tag = ZZZ } NOT = { has_country_flag = brc_loot_faible } check_variable = { brc_loot_nb > 0 } }
+		if = { limit = { check_variable = { brc_loot_nb < global.brc_loot_min } } set_variable = { global.brc_loot_min = brc_loot_nb } }
+	}
+	random_country = {
+		limit = { exists = yes NOT = { tag = ZZZ } NOT = { has_country_flag = brc_loot_faible } check_variable = { brc_loot_nb = global.brc_loot_min } }
+		set_country_flag = brc_loot_faible
+	}
+	set_variable = { global.brc_loot_min = 100000 }
+	every_country = {
+		limit = { exists = yes NOT = { tag = ZZZ } NOT = { has_country_flag = brc_loot_faible } check_variable = { brc_loot_nb > 0 } }
+		if = { limit = { check_variable = { brc_loot_nb < global.brc_loot_min } } set_variable = { global.brc_loot_min = brc_loot_nb } }
+	}
+	random_country = {
+		limit = { exists = yes NOT = { tag = ZZZ } NOT = { has_country_flag = brc_loot_faible } check_variable = { brc_loot_nb = global.brc_loot_min } }
+		set_country_flag = brc_loot_faible
+	}
+	set_variable = { global.brc_loot_min = 100000 }
+	every_country = {
+		limit = { exists = yes NOT = { tag = ZZZ } NOT = { has_country_flag = brc_loot_faible } check_variable = { brc_loot_nb > 0 } }
+		if = { limit = { check_variable = { brc_loot_nb < global.brc_loot_min } } set_variable = { global.brc_loot_min = brc_loot_nb } }
+	}
+	random_country = {
+		limit = { exists = yes NOT = { tag = ZZZ } NOT = { has_country_flag = brc_loot_faible } check_variable = { brc_loot_nb = global.brc_loot_min } }
+		set_country_flag = brc_loot_faible
+	}
+	set_variable = { global.brc_loot_min = 100000 }
+	every_country = {
+		limit = { exists = yes NOT = { tag = ZZZ } NOT = { has_country_flag = brc_loot_faible } check_variable = { brc_loot_nb > 0 } }
+		if = { limit = { check_variable = { brc_loot_nb < global.brc_loot_min } } set_variable = { global.brc_loot_min = brc_loot_nb } }
+	}
+	random_country = {
+		limit = { exists = yes NOT = { tag = ZZZ } NOT = { has_country_flag = brc_loot_faible } check_variable = { brc_loot_nb = global.brc_loot_min } }
+		set_country_flag = brc_loot_faible
+	}
+	random_state = {
+		limit = { brc_loot_etat_valide = yes CONTROLLER = { has_country_flag = brc_loot_faible } }
+		set_state_flag = brc_loot_cible
+		brc_loot_choisir_ville = yes
+		save_global_event_target_as = brc_loot_e1
+		set_global_flag = brc_loot_ok_e1
+	}
+	random_state = {
+		limit = { brc_loot_etat_valide = yes CONTROLLER = { has_country_flag = brc_loot_faible } }
+		set_state_flag = brc_loot_cible
+		brc_loot_choisir_ville = yes
+		save_global_event_target_as = brc_loot_e2
+		set_global_flag = brc_loot_ok_e2
+	}
+}
+
+# Legendaire : 1 ville controlee par les 5 pays avec le moins d'etats
+brc_loot_tirer_legendaire = {
+	# Les 5 pays qui controlent le moins d'etats (au moins un)
+	every_country = {
+		clr_country_flag = brc_loot_faible
+		set_variable = { brc_loot_nb = 0 }
+		every_controlled_state = { PREV = { add_to_variable = { brc_loot_nb = 1 } } }
+	}
+	set_variable = { global.brc_loot_min = 100000 }
+	every_country = {
+		limit = { exists = yes NOT = { tag = ZZZ } NOT = { has_country_flag = brc_loot_faible } check_variable = { brc_loot_nb > 0 } }
+		if = { limit = { check_variable = { brc_loot_nb < global.brc_loot_min } } set_variable = { global.brc_loot_min = brc_loot_nb } }
+	}
+	random_country = {
+		limit = { exists = yes NOT = { tag = ZZZ } NOT = { has_country_flag = brc_loot_faible } check_variable = { brc_loot_nb = global.brc_loot_min } }
+		set_country_flag = brc_loot_faible
+	}
+	set_variable = { global.brc_loot_min = 100000 }
+	every_country = {
+		limit = { exists = yes NOT = { tag = ZZZ } NOT = { has_country_flag = brc_loot_faible } check_variable = { brc_loot_nb > 0 } }
+		if = { limit = { check_variable = { brc_loot_nb < global.brc_loot_min } } set_variable = { global.brc_loot_min = brc_loot_nb } }
+	}
+	random_country = {
+		limit = { exists = yes NOT = { tag = ZZZ } NOT = { has_country_flag = brc_loot_faible } check_variable = { brc_loot_nb = global.brc_loot_min } }
+		set_country_flag = brc_loot_faible
+	}
+	set_variable = { global.brc_loot_min = 100000 }
+	every_country = {
+		limit = { exists = yes NOT = { tag = ZZZ } NOT = { has_country_flag = brc_loot_faible } check_variable = { brc_loot_nb > 0 } }
+		if = { limit = { check_variable = { brc_loot_nb < global.brc_loot_min } } set_variable = { global.brc_loot_min = brc_loot_nb } }
+	}
+	random_country = {
+		limit = { exists = yes NOT = { tag = ZZZ } NOT = { has_country_flag = brc_loot_faible } check_variable = { brc_loot_nb = global.brc_loot_min } }
+		set_country_flag = brc_loot_faible
+	}
+	set_variable = { global.brc_loot_min = 100000 }
+	every_country = {
+		limit = { exists = yes NOT = { tag = ZZZ } NOT = { has_country_flag = brc_loot_faible } check_variable = { brc_loot_nb > 0 } }
+		if = { limit = { check_variable = { brc_loot_nb < global.brc_loot_min } } set_variable = { global.brc_loot_min = brc_loot_nb } }
+	}
+	random_country = {
+		limit = { exists = yes NOT = { tag = ZZZ } NOT = { has_country_flag = brc_loot_faible } check_variable = { brc_loot_nb = global.brc_loot_min } }
+		set_country_flag = brc_loot_faible
+	}
+	set_variable = { global.brc_loot_min = 100000 }
+	every_country = {
+		limit = { exists = yes NOT = { tag = ZZZ } NOT = { has_country_flag = brc_loot_faible } check_variable = { brc_loot_nb > 0 } }
+		if = { limit = { check_variable = { brc_loot_nb < global.brc_loot_min } } set_variable = { global.brc_loot_min = brc_loot_nb } }
+	}
+	random_country = {
+		limit = { exists = yes NOT = { tag = ZZZ } NOT = { has_country_flag = brc_loot_faible } check_variable = { brc_loot_nb = global.brc_loot_min } }
+		set_country_flag = brc_loot_faible
+	}
+	random_state = {
+		limit = { brc_loot_etat_valide = yes CONTROLLER = { has_country_flag = brc_loot_faible } }
+		set_state_flag = brc_loot_cible
+		brc_loot_choisir_ville = yes
+		save_global_event_target_as = brc_loot_l1
+		set_global_flag = brc_loot_ok_l1
+	}
+}
+
+brc_loot_livrer_commun = {
+	clr_global_flag = brc_loot_recu_c1
+	if = {
+		limit = { has_global_flag = brc_loot_ok_c1 }
+		event_target:brc_loot_c1 = { brc_loot_trouver_gagnant = yes }
+		if = {
+			limit = { has_event_target = brc_loot_gagnant }
+			event_target:brc_loot_gagnant = {
+				save_global_event_target_as = brc_loot_g_c1
+				brc_loot_ouvrir_commun = yes
+			}
+			set_variable = { global.brc_loot_gain_c1 = global.brc_loot_dernier_gain }
+			set_global_flag = brc_loot_recu_c1
+		}
+		event_target:brc_loot_c1 = { clr_state_flag = brc_loot_cible }
+		clr_global_flag = brc_loot_ok_c1
+	}
+	clr_global_flag = brc_loot_recu_c2
+	if = {
+		limit = { has_global_flag = brc_loot_ok_c2 }
+		event_target:brc_loot_c2 = { brc_loot_trouver_gagnant = yes }
+		if = {
+			limit = { has_event_target = brc_loot_gagnant }
+			event_target:brc_loot_gagnant = {
+				save_global_event_target_as = brc_loot_g_c2
+				brc_loot_ouvrir_commun = yes
+			}
+			set_variable = { global.brc_loot_gain_c2 = global.brc_loot_dernier_gain }
+			set_global_flag = brc_loot_recu_c2
+		}
+		event_target:brc_loot_c2 = { clr_state_flag = brc_loot_cible }
+		clr_global_flag = brc_loot_ok_c2
+	}
+	clr_global_flag = brc_loot_recu_c3
+	if = {
+		limit = { has_global_flag = brc_loot_ok_c3 }
+		event_target:brc_loot_c3 = { brc_loot_trouver_gagnant = yes }
+		if = {
+			limit = { has_event_target = brc_loot_gagnant }
+			event_target:brc_loot_gagnant = {
+				save_global_event_target_as = brc_loot_g_c3
+				brc_loot_ouvrir_commun = yes
+			}
+			set_variable = { global.brc_loot_gain_c3 = global.brc_loot_dernier_gain }
+			set_global_flag = brc_loot_recu_c3
+		}
+		event_target:brc_loot_c3 = { clr_state_flag = brc_loot_cible }
+		clr_global_flag = brc_loot_ok_c3
+	}
+	clr_global_flag = brc_loot_recu_c4
+	if = {
+		limit = { has_global_flag = brc_loot_ok_c4 }
+		event_target:brc_loot_c4 = { brc_loot_trouver_gagnant = yes }
+		if = {
+			limit = { has_event_target = brc_loot_gagnant }
+			event_target:brc_loot_gagnant = {
+				save_global_event_target_as = brc_loot_g_c4
+				brc_loot_ouvrir_commun = yes
+			}
+			set_variable = { global.brc_loot_gain_c4 = global.brc_loot_dernier_gain }
+			set_global_flag = brc_loot_recu_c4
+		}
+		event_target:brc_loot_c4 = { clr_state_flag = brc_loot_cible }
+		clr_global_flag = brc_loot_ok_c4
+	}
+	clr_global_flag = brc_loot_recu_c5
+	if = {
+		limit = { has_global_flag = brc_loot_ok_c5 }
+		event_target:brc_loot_c5 = { brc_loot_trouver_gagnant = yes }
+		if = {
+			limit = { has_event_target = brc_loot_gagnant }
+			event_target:brc_loot_gagnant = {
+				save_global_event_target_as = brc_loot_g_c5
+				brc_loot_ouvrir_commun = yes
+			}
+			set_variable = { global.brc_loot_gain_c5 = global.brc_loot_dernier_gain }
+			set_global_flag = brc_loot_recu_c5
+		}
+		event_target:brc_loot_c5 = { clr_state_flag = brc_loot_cible }
+		clr_global_flag = brc_loot_ok_c5
+	}
+	clr_global_flag = brc_loot_recu_c6
+	if = {
+		limit = { has_global_flag = brc_loot_ok_c6 }
+		event_target:brc_loot_c6 = { brc_loot_trouver_gagnant = yes }
+		if = {
+			limit = { has_event_target = brc_loot_gagnant }
+			event_target:brc_loot_gagnant = {
+				save_global_event_target_as = brc_loot_g_c6
+				brc_loot_ouvrir_commun = yes
+			}
+			set_variable = { global.brc_loot_gain_c6 = global.brc_loot_dernier_gain }
+			set_global_flag = brc_loot_recu_c6
+		}
+		event_target:brc_loot_c6 = { clr_state_flag = brc_loot_cible }
+		clr_global_flag = brc_loot_ok_c6
+	}
+	clr_global_flag = brc_loot_recu_c7
+	if = {
+		limit = { has_global_flag = brc_loot_ok_c7 }
+		event_target:brc_loot_c7 = { brc_loot_trouver_gagnant = yes }
+		if = {
+			limit = { has_event_target = brc_loot_gagnant }
+			event_target:brc_loot_gagnant = {
+				save_global_event_target_as = brc_loot_g_c7
+				brc_loot_ouvrir_commun = yes
+			}
+			set_variable = { global.brc_loot_gain_c7 = global.brc_loot_dernier_gain }
+			set_global_flag = brc_loot_recu_c7
+		}
+		event_target:brc_loot_c7 = { clr_state_flag = brc_loot_cible }
+		clr_global_flag = brc_loot_ok_c7
+	}
+	random_country = { limit = { exists = yes } news_event = { id = brc_loot.200 } }
+}
+
+brc_loot_livrer_epique = {
+	if = {
+		limit = { has_global_flag = brc_loot_ok_e1 }
+		event_target:brc_loot_e1 = { brc_loot_trouver_gagnant = yes }
+		if = {
+			limit = { has_event_target = brc_loot_gagnant }
+			event_target:brc_loot_gagnant = {
+				save_global_event_target_as = brc_loot_g_e1
+				brc_loot_ouvrir_epique = yes
+			}
+			set_variable = { global.brc_loot_gain_e1 = global.brc_loot_dernier_gain }
+			event_target:brc_loot_g_e1 = { news_event = { id = brc_loot.211 } }
+		}
+		event_target:brc_loot_e1 = { clr_state_flag = brc_loot_cible }
+		clr_global_flag = brc_loot_ok_e1
+	}
+	if = {
+		limit = { has_global_flag = brc_loot_ok_e2 }
+		event_target:brc_loot_e2 = { brc_loot_trouver_gagnant = yes }
+		if = {
+			limit = { has_event_target = brc_loot_gagnant }
+			event_target:brc_loot_gagnant = {
+				save_global_event_target_as = brc_loot_g_e2
+				brc_loot_ouvrir_epique = yes
+			}
+			set_variable = { global.brc_loot_gain_e2 = global.brc_loot_dernier_gain }
+			event_target:brc_loot_g_e2 = { news_event = { id = brc_loot.212 } }
+		}
+		event_target:brc_loot_e2 = { clr_state_flag = brc_loot_cible }
+		clr_global_flag = brc_loot_ok_e2
+	}
+}
+
+brc_loot_livrer_legendaire = {
+	if = {
+		limit = { has_global_flag = brc_loot_ok_l1 }
+		event_target:brc_loot_l1 = { brc_loot_trouver_gagnant = yes }
+		if = {
+			limit = { has_event_target = brc_loot_gagnant }
+			event_target:brc_loot_gagnant = {
+				save_global_event_target_as = brc_loot_g_l1
+				brc_loot_ouvrir_legendaire = yes
+			}
+			set_variable = { global.brc_loot_gain_l1 = global.brc_loot_dernier_gain }
+			event_target:brc_loot_g_l1 = { news_event = { id = brc_loot.221 } }
+		}
+		event_target:brc_loot_l1 = { clr_state_flag = brc_loot_cible }
+		clr_global_flag = brc_loot_ok_l1
+	}
+}
+
+# ----- Contenu des colis (scope pays) : 5 tirages au choix, un evenement annonce le gain
+brc_loot_ouvrir_commun = {
+	random_list = {
+		20 = { add_manpower = 75000 brc_loot_usine_civ = yes brc_loot_usine_civ = yes brc_loot_usine_civ = yes brc_loot_usine_mil = yes brc_loot_usine_mil = yes brc_loot_usine_mil = yes set_variable = { global.brc_loot_dernier_gain = 1 } }
+		20 = { add_manpower = 55000 brc_loot_usine_civ = yes brc_loot_usine_civ = yes brc_loot_usine_mil = yes brc_loot_usine_mil = yes set_variable = { global.brc_loot_dernier_gain = 2 } }
+		20 = { add_research_slot = 1 set_variable = { global.brc_loot_dernier_gain = 3 } }
+		20 = {
+			add_equipment_to_stockpile = { type = convoy_1 amount = 200 }
+			add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 7000 }
+			add_political_power = 500
+			set_variable = { global.brc_loot_dernier_gain = 4 }
+		}
+		20 = { add_timed_idea = { idea = brc_loot_leger days = 120 } set_variable = { global.brc_loot_dernier_gain = 5 } }
+	}
+}
+brc_loot_ouvrir_epique = {
+	random_list = {
+		20 = { add_manpower = 250000 brc_loot_usines_5_5 = yes set_variable = { global.brc_loot_dernier_gain = 1 } }
+		20 = { add_research_slot = 2 set_variable = { global.brc_loot_dernier_gain = 2 } }
+		20 = { brc_loot_usines_5_5 = yes brc_loot_usines_5_5 = yes brc_loot_usine_civ = yes brc_loot_usine_civ = yes brc_loot_usine_civ = yes brc_loot_usine_civ = yes brc_loot_usine_civ = yes set_variable = { global.brc_loot_dernier_gain = 3 } }
+		20 = { add_timed_idea = { idea = brc_loot_epique days = 210 } set_variable = { global.brc_loot_dernier_gain = 4 } }
+		20 = { add_timed_idea = { idea = brc_loot_epique_rapide days = 210 } set_variable = { global.brc_loot_dernier_gain = 5 } }
+	}
+}
+brc_loot_ouvrir_legendaire = {
+	random_list = {
+		20 = { add_manpower = 200000 brc_loot_usines_10_10 = yes brc_loot_usines_10_10 = yes set_variable = { global.brc_loot_dernier_gain = 1 } }
+		# Pas de doublon : un esprit deja possede ne peut pas retomber
+		20 = { modifier = { factor = 0 has_idea = brc_loot_scar } add_ideas = brc_loot_scar set_variable = { global.brc_loot_dernier_gain = 2 } }
+		20 = { modifier = { factor = 0 has_idea = brc_loot_gourde } add_ideas = brc_loot_gourde set_variable = { global.brc_loot_dernier_gain = 3 } }
+		20 = { modifier = { factor = 0 has_idea = brc_loot_sniper } add_manpower = 50000 brc_loot_usines_10_10 = yes add_ideas = brc_loot_sniper set_variable = { global.brc_loot_dernier_gain = 4 } }
+		20 = { modifier = { factor = 0 has_idea = brc_loot_minigun } add_ideas = brc_loot_minigun set_variable = { global.brc_loot_dernier_gain = 5 } }
+	}
+}
+
+# ----- Usines : construites sur la carte, dans un etat possede et controle (un emplacement est ajoute si tout est plein)
+brc_loot_usine_civ = {
+	random_owned_controlled_state = {
+		limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = no } }
+		add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+		PREV = { set_country_flag = brc_loot_usine_ok }
+	}
+	if = {
+		limit = { NOT = { has_country_flag = brc_loot_usine_ok } }
+		random_owned_controlled_state = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+		}
+	}
+	clr_country_flag = brc_loot_usine_ok
+}
+brc_loot_usine_mil = {
+	random_owned_controlled_state = {
+		limit = { free_building_slots = { building = arms_factory size > 0 include_locked = no } }
+		add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+		PREV = { set_country_flag = brc_loot_usine_ok }
+	}
+	if = {
+		limit = { NOT = { has_country_flag = brc_loot_usine_ok } }
+		random_owned_controlled_state = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+		}
+	}
+	clr_country_flag = brc_loot_usine_ok
+}
+brc_loot_usines_5_5 = {
+	brc_loot_usine_civ = yes brc_loot_usine_civ = yes brc_loot_usine_civ = yes brc_loot_usine_civ = yes brc_loot_usine_civ = yes
+	brc_loot_usine_mil = yes brc_loot_usine_mil = yes brc_loot_usine_mil = yes brc_loot_usine_mil = yes brc_loot_usine_mil = yes
+}
+brc_loot_usines_10_10 = {
+	brc_loot_usines_5_5 = yes
+	brc_loot_usines_5_5 = yes
+}

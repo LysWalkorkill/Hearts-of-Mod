@@ -717,8 +717,8 @@ MEK = {
 	color_ui = rgb { 186 245 86 }
 }
 PRE = {
-	color = rgb { 160  160  160 }
-	color_ui = rgb { 160  160  160 }
+	color = rgb { 0 49 83 }
+	color_ui = rgb { 10 71 114 }
 }
 SAX = {
 	color = rgb { 102 102 0 }
@@ -1440,4 +1440,27 @@ JAF = {
 TNY = {
 	color = rgb { 255 120 0 }
 	color_ui = rgb { 255 160 10 }
+}
+# Battle Royal : Ecosse
+SCO = {
+	color = rgb { 15 45 115 }
+	color_ui = rgb { 28 66 153 }
+}
+
+# Battle Royal : 4 pays supplementaires
+COV = {
+	color = rgb { 40 190 40 }
+	color_ui = rgb { 40 190 40 }
+}
+ZMB = {
+	color = rgb { 120 40 170 }
+	color_ui = rgb { 120 40 170 }
+}
+THN = {
+	color = rgb { 150 90 170 }
+	color_ui = rgb { 150 90 170 }
+}
+IST = {
+	color = rgb { 235 235 235 }
+	color_ui = rgb { 235 235 235 }
 }

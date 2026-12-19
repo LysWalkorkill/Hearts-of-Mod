@@ -1,0 +1,54 @@
+# Colis Loot : comptes a rebours visibles par tous (missions d'affichage, la livraison est geree par brc_loot_verif)
+brc_loot_categorie = {
+	brc_loot_mission_commun = {
+		icon = generic_operation
+		allowed = { always = yes }
+		activation = {
+			has_global_flag = brc_loot_annonce_commun
+			NOT = { has_global_flag = brc_loot_livre_commun }
+		}
+		available = { always = no }
+		cancel_trigger = { has_global_flag = brc_loot_livre_commun }
+		selectable_mission = no
+		is_good = yes
+		days_mission_timeout = 70
+		timeout_effect = {
+			log = "BRC : fin du compte a rebours du colis commun pour [Root.GetTag]"
+		}
+		ai_will_do = { factor = 0 }
+	}
+	brc_loot_mission_epique = {
+		icon = generic_operation
+		allowed = { always = yes }
+		activation = {
+			has_global_flag = brc_loot_annonce_epique
+			NOT = { has_global_flag = brc_loot_livre_epique }
+		}
+		available = { always = no }
+		cancel_trigger = { has_global_flag = brc_loot_livre_epique }
+		selectable_mission = no
+		is_good = yes
+		days_mission_timeout = 100
+		timeout_effect = {
+			log = "BRC : fin du compte a rebours du colis epique pour [Root.GetTag]"
+		}
+		ai_will_do = { factor = 0 }
+	}
+	brc_loot_mission_legendaire = {
+		icon = generic_operation
+		allowed = { always = yes }
+		activation = {
+			has_global_flag = brc_loot_annonce_legendaire
+			NOT = { has_global_flag = brc_loot_livre_legendaire }
+		}
+		available = { always = no }
+		cancel_trigger = { has_global_flag = brc_loot_livre_legendaire }
+		selectable_mission = no
+		is_good = yes
+		days_mission_timeout = 150
+		timeout_effect = {
+			log = "BRC : fin du compte a rebours du colis legendaire pour [Root.GetTag]"
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

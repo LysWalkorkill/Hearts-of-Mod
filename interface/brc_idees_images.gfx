@@ -1,0 +1,354 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_idea_brc_idee_tasty_crousty"
+		texturefile = "gfx/interface/ideas/brc_idee_tasty_crousty.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_jet_taylor"
+		texturefile = "gfx/interface/ideas/brc_idee_jet_taylor.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_jeton_pirate"
+		texturefile = "gfx/interface/ideas/brc_idee_jeton_pirate.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_tilted_towers"
+		texturefile = "gfx/interface/ideas/brc_idee_tilted_towers.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_wailing_woods"
+		texturefile = "gfx/interface/ideas/brc_idee_wailing_woods.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_midas"
+		texturefile = "gfx/interface/ideas/brc_idee_midas.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_pleasant_park"
+		texturefile = "gfx/interface/ideas/brc_idee_pleasant_park.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_moisty_mire"
+		texturefile = "gfx/interface/ideas/brc_idee_moisty_mire.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_look_lake"
+		texturefile = "gfx/interface/ideas/brc_idee_look_lake.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_polar_peak"
+		texturefile = "gfx/interface/ideas/brc_idee_polar_peak.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_tomato_town"
+		texturefile = "gfx/interface/ideas/brc_idee_tomato_town.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_shifty_shafts"
+		texturefile = "gfx/interface/ideas/brc_idee_shifty_shafts.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_marcheurs_blancs"
+		texturefile = "gfx/interface/ideas/brc_idee_marcheurs_blancs.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_foret_noire"
+		texturefile = "gfx/interface/ideas/brc_idee_foret_noire.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_fatal_fields"
+		texturefile = "gfx/interface/ideas/brc_idee_fatal_fields.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_poudlard"
+		texturefile = "gfx/interface/ideas/brc_idee_poudlard.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_montmirail"
+		texturefile = "gfx/interface/ideas/brc_idee_montmirail.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_blackwater"
+		texturefile = "gfx/interface/ideas/brc_idee_blackwater.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_mos_eisley"
+		texturefile = "gfx/interface/ideas/brc_idee_mos_eisley.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_momie"
+		texturefile = "gfx/interface/ideas/brc_idee_momie.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_premiers_hommes"
+		texturefile = "gfx/interface/ideas/brc_idee_premiers_hommes.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_nouvelle_alexandrie"
+		texturefile = "gfx/interface/ideas/brc_idee_nouvelle_alexandrie.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_jumanji"
+		texturefile = "gfx/interface/ideas/brc_idee_jumanji.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_caverne_merveilles"
+		texturefile = "gfx/interface/ideas/brc_idee_caverne_merveilles.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_40_voleurs"
+		texturefile = "gfx/interface/ideas/brc_idee_40_voleurs.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_agrabah"
+		texturefile = "gfx/interface/ideas/brc_idee_agrabah.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_shorts_studio"
+		texturefile = "gfx/interface/ideas/brc_idee_shorts_studio.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_port_real"
+		texturefile = "gfx/interface/ideas/brc_idee_port_real.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_bon_brute_truand"
+		texturefile = "gfx/interface/ideas/brc_idee_bon_brute_truand.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_purgatoire"
+		texturefile = "gfx/interface/ideas/brc_idee_purgatoire.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_bus"
+		texturefile = "gfx/interface/ideas/brc_idee_bus.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_fuhrerbunker"
+		texturefile = "gfx/interface/ideas/brc_idee_fuhrerbunker.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_le_mur"
+		texturefile = "gfx/interface/ideas/brc_idee_le_mur.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_santa_village"
+		texturefile = "gfx/interface/ideas/brc_idee_santa_village.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_age_de_glace"
+		texturefile = "gfx/interface/ideas/brc_idee_age_de_glace.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_medici"
+		texturefile = "gfx/interface/ideas/brc_idee_medici.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_pizza_planete"
+		texturefile = "gfx/interface/ideas/brc_idee_pizza_planete.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_kaiserstadt"
+		texturefile = "gfx/interface/ideas/brc_idee_kaiserstadt.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_village_pnj"
+		texturefile = "gfx/interface/ideas/brc_idee_village_pnj.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_fosse_gobelins"
+		texturefile = "gfx/interface/ideas/brc_idee_fosse_gobelins.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_coupe_du_monde"
+		texturefile = "gfx/interface/ideas/brc_idee_coupe_du_monde.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_amazonie"
+		texturefile = "gfx/interface/ideas/brc_idee_amazonie.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_bout_du_monde"
+		texturefile = "gfx/interface/ideas/brc_idee_bout_du_monde.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_etoile_noire"
+		texturefile = "gfx/interface/ideas/brc_idee_etoile_noire.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_temple_azteque"
+		texturefile = "gfx/interface/ideas/brc_idee_temple_azteque.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_escobar"
+		texturefile = "gfx/interface/ideas/brc_idee_escobar.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_roi_jungle"
+		texturefile = "gfx/interface/ideas/brc_idee_roi_jungle.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_jurassic_park"
+		texturefile = "gfx/interface/ideas/brc_idee_jurassic_park.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_repere_pirates"
+		texturefile = "gfx/interface/ideas/brc_idee_repere_pirates.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_ile_merveilles"
+		texturefile = "gfx/interface/ideas/brc_idee_ile_merveilles.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_tacos"
+		texturefile = "gfx/interface/ideas/brc_idee_tacos.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_vault_tec"
+		texturefile = "gfx/interface/ideas/brc_idee_vault_tec.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_disneyland"
+		texturefile = "gfx/interface/ideas/brc_idee_disneyland.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_vice_city"
+		texturefile = "gfx/interface/ideas/brc_idee_vice_city.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_totem"
+		texturefile = "gfx/interface/ideas/brc_idee_totem.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_poutine"
+		texturefile = "gfx/interface/ideas/brc_idee_poutine.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_prydwen"
+		texturefile = "gfx/interface/ideas/brc_idee_prydwen.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_yeti"
+		texturefile = "gfx/interface/ideas/brc_idee_yeti.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_coffre_cia"
+		texturefile = "gfx/interface/ideas/brc_idee_coffre_cia.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_vendredi"
+		texturefile = "gfx/interface/ideas/brc_idee_vendredi.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_atlantide"
+		texturefile = "gfx/interface/ideas/brc_idee_atlantide.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_marsupilami"
+		texturefile = "gfx/interface/ideas/brc_idee_marsupilami.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_diables_tasmanie"
+		texturefile = "gfx/interface/ideas/brc_idee_diables_tasmanie.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_palais_jade"
+		texturefile = "gfx/interface/ideas/brc_idee_palais_jade.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_peach"
+		texturefile = "gfx/interface/ideas/brc_idee_peach.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_arene_royale"
+		texturefile = "gfx/interface/ideas/brc_idee_arene_royale.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_mulan"
+		texturefile = "gfx/interface/ideas/brc_idee_mulan.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_sensei"
+		texturefile = "gfx/interface/ideas/brc_idee_sensei.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_gengis_khan"
+		texturefile = "gfx/interface/ideas/brc_idee_gengis_khan.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_prison_tai_lung"
+		texturefile = "gfx/interface/ideas/brc_idee_prison_tai_lung.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_taj_mahal"
+		texturefile = "gfx/interface/ideas/brc_idee_taj_mahal.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_cyber_cafe"
+		texturefile = "gfx/interface/ideas/brc_idee_cyber_cafe.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_dalai_lama"
+		texturefile = "gfx/interface/ideas/brc_idee_dalai_lama.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_venerable"
+		texturefile = "gfx/interface/ideas/brc_idee_venerable.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_plaine_tigres"
+		texturefile = "gfx/interface/ideas/brc_idee_plaine_tigres.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_zeus"
+		texturefile = "gfx/interface/ideas/brc_idee_zeus.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_hope_county"
+		texturefile = "gfx/interface/ideas/brc_idee_hope_county.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_citadelle"
+		texturefile = "gfx/interface/ideas/brc_idee_citadelle.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_hotel_transylvanie"
+		texturefile = "gfx/interface/ideas/brc_idee_hotel_transylvanie.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_cites_or"
+		texturefile = "gfx/interface/ideas/brc_idee_cites_or.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_sims"
+		texturefile = "gfx/interface/ideas/brc_idee_sims.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_enclave"
+		texturefile = "gfx/interface/ideas/brc_idee_enclave.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_helldiver"
+		texturefile = "gfx/interface/ideas/brc_idee_helldiver.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_motocross"
+		texturefile = "gfx/interface/ideas/brc_idee_motocross.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_fbi"
+		texturefile = "gfx/interface/ideas/brc_idee_fbi.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_crocodile"
+		texturefile = "gfx/interface/ideas/brc_idee_crocodile.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_ned_stark"
+		texturefile = "gfx/interface/ideas/brc_idee_ned_stark.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_frosties"
+		texturefile = "gfx/interface/ideas/brc_idee_frosties.dds"
+	}
+}

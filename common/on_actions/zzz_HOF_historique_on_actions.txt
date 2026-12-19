@@ -7,6 +7,7 @@ on_actions = {
 				limit = {
 					NOT = { has_global_flag = HOF_ITA_grece_albanie_faits }
 					NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+					NOT = { has_game_rule = { rule = hearts_of_mod_game_mode_battle_royale option = ENABLED } }
 					is_ai = yes
 					OR = {
 						has_war_with = FRA

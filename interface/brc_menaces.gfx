@@ -1,0 +1,18 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_brc_menace_thanos"
+		texturefile = "gfx/event_pictures/brc_menace_thanos.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_menace_covid"
+		texturefile = "gfx/event_pictures/brc_menace_covid.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_menace_institut"
+		texturefile = "gfx/event_pictures/brc_menace_institut.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_menace_zomboss"
+		texturefile = "gfx/event_pictures/brc_menace_zomboss.dds"
+	}
+}

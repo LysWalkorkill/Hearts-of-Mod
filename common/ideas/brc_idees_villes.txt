@@ -4,7 +4,7 @@ ideas = {
 	country = {
 		# 1) Tilted Towers
 		brc_ville_bonus_11388 = {
-			picture = generic_build_infrastructure
+			picture = brc_idee_tilted_towers
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -13,13 +13,13 @@ ideas = {
 		}
 		# 2) Wailing Woods
 		brc_ville_bonus_11483 = {
-			picture = generic_research_bonus
+			picture = brc_idee_wailing_woods
 			allowed = { always = no }
 			removal_cost = -1
 		}
 		# 3) L'Agence
 		brc_ville_bonus_3379 = {
-			picture = generic_morale_bonus
+			picture = brc_idee_midas
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -28,7 +28,7 @@ ideas = {
 		}
 		# 4) Pleasant Park
 		brc_ville_bonus_9297 = {
-			picture = generic_production_bonus
+			picture = brc_idee_pleasant_park
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -37,7 +37,7 @@ ideas = {
 		}
 		# 5) Moisty Mire
 		brc_ville_bonus_620 = {
-			picture = generic_production_bonus
+			picture = brc_idee_moisty_mire
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -46,7 +46,7 @@ ideas = {
 		}
 		# 6) Look Lake
 		brc_ville_bonus_321 = {
-			picture = generic_navy_bonus
+			picture = brc_idee_look_lake
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -55,7 +55,7 @@ ideas = {
 		}
 		# 7) Polar Peak
 		brc_ville_bonus_636 = {
-			picture = generic_supply_depot
+			picture = brc_idee_polar_peak
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -64,7 +64,7 @@ ideas = {
 		}
 		# 8) Tomato Town
 		brc_ville_bonus_9660 = {
-			picture = generic_manpower_bonus
+			picture = brc_idee_tomato_town
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -73,7 +73,7 @@ ideas = {
 		}
 		# 9) Repère des Pirates
 		brc_ville_bonus_9377 = {
-			picture = generic_exploit_mines
+			picture = brc_idee_repere_pirates
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -82,7 +82,7 @@ ideas = {
 		}
 		# 10) Shifty Shafts
 		brc_ville_bonus_1145 = {
-			picture = generic_production_bonus
+			picture = brc_idee_shifty_shafts
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -91,7 +91,7 @@ ideas = {
 		}
 		# 11) Repère des Marcheurs Blancs
 		brc_ville_bonus_11050 = {
-			picture = generic_manpower_bonus
+			picture = brc_idee_marcheurs_blancs
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -100,7 +100,7 @@ ideas = {
 		}
 		# 12) Forêt Noire
 		brc_ville_bonus_6132 = {
-			picture = generic_mountain_warfare
+			picture = brc_idee_foret_noire
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -109,7 +109,7 @@ ideas = {
 		}
 		# 13) Fatal Fields
 		brc_ville_bonus_6967 = {
-			picture = generic_economic_increase
+			picture = brc_idee_fatal_fields
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -118,7 +118,7 @@ ideas = {
 		}
 		# 14) Poudlard
 		brc_ville_bonus_322 = {
-			picture = generic_infantry_bonus
+			picture = brc_idee_poudlard
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -128,7 +128,7 @@ ideas = {
 		}
 		# 15) Château des Montmirail
 		brc_ville_bonus_11465 = {
-			picture = generic_morale_bonus
+			picture = brc_idee_montmirail
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -137,7 +137,7 @@ ideas = {
 		}
 		# 16) Blackwater
 		brc_ville_bonus_4135 = {
-			picture = generic_logistics
+			picture = brc_idee_blackwater
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -146,7 +146,7 @@ ideas = {
 		}
 		# 17) Mos Eisley
 		brc_ville_bonus_1149 = {
-			picture = generic_mountain_warfare
+			picture = brc_idee_mos_eisley
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -155,7 +155,7 @@ ideas = {
 		}
 		# 18) Temple de la Momie
 		brc_ville_bonus_2046 = {
-			picture = generic_manpower_bonus
+			picture = brc_idee_momie
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -164,7 +164,7 @@ ideas = {
 		}
 		# 19) Terre des Premiers Hommes
 		brc_ville_bonus_7930 = {
-			picture = generic_mountain_warfare
+			picture = brc_idee_premiers_hommes
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -173,7 +173,7 @@ ideas = {
 		}
 		# 20) Nouvelle Alexandrie
 		brc_ville_bonus_2096 = {
-			picture = generic_infantry_bonus
+			picture = brc_idee_nouvelle_alexandrie
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -182,13 +182,13 @@ ideas = {
 		}
 		# 21) Jumanji
 		brc_ville_bonus_2216 = {
-			picture = generic_research_bonus
+			picture = brc_idee_jumanji
 			allowed = { always = no }
 			removal_cost = -1
 		}
 		# 22) La Caverne aux Merveilles
 		brc_ville_bonus_12768 = {
-			picture = generic_production_bonus
+			picture = brc_idee_caverne_merveilles
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -197,7 +197,7 @@ ideas = {
 		}
 		# 23) Repère des 40 Voleurs
 		brc_ville_bonus_10744 = {
-			picture = generic_logistics
+			picture = brc_idee_40_voleurs
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -206,7 +206,7 @@ ideas = {
 		}
 		# 24) Agrabah
 		brc_ville_bonus_5029 = {
-			picture = generic_manpower_bonus
+			picture = brc_idee_agrabah
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -215,7 +215,7 @@ ideas = {
 		}
 		# 25) Shorts Studio
 		brc_ville_bonus_9909 = {
-			picture = generic_political_support
+			picture = brc_idee_shorts_studio
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -224,7 +224,7 @@ ideas = {
 		}
 		# 26) Le Tasty Crousty
 		brc_ville_bonus_9833 = {
-			picture = generic_infantry_bonus
+			picture = brc_idee_tasty_crousty
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -234,7 +234,7 @@ ideas = {
 		}
 		# 30) Port-Réal
 		brc_ville_bonus_9805 = {
-			picture = generic_intel_bonus
+			picture = brc_idee_port_real
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -244,13 +244,13 @@ ideas = {
 		}
 		# 31) Le Bon, la Brute et le Truand
 		brc_ville_bonus_3816 = {
-			picture = generic_army_war_college
+			picture = brc_idee_bon_brute_truand
 			allowed = { always = no }
 			removal_cost = -1
 		}
 		# 32) Le Purgatoire
 		brc_ville_bonus_13413 = {
-			picture = generic_infantry_bonus
+			picture = brc_idee_purgatoire
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -259,7 +259,7 @@ ideas = {
 		}
 		# 33) Chauffeur du Bus
 		brc_ville_bonus_514 = {
-			picture = generic_stockpile_preparation
+			picture = brc_idee_bus
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -268,7 +268,7 @@ ideas = {
 		}
 		# 34) Führerbunker
 		brc_ville_bonus_11444 = {
-			picture = generic_infantry_bonus
+			picture = brc_idee_fuhrerbunker
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -277,7 +277,7 @@ ideas = {
 		}
 		# 35) Le Mur
 		brc_ville_bonus_6345 = {
-			picture = generic_army_war_college
+			picture = brc_idee_le_mur
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -286,7 +286,7 @@ ideas = {
 		}
 		# 36) Santa Village
 		brc_ville_bonus_3073 = {
-			picture = generic_production_bonus
+			picture = brc_idee_santa_village
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -295,7 +295,7 @@ ideas = {
 		}
 		# 37) L'Âge de Glace
 		brc_ville_bonus_3338 = {
-			picture = generic_economic_increase
+			picture = brc_idee_age_de_glace
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -304,7 +304,7 @@ ideas = {
 		}
 		# 38) Medici
 		brc_ville_bonus_11773 = {
-			picture = generic_logistics
+			picture = brc_idee_medici
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -314,7 +314,7 @@ ideas = {
 		}
 		# 39) Pizza Planète
 		brc_ville_bonus_11580 = {
-			picture = generic_infantry_bonus
+			picture = brc_idee_pizza_planete
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -323,7 +323,7 @@ ideas = {
 		}
 		# 40) Kaiserstadt
 		brc_ville_bonus_6332 = {
-			picture = generic_infantry_bonus
+			picture = brc_idee_kaiserstadt
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -332,7 +332,7 @@ ideas = {
 		}
 		# 41) Village PNJ
 		brc_ville_bonus_9262 = {
-			picture = generic_manpower_bonus
+			picture = brc_idee_village_pnj
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -341,7 +341,7 @@ ideas = {
 		}
 		# 42) Fosse aux Gobelins
 		brc_ville_bonus_10262 = {
-			picture = generic_mountain_warfare
+			picture = brc_idee_fosse_gobelins
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -351,7 +351,7 @@ ideas = {
 		}
 		# 43) Coupe du Monde 2022
 		brc_ville_bonus_12942 = {
-			picture = generic_manpower_bonus
+			picture = brc_idee_coupe_du_monde
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -360,7 +360,7 @@ ideas = {
 		}
 		# 44) Cœur de l'Amazonie
 		brc_ville_bonus_8172 = {
-			picture = generic_mountain_warfare
+			picture = brc_idee_amazonie
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -369,7 +369,7 @@ ideas = {
 		}
 		# 45) Le Bout du Monde
 		brc_ville_bonus_12930 = {
-			picture = generic_logistics
+			picture = brc_idee_bout_du_monde
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -378,7 +378,7 @@ ideas = {
 		}
 		# 46) L'Étoile Noire
 		brc_ville_bonus_2210 = {
-			picture = generic_army_war_college
+			picture = brc_idee_etoile_noire
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -387,7 +387,7 @@ ideas = {
 		}
 		# 47) Temple Aztèque
 		brc_ville_bonus_10879 = {
-			picture = generic_infantry_bonus
+			picture = brc_idee_temple_azteque
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -397,7 +397,7 @@ ideas = {
 		}
 		# 48) Usine d'Escobar
 		brc_ville_bonus_12790 = {
-			picture = generic_production_bonus
+			picture = brc_idee_escobar
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -406,7 +406,7 @@ ideas = {
 		}
 		# 49) Le Roi de la Jungle
 		brc_ville_bonus_8149 = {
-			picture = generic_exploit_mines
+			picture = brc_idee_roi_jungle
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -415,7 +415,7 @@ ideas = {
 		}
 		# 50) Jurassic Park
 		brc_ville_bonus_13087 = {
-			picture = generic_research_bonus
+			picture = brc_idee_jurassic_park
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -424,7 +424,7 @@ ideas = {
 		}
 		# 51) L'Île aux Merveilles
 		brc_ville_bonus_12304 = {
-			picture = generic_manpower_bonus
+			picture = brc_idee_ile_merveilles
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -433,7 +433,7 @@ ideas = {
 		}
 		# 52) Tacos 3 Viandes
 		brc_ville_bonus_10765 = {
-			picture = generic_production_bonus
+			picture = brc_idee_tacos
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -442,13 +442,13 @@ ideas = {
 		}
 		# 53) Centre Vault-Tec
 		brc_ville_bonus_4736 = {
-			picture = generic_research_bonus
+			picture = brc_idee_vault_tec
 			allowed = { always = no }
 			removal_cost = -1
 		}
 		# 54) Disneyland
 		brc_ville_bonus_9814 = {
-			picture = generic_build_infrastructure
+			picture = brc_idee_disneyland
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -457,7 +457,7 @@ ideas = {
 		}
 		# 55) Vice City
 		brc_ville_bonus_1843 = {
-			picture = generic_stockpile_preparation
+			picture = brc_idee_vice_city
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -466,7 +466,7 @@ ideas = {
 		}
 		# 56) Villa fortifiée de Taylor
 		brc_ville_bonus_10824 = {
-			picture = generic_logistics
+			picture = brc_idee_jet_taylor
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -475,7 +475,7 @@ ideas = {
 		}
 		# 57) Le Totem Secret
 		brc_ville_bonus_10233 = {
-			picture = generic_mountain_warfare
+			picture = brc_idee_totem
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -484,7 +484,7 @@ ideas = {
 		}
 		# 58) La Poutine Québécoise
 		brc_ville_bonus_10715 = {
-			picture = generic_supply_depot
+			picture = brc_idee_poutine
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -493,7 +493,7 @@ ideas = {
 		}
 		# 59) Le Prydwen
 		brc_ville_bonus_3732 = {
-			picture = generic_infantry_bonus
+			picture = brc_idee_prydwen
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -503,13 +503,13 @@ ideas = {
 		}
 		# 60) Caverne du Yéti
 		brc_ville_bonus_10527 = {
-			picture = generic_army_war_college
+			picture = brc_idee_yeti
 			allowed = { always = no }
 			removal_cost = -1
 		}
 		# 61) Coffre-Fort de la CIA
 		brc_ville_bonus_11841 = {
-			picture = generic_intel_bonus
+			picture = brc_idee_coffre_cia
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -518,7 +518,7 @@ ideas = {
 		}
 		# 62) Vendredi ou la Vie sauvage
 		brc_ville_bonus_13026 = {
-			picture = generic_manpower_bonus
+			picture = brc_idee_vendredi
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -527,7 +527,7 @@ ideas = {
 		}
 		# 63) Atlantide, la Cité perdue retrouvée
 		brc_ville_bonus_13038 = {
-			picture = generic_navy_bonus
+			picture = brc_idee_atlantide
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -537,7 +537,7 @@ ideas = {
 		}
 		# 64) Nid du Marsupilami
 		brc_ville_bonus_10382 = {
-			picture = generic_manpower_bonus
+			picture = brc_idee_marsupilami
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -546,7 +546,7 @@ ideas = {
 		}
 		# 65) Réserve des Diables de Tasmanie
 		brc_ville_bonus_8241 = {
-			picture = generic_infantry_bonus
+			picture = brc_idee_diables_tasmanie
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -556,7 +556,7 @@ ideas = {
 		}
 		# 66) Palais de Jade
 		brc_ville_bonus_1006 = {
-			picture = generic_infantry_bonus
+			picture = brc_idee_palais_jade
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -567,7 +567,7 @@ ideas = {
 		}
 		# 67) Château de Peach
 		brc_ville_bonus_7212 = {
-			picture = generic_mountain_warfare
+			picture = brc_idee_peach
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -576,7 +576,7 @@ ideas = {
 		}
 		# 68) L'Arène Royale
 		brc_ville_bonus_4056 = {
-			picture = generic_infantry_bonus
+			picture = brc_idee_arene_royale
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -585,7 +585,7 @@ ideas = {
 		}
 		# 69) Campement de Mulan
 		brc_ville_bonus_8127 = {
-			picture = generic_stockpile_preparation
+			picture = brc_idee_mulan
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -595,7 +595,7 @@ ideas = {
 		}
 		# 70) Temple de Sensei
 		brc_ville_bonus_7101 = {
-			picture = generic_infantry_bonus
+			picture = brc_idee_sensei
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -605,7 +605,7 @@ ideas = {
 		}
 		# 71) Le Village de Gengis Khan
 		brc_ville_bonus_10623 = {
-			picture = generic_manpower_bonus
+			picture = brc_idee_gengis_khan
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -614,7 +614,7 @@ ideas = {
 		}
 		# 72) La Prison de Taï Lung
 		brc_ville_bonus_10433 = {
-			picture = generic_production_bonus
+			picture = brc_idee_prison_tai_lung
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -623,7 +623,7 @@ ideas = {
 		}
 		# 73) Le Taj Mahal
 		brc_ville_bonus_4915 = {
-			picture = generic_economic_increase
+			picture = brc_idee_taj_mahal
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -632,7 +632,7 @@ ideas = {
 		}
 		# 74) Cyber Café Pakistanais
 		brc_ville_bonus_10735 = {
-			picture = generic_intel_bonus
+			picture = brc_idee_cyber_cafe
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -642,7 +642,7 @@ ideas = {
 		}
 		# 75) Chez le Dalaï-Lama
 		brc_ville_bonus_4987 = {
-			picture = generic_manpower_bonus
+			picture = brc_idee_dalai_lama
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -651,7 +651,7 @@ ideas = {
 		}
 		# 76) Le Vénérable du Sommet
 		brc_ville_bonus_12659 = {
-			picture = generic_army_war_college
+			picture = brc_idee_venerable
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -661,7 +661,7 @@ ideas = {
 		}
 		# 77) La Plaine aux Tigres
 		brc_ville_bonus_10425 = {
-			picture = generic_infantry_bonus
+			picture = brc_idee_plaine_tigres
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -671,7 +671,7 @@ ideas = {
 		}
 		# 78) Temple de Zeus
 		brc_ville_bonus_9940 = {
-			picture = generic_infantry_bonus
+			picture = brc_idee_zeus
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -680,7 +680,7 @@ ideas = {
 		}
 		# 101) Hope County
 		brc_ville_bonus_1736 = {
-			picture = generic_mountain_warfare
+			picture = brc_idee_hope_county
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -689,7 +689,7 @@ ideas = {
 		}
 		# 102) La Citadelle
 		brc_ville_bonus_2221 = {
-			picture = generic_logistics
+			picture = brc_idee_citadelle
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -699,7 +699,7 @@ ideas = {
 		}
 		# 103) Hotel Transylvanie
 		brc_ville_bonus_9704 = {
-			picture = generic_production_bonus
+			picture = brc_idee_hotel_transylvanie
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -708,7 +708,7 @@ ideas = {
 		}
 		# 104) Les Cités d'Or
 		brc_ville_bonus_12715 = {
-			picture = generic_morale_bonus
+			picture = brc_idee_cites_or
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {

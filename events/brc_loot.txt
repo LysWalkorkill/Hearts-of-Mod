@@ -1,0 +1,99 @@
+add_namespace = brc_loot
+# Colis Loot du Battle Royale
+
+# Annonce du colis commun
+news_event = {
+	id = brc_loot.1
+	title = brc_loot.1.t
+	desc = brc_loot.1.d
+	picture = GFX_brc_loot_news_commun
+	major = yes
+	is_triggered_only = yes
+	timeout_days = 60
+	option = { name = brc_loot.1.a }
+}
+
+# Annonce du colis epique
+news_event = {
+	id = brc_loot.2
+	title = brc_loot.2.t
+	desc = brc_loot.2.d
+	picture = GFX_brc_loot_news_epique
+	major = yes
+	is_triggered_only = yes
+	timeout_days = 60
+	option = { name = brc_loot.2.a }
+}
+
+# Annonce du colis legendaire
+news_event = {
+	id = brc_loot.3
+	title = brc_loot.3.t
+	desc = brc_loot.3.d
+	picture = GFX_brc_loot_news_legendaire
+	major = yes
+	is_triggered_only = yes
+	timeout_days = 60
+	option = { name = brc_loot.3.a }
+}
+
+# Loots communs recuperes (une seule news)
+news_event = {
+	id = brc_loot.200
+	title = brc_loot.200.t
+	desc = brc_loot.200.d
+	picture = GFX_brc_loot_gain_commun
+	major = yes
+	is_triggered_only = yes
+	timeout_days = 60
+	option = { name = brc_loot.gain.a }
+}
+
+# Colis epique recupere (e1)
+news_event = {
+	id = brc_loot.211
+	title = brc_loot.211.t
+	desc = { trigger = { check_variable = { global.brc_loot_gain_e1 = 1 } } text = brc_loot.gain.e1.1 }
+	desc = { trigger = { check_variable = { global.brc_loot_gain_e1 = 2 } } text = brc_loot.gain.e1.2 }
+	desc = { trigger = { check_variable = { global.brc_loot_gain_e1 = 3 } } text = brc_loot.gain.e1.3 }
+	desc = { trigger = { check_variable = { global.brc_loot_gain_e1 = 4 } } text = brc_loot.gain.e1.4 }
+	desc = { trigger = { check_variable = { global.brc_loot_gain_e1 = 5 } } text = brc_loot.gain.e1.5 }
+	picture = GFX_brc_loot_gain_epique
+	major = yes
+	is_triggered_only = yes
+	timeout_days = 60
+	option = { name = brc_loot.gain.a }
+}
+
+# Colis epique recupere (e2)
+news_event = {
+	id = brc_loot.212
+	title = brc_loot.212.t
+	desc = { trigger = { check_variable = { global.brc_loot_gain_e2 = 1 } } text = brc_loot.gain.e2.1 }
+	desc = { trigger = { check_variable = { global.brc_loot_gain_e2 = 2 } } text = brc_loot.gain.e2.2 }
+	desc = { trigger = { check_variable = { global.brc_loot_gain_e2 = 3 } } text = brc_loot.gain.e2.3 }
+	desc = { trigger = { check_variable = { global.brc_loot_gain_e2 = 4 } } text = brc_loot.gain.e2.4 }
+	desc = { trigger = { check_variable = { global.brc_loot_gain_e2 = 5 } } text = brc_loot.gain.e2.5 }
+	picture = GFX_brc_loot_gain_epique
+	major = yes
+	is_triggered_only = yes
+	timeout_days = 60
+	option = { name = brc_loot.gain.a }
+}
+
+# Colis legendaire recupere (l1)
+news_event = {
+	id = brc_loot.221
+	title = brc_loot.221.t
+	desc = { trigger = { check_variable = { global.brc_loot_gain_l1 = 1 } } text = brc_loot.gain.l1.1 }
+	desc = { trigger = { check_variable = { global.brc_loot_gain_l1 = 2 } } text = brc_loot.gain.l1.2 }
+	desc = { trigger = { check_variable = { global.brc_loot_gain_l1 = 3 } } text = brc_loot.gain.l1.3 }
+	desc = { trigger = { check_variable = { global.brc_loot_gain_l1 = 4 } } text = brc_loot.gain.l1.4 }
+	desc = { trigger = { check_variable = { global.brc_loot_gain_l1 = 5 } } text = brc_loot.gain.l1.5 }
+	picture = GFX_brc_loot_gain_legendaire
+	major = yes
+	is_triggered_only = yes
+	timeout_days = 60
+	option = { name = brc_loot.gain.a }
+}
+

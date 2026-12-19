@@ -1,0 +1,12 @@
+brc_loot_categorie = {
+	icon = generic_operation
+	priority = 101
+	allowed = { always = yes }
+	visible = {
+		OR = {
+			AND = { has_global_flag = brc_loot_annonce_commun NOT = { has_global_flag = brc_loot_livre_commun } }
+			AND = { has_global_flag = brc_loot_annonce_epique NOT = { has_global_flag = brc_loot_livre_epique } }
+			AND = { has_global_flag = brc_loot_annonce_legendaire NOT = { has_global_flag = brc_loot_livre_legendaire } }
+		}
+	}
+}

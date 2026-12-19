@@ -1,7 +1,7 @@
 ideas = {
 	country = {
 		SKI_tasty_crousty = {
-			picture = generic_infantry_bonus
+			picture = brc_idee_tasty_crousty
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -11,7 +11,7 @@ ideas = {
 			}
 		}
 		AGE_midas_prime = {
-			picture = generic_research_bonus
+			picture = brc_idee_midas
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -19,7 +19,7 @@ ideas = {
 			}
 		}
 		MBL_longue_nuit = {
-			picture = generic_manpower_bonus
+			picture = brc_idee_marcheurs_blancs
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -27,7 +27,7 @@ ideas = {
 			}
 		}
 		PIR_age_or_piraterie = {
-			picture = MTG_naval_treaty_adherent
+			picture = brc_idee_repere_pirates
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -36,7 +36,7 @@ ideas = {
 			}
 		}
 		DIS_magie_disney = {
-			picture = generic_research_bonus
+			picture = brc_idee_disneyland
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -44,7 +44,7 @@ ideas = {
 			}
 		}
 		VLT_armure_assistee = {
-			picture = generic_infantry_bonus
+			picture = brc_idee_vault_tec
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -54,7 +54,7 @@ ideas = {
 			}
 		}
 		SRG_youtube_shorts = {
-			picture = generic_manpower_bonus
+			picture = brc_idee_shorts_studio
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -62,7 +62,7 @@ ideas = {
 			}
 		}
 		CLR_victoire_royale = {
-			picture = generic_morale_bonus
+			picture = brc_idee_arene_royale
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -70,7 +70,7 @@ ideas = {
 			}
 		}
 		SIM_famille_sims = {
-			picture = generic_pp_unity_bonus
+			picture = brc_idee_sims
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -78,7 +78,7 @@ ideas = {
 			}
 		}
 		MGM_magie_terrifiante = {
-			picture = generic_morale_bonus
+			picture = brc_idee_poudlard
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -88,7 +88,7 @@ ideas = {
 			}
 		}
 		EMP_etoile_noire = {
-			picture = generic_army_problems
+			picture = brc_idee_etoile_noire
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -96,7 +96,7 @@ ideas = {
 			}
 		}
 		EDN_culte_secte = {
-			picture = generic_morale_bonus
+			picture = brc_idee_hope_county
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -106,7 +106,7 @@ ideas = {
 			}
 		}
 		VCE_hype_gta6 = {
-			picture = generic_infantry_bonus
+			picture = brc_idee_vice_city
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -115,7 +115,7 @@ ideas = {
 			}
 		}
 		REV_aucune_peur = {
-			picture = generic_research_bonus
+			picture = brc_idee_coffre_cia
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -123,7 +123,7 @@ ideas = {
 			}
 		}
 		ENC_la_purge = {
-			picture = generic_infantry_bonus
+			picture = brc_idee_enclave
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -132,7 +132,7 @@ ideas = {
 			}
 		}
 		CDA_suprematie_mecanique = {
-			picture = generic_production_bonus
+			picture = brc_idee_prydwen
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -141,7 +141,7 @@ ideas = {
 			}
 		}
 		UNC_esprit_de_feu = {
-			picture = generic_production_bonus
+			picture = brc_idee_nouvelle_alexandrie
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -151,7 +151,7 @@ ideas = {
 			}
 		}
 		HLD_sens_du_devoir = {
-			picture = generic_infantry_bonus
+			picture = brc_idee_helldiver
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -159,7 +159,7 @@ ideas = {
 			}
 		}
 		MAR_createur_de_monde = {
-			picture = generic_infantry_bonus
+			picture = brc_idee_peach
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -168,7 +168,7 @@ ideas = {
 			}
 		}
 		MXK_stephane_becane = {
-			picture = generic_infantry_bonus
+			picture = brc_idee_motocross
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -177,7 +177,7 @@ ideas = {
 			}
 		}
 		CIA_coups_foireux = {
-			picture = generic_intel_bonus
+			picture = brc_idee_coffre_cia
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -186,7 +186,7 @@ ideas = {
 			}
 		}
 		FBI_la_loi_cest_nous = {
-			picture = generic_intel_bonus
+			picture = brc_idee_fbi
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -195,7 +195,7 @@ ideas = {
 			}
 		}
 		ESC_plata_o_plomo = {
-			picture = generic_morale_bonus
+			picture = brc_idee_escobar
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -204,7 +204,7 @@ ideas = {
 			}
 		}
 		CRT_poudre_blanche = {
-			picture = generic_infantry_bonus
+			picture = brc_idee_escobar
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -213,7 +213,7 @@ ideas = {
 			}
 		}
 		HUR_connecte_nature = {
-			picture = generic_morale_bonus
+			picture = brc_idee_amazonie
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -222,7 +222,7 @@ ideas = {
 			}
 		}
 		IRO_societe_guerriere = {
-			picture = generic_infantry_bonus
+			picture = brc_idee_totem
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -231,7 +231,7 @@ ideas = {
 			}
 		}
 		AZT_culte_sacrifice = {
-			picture = generic_army_problems
+			picture = brc_idee_temple_azteque
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -240,7 +240,7 @@ ideas = {
 			}
 		}
 		BTS_president_bobo = {
-			picture = generic_pp_unity_bonus
+			picture = brc_idee_crocodile
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -249,7 +249,7 @@ ideas = {
 			}
 		}
 		STK_nord_se_souvient = {
-			picture = generic_morale_bonus
+			picture = brc_idee_ned_stark
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -258,7 +258,7 @@ ideas = {
 			}
 		}
 		LAN_lion_or = {
-			picture = generic_morale_bonus
+			picture = brc_idee_port_real
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -267,7 +267,7 @@ ideas = {
 			}
 		}
 		MTM_je_trepasse = {
-			picture = generic_production_bonus
+			picture = brc_idee_montmirail
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -276,7 +276,7 @@ ideas = {
 			}
 		}
 		FTN_culte_top1 = {
-			picture = generic_infantry_bonus
+			picture = brc_idee_bus
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -285,7 +285,7 @@ ideas = {
 			}
 		}
 		MCR_a_jamais = {
-			picture = generic_morale_bonus
+			picture = brc_idee_village_pnj
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -294,7 +294,7 @@ ideas = {
 			}
 		}
 		SWF_jet_taylor = {
-			picture = generic_infantry_bonus
+			picture = brc_idee_jet_taylor
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -302,7 +302,7 @@ ideas = {
 			}
 		}
 		DRG_rouleau_guerrier = {
-			picture = generic_morale_bonus
+			picture = brc_idee_palais_jade
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -311,7 +311,7 @@ ideas = {
 			}
 		}
 		MUL_femme_soldat = {
-			picture = generic_morale_bonus
+			picture = brc_idee_mulan
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -321,7 +321,7 @@ ideas = {
 			}
 		}
 		JRS_sos_informatique = {
-			picture = generic_research_bonus
+			picture = brc_idee_cyber_cafe
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -330,7 +330,7 @@ ideas = {
 			}
 		}
 		JAF_genie_desert = {
-			picture = generic_infantry_bonus
+			picture = brc_idee_caverne_merveilles
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -339,7 +339,7 @@ ideas = {
 			}
 		}
 		TNY_calin_du_matin = {
-			picture = generic_infantry_bonus
+			picture = brc_idee_frosties
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {

@@ -2,7 +2,7 @@
 ideas = {
 	country = {
 		brc_jeton_pirate = {
-			picture = generic_morale_bonus
+			picture = brc_idee_jeton_pirate
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {

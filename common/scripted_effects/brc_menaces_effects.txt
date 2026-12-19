@@ -1,0 +1,101 @@
+# ===== Battle Royal : arrivee des menaces (Thanos, Coronavirus, Institut, Dr. Zomboss) =====
+# A l'ouverture du Battle Royale, 3 des 4 menaces sont tirees au sort (de facon cachee).
+# Elles arrivent A TOUR DE ROLE : un seul minuteur de 320 ou 410 jours ; a son terme, une des menaces
+# restantes (au hasard) envoie sa world news, puis le minuteur repart pour la suivante.
+# (L'apparition des pays eux-memes viendra ensuite.)
+
+brc_menace_minuteur_suivant = {
+	random_list = {
+		1 = { set_global_flag = { flag = brc_menace_attente value = 1 days = 320 } log = "BRC : prochaine menace dans 320 jours" }
+		1 = { set_global_flag = { flag = brc_menace_attente value = 1 days = 410 } log = "BRC : prochaine menace dans 410 jours" }
+	}
+}
+
+brc_menaces_verif = {
+	if = {
+		limit = {
+			has_global_flag = brc_palier_A
+			NOT = { has_global_flag = brc_menaces_minuteur }
+		}
+		set_global_flag = brc_menaces_minuteur
+		# 3 menaces sur 4
+		random_list = {
+			1 = { set_global_flag = brc_menace_COV set_global_flag = brc_menace_IST set_global_flag = brc_menace_ZMB log = "BRC : menaces tirees : COV IST ZMB" }
+			1 = { set_global_flag = brc_menace_THN set_global_flag = brc_menace_IST set_global_flag = brc_menace_ZMB log = "BRC : menaces tirees : THN IST ZMB" }
+			1 = { set_global_flag = brc_menace_THN set_global_flag = brc_menace_COV set_global_flag = brc_menace_ZMB log = "BRC : menaces tirees : THN COV ZMB" }
+			1 = { set_global_flag = brc_menace_THN set_global_flag = brc_menace_COV set_global_flag = brc_menace_IST log = "BRC : menaces tirees : THN COV IST" }
+		}
+		brc_menace_minuteur_suivant = yes
+	}
+	else_if = {
+		# Fin du minuteur : une menace restante arrive
+		limit = {
+			has_global_flag = brc_menaces_minuteur
+			NOT = { has_global_flag = brc_menace_attente }
+			OR = {
+				AND = { has_global_flag = brc_menace_THN NOT = { has_global_flag = brc_menace_annonce_THN } }
+				AND = { has_global_flag = brc_menace_COV NOT = { has_global_flag = brc_menace_annonce_COV } }
+				AND = { has_global_flag = brc_menace_IST NOT = { has_global_flag = brc_menace_annonce_IST } }
+				AND = { has_global_flag = brc_menace_ZMB NOT = { has_global_flag = brc_menace_annonce_ZMB } }
+			}
+		}
+		random_list = {
+			10 = {
+				modifier = { factor = 0 OR = { NOT = { has_global_flag = brc_menace_THN } has_global_flag = brc_menace_annonce_THN } }
+				set_global_flag = brc_menace_annonce_THN
+				random_country = {
+					limit = { exists = yes }
+					news_event = { id = brc_menace.1 }
+				}
+				log = "BRC : world news d'arrivee de THN"
+			}
+			10 = {
+				modifier = { factor = 0 OR = { NOT = { has_global_flag = brc_menace_COV } has_global_flag = brc_menace_annonce_COV } }
+				set_global_flag = brc_menace_annonce_COV
+				random_country = {
+					limit = {
+						exists = yes
+						num_of_controlled_states > 0
+						NOT = { tag = ZZZ tag = COV tag = ZMB tag = THN tag = IST }
+					}
+					save_global_event_target_as = brc_cov_foyer
+				}
+				random_country = {
+					limit = { exists = yes }
+					news_event = { id = brc_menace.2 }
+				}
+				log = "BRC : world news d'arrivee de COV"
+			}
+			10 = {
+				modifier = { factor = 0 OR = { NOT = { has_global_flag = brc_menace_IST } has_global_flag = brc_menace_annonce_IST } }
+				set_global_flag = brc_menace_annonce_IST
+				random_country = {
+					limit = { exists = yes }
+					news_event = { id = brc_menace.3 }
+				}
+				log = "BRC : world news d'arrivee de IST"
+			}
+			10 = {
+				modifier = { factor = 0 OR = { NOT = { has_global_flag = brc_menace_ZMB } has_global_flag = brc_menace_annonce_ZMB } }
+				set_global_flag = brc_menace_annonce_ZMB
+				random_country = {
+					limit = { exists = yes }
+					news_event = { id = brc_menace.4 }
+				}
+				log = "BRC : world news d'arrivee de ZMB"
+			}
+		}
+		# Encore une menace en attente ? Le minuteur repart
+		if = {
+			limit = {
+				OR = {
+					AND = { has_global_flag = brc_menace_THN NOT = { has_global_flag = brc_menace_annonce_THN } }
+					AND = { has_global_flag = brc_menace_COV NOT = { has_global_flag = brc_menace_annonce_COV } }
+					AND = { has_global_flag = brc_menace_IST NOT = { has_global_flag = brc_menace_annonce_IST } }
+					AND = { has_global_flag = brc_menace_ZMB NOT = { has_global_flag = brc_menace_annonce_ZMB } }
+				}
+			}
+			brc_menace_minuteur_suivant = yes
+		}
+	}
+}

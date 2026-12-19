@@ -1,0 +1,46 @@
+characters = {
+	COV_patient_zero = {
+		name = COV_patient_zero
+		portraits = {
+			civilian = { large = GFX_portrait_COV_patient_zero }
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	ZMB_dr_zomboss = {
+		name = ZMB_dr_zomboss
+		portraits = {
+			civilian = { large = GFX_portrait_ZMB_dr_zomboss }
+		}
+		country_leader = {
+			ideology = stalinism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	THN_thanos = {
+		name = THN_thanos
+		portraits = {
+			civilian = { large = GFX_portrait_THN_thanos }
+		}
+		country_leader = {
+			ideology = nazism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	IST_pere = {
+		name = IST_pere
+		portraits = {
+			civilian = { large = GFX_portrait_IST_pere }
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+}

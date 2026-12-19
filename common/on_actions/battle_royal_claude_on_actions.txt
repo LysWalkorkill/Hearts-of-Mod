@@ -9,7 +9,7 @@ on_actions = {
 		effect = {
 			if = {
 				limit = {
-					brc_mode_battle_royale = yes
+					has_game_rule = { rule = hearts_of_mod_game_mode_battle_royale option = ENABLED }
 					NOT = { has_global_flag = brc_hof_mise_en_place }
 				}
 				set_global_flag = brc_hof_mise_en_place
@@ -204,7 +204,7 @@ on_actions = {
 	on_startup = {
 		effect = {
 			if = {
-				limit = { brc_mode_battle_royale = yes NOT = { has_global_flag = brc_all_cores_done } }
+				limit = { has_game_rule = { rule = hearts_of_mod_game_mode_battle_royale option = ENABLED } NOT = { has_global_flag = brc_all_cores_done } }
 				set_global_flag = brc_all_cores_done
 
 				# ===== Pays liberes (independants, sans dependance) =====
@@ -1087,7 +1087,7 @@ on_actions = {
 	on_startup = {
 		effect = {
 			if = {
-				limit = { brc_mode_battle_royale = yes NOT = { has_global_flag = brc_no_factions_done } }
+				limit = { has_game_rule = { rule = hearts_of_mod_game_mode_battle_royale option = ENABLED } NOT = { has_global_flag = brc_no_factions_done } }
 				set_global_flag = brc_no_factions_done
 
 				# 1) Liberer tous les sujets (puppets, dominions, colonies...)
@@ -1130,7 +1130,7 @@ on_actions = {
 		effect = {
 			if = {
 				limit = {
-					any_country = { brc_mode_battle_royale = yes }
+					any_country = { has_game_rule = { rule = hearts_of_mod_game_mode_battle_royale option = ENABLED } }
 					NOT = { has_global_flag = brc_bienvenue_done }
 				}
 				set_global_flag = brc_bienvenue_done
@@ -1155,7 +1155,7 @@ on_actions = {
 			if = {
 				# Une seule fois par pays : le jeu lance on_capitulation pour chaque guerre du pays (sinon kill feed en double)
 				limit = {
-					brc_mode_battle_royale = yes
+					has_game_rule = { rule = hearts_of_mod_game_mode_battle_royale option = ENABLED }
 					NOT = { has_country_flag = brc_capitulation_traitee }
 				}
 				set_country_flag = brc_capitulation_traitee
@@ -1245,7 +1245,7 @@ on_actions = {
 	on_faction_formed = {
 		effect = {
 			if = {
-				limit = { brc_mode_battle_royale = yes }
+				limit = { has_game_rule = { rule = hearts_of_mod_game_mode_battle_royale option = ENABLED } }
 				country_event = { id = brc_jeu.20 days = 1 }
 			}
 		}
@@ -1254,7 +1254,7 @@ on_actions = {
 	on_offer_join_faction = {
 		effect = {
 			if = {
-				limit = { brc_mode_battle_royale = yes }
+				limit = { has_game_rule = { rule = hearts_of_mod_game_mode_battle_royale option = ENABLED } }
 				country_event = { id = brc_jeu.20 days = 1 }
 				FROM = { country_event = { id = brc_jeu.20 days = 1 } }
 			}
@@ -1263,7 +1263,7 @@ on_actions = {
 	on_join_faction = {
 		effect = {
 			if = {
-				limit = { brc_mode_battle_royale = yes }
+				limit = { has_game_rule = { rule = hearts_of_mod_game_mode_battle_royale option = ENABLED } }
 				country_event = { id = brc_jeu.20 days = 1 }
 				FROM = { country_event = { id = brc_jeu.20 days = 1 } }
 			}
@@ -1273,7 +1273,7 @@ on_actions = {
 	on_weekly = {
 		effect = {
 			if = {
-				limit = { brc_mode_battle_royale = yes }
+				limit = { has_game_rule = { rule = hearts_of_mod_game_mode_battle_royale option = ENABLED } }
 				if = {
 					limit = { is_faction_leader = yes }
 					dismantle_faction = yes
@@ -1334,7 +1334,7 @@ on_actions = {
 		effect = {
 			if = {
 				limit = {
-					any_country = { brc_mode_battle_royale = yes }
+					any_country = { has_game_rule = { rule = hearts_of_mod_game_mode_battle_royale option = ENABLED } }
 					NOT = { has_global_flag = brc_paliers_lances }
 				}
 				set_global_flag = brc_paliers_lances
@@ -1386,6 +1386,9 @@ on_actions = {
 					set_global_flag = { flag = brc_villes_attente value = 1 days = 1 }
 					brc_villes_verif = yes
 					brc_pirate_verif = yes
+					brc_loot_verif = yes
+					# MENACES DESACTIVEES en attendant l apparition des pays (retirer le # pour reactiver)
+					#brc_menaces_verif = yes
 				}
 			}
 		}
@@ -1423,7 +1426,7 @@ on_actions = {
 	on_startup = {
 		effect = {
 			if = {
-				limit = { any_country = { brc_mode_battle_royale = yes } }
+				limit = { any_country = { has_game_rule = { rule = hearts_of_mod_game_mode_battle_royale option = ENABLED } } }
 				every_country = {
 					set_technology = { transport = 1 popup = no }		# sans Man the Guns
 					set_technology = { mtg_transport = 1 popup = no }	# avec Man the Guns
@@ -1437,7 +1440,7 @@ on_actions = {
 		effect = {
 			if = {
 				limit = {
-					any_country = { brc_mode_battle_royale = yes }
+					any_country = { has_game_rule = { rule = hearts_of_mod_game_mode_battle_royale option = ENABLED } }
 					NOT = { has_global_flag = brc_decor_done }
 				}
 				set_global_flag = brc_decor_done
