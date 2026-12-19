@@ -32,6 +32,7 @@ every_possible_country = {
 				tag = NEP
 				tag = BHU
 				tag = INS
+				tag = HON
 				OR = {
 					tag = CHI
 					tag = PRC

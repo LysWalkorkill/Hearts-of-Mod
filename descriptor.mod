@@ -11,6 +11,6 @@ tags={
 	"Events"
 }
 name="Hearts of Francophone"
+replace_path="gfx/loadingscreens"
 supported_version="1.20.*"
 remote_file_id="3835344061"
-replace_path="gfx/loadingscreens"
